@@ -70,9 +70,6 @@ def br(valor, casas=0):
     return s.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-# Boa Esperança do Norte: criado depois da malha que a API do IBGE serve
-SEM_CONTORNO = ["tse:MT73709"]
-
 
 class Base:
     """Números certos, calculados a partir dos boletins."""
@@ -481,7 +478,7 @@ class Conferidor:
         # contorno sem resultado aparece cinza no mapa; município sem contorno nem aparece
         self.igual("data/mun_geo.json", "contornos sem resultado",
                    [f["properties"]["c"] for f in geo if not f["properties"].get("d")], [])
-        self.igual(a, "municípios sem contorno no mapa", sorted(k for k in d["mun"] if k.startswith("tse:")), SEM_CONTORNO)
+        self.igual(a, "municípios sem contorno no mapa", sorted(k for k in d["mun"] if k.startswith("tse:")), [])
         soma, votos = {}, {}
         for cod, m in d["mun"].items():
             uf = cod[4:6] if cod.startswith("tse:") else uf_de[cod]
