@@ -45,20 +45,36 @@ colors:
   cartograma-lula-fraco: "#cc4a43"
   cartograma-flavio-forte: "#1d4690"
   cartograma-flavio-fraco: "#4a74c6"
-  partido-pt: "#cc0000"
+  partido-pt: "#a9261f"
   partido-pl: "#1d4690"
   partido-psd: "#0077b6"
   partido-mdb: "#228b22"
-  partido-pp: "#3498db"
+  partido-pp: "#218acc"
   partido-republicanos: "#00897b"
   partido-psdb: "#2980b9"
   partido-pdt: "#d35400"
   partido-psb: "#e74c3c"
   partido-uniao: "#5e35b1"
-  partido-pode: "#16a085"
-  partido-novo: "#e67e22"
-  partido-avante: "#e67e22"
+  partido-pode: "#00957b"
+  partido-novo: "#cb6901"
+  partido-avante: "#cb6901"
+  partido-psol: "#7b2d8e"
+  partido-rede: "#7b2d8e"
+  partido-pcdob: "#dc5940"
+  partido-pv: "#4e941c"
+  partido-cidadania: "#398abd"
+  partido-solidariedade: "#a0522d"
+  partido-missao: "#9b59b6"
+  partido-prd: "#b37552"
+  partido-agir: "#a17f03"
+  partido-dc: "#798687"
   partido-outros: "#7d776c"
+  espectro-esquerda: "#b2182b"
+  espectro-centro-esquerda: "#c96840"
+  espectro-centro: "#a17f02"
+  espectro-centro-direita: "#488aaf"
+  espectro-direita: "#2166ac"
+  espectro-sem-partido: "#898377"
   estado-conferido-texto: "#116d3f"
   estado-conferido-fundo: "#e7f6eb"
   estado-conferido-borda: "#42885e"
@@ -97,6 +113,36 @@ colors:
     candidato-flavio-texto: "#7ba0e3"
     candidato-flavio-area: "#5b86d6"
     candidato-flavio-fundo: "#1d2a45"
+    partido-pt: "#e0625a"
+    partido-pl: "#5b86d6"
+    partido-psd: "#0077b6"
+    partido-mdb: "#228b22"
+    partido-pp: "#3498db"
+    partido-republicanos: "#00897b"
+    partido-psdb: "#2980b9"
+    partido-pdt: "#d35400"
+    partido-psb: "#e74c3c"
+    partido-uniao: "#7854d1"
+    partido-pode: "#16a085"
+    partido-novo: "#e67e22"
+    partido-avante: "#e67e22"
+    partido-psol: "#994bac"
+    partido-rede: "#994bac"
+    partido-pcdob: "#e05d44"
+    partido-pv: "#5aa02c"
+    partido-cidadania: "#5dade2"
+    partido-solidariedade: "#a45631"
+    partido-missao: "#9b59b6"
+    partido-prd: "#b97a57"
+    partido-agir: "#c9a227"
+    partido-dc: "#7f8c8d"
+    partido-outros: "#7d776c"
+    espectro-esquerda: "#c7323c"
+    espectro-centro-esquerda: "#ef8a62"
+    espectro-centro: "#d9b44a"
+    espectro-centro-direita: "#67a9cf"
+    espectro-direita: "#296db4"
+    espectro-sem-partido: "#b9b3a6"
     estado-conferido-texto: "#6cb888"
     estado-conferido-fundo: "#102618"
     estado-conferido-borda: "#2a7248"
@@ -185,7 +231,8 @@ Leia antes de criar ou mudar uma tela. A fonte de verdade é [`tokens.json`](tok
 [`tokens.escuro.json`](tokens.escuro.json)); o [`tokens.css`](tokens.css) é gerado e não se edita.
 
 **Estado em 26/12/2026:** aplicada **nas cinco páginas**, por `public/css/boletim.css` e
-`public/css/tokens.css`. As cores dos partidos no hemiciclo, nas barras e no mapa ainda estão escritas nas páginas. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
+`public/css/tokens.css`. As cores dos partidos e do espectro já são tokens, mas as páginas ainda usam as listas antigas,
+até trocarem por `corDoPartido` e `corDoEspectro`. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
 fontes não foram vistas renderizadas numa tela do site.
 
 - Gerar: `node ~/.claude/skills/prancha/scripts/tokens.mjs docs/design --design-md docs/design/DESIGN.md`
@@ -227,13 +274,19 @@ Regras duras:
 | `cor.margem.*` | sete degraus da margem de vitória no mapa |
 | `cor.mapa.{fundo, rotulo, divisa}` | mapa, escuro nos dois temas |
 | `cor.cartograma.{lula, flavio}.{forte, fraco}` | mapa de quadrados; iguais nos dois temas, e o forte (60% ou mais) é sempre o mais escuro |
-| `cor.partido.*` | governadores e bancadas, com a sigla ao lado |
+| `cor.partido.*` | governadores e bancadas, com a sigla ao lado; PT e PL usam a cor do candidato |
+| `cor.espectro.*` | seis faixas, da esquerda à direita e sem partido, com o nome ao lado |
 | `cor.estado.*` | ver "Estados do domínio" |
 
 - **Contraste:** o `tokens.mjs` mede os pares de `$extensions.prancha.contraste` nos dois temas e falha se um cair.
   Mínimo de 4,5:1 para texto e 3:1 para foco, contorno de controle e área de gráfico.
 - **Sobre o mapa e a margem** só entra `cor.mapa.rotulo`. O gerador avisa que os outros textos não passam ali; é esperado.
-- **Partidos** não foram medidos como texto. A cor vai em área ou contorno; a sigla usa `cor.texto.primario`.
+- **Partidos e espectro** passam 3:1 como área sobre `cor.fundo.base` e `cor.fundo.sutil`, nos dois temas. Não foram
+  medidos como texto: a sigla usa `cor.texto.primario`. Há cores parecidas ou iguais (Novo e Avante; PSOL e Rede), então
+  a cor nunca identifica o partido sozinha.
+- **No JavaScript**, `corDoPartido('União')` e `corDoEspectro('CE')`, de `shared.js`, devolvem `var(--cor-…)`, que acompanha
+  a troca de tema. Em `<canvas>` (o mapa do Leaflet), passe `true` no segundo argumento para receber o valor e pinte de
+  novo quando o tema mudar. Partido desconhecido recebe `cor.partido.outros`.
 - **Herdado do site:** papel, tinta, as cores de Lula e Flávio, a escala da margem e as dos partidos. **Novo:** bobina,
   verde, laranja e os textos clareados dos candidatos no tema escuro.
 - **Tema escuro:** o site já segue o sistema e tem botão de troca, então os dois temas ficam. Só a camada de função muda.
