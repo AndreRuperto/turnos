@@ -162,6 +162,11 @@ O que o `transferencia.json` contém: uma regressão ecológica por município, 
 - **EI:** média e intervalo de 95% de 1.000 reamostragens com 80% dos municípios.
 - `by_region`: o modelo A2 rodado por região.
 
+### Dados que não vêm dos boletins
+
+`scripts/referencias_2t.json` guarda, com a fonte, o que a página do 2º turno cita de fora dos boletins de 2026: resultado de 2022,
+abstenção desde 2006, pesquisas (DataTrends, Quaest, Datafolha) e a bancada do PL na Câmara. O `conferir_numeros.py` compara a página com ele.
+
 ### Fotos dos candidatos
 
 `public/assets/fotos/<número do candidato>.jpg` vem dos pacotes de fotos divulgáveis do TSE
