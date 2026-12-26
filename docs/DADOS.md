@@ -161,6 +161,13 @@ O que o `transferencia.json` contém: uma regressão ecológica por município, 
 - **EI:** média e intervalo de 95% de 1.000 reamostragens com 80% dos municípios.
 - `by_region`: o modelo A2 rodado por região.
 
+### Fotos dos candidatos
+
+`public/assets/fotos/<número do candidato>.jpg` vem dos pacotes de fotos divulgáveis do TSE
+(`https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/fotos/foto_cand2026_<UF>_div.zip`), sem recorte nem
+compressão. Só entram os candidatos citados nas páginas. `python scripts/fotos.py conferir` diz se falta alguma e
+`python scripts/fotos.py baixar` busca as que faltam.
+
 ## 5. Conferências e números de referência
 
 Depois de regerar, estes números têm que bater:

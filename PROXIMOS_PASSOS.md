@@ -1,6 +1,6 @@
 # Próximos passos
 
-26/12/2026. PR 3 (mapa no celular) e PR 4 (governador por município) com merge e conferidos no ar em https://1e2turnos.up.railway.app. O visual "Boletim de urna" está aplicado só na página do 2º turno, na branch `feat/boletim-2turno` (leva também a amostra), sem PR e fora do site.
+26/12/2026. PR 3 (mapa no celular) e PR 4 (governador por município) com merge e conferidos no ar em https://1e2turnos.up.railway.app. PR 5 (visual "Boletim de urna", só na página do 2º turno) com merge e conferido no ar. Fotos guardadas no site: branch `feat/fotos-locais`, PR aberto, sem merge.
 
 ## Feito
 - Lotes 1 (dados) e 2 (segurança) do plano `docs/planos/2026-12-26-correcoes-e-visual.md` entraram na `main` pelo PR 2 e estão no ar. A seção "Estado" do plano é anterior ao merge: vale este arquivo.
@@ -8,7 +8,8 @@
 - **Lote 3, parte 1:**
   - Mapa (`public/mapa.html`): busca inteira, legenda em faixa entre o mapa e o resultado, rótulos sem sobreposição, vírgula nos percentuais, "Flávio" na legenda e nos detalhes. No celular a página agora rola.
   - Tokens (`docs/design/`): `tokens.json`, `tokens.escuro.json`, `tokens.css` e `DESIGN.md`, rota "Boletim de urna". Só o `2turno.html` usa.
-- **Visual no 2º turno** (`feat/boletim-2turno`): `public/css/boletim.css` e `public/css/tokens.css` (gerado por `scripts/tokens_site.js`, com teste). Resultado em até 88 px antes do texto, letra sem serifa, cantos retos, botão em tinta.
+- **Fotos no próprio site** (`feat/fotos-locais`): 879 fotos dos pacotes oficiais do TSE em `public/assets/fotos`, com `scripts/fotos.py` e teste. Antes cada página pedia as fotos ao DivulgaCand, que recusa excesso de acessos (403).
+- **Visual no 2º turno** (PR 5): `public/css/boletim.css` e `public/css/tokens.css` (gerado por `scripts/tokens_site.js`, com teste). Resultado em até 88 px antes do texto, letra sem serifa, cantos retos, botão em tinta.
 
 - **Governador por município** (`fix/governador-por-municipio`): `mun_gov_geo.json` refeito dos boletins, com o nome de cada candidato; cor, detalhe, dica, busca e toque do mapa corrigidos; trava no `conferir_numeros.py`.
 
@@ -24,7 +25,7 @@
 - `scripts/seed_analytics.js` com a flag `--sim-apagar-tudo`.
 
 ## A fazer
-- [ ] André: decidir se abre o PR do visual e, depois de ver no ar, se leva para as outras páginas. Avaliações da amostra em 26/12/2026:
+- [ ] André: decidir o merge do PR das fotos e se o visual vai para as outras páginas. Avaliações da amostra em 26/12/2026:
   - Segunda opinião (visualização de dados): sem serifa, 88 px sem crescer até 128, cantos retos, botão em tinta.
   - Designer sênior da banca, pessoa avulsa: 6,25 proposta, não verificada, fora do histórico. Aprovaria com ressalvas; os mesmos quatro pontos, mas com 88 px também no celular e até 128 px em tela larga.
   - Pedido dela: resultado em duas linhas, marca própria, picote só entre os turnos.
@@ -33,7 +34,6 @@
 - [ ] Lote 3, parte 2: aplicar os tokens nas outras páginas e o resto do lote no plano.
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
   - "Destaques" empilha 27 etiquetas, com as siglas dos estados por cima; no celular fica ilegível.
-  - Foto do TSE que falha vira oval em vez de círculo.
   - Em 412 px o Acre fica fora da tela na abertura.
   - Menu do topo corta "2º turno" em 412 px e o logo claro mostra um "2" solto (o logo já está certo no 2º turno; falta nas outras).
   - A ajuda da legenda diz que cor escura é vitória acima de 60%, mas na escala a cor fica mais viva com a margem.

@@ -59,8 +59,8 @@
 <section id="resumo">
   <h2>Resumo</h2>
   <div class="duel apuracao">
-    <div class="card b"><div class="kicker l">PT</div><img class="cand-photo" src="https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/20322002026/280002542548/BR" alt="" onerror="this.style.display='none'"><h3>Lula</h3><div class="num l">51,79%</div><div class="lbl">64.256.232 votos · eleito</div></div>
-    <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/20322002026/280002551544/BR" alt="" onerror="this.style.display='none'"><h3>Flávio Bolsonaro</h3><div class="num f">48,21%</div><div class="lbl">59.826.041 votos</div></div>
+    <div class="card b"><div class="kicker l">PT</div><img class="cand-photo" src="assets/fotos/280002542548.jpg" alt="" onerror="this.style.display='none'"><h3>Lula</h3><div class="num l">51,79%</div><div class="lbl">64.256.232 votos · eleito</div></div>
+    <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="assets/fotos/280002551544.jpg" alt="" onerror="this.style.display='none'"><h3>Flávio Bolsonaro</h3><div class="num f">48,21%</div><div class="lbl">59.826.041 votos</div></div>
   </div>
   <div>
     <div class="bar" role="img" aria-label="Votos válidos: Flávio 48,21%, Lula 51,79%">
@@ -522,7 +522,6 @@ var PLINKS={
 var ICON='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
 var TSE_REGIONS={AC:'NORTE',AM:'NORTE',AP:'NORTE',PA:'NORTE',RO:'NORTE',RR:'NORTE',TO:'NORTE',AL:'NORDESTE',BA:'NORDESTE',CE:'NORDESTE',MA:'NORDESTE',PB:'NORDESTE',PE:'NORDESTE',PI:'NORDESTE',RN:'NORDESTE',SE:'NORDESTE',DF:'CENTRO-OESTE',GO:'CENTRO-OESTE',MS:'CENTRO-OESTE',MT:'CENTRO-OESTE',ES:'SUDESTE',MG:'SUDESTE',RJ:'SUDESTE',SP:'SUDESTE',PR:'SUL',RS:'SUL',SC:'SUL',BR:'BR'};
 var TSE_CARGO={presidente:1,governador:3,senador:5};
-var TSE_ELEICAO='20322002026';
 function tseLink(nome){
   var mp=PLINKS[nome],candId,url;
   if(mp){
@@ -536,11 +535,11 @@ function tseLink(nome){
   url='https://www.google.com/search?q='+encodeURIComponent(nome+' eleições 2026 TSE candidato');
   return '<a class="tse" href="'+url+'" target="_blank" rel="noopener" title="Ver perfil de '+nome+'" aria-label="Ver perfil de '+nome+'">'+ICON+'</a>';
 }
-var PHOTO_BASE='https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/'+TSE_ELEICAO+'/';
+var PHOTO_BASE='assets/fotos/';
 function photoSrc(nome){
   var id,uf;
   if(PLINKS[nome]){var path=PLINKS[nome].replace(BASE,'').split('/');uf=path[0].toUpperCase();id=path[2].split('-').pop()}
-  return id?PHOTO_BASE+id+'/'+uf:'';
+  return id?PHOTO_BASE+id+'.jpg':'';
 }
 function photoImg(nome,cls){var s=photoSrc(nome);return s?'<img class="cand-photo'+(cls?' '+cls:'')+'" src="'+s+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':''}
 

@@ -149,7 +149,7 @@ def build_entry(candidate):
         "numero": number,
         "cargo": office,
         "estado": state,
-        "foto": photoUrl,
+        "foto": f"assets/fotos/{key}.jpg",
         "totalBens": totalAssets,
         "educacao": education,
         "ocupacao": occupation,
