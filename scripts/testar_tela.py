@@ -126,7 +126,8 @@ def testar(nav, base, largura, tema, fotos):
         if js("document.activeElement.matches('summary')"):
             pg.keyboard.press("Enter")
             abertos += e.evaluate("e=>e.parentNode.open && e.parentNode.querySelector('p').checkVisibility()")
-    ok(evs.count() == 30 and abertos == 30, "eventos que abrem pelo teclado", f"{abertos} de {evs.count()}")
+    total = js(r"(document.documentElement.innerHTML.match(/var PHASES=[\s\S]*?\n\];/)||[''])[0].split(/\n\['/).length - 1")
+    ok(total > 0 and evs.count() == total and abertos == total, "eventos que abrem pelo teclado", f"{abertos} de {evs.count()}")
     tabs = js("document.querySelectorAll('table:has(th.sort)').length")
     ordenadas = 0
     for i in range(tabs):
