@@ -349,13 +349,13 @@ function showGovInfo(name, uf, g){
     html +=
       '<div class="ib-vs">'+
         '<div class="ib-cd" style="flex:1">'+
-          '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.wp)+';margin-bottom:4px">'+
+          '<img src="'+wPhoto+'" alt="" data-nome="'+escH(g.w)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.wp)+';margin-bottom:4px">'+
           '<div class="ib-pct p-cor" style="--p:'+corDoPartido(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div class="ib-name">'+g.w+'</div>'+
           '<div class="ib-votes">'+fmtV(g.wv)+'</div>'+
         '</div>'+
         '<div class="ib-cd" style="flex:1">'+
-          '<img src="'+rPhoto+'" data-nome="'+escH(g.r)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.rp)+';margin-bottom:4px">'+
+          '<img src="'+rPhoto+'" alt="" data-nome="'+escH(g.r)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.rp)+';margin-bottom:4px">'+
           '<div class="ib-pct p-cor" style="--p:'+corDoPartido(g.rp)+'">'+dec(g.rpct)+'%</div>'+
           '<div class="ib-name">'+g.r+'</div>'+
           '<div class="ib-votes">'+fmtV(g.rv)+'</div>'+
@@ -365,7 +365,7 @@ function showGovInfo(name, uf, g){
     // 1º turno: only winner photo, runner-up as secondary text
     html +=
       '<div style="display:flex;align-items:center;gap:14px;margin:10px 0">'+
-        (wPhoto ? '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.wp)+';flex-shrink:0">' : '')+
+        (wPhoto ? '<img src="'+wPhoto+'" alt="" data-nome="'+escH(g.w)+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.wp)+';flex-shrink:0">' : '')+
         '<div>'+
           '<div class="p-cor" style="font-family:var(--serif);font-size:1.3em;font-weight:700;--p:'+corDoPartido(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div style="font-weight:600">'+g.w+'</div>'+
@@ -722,7 +722,7 @@ function updateSidebarForCargo(){
         var barR=(100-parseFloat(barW)).toFixed(1);
         var fl=FLAGS[gv.uf]?'<img class="flag" src="'+FLAGS[gv.uf]+'" alt="" style="width:16px;height:11px;vertical-align:middle;margin-right:3px;border-radius:2px">':'';
         html+='<div class="gov-photo">';
-        html+='<img src="'+(gv.photo||'')+'" data-nome="'+escH(gv.name)+'" data-iniciais="'+gv.uf+'" style="width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid '+corDoPartido(p)+'">';
+        html+='<img src="'+(gv.photo||'')+'" alt="'+escH(gv.name)+' ('+gv.uf+')" data-nome="'+escH(gv.name)+'" data-iniciais="'+gv.uf+'" style="width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid '+corDoPartido(p)+'">';
         html+='<div class="gov-tip-data" hidden>';
         html+='<div class="gt-name">'+fl+(NM[gv.uf]||gv.uf)+'</div>';
         html+='<div class="gt-state p-cor" style="--p:'+corDoPartido(g.wp)+'">'+g.w+' ('+g.wp+') · '+turnoLabel+'</div>';
