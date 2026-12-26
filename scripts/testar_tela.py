@@ -52,6 +52,8 @@ MAPA = r"""() => {
 
 def servir(raiz):
     class Mudo(http.server.SimpleHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"  # reaproveita a conexão: uma por arquivo esgotava as do Windows
+
         def log_message(self, *a):
             pass
 
@@ -59,7 +61,10 @@ def servir(raiz):
             self.rfile.read(int(self.headers.get("Content-Length", 0)))
             self.send_response(204)
             self.end_headers()
-    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Mudo, directory=str(raiz)))
+    class Servidor(http.server.ThreadingHTTPServer):
+        request_queue_size = 128  # o padrão é 5: com as larguras em paralelo, recusava conexão e a página vinha sem um .js
+
+    s = Servidor(("127.0.0.1", 0), functools.partial(Mudo, directory=str(raiz)))
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s, f"http://127.0.0.1:{s.server_port}"
 
@@ -175,10 +180,13 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     pg.set_default_timeout(15000 if nome == "mapa" else 4000)
     erros = []
     pg.on("pageerror", lambda e: erros.append(str(e)))
+    perdidos = []
+    pg.on("requestfailed", lambda r: perdidos.append(f"{r.url} ({r.failure})") if r.url.startswith(base) else None)
     pg.goto(base + url)
     pg.wait_for_function(espera)
     js = pg.evaluate
     ok(not erros, "erro de JavaScript com os sites de fora bloqueados", erros[:2])
+    ok(not perdidos, "arquivo do próprio site não carregou", perdidos[:3])
     if fotos:
         pg.screenshot(path=fotos / f"{nome}-{largura}-{tema}.png", full_page=True)
     ok(js("document.querySelectorAll('main').length") == 1, "falta <main>")
@@ -187,7 +195,8 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     ok(js("[...document.querySelectorAll('section')].every(s=>s.querySelector('.ident') && getComputedStyle(s,'::before').backgroundImage.includes('gradient'))"),
        "trecho sem picote ou sem identificação")
     pg.wait_for_function("[...document.querySelectorAll('img:not(.leaflet-tile)')].every(i=>i.complete||i.loading==='lazy'||!i.checkVisibility())")
-    ok(js("[...document.querySelectorAll('img:not(.leaflet-tile)')].every(i=>!i.checkVisibility()||(i.complete&&i.naturalWidth>0)||i.loading==='lazy')"), "imagem quebrada")
+    quebradas = js("[...document.querySelectorAll('img:not(.leaflet-tile)')].filter(i=>i.checkVisibility()&&i.loading!=='lazy'&&!(i.complete&&i.naturalWidth>0)).map(i=>[i.getAttribute('src'),i.complete,i.naturalWidth])")
+    ok(not quebradas, "imagem quebrada", quebradas[:4])
     js("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.abre').forEach(b=>b.click())")
     peq = js("""[...document.querySelectorAll('button,summary,.nav-links a,td a,.redes a,.voltar,.pol-tse,.site-footer a')].filter(e=>e.checkVisibility())
         .map(e=>[e.getAttribute('aria-label')||e.textContent.trim().slice(0,20),e.getBoundingClientRect()]).filter(([t,r])=>r.width<24||r.height<20).map(x=>x[0])""")
