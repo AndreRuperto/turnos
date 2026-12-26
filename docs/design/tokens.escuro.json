@@ -1,0 +1,141 @@
+{
+  "$description": "Tema escuro: remapeia só a camada de função. O site já tem tema escuro (sistema ou botão).",
+  "cor": {
+    "$type": "color",
+    "fundo": {
+      "base": {
+        "$value": "{escala.bobina-escuro.1}"
+      },
+      "superficie": {
+        "$value": "{escala.bobina-escuro.2}"
+      },
+      "sutil": {
+        "$value": "{escala.bobina-escuro.3}"
+      },
+      "hover": {
+        "$value": "{escala.bobina-escuro.4}"
+      },
+      "pressionado": {
+        "$value": "{escala.bobina-escuro.5}"
+      }
+    },
+    "texto": {
+      "primario": {
+        "$value": "{escala.bobina-escuro.12}"
+      },
+      "secundario": {
+        "$value": "{escala.bobina-escuro.11}"
+      },
+      "desabilitado": {
+        "$value": "{escala.bobina-escuro.9}"
+      },
+      "na-acao": {
+        "$value": "{escala.papel.0}"
+      },
+      "link": {
+        "$value": "{escala.confirma-escuro.11}"
+      }
+    },
+    "borda": {
+      "padrao": {
+        "$value": "{escala.bobina-escuro.6}"
+      },
+      "controle": {
+        "$value": "{escala.bobina-escuro.9}"
+      },
+      "forte": {
+        "$value": "{escala.bobina-escuro.12}"
+      },
+      "picote": {
+        "$value": "{escala.bobina-escuro.8}"
+      }
+    },
+    "acao": {
+      "primaria": {
+        "$value": "{escala.confirma-escuro.9}"
+      },
+      "primaria-hover": {
+        "$value": "{escala.confirma-escuro.10}"
+      },
+      "primaria-pressionada": {
+        "$value": "{escala.confirma-escuro.10}"
+      },
+      "foco": {
+        "$value": "{escala.confirma-escuro.11}"
+      },
+      "destrutiva": {
+        "$value": "{escala.corrige-escuro.11}"
+      }
+    },
+    "candidato": {
+      "lula": {
+        "texto": {
+          "$value": "{escala.lula-texto-noite}"
+        },
+        "area": {
+          "$value": "{escala.lula.noite}"
+        },
+        "fundo": {
+          "$value": "{escala.lula.noite-fundo}"
+        }
+      },
+      "flavio": {
+        "texto": {
+          "$value": "{escala.flavio.noite-texto}"
+        },
+        "area": {
+          "$value": "{escala.flavio.noite}"
+        },
+        "fundo": {
+          "$value": "{escala.flavio.noite-fundo}"
+        }
+      }
+    },
+    "estado": {
+      "conferido": {
+        "texto": {
+          "$value": "{escala.confirma-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.confirma-escuro.3}"
+        },
+        "borda": {
+          "$value": "{escala.confirma-escuro.8}"
+        }
+      },
+      "atencao": {
+        "texto": {
+          "$value": "{escala.corrige-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.corrige-escuro.3}"
+        },
+        "borda": {
+          "$value": "{escala.corrige-escuro.8}"
+        }
+      },
+      "sem-dado": {
+        "texto": {
+          "$value": "{escala.bobina-escuro.11}"
+        },
+        "fundo": {
+          "$value": "{escala.bobina-escuro.3}"
+        },
+        "borda": {
+          "$value": "{escala.bobina-escuro.8}"
+        }
+      },
+      "virou": {
+        "texto": {
+          "$value": "{escala.bobina-escuro.12}"
+        },
+        "fundo": {
+          "$value": "{escala.bobina-escuro.5}"
+        },
+        "borda": {
+          "$value": "{escala.bobina-escuro.12}"
+        }
+      }
+    }
+  }
+}
