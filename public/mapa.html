@@ -865,7 +865,8 @@ var ROTULO_NO_MAR = {RN:[-5.8,-34.7],PB:[-7.1,-34.3],PE:[-8.4,-34.3],AL:[-9.7,-3
 var ROTULO_PEQUENO = {RN:1,PB:1,PE:1,AL:1,SE:1,DF:1};
 var rotuloCtx = document.createElement('canvas').getContext('2d');
 function larguraTexto(txt, px) {
-  rotuloCtx.font = '700 ' + px + 'px "IBM Plex Sans", sans-serif';
+  // a letra que está na tela, inclusive a reserva quando a fonte não carrega
+  rotuloCtx.font = '700 ' + px + 'px ' + getComputedStyle(map.getContainer()).fontFamily;
   return rotuloCtx.measureText(txt).width;
 }
 
@@ -1529,7 +1530,7 @@ map.on('moveend', function() {
 });
 
 // A largura dos rótulos depende da fonte: refaz quando ela chega.
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (stateLabelsLayer) addStateLabels(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (stateLabelsLayer) addStateLabels(); if (destaques && destaques.length) rotularDestaque(); });
 
 loadStates();
 loadStateBorders();

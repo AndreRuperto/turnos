@@ -229,6 +229,8 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
         for i, modo in enumerate(("pop", "lp", "mq")):
             if i:
                 pg.click("#dd-btn")
+            if modo == "mq":  # letra reserva larga: o nome tem de ser medido com a letra que está na tela
+                js("""document.head.insertAdjacentHTML('beforeend','<style id="reserva">:root:root:root{--fonte-texto:Verdana,"DejaVu Sans"!important}</style>')""")
             pg.click(f".dd-item[data-val={modo}]")
             pg.wait_for_function("document.querySelectorAll('.dt-ponto').length===27")
             ok(js("document.querySelectorAll('#dlist li').length") == 27, f"lista de destaques incompleta: {modo}")
@@ -236,6 +238,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
             ruim = js("""(()=>{const m=document.getElementById('map').getBoundingClientRect(),r=[...document.querySelectorAll('.dt-rot')].map(e=>[e.textContent,e.getBoundingClientRect(),e.scrollWidth>e.clientWidth+1]);
                 return r.length<3?['só '+r.length+' nomes']:r.filter(([t,a,c],i)=>c||a.left<m.left||a.right>m.right||r.some(([,b],j)=>j>i&&a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)).map(x=>x[0])})()""")
             ok(not ruim, f"nome de destaque cortado ou sobreposto: {modo}", ruim[:4])
+        js("document.getElementById('reserva').remove()")
         ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com os destaques")
         ruins = js(CONTRASTE)
         ok(not ruins, "contraste abaixo do mínimo nos destaques", ruins[:6])
