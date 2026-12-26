@@ -70,6 +70,10 @@ def br(valor, casas=0):
     return s.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
+# Santa Cruz de Minas, Boa Esperança do Norte, Águas de São Pedro, Rio Grande da Serra e Taboão da Serra
+SEM_CONTORNO = ["tse:MG41467", "tse:MT73709", "tse:SP61115", "tse:SP69833", "tse:SP71579"]
+
+
 class Base:
     """Números certos, calculados a partir dos boletins."""
 
@@ -474,6 +478,10 @@ class Conferidor:
             return
         geo = json.loads((self.pasta / "data/mun_geo.json").read_text(encoding="utf-8"))["features"]
         uf_de = {f["properties"]["c"]: f["properties"].get("u") for f in geo}
+        # contorno sem resultado aparece cinza no mapa; município sem contorno nem aparece
+        self.igual("data/mun_geo.json", "contornos sem resultado",
+                   [f["properties"]["c"] for f in geo if not f["properties"].get("d")], [])
+        self.igual(a, "municípios sem contorno no mapa", sorted(k for k in d["mun"] if k.startswith("tse:")), SEM_CONTORNO)
         soma, votos = {}, {}
         for cod, m in d["mun"].items():
             uf = cod[4:6] if cod.startswith("tse:") else uf_de[cod]
