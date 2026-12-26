@@ -36,11 +36,10 @@
 - [x] Contorno que sobrava ao trocar de destaque: PR 12 com merge e conferido no ar em 26/12/2026.
 - [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
 - [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
-- [ ] **PR do governador no 1º turno** (`fix/governador-se-rj`): esperando o merge do André. Percentuais sobre os votos válidos do TSE, RJ corrigido no mapa e texto sobre a anulação dos votos de Garotinho.
+- [ ] **PR da legenda do mapa** (`fix/ajuda-legenda-mapa`): esperando o merge do André. A ajuda explica a margem, e "Marginal" usa as cores que o mapa usa.
+- [x] Governador no 1º turno: PR 14 com merge e conferido no ar em 26/12/2026.
 - [x] Municípios: PR 13 com merge e conferido no ar em 26/12/2026. Os 5.571 municípios têm contorno e resultado: 9 polígonos ligados aos dados e 5 contornos novos do IBGE.
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
-- [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
-  - A ajuda da legenda diz que cor escura é vitória acima de 60%, mas na escala a cor fica mais viva com a margem.
 - [ ] Lote 4: README, sobras, licença e privacidade.
 - [ ] Pendências de dados: países na seção do exterior.
 - [ ] CSP completa.
