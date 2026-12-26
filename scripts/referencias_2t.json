@@ -1,0 +1,59 @@
+{
+  "_sobre": "Dados de fora dos boletins de urna de 2026 que a página do 2º turno cita. O conferir_numeros.py compara a página com estes valores. Consultados em 26/12/2026.",
+  "presidente_2t_2022": {
+    "lula": 60345999,
+    "bolsonaro": 58206354,
+    "comparecimento": 124252796,
+    "abstencoes": 32200558,
+    "estados_lula": ["AL", "AM", "BA", "CE", "MA", "MG", "PA", "PB", "PE", "PI", "RN", "SE", "TO"],
+    "fontes": [
+      "https://www.cut.org.br/noticias/total-de-abstencoes-caiu-de-20-95-para-20-59-entre-o-1-e-o-2-turno-da-eleicao-1f2f",
+      "https://www.opovo.com.br/eleicoes-2022/2022/10/31/eleicoes-2022-segundo-turno-teve-meio-milhao-de-votos-a-mais.html",
+      "https://www.correiobraziliense.com.br/politica/2022/10/5048322-cinco-dados-reveladores-sobre-o-2-turno-das-eleicoes.html"
+    ],
+    "nota": "Parte da imprensa publicou 20,59% de abstenção. A divisão dos números absolutos dá 20,58%, que é o que a página usa."
+  },
+  "abstencao": {
+    "2t": {"2006": 18.99, "2010": 21.50, "2014": 21.10, "2018": 21.30, "2022": 20.58},
+    "1t": {"2006": 16.75, "2010": 18.12, "2014": 19.39, "2018": 20.33, "2022": 20.95},
+    "fontes": [
+      "https://timesbrasil.com.br/eleicoes-2026/abstencao-cai-para-192-e-atinge-menor-nivel-desde-2006-nas-eleicoes-presidenciais/",
+      "https://www.gazetadopovo.com.br/republica/abstencao-avanca-ha-cinco-eleicoes-seguidas-e-desafia-a-corrida-presidencial-de-2026/"
+    ]
+  },
+  "camara_2026": {
+    "PL": 121,
+    "fontes": ["https://www12.senado.leg.br/noticias/materias/2026/10/05/camara-pl-obtem-a-maior-bancada-federacao-pt-pcdob-pv-e-a-segunda-forca"]
+  },
+  "datatrends": {
+    "registro": "BR-03576/2026",
+    "campo": "7 a 9/10/2026",
+    "votos": "totais",
+    "lula_flavio": {
+      "16 a 24 anos": [30.9, 60.2],
+      "25 a 34 anos": [38.9, 51.5],
+      "60+ anos": [51.0, 43.2],
+      "Analfabeto / Lê e escreve": [47.9, 45.8],
+      "Até Ensino Fundamental": [50.2, 45.1],
+      "Até Ensino Médio": [43.9, 49.1],
+      "Ensino Superior ou mais": [30.4, 60.0]
+    },
+    "homens": [41.5, 52.5],
+    "mulheres": [45.7, 46.9],
+    "nao_confirmado": ["35 a 44 anos", "45 a 59 anos", "Até 2 salários mínimos", "De 2 a 5 salários mínimos", "Acima de 5 salários mínimos"],
+    "fontes": [
+      "https://timesbrasil.com.br/eleicoes-2026/pesquisa-datatrends-flavio-tem-531-contra-469-de-lula/",
+      "https://terrabrasilnoticias.com/2026/10/nova-pesquisa-datatrends-mostra-flavio-a-frente-de-lula-no-2o-turno-veja-numeros/"
+    ]
+  },
+  "quaest": {
+    "14/10": {"campo": "10 a 13/10/2026", "registro": "BR-08729/2026", "flavio_validos": 51, "lula_validos": 49,
+      "fonte": "https://mais.opovo.com.br/jornal/politica/2026/10/15/pesquisa-quaest-mostra-flavio-bolsonaro-com-51-e-lula-com-49-no-2-turno-em-votos-validos.html"},
+    "21/10": {"campo": "17 a 20/10/2026", "aprova": 46, "desaprova": 47,
+      "fonte": "https://www.agazeta.com.br/brasil/quaest-47-desaprovam-governo-lula-enquanto-46-aprovam-gestao-do-presidente-1026"}
+  },
+  "datafolha": {
+    "15/10": {"campo": "13 e 14/10/2026", "registro": "BR-00466/2026", "flavio_validos": 51, "lula_validos": 49,
+      "fonte": "https://gazetamercantil.com/datafolha-flavio-bolsonaro-lula-segundo-turno-outubro-2026"}
+  }
+}

@@ -8,6 +8,8 @@ Lê data/turnos_data.json e compara com index.html, 2turno.html e mapa.html:
   - percentuais por UF e por região citados no texto;
   - data/cidades.json (percentuais, rótulos e, se o CSV por município existir ao lado do
     repositório, os votos) e as frases que citam cidades e municípios;
+  - no 2turno.html, governadores e partidos contra os boletins; 2022, abstenção desde 2006,
+    pesquisas e Câmara contra scripts/referencias_2t.json, que guarda a fonte de cada valor;
   - data/mun_gov_geo.json: as somas dos municípios contra os totais de governador por UF.
 
 Tolerância: 0,01 ponto em percentual e zero em contagem de votos. Número
@@ -22,6 +24,8 @@ import importlib.util
 import json
 import re
 import sys
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -56,7 +60,8 @@ México,Nicarágua,Panamá,Paraguai,Peru,República Dominicana,Uruguai,Venezuela
 
 # O que está nas páginas e este script não tem como conferir com os dados do repositório.
 NAO_CONFERIDOS = [
-    ("2turno.html", "governadores e bancadas por partido, pesquisas e resultados de 2022"),
+    ("2turno.html", "DataTrends: faixas de 35 a 59 anos e renda, sem segunda fonte"),
+    ("2turno.html", "linha do tempo (debates, transporte, parciais da apuração), jurídico, economia e vagas no STF: só imprensa"),
     ("index.html", "Senado, Câmara e assembleias: não estão no turnos_data.json"),
 ]
 # Governador, 1º turno: números cujos votos a Justiça Eleitoral anulou. Estão nos boletins, mas não
@@ -582,6 +587,127 @@ class Conferidor:
             self.item(a, None, "lugares usados na estimativa", br(muns + fora), br(meta["n_municipalities"]))
         self.regra(a, "R² da estimativa", r"o modelo explica ([\d,]+)%", (100 * meta["r_squared"], "pct"))
 
+    def historico_e_pesquisas(self):
+        """2turno.html: o que não sai dos boletins de 2026 contra scripts/referencias_2t.json."""
+        a, t = "2turno.html", self.txt["2turno.html"]
+        ref = json.loads((RAIZ / "scripts" / "referencias_2t.json").read_text(encoding="utf-8"))
+        mil, n1, n2 = 1e6, self.b.nac["pres_1t"], self.b.nac["pres_2t"]
+
+        # 2022 contra 2026
+        r = ref["presidente_2t_2022"]
+        val22 = r["lula"] + r["bolsonaro"]
+        l22, b22 = 100 * r["lula"] / val22, 100 * r["bolsonaro"] / val22
+        l26, f26 = (100 * n2["votos"][k] / n2["validos"] for k in ("13", "22"))
+        m22, m26 = r["lula"] - r["bolsonaro"], n2["votos"]["13"] - n2["votos"]["22"]
+        a22 = 100 * r["abstencoes"] / (r["abstencoes"] + r["comparecimento"])
+        a26 = 100 * (n2["aptos"] - n2["comp"]) / n2["aptos"]
+        cel = lambda *partes: "".join(r'</td><td class="n[^"]*">' + p for p in partes)
+        pct, dif = r"([\d,]+)%", r"[+−]([\d,]+)"
+        self.regra(a, "2022, Lula", r"<td>Lula \(% votos válidos\)" + cel(pct, pct, dif), (l22, "pct"), (l26, "pct"), (l26 - l22, "pct"))
+        self.regra(a, "2022, Bolsonaro", r"<td>Bolsonaro / Flávio \(%\)" + cel(pct, pct, dif), (b22, "pct"), (f26, "pct"), (b22 - f26, "pct"))
+        self.regra(a, "2022, margem em votos", r"<td>Margem \(votos\)" + cel(r"~([\d,]+) milhões", r"~([\d,]+) milhões", r"\+([\d,]+)M"),
+                   (m22, mil), (m26, mil), (m26 - m22, mil))
+        self.regra(a, "2022, margem em pontos", r"<td>Margem \(pp\)" + cel(r"([\d,]+) pp", r"([\d,]+) pp", dif),
+                   (l22 - b22, "pct"), (l26 - f26, "pct"), (l26 - f26 - l22 + b22, "pct"))
+        self.regra(a, "2022, abstenção", r"<td>Abstenção \(2T\)" + cel(pct, pct, r"−([\d,]+)"), (a22, "pct"), (a26, "pct"), (a22 - a26, "pct"))
+        self.regra(a, "2022, texto", r"menor margem da história: ([\d,]+) ponto percentual \(([\d,]+) milhões de votos\)\. "
+                   r"Em 2026, contra Flávio Bolsonaro, a margem foi de ([\d,]+) pontos", (l22 - b22, 1), (m22, mil), (l26 - f26, "pct"))
+        ufs26 = sorted(u.upper() for u in self.b.d["pres_2t"] if self.b.votos("pres_2t", u, 13) > self.b.votos("pres_2t", u, 22))
+        ufs22 = r["estados_lula"]
+        self.regra(a, "estados de Lula", r"<td>Lula venceu em" + cel(r"(\d+) estados", r"(\d+) estados"), (len(ufs22), "votos"), (len(ufs26), "votos"))
+        self.regra(a, "UFs do adversário", r"<td>Adversário venceu em" + cel(r"(\d+) UFs", r"(\d+) UFs"), (27 - len(ufs22), "votos"), (27 - len(ufs26), "votos"))
+        troca = re.search(r"em 2022 venceu em (\w\w), em 2026 perdeu (\w\w) mas ganhou (\w\w)", t)
+        self.igual(a, "estados que mudaram de 2022 para 2026", list(troca.groups()) if troca else None,
+                   [*(set(ufs22) - set(ufs26)), *(set(ufs22) - set(ufs26)), *(set(ufs26) - set(ufs22))])
+
+        # "a menor desde 2006" só vale entre os 2ºs turnos: o 1º turno de 2010 teve menos
+        ab = ref["abstencao"]
+        self.igual(a, "abstenção é a menor em um 2º turno desde 2006",
+                   [ano for ano, v in ab["2t"].items() if v <= a26], ["2006"])
+        frases = re.findall(r"[^.<>]*(?:menor|menos)[^.<>]*desde 2006", t)
+        self.igual(a, "frases com 'desde 2006'", len(frases), t.count("desde 2006") - t.count("Times Brasil: abstenção no 2º turno desde 2006"))
+        self.igual(a, "'desde 2006' sem dizer que é entre 2ºs turnos", [f.strip() for f in frases if "em um 2º turno" not in f], [])
+        self.igual(a, "presidente que perdeu o 1º turno: 2022 veio antes", "primeira vez que um presidente" in t, False)
+
+        # pesquisas
+        d = ref["datatrends"]
+        linhas = re.findall(r'<tr><td>([^<]+)</td><td class="n">([\d,]+)%</td><td class="n">([\d,]+)%</td>'
+                            r'(?:<td><span class="tag \w+">(\S+) \+([\d,]+)</span></td>)?</tr>', t)
+        self.igual(a, "DataTrends, linhas", sorted(x[0] for x in linhas), sorted([*d["lula_flavio"], *d["nao_confirmado"]]))
+        for nome, lula, flavio, quem, vant in linhas:
+            if nome in d["lula_flavio"]:
+                self.igual(a, f"DataTrends, {nome}", [num(lula), num(flavio)], d["lula_flavio"][nome])
+            if quem:
+                v = round(num(lula) - num(flavio), 1)
+                self.igual(a, f"DataTrends, {nome}, vantagem", [quem, num(vant)], ["Lula" if v > 0 else "Flávio", abs(v)])
+        br1 = lambda v: br(v, 1)
+        for campo, trecho in (("homens", f'{br1(d["homens"][1])}%</div><div class="lbl">Flávio</div><div class="small">Lula: {br1(d["homens"][0])}%'),
+                              ("mulheres", f'Flávio {br1(d["mulheres"][1])}% x Lula {br1(d["mulheres"][0])}%'),
+                              ("registro", d["registro"]), ("campo", d["campo"])):
+            self.igual(a, f"DataTrends, {campo}: '{trecho}' na página", trecho in t, True)
+        q14, q21, f15 = ref["quaest"]["14/10"], ref["quaest"]["21/10"], ref["datafolha"]["15/10"]
+        self.regra(a, "Quaest de 14/10", r"Quaest/TV Globo mostra Flávio (\d+)% × Lula (\d+)%", (q14["flavio_validos"], "votos"), (q14["lula_validos"], "votos"))
+        self.regra(a, "Datafolha de 15/10", r"Datafolha divulga pesquisa \(Flávio (\d+)% × Lula (\d+)%", (f15["flavio_validos"], "votos"), (f15["lula_validos"], "votos"))
+        self.regra(a, "Quaest de 21/10, governo", r"(\d+)% aprovam o governo e (\d+)% desaprovam", (q21["aprova"], "votos"), (q21["desaprova"], "votos"))
+        self.regra(a, "PL na Câmara", r"PL lidera a Câmara com (\d+) deputados", (ref["camara_2026"]["PL"], "votos"))
+
+        # dia da semana da linha do tempo
+        semana = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
+        dias = re.findall(r"\['(\d+) out','(\S+)',", t)
+        self.igual(a, "linha do tempo, dias com nome", len(dias) > 5, True)
+        for dia, nome in dias:
+            self.igual(a, f"linha do tempo, {dia}/10/2026", nome, semana[date(2026, 10, int(dia)).weekday()])
+
+    def governadores_e_partidos(self):
+        """2turno.html: eleito, partido e contagem por partido, dos boletins, nos dois turnos."""
+        a, t = "2turno.html", self.txt["2turno.html"]
+        cand = json.loads((self.pasta / "data/mun_gov_geo.json").read_text(encoding="utf-8"))["cand"]
+        curto = lambda s: {"PODE": "PODEMOS"}.get(s.upper(), s.upper())
+
+        def confere(uf, campo, nome, partido, certo):
+            self.igual(a, f"{campo} {uf}, partido", curto(partido), curto(certo[1]))
+            pal = lambda s: set(re.findall(r"\w{3,}", s.lower().replace("júnior", "jr").replace("prof.", "profa")))
+            self.igual(a, f"{campo} {uf}, '{nome}' é '{certo[0]}'", bool(pal(nome) & pal(certo[0])), True)
+
+        def ordem(turno, uf):
+            fora = GOV_ANULADOS.get(uf, []) if turno == "gov_1t" else []
+            v = {n: q for n, q in self.b.d[turno][uf.lower()]["votos"].items() if n not in fora}
+            return [cand[uf][n] for n in sorted(v, key=v.get, reverse=True)]
+
+        em_2t = sorted(u.upper() for u, d in self.b.d["gov_2t"].items() if d.get("votos"))
+        _, corpo = self.bloco(a, "var GOV_ALL =", "};")
+        todos = {m[0]: m[1:] for m in re.findall(r"(\w\w):\['([^']+)','([^']+)'\]", corpo)}
+        self.igual(a, "GOV_ALL, estados", sorted(todos), sorted(cand))
+        for uf, (nome, partido) in todos.items():
+            confere(uf, "GOV_ALL", nome, partido, ordem("gov_2t" if uf in em_2t else "gov_1t", uf)[0])
+        _, corpo = self.bloco(a, "var GOV2 =", "];")
+        final = re.findall(r"\['(\w\w)','([^']+)','([^']+)',[\d.]+,\d+,'([^']+)','([^']+)'", corpo)
+        self.igual(a, "GOV2, estados", sorted(f[0] for f in final), em_2t)
+        for uf, n1, p1, n2, p2 in final:
+            for (nome, partido), certo in zip(((n1, p1), (n2, p2)), ordem("gov_2t", uf)):
+                confere(uf, "GOV2", nome, partido, certo)
+
+        conta = Counter(p for _, p in todos.values())
+        _, corpo = self.bloco(a, "var GOV_PARTIDOS =", "];")
+        self.igual(a, "GOV_PARTIDOS", {p: int(n) for p, n in re.findall(r"\['([^']+)',(\d+)\]", corpo)}, dict(conta))
+        extenso = ("zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez")
+        frases = re.findall(r"(\w+) partidos comandam.*?O PL lidera com (\w+) governadores, seguido por PSD \((\d)\), PP \((\d)\), PT \((\d)\) e Republicanos \((\d)\)", t)
+        self.igual(a, "frases com governadores por partido", len(frases), 2)
+        for f in frases:
+            self.igual(a, "governadores por partido no texto", [extenso.index(x) if x in extenso else int(x) for x in f],
+                       [len(conta)] + [conta[p] for p in ("PL", "PSD", "PP", "PT", "Republicanos")])
+        pp_1t = sum(todos[u][1] == "PP" for u in todos if u not in em_2t)
+        m = re.search(r"O PP foi o grande vencedor da etapa final, saindo de (\w+) para (\w+) governos", t)
+        self.igual(a, "PP antes e depois do 2º turno", [extenso.index(x) for x in m.groups()] if m else None, [pp_1t, conta["PP"]])
+        dif = {}
+        for uf in em_2t:
+            v = sorted(self.b.d["gov_2t"][uf.lower()]["votos"].values(), reverse=True)
+            dif[uf] = (v[0] - v[1], 100 * (v[0] - v[1]) / sum(v))
+        self.igual(a, "menor margem entre governadores", min(dif, key=dif.get), "RN")
+        self.regra(a, "margem no RN", r"apenas ([\d.]+) votos de diferença, ou ([\d,]+) ponto percentual", (dif["RN"][0], "votos"), (dif["RN"][1], "pct"))
+        self.regra(a, "Tocantins nas ressalvas", r"Vicentinho Júnior teve ([\d.]+) votos e Profa Dorinha, ([\d.]+)",
+                   *((v, "votos") for v in sorted(self.b.d["gov_2t"]["to"]["votos"].values(), reverse=True)))
+
     def rodar(self, caminho_csv):
         self.base_externa()
         self.analise()
@@ -592,6 +718,8 @@ class Conferidor:
         self.listas_por_uf()
         self.cidades(caminho_csv)
         self.governador_por_municipio()
+        self.governadores_e_partidos()
+        self.historico_e_pesquisas()
         cresc = [i for i in self.itens if i.get("lista") == "CRESC"]
         return {
             "divergencias": len(self.itens),
