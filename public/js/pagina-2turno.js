@@ -75,7 +75,7 @@ function photoSrc(nome){
   if(PLINKS[nome]){var path=PLINKS[nome].replace(BASE,'').split('/');uf=path[0].toUpperCase();id=path[2].split('-').pop()}
   return id?PHOTO_BASE+id+'.jpg':'';
 }
-function photoImg(nome,cls){var s=photoSrc(nome);return s?'<img class="cand-photo'+(cls?' '+cls:'')+'" src="'+s+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':''}
+function photoImg(nome,cls){var s=photoSrc(nome);return s?'<img class="cand-photo'+(cls?' '+cls:'')+'" src="'+s+'" alt="" data-nome="'+escH(nome)+'" loading="lazy">':''}
 
 var GOV2 = [
   ['AC','Mailza Assis','PP',66.21,272635,'Alan Rick','Republicanos',33.79,139108],
