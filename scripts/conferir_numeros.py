@@ -52,10 +52,11 @@ REGIOES = {
 # O que está nas páginas e este script não tem como conferir com os dados do repositório.
 NAO_CONFERIDOS = [
     ("2turno.html", "governadores e bancadas por partido, pesquisas e resultados de 2022"),
-    ("index.html", "percentuais de governador no 1º turno: dependem de votos anulados e "
-                   "redistribuídos pela Justiça Eleitoral; só os votos são conferidos"),
     ("index.html", "Senado, Câmara e assembleias: não estão no turnos_data.json"),
 ]
+# Governador, 1º turno: números cujos votos a Justiça Eleitoral anulou. Estão nos boletins, mas não
+# entram nos votos válidos do TSE. RJ: 10 é Garotinho, anulado em 08/10/2026 (conta refeita em 10/10).
+GOV_ANULADOS = {"DF": ["55"], "PB": ["27"], "RJ": ["10"], "RN": ["50"], "SE": ["22", "45"], "SP": ["29"], "TO": ["35"]}
 # Votos de deputados citados no texto do index.html, fora do turnos_data.json.
 VOTOS_FORA_DA_BASE = {"index.html": {3038185, 1956238, 3119318}}
 
@@ -378,6 +379,21 @@ class Conferidor:
                 mais = sorted(b.d["gov_1t"][m[1].lower()]["votos"].values(), reverse=True)
                 for texto, certo in zip(m.groups()[1:], mais):
                     self.compara(a, ini + m.start(), f"{nome} {m[1]} votos", texto, certo, "votos")
+        for nome, fim, padrao in (("GOV", "};", r"(\w\w):\['[^']+','[^']+',([\d.]+),"),
+                                  ("RUN", "];", r"\['(\w\w)','[^']+','[^']+',([\d.]+),\d+,'[^']+','[^']+',([\d.]+),")):
+            ini, corpo = self.bloco(a, f"var {nome} =", fim)
+            for m in re.finditer(padrao, corpo):
+                for texto, certo in zip(m.groups()[1:], self.gov_validos("gov_1t", m[1])):
+                    self.compara(a, ini + m.start(), f"{nome} {m[1]} %", texto, certo, "ponto")
+        a = "mapa.html"
+        ini, corpo = self.bloco(a, "const D_GOV=", "};")
+        achados = re.findall(r"(\w\w):\{w:.*?,pct:([\d.]+),.*?,rpct:([\d.]+),turno:(\d)", corpo)
+        self.igual(a, "D_GOV, estados", len(achados), 27)
+        for uf, p1, p2, turno in achados:
+            for quem, texto, certo in zip(("1º", "2º"), (p1, p2), self.gov_validos(f"gov_{turno}t", uf)):
+                self.conferidos += 1
+                if abs(float(texto) - certo) > 0.05 + 1e-9:
+                    self.item(a, None, f"D_GOV {uf} {quem} %", texto, br(certo, 1))
 
         a = "2turno.html"
         ini, corpo = self.bloco(a, "var GOV2 =", "];")
@@ -401,6 +417,12 @@ class Conferidor:
             for campo, texto, certo in zip("acvbnlf", m.groups()[1:], certos):
                 if certo is not None:
                     self.compara(a, ini + m.start(), f"D_UF {m[1]}.{campo}", texto, certo, "votos")
+
+    def gov_validos(self, turno, uf):
+        """Percentual do 1º e do 2º colocado sobre os votos válidos, sem os anulados."""
+        fora = GOV_ANULADOS.get(uf, []) if turno == "gov_1t" else []
+        votos = [v for n, v in self.b.d[turno][uf.lower()]["votos"].items() if n not in fora]
+        return [100 * v / sum(votos) for v in sorted(votos, reverse=True)[:2]]
 
     def igual(self, arq, campo, valor, certo):
         self.conferidos += 1
