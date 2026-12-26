@@ -3,7 +3,8 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ler = f => fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8');
+const { ler, lerPagina } = require('./pagina');
+
 const css = ler('css/boletim.css');
 
 test('boletim.css não escreve cor: só usa tokens', () => {
@@ -25,7 +26,7 @@ test('a página do 2º turno não depende de script de outro site', () => {
 
 test('nenhuma página usa o nome antigo, e toda página se chama Turnos', () => {
   for (const f of fs.readdirSync(path.join(__dirname, '..', 'public')).filter(f => f.endsWith('.html'))) {
-    assert.ok(!/1turno/i.test(ler(f)), `${f}: troque "1turno" por "Turnos" (repositório: github.com/AndreRuperto/turnos)`);
+    assert.ok(!/1turno/i.test(lerPagina(f)), `${f}: troque "1turno" por "Turnos" (repositório: github.com/AndreRuperto/turnos)`);
     assert.match(ler(f), /<title>[^<]+ · Turnos<\/title>/, `${f}: o título termina em "· Turnos"`);
   }
 });
