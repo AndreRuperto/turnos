@@ -55,7 +55,7 @@ test('página migrada tem descrição, imagem de compartilhamento e endereço ca
 test('em página migrada, toda tabela tem legenda e toda imagem tem alt', () => {
   for (const { pagina, html, lista } of MIGRADAS) {
     for (const [tabela] of html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<table\b[\s\S]*?<\/table>/gi)) {
-      assert.match(tabela, /<caption\b/i, `${pagina}: <table> sem <caption> (pode ficar escondida só para os olhos)`);
+      assert.match(tabela, /<caption\b/i, `${pagina}: <table> sem <caption> (pode ser class="so-leitor")`);
     }
     for (const img of lista.filter((m) => m.tag === 'img')) {
       assert.ok('alt' in img.a, `${pagina}: <img src="${img.a.src || ''}"> sem alt (decorativa leva alt="")`);
