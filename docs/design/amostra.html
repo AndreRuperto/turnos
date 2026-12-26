@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Amostra Boletim de urna</title>
+<meta name="claude:search" content="Amostra visual da identidade Boletim de urna para o site 1e2turnos: resultado em 88 px, letra sem serifa, cantos retos e botão verde ao lado do verde do MDB no mapa. A pessoa compara o visual de hoje com o proposto e troca a cor do botão. Guia de estilo, style tile, protótipo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@700&display=swap">
+<style>
+/* GERADO por tokens.mjs a partir de tokens.json e tokens.escuro.json. Não edite à mão. */
+:root {
+  --escala-papel-0: #fffdf8;
+  --escala-papel-tinta: #1d1b17;
+  --escala-papel-grafite: #5c5850;
+  --escala-lula-claro: #f6e0de;
+  --escala-lula-medio: #cc4a43;
+  --escala-lula-base: #a9261f;
+  --escala-lula-noite: #e0625a;
+  --escala-lula-noite-fundo: #3d2220;
+  --escala-flavio-claro: #dfe8f7;
+  --escala-flavio-medio: #4a74c6;
+  --escala-flavio-base: #1d4690;
+  --escala-flavio-noite: #5b86d6;
+  --escala-flavio-noite-texto: #7ba0e3;
+  --escala-flavio-noite-fundo: #1d2a45;
+  --escala-lula-texto-noite: #ea7f78;
+  --escala-margem-lula-30: #d22828;
+  --escala-margem-lula-15: #aa2323;
+  --escala-margem-lula-5: #821e1e;
+  --escala-margem-marginal: #643c64;
+  --escala-margem-flavio-5: #1946a0;
+  --escala-margem-flavio-15: #1955c8;
+  --escala-margem-flavio-30: #195fdc;
+  --escala-mapa-fundo: #14130f;
+  --escala-mapa-rotulo: #ffffff;
+  --escala-mapa-divisa: #14130f;
+  --escala-partido-pt: #cc0000;
+  --escala-partido-pl: #1d4690;
+  --escala-partido-psd: #0077b6;
+  --escala-partido-mdb: #228b22;
+  --escala-partido-pp: #3498db;
+  --escala-partido-republicanos: #00897b;
+  --escala-partido-psdb: #2980b9;
+  --escala-partido-pdt: #d35400;
+  --escala-partido-psb: #e74c3c;
+  --escala-partido-uniao: #5e35b1;
+  --escala-partido-pode: #16a085;
+  --escala-partido-novo: #e67e22;
+  --escala-partido-avante: #e67e22;
+  --escala-partido-outros: #7d776c;
+  --escala-bobina-1: #f3f0e6;
+  --escala-bobina-2: #f1eee2;
+  --escala-bobina-3: #ebe8da;
+  --escala-bobina-4: #e5e2d3;
+  --escala-bobina-5: #dfdbca;
+  --escala-bobina-6: #d6d2c0;
+  --escala-bobina-7: #cac5b2;
+  --escala-bobina-8: #8b887e;
+  --escala-bobina-9: #797568;
+  --escala-bobina-10: #6c695c;
+  --escala-bobina-11: #666359;
+  --escala-bobina-12: #282621;
+  --escala-confirma-1: #fafefb;
+  --escala-confirma-2: #f4fbf6;
+  --escala-confirma-3: #e7f6eb;
+  --escala-confirma-4: #daf0e0;
+  --escala-confirma-5: #cce9d5;
+  --escala-confirma-6: #bbe1c7;
+  --escala-confirma-7: #a3d6b4;
+  --escala-confirma-8: #42885e;
+  --escala-confirma-9: #13864e;
+  --escala-confirma-10: #007843;
+  --escala-confirma-11: #116d3f;
+  --escala-confirma-12: #022f18;
+  --escala-corrige-1: #fffcfa;
+  --escala-corrige-2: #fff7f3;
+  --escala-corrige-3: #ffede3;
+  --escala-corrige-4: #fee3d4;
+  --escala-corrige-5: #fcd8c5;
+  --escala-corrige-6: #f9cbb2;
+  --escala-corrige-7: #f5b998;
+  --escala-corrige-8: #bc7145;
+  --escala-corrige-9: #bc5807;
+  --escala-corrige-10: #aa4e00;
+  --escala-corrige-11: #9a490a;
+  --escala-corrige-12: #421900;
+  --escala-bobina-escuro-1: #111010;
+  --escala-bobina-escuro-2: #171716;
+  --escala-bobina-escuro-3: #21201f;
+  --escala-bobina-escuro-4: #282825;
+  --escala-bobina-escuro-5: #302f2c;
+  --escala-bobina-escuro-6: #3a3935;
+  --escala-bobina-escuro-7: #494843;
+  --escala-bobina-escuro-8: #66655f;
+  --escala-bobina-escuro-9: #77756e;
+  --escala-bobina-escuro-10: #6a6961;
+  --escala-bobina-escuro-11: #a6a59e;
+  --escala-bobina-escuro-12: #e9e8e5;
+  --escala-confirma-escuro-1: #0b130d;
+  --escala-confirma-escuro-2: #0f1a13;
+  --escala-confirma-escuro-3: #102618;
+  --escala-confirma-escuro-4: #0f2f1c;
+  --escala-confirma-escuro-5: #0f3821;
+  --escala-confirma-escuro-6: #134428;
+  --escala-confirma-escuro-7: #1c5434;
+  --escala-confirma-escuro-8: #2a7248;
+  --escala-confirma-escuro-9: #13864e;
+  --escala-confirma-escuro-10: #007843;
+  --escala-confirma-escuro-11: #6cb888;
+  --escala-confirma-escuro-12: #d1f1db;
+  --escala-corrige-escuro-1: #160f09;
+  --escala-corrige-escuro-2: #1f150d;
+  --escala-corrige-escuro-3: #2f1b0a;
+  --escala-corrige-escuro-4: #3b2007;
+  --escala-corrige-escuro-5: #472604;
+  --escala-corrige-escuro-6: #562e05;
+  --escala-corrige-escuro-7: #693b0b;
+  --escala-corrige-escuro-8: #92571d;
+  --escala-corrige-escuro-9: #b06100;
+  --escala-corrige-escuro-10: #9e5700;
+  --escala-corrige-escuro-11: #d89359;
+  --escala-corrige-escuro-12: #ffe2cb;
+  --cor-fundo-base: var(--escala-bobina-1);
+  --cor-fundo-superficie: var(--escala-papel-0);
+  --cor-fundo-sutil: var(--escala-bobina-3);
+  --cor-fundo-hover: var(--escala-bobina-4);
+  --cor-fundo-pressionado: var(--escala-bobina-5);
+  --cor-texto-primario: var(--escala-papel-tinta);
+  --cor-texto-secundario: var(--escala-papel-grafite);
+  --cor-texto-desabilitado: var(--escala-bobina-9);
+  --cor-texto-na-acao: var(--escala-papel-0);
+  --cor-texto-link: var(--escala-papel-tinta);
+  --cor-borda-padrao: var(--escala-bobina-6);
+  --cor-borda-controle: var(--escala-bobina-8);
+  --cor-borda-forte: var(--escala-papel-tinta);
+  --cor-borda-picote: var(--escala-bobina-8);
+  --cor-acao-primaria: var(--escala-papel-tinta);
+  --cor-acao-primaria-hover: var(--escala-papel-grafite);
+  --cor-acao-primaria-pressionada: var(--escala-bobina-12);
+  --cor-acao-foco: var(--escala-papel-tinta);
+  --cor-acao-destrutiva: var(--escala-corrige-11);
+  --cor-candidato-lula-texto: var(--escala-lula-base);
+  --cor-candidato-lula-area: var(--escala-lula-base);
+  --cor-candidato-lula-fundo: var(--escala-lula-claro);
+  --cor-candidato-flavio-texto: var(--escala-flavio-base);
+  --cor-candidato-flavio-area: var(--escala-flavio-base);
+  --cor-candidato-flavio-fundo: var(--escala-flavio-claro);
+  --cor-margem-lula-30: var(--escala-margem-lula-30);
+  --cor-margem-lula-15: var(--escala-margem-lula-15);
+  --cor-margem-lula-5: var(--escala-margem-lula-5);
+  --cor-margem-marginal: var(--escala-margem-marginal);
+  --cor-margem-flavio-5: var(--escala-margem-flavio-5);
+  --cor-margem-flavio-15: var(--escala-margem-flavio-15);
+  --cor-margem-flavio-30: var(--escala-margem-flavio-30);
+  --cor-mapa-fundo: var(--escala-mapa-fundo);
+  --cor-mapa-rotulo: var(--escala-mapa-rotulo);
+  --cor-mapa-divisa: var(--escala-mapa-divisa);
+  --cor-partido-pt: var(--escala-partido-pt);
+  --cor-partido-pl: var(--escala-partido-pl);
+  --cor-partido-psd: var(--escala-partido-psd);
+  --cor-partido-mdb: var(--escala-partido-mdb);
+  --cor-partido-pp: var(--escala-partido-pp);
+  --cor-partido-republicanos: var(--escala-partido-republicanos);
+  --cor-partido-psdb: var(--escala-partido-psdb);
+  --cor-partido-pdt: var(--escala-partido-pdt);
+  --cor-partido-psb: var(--escala-partido-psb);
+  --cor-partido-uniao: var(--escala-partido-uniao);
+  --cor-partido-pode: var(--escala-partido-pode);
+  --cor-partido-novo: var(--escala-partido-novo);
+  --cor-partido-avante: var(--escala-partido-avante);
+  --cor-partido-outros: var(--escala-partido-outros);
+  --cor-estado-conferido-texto: var(--escala-confirma-11);
+  --cor-estado-conferido-fundo: var(--escala-confirma-3);
+  --cor-estado-conferido-borda: var(--escala-confirma-8);
+  --cor-estado-atencao-texto: var(--escala-corrige-11);
+  --cor-estado-atencao-fundo: var(--escala-corrige-3);
+  --cor-estado-atencao-borda: var(--escala-corrige-8);
+  --cor-estado-sem-dado-texto: var(--escala-papel-grafite);
+  --cor-estado-sem-dado-fundo: var(--escala-bobina-3);
+  --cor-estado-sem-dado-borda: var(--escala-bobina-8);
+  --cor-estado-virou-texto: var(--escala-papel-tinta);
+  --cor-estado-virou-fundo: var(--escala-bobina-5);
+  --cor-estado-virou-borda: var(--escala-papel-tinta);
+  --fonte-titulo: Archivo, "Arial Narrow", sans-serif;
+  --fonte-texto: "IBM Plex Sans", system-ui, sans-serif;
+  --fonte-dados: "IBM Plex Mono", ui-monospace, monospace;
+  --tipo-apuracao-font-family: Archivo, "Arial Narrow", sans-serif;
+  --tipo-apuracao-font-size: 88px;
+  --tipo-apuracao-font-weight: 800;
+  --tipo-apuracao-line-height: 0.95;
+  --tipo-apuracao-letter-spacing: -2px;
+  --tipo-titulo-font-family: Archivo, "Arial Narrow", sans-serif;
+  --tipo-titulo-font-size: 40px;
+  --tipo-titulo-font-weight: 800;
+  --tipo-titulo-line-height: 1.05;
+  --tipo-titulo-letter-spacing: -0.5px;
+  --tipo-subtitulo-font-family: Archivo, "Arial Narrow", sans-serif;
+  --tipo-subtitulo-font-size: 24px;
+  --tipo-subtitulo-font-weight: 800;
+  --tipo-subtitulo-line-height: 1.15;
+  --tipo-subtitulo-letter-spacing: 0px;
+  --tipo-corpo-font-family: "IBM Plex Sans", system-ui, sans-serif;
+  --tipo-corpo-font-size: 16px;
+  --tipo-corpo-font-weight: 400;
+  --tipo-corpo-line-height: 1.5;
+  --tipo-corpo-letter-spacing: 0px;
+  --tipo-controle-font-family: "IBM Plex Sans", system-ui, sans-serif;
+  --tipo-controle-font-size: 14px;
+  --tipo-controle-font-weight: 600;
+  --tipo-controle-line-height: 1.3;
+  --tipo-controle-letter-spacing: 0px;
+  --tipo-margem-font-family: "IBM Plex Sans", system-ui, sans-serif;
+  --tipo-margem-font-size: 13px;
+  --tipo-margem-font-weight: 400;
+  --tipo-margem-line-height: 1.4;
+  --tipo-margem-letter-spacing: 0px;
+  --tipo-dado-font-family: "IBM Plex Mono", ui-monospace, monospace;
+  --tipo-dado-font-size: 15px;
+  --tipo-dado-font-weight: 500;
+  --tipo-dado-line-height: 1.4;
+  --tipo-dado-letter-spacing: 0px;
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-6: 24px;
+  --espaco-8: 32px;
+  --espaco-12: 48px;
+  --espaco-16: 64px;
+  --raio-papel: 0px;
+  --raio-tecla: 6px;
+  --raio-foto: 999px;
+  --alvo-minimo: 44px;
+  --foco-largura: 3px;
+  --foco-folga: 2px;
+  --sombra-tecla: 0px 2px 0px 0px #1d1b1733;
+  --sombra-flutua: 0px 8px 24px 0px #1d1b1733;
+  --duracao-rapida: 120ms;
+  --duracao-padrao: 200ms;
+  --duracao-apuracao: 320ms;
+  --curva-saida: cubic-bezier(0, 0, 0.2, 1);
+  --curva-entra-sai: cubic-bezier(0.4, 0, 0.2, 1);
+  --quebra-celular: 560px;
+  --quebra-mapa: 800px;
+  --quebra-larga: 1100px;
+}
+
+[data-tema="escuro"] {
+  --cor-fundo-base: var(--escala-bobina-escuro-1);
+  --cor-fundo-superficie: var(--escala-bobina-escuro-2);
+  --cor-fundo-sutil: var(--escala-bobina-escuro-3);
+  --cor-fundo-hover: var(--escala-bobina-escuro-4);
+  --cor-fundo-pressionado: var(--escala-bobina-escuro-5);
+  --cor-texto-primario: var(--escala-bobina-escuro-12);
+  --cor-texto-secundario: var(--escala-bobina-escuro-11);
+  --cor-texto-desabilitado: var(--escala-bobina-escuro-9);
+  --cor-texto-na-acao: var(--escala-papel-tinta);
+  --cor-texto-link: var(--escala-bobina-escuro-12);
+  --cor-borda-padrao: var(--escala-bobina-escuro-6);
+  --cor-borda-controle: var(--escala-bobina-escuro-9);
+  --cor-borda-forte: var(--escala-bobina-escuro-12);
+  --cor-borda-picote: var(--escala-bobina-escuro-8);
+  --cor-acao-primaria: var(--escala-bobina-escuro-12);
+  --cor-acao-primaria-hover: var(--escala-papel-0);
+  --cor-acao-primaria-pressionada: var(--escala-papel-0);
+  --cor-acao-foco: var(--escala-bobina-escuro-12);
+  --cor-acao-destrutiva: var(--escala-corrige-escuro-11);
+  --cor-candidato-lula-texto: var(--escala-lula-texto-noite);
+  --cor-candidato-lula-area: var(--escala-lula-noite);
+  --cor-candidato-lula-fundo: var(--escala-lula-noite-fundo);
+  --cor-candidato-flavio-texto: var(--escala-flavio-noite-texto);
+  --cor-candidato-flavio-area: var(--escala-flavio-noite);
+  --cor-candidato-flavio-fundo: var(--escala-flavio-noite-fundo);
+  --cor-estado-conferido-texto: var(--escala-confirma-escuro-11);
+  --cor-estado-conferido-fundo: var(--escala-confirma-escuro-3);
+  --cor-estado-conferido-borda: var(--escala-confirma-escuro-8);
+  --cor-estado-atencao-texto: var(--escala-corrige-escuro-11);
+  --cor-estado-atencao-fundo: var(--escala-corrige-escuro-3);
+  --cor-estado-atencao-borda: var(--escala-corrige-escuro-8);
+  --cor-estado-sem-dado-texto: var(--escala-bobina-escuro-11);
+  --cor-estado-sem-dado-fundo: var(--escala-bobina-escuro-3);
+  --cor-estado-sem-dado-borda: var(--escala-bobina-escuro-8);
+  --cor-estado-virou-texto: var(--escala-bobina-escuro-12);
+  --cor-estado-virou-fundo: var(--escala-bobina-escuro-5);
+  --cor-estado-virou-borda: var(--escala-bobina-escuro-12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --cor-fundo-base: var(--escala-bobina-escuro-1);
+    --cor-fundo-superficie: var(--escala-bobina-escuro-2);
+    --cor-fundo-sutil: var(--escala-bobina-escuro-3);
+    --cor-fundo-hover: var(--escala-bobina-escuro-4);
+    --cor-fundo-pressionado: var(--escala-bobina-escuro-5);
+    --cor-texto-primario: var(--escala-bobina-escuro-12);
+    --cor-texto-secundario: var(--escala-bobina-escuro-11);
+    --cor-texto-desabilitado: var(--escala-bobina-escuro-9);
+    --cor-texto-na-acao: var(--escala-papel-tinta);
+    --cor-texto-link: var(--escala-bobina-escuro-12);
+    --cor-borda-padrao: var(--escala-bobina-escuro-6);
+    --cor-borda-controle: var(--escala-bobina-escuro-9);
+    --cor-borda-forte: var(--escala-bobina-escuro-12);
+    --cor-borda-picote: var(--escala-bobina-escuro-8);
+    --cor-acao-primaria: var(--escala-bobina-escuro-12);
+    --cor-acao-primaria-hover: var(--escala-papel-0);
+    --cor-acao-primaria-pressionada: var(--escala-papel-0);
+    --cor-acao-foco: var(--escala-bobina-escuro-12);
+    --cor-acao-destrutiva: var(--escala-corrige-escuro-11);
+    --cor-candidato-lula-texto: var(--escala-lula-texto-noite);
+    --cor-candidato-lula-area: var(--escala-lula-noite);
+    --cor-candidato-lula-fundo: var(--escala-lula-noite-fundo);
+    --cor-candidato-flavio-texto: var(--escala-flavio-noite-texto);
+    --cor-candidato-flavio-area: var(--escala-flavio-noite);
+    --cor-candidato-flavio-fundo: var(--escala-flavio-noite-fundo);
+    --cor-estado-conferido-texto: var(--escala-confirma-escuro-11);
+    --cor-estado-conferido-fundo: var(--escala-confirma-escuro-3);
+    --cor-estado-conferido-borda: var(--escala-confirma-escuro-8);
+    --cor-estado-atencao-texto: var(--escala-corrige-escuro-11);
+    --cor-estado-atencao-fundo: var(--escala-corrige-escuro-3);
+    --cor-estado-atencao-borda: var(--escala-corrige-escuro-8);
+    --cor-estado-sem-dado-texto: var(--escala-bobina-escuro-11);
+    --cor-estado-sem-dado-fundo: var(--escala-bobina-escuro-3);
+    --cor-estado-sem-dado-borda: var(--escala-bobina-escuro-8);
+    --cor-estado-virou-texto: var(--escala-bobina-escuro-12);
+    --cor-estado-virou-fundo: var(--escala-bobina-escuro-5);
+    --cor-estado-virou-borda: var(--escala-bobina-escuro-12);
+  }
+}
+
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--acao:#13864e}
+[data-tema=escuro]{color-scheme:dark}
+body{margin:0;background:var(--cor-fundo-base);color:var(--cor-texto-primario);font:400 16px/1.5 var(--fonte-texto);overflow-x:clip}
+.aviso{background:var(--cor-texto-primario);color:var(--cor-fundo-superficie);padding:10px 16px;font-size:14px;text-align:center}
+main{max-width:880px;margin:0 auto;background:var(--cor-fundo-superficie);border-inline:1px solid var(--cor-borda-padrao)}
+section{padding:32px clamp(16px,5vw,48px)}
+section+section{border-top:1px dashed var(--cor-borda-picote)}
+h1,h2,.marca,.num{font-family:var(--fonte-titulo);font-stretch:75%;font-weight:800;margin:0;text-wrap:balance}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.5px}
+h2{font-size:24px;line-height:1.15}
+p{margin:8px 0 0;max-width:68ch}
+.nota{font-size:13px;line-height:1.4;color:var(--cor-texto-secundario)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:12px clamp(16px,5vw,48px);border-bottom:2px solid var(--cor-borda-forte);font-size:14px;font-weight:600}
+.marca{font-size:24px;margin-right:auto}
+nav span[aria-current]{border-bottom:3px solid var(--cor-texto-primario)}
+.ident{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:10px;font:500 14px/1.4 var(--fonte-dados);color:var(--cor-texto-secundario)}
+.placar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.placar>:last-child{text-align:right}
+.num{font-size:clamp(56px,14vw,88px);line-height:.95;letter-spacing:-2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font-size:.5em;letter-spacing:0}
+.l{color:var(--cor-candidato-lula-texto)}.f{color:var(--cor-candidato-flavio-texto)}
+.votos{font:500 15px/1.4 var(--fonte-dados)}
+.barra{display:flex;height:28px;margin-top:16px;background:var(--cor-candidato-flavio-area)}
+.barra i{background:var(--cor-candidato-lula-area);border-right:2px solid var(--cor-fundo-superficie)}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{padding:10px 0;border-bottom:1px solid var(--cor-borda-padrao);text-align:right}
+th:first-child{text-align:left}
+thead th{font-size:14px;border-bottom:2px solid var(--cor-borda-forte)}
+tbody th{font-weight:400}
+td{font:500 15px/1.4 var(--fonte-dados)}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:20px}
+.rot{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.hoje .t{font:700 32px/1.15 'Source Serif 4',Georgia,serif}
+.novo .t{font:800 36px/1.05 var(--fonte-titulo);font-stretch:75%}
+.hoje .n,.novo .n{display:block;margin-top:10px}
+.hoje .n{font:700 44px/1.1 'Source Serif 4',Georgia,serif}
+.novo .n{font:800 52px/1 var(--fonte-titulo);font-stretch:75%}
+.tamanho{overflow:hidden;margin-top:16px}
+.tamanho .num{font-size:88px}
+.ficha{border:1px solid var(--cor-borda-controle);background:var(--cor-fundo-superficie);padding:16px}
+.ficha .linha{display:flex;height:22px;margin:10px 0 16px;overflow:hidden;background:var(--cor-candidato-flavio-area)}
+.ficha .linha i{width:62.4%;background:var(--cor-candidato-lula-area)}
+.hoje .ficha{border-radius:10px}.hoje .linha{border-radius:6px}.hoje .tecla{border-radius:8px;background:#8a6d1c;color:#fff;box-shadow:none}
+.tecla{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:var(--raio-tecla);background:var(--acao);color:var(--na-acao,#fffdf8);font:600 14px/1.3 var(--fonte-texto);box-shadow:var(--sombra-tecla);cursor:pointer}
+.sec{background:var(--cor-fundo-superficie);color:var(--cor-texto-primario);border:1px solid var(--cor-borda-controle)}
+[data-botao=tinta] .palco,[data-tema=escuro][data-botao=tinta]{--acao:#e9e8e5!important;--na-acao:#1d1b17}
+[data-botao=tinta] .lado .bt{color:#1d1b17}
+:focus-visible{outline:3px solid var(--cor-acao-foco);outline-offset:2px}
+.palco{background:#14130f;margin:20px calc(-1*clamp(16px,5vw,48px)) 0;padding:16px clamp(16px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;align-items:center}
+.palco svg{display:block;width:100%;max-height:400px}
+.palco path{stroke:#14130f;stroke-width:1.5}
+.lado{display:grid;grid-template-columns:1fr 1fr;color:#fff;font-size:14px}
+.lado div{height:110px;display:flex;align-items:flex-end;padding:10px;font-weight:600}
+.lado .bt{background:var(--acao)}
+fieldset{border:0;padding:0;margin:20px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+legend{padding:0;font-weight:600;margin-bottom:8px}
+label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:1px solid var(--cor-borda-controle);border-radius:6px;cursor:pointer}
+label:has(:checked){border:2px solid var(--cor-borda-forte);padding:0 11px;font-weight:600}
+label i{width:24px;height:24px;border:1px solid var(--cor-borda-controle)}
+ol{padding-left:22px;margin:12px 0 0}li{margin:8px 0;max-width:66ch}
+.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="aviso">Só uma amostra. Nada daqui está no site.</div>
+<main>
+<nav><span class="marca">1e2turnos</span><span>1º turno</span><span aria-current="page">2º turno</span><span>Mapa</span><span>Análise</span></nav>
+<section>
+  <h1>Lula é eleito presidente</h1>
+  <div class="ident"><span>2º turno</span><span>25/10/2026</span><span>Presidente</span><span>Brasil e exterior</span></div>
+  <div class="placar">
+    <div><b>Lula (PT)</b><div class="num l">51,79<small>%</small></div><span class="votos">64.256.232</span></div>
+    <div><b>Flávio (PL)</b><div class="num f">48,21<small>%</small></div><span class="votos">59.826.041</span></div>
+  </div>
+  <div class="barra" role="img" aria-label="Lula 51,79%, Flávio 48,21%"><i style="width:51.785%"></i></div>
+  <p>Diferença de 4.430.191 votos.</p>
+  <div class="fila"><button class="tecla" type="button">Ver no mapa</button><button class="tecla sec" type="button">Comparar com o 1º turno</button></div>
+  <table>
+    <thead><tr><th scope="col">Estado</th><th scope="col">Lula %</th><th scope="col">Flávio %</th><th scope="col">Diferença</th></tr></thead>
+    <tbody><tr><th scope="row">Minas Gerais</th><td class="l">50,4</td><td class="f">49,6</td><td>109.313</td></tr><tr><th scope="row">São Paulo</th><td class="l">46,2</td><td class="f">53,8</td><td>2.019.904</td></tr><tr><th scope="row">Bahia</th><td class="l">71,3</td><td class="f">28,7</td><td>3.876.497</td></tr><tr><th scope="row">Rio de Janeiro</th><td class="l">46,9</td><td class="f">53,1</td><td>603.640</td></tr><tr><th scope="row">Rio Grande do Sul</th><td class="l">42,2</td><td class="f">57,8</td><td>1.049.826</td></tr></tbody>
+  </table>
+  <p class="nota">Fonte: boletins de urna do TSE. Os botões desta amostra não abrem nada.</p>
+</section>
+<section>
+  <h2>O resultado em 88 px</h2>
+  <p>Aqui o número tem 88 px em qualquer tela. No celular, com os dois lados juntos, ele encolhe até 56 px, como no alto desta página. Em tela larga, a proposta deixa crescer até 128 px.</p>
+  <div class="tamanho"><div class="num l">51,79<small>%</small></div><div class="num f">48,21<small>%</small></div></div>
+</section>
+<section>
+  <h2>A letra: com serifa ou sem</h2>
+  <div class="dois">
+    <div class="hoje"><span class="rot">Hoje: Source Serif 4</span><div class="t">Lula venceu em Minas Gerais por 109.313 votos</div><span class="n">50,4%</span></div>
+    <div class="novo"><span class="rot">Proposta: Archivo estreita</span><div class="t">Lula venceu em Minas Gerais por 109.313 votos</div><span class="n">50,4%</span></div>
+  </div>
+</section>
+<section>
+  <h2>Os cantos: redondos ou retos</h2>
+  <p>Na proposta, papel e barra têm canto reto. Só o que se aperta tem canto levemente arredondado, de 6 px.</p>
+  <div class="dois">
+    <div class="hoje"><span class="rot">Hoje</span><div class="ficha"><b>Barra de resultado</b><div class="linha"><i></i></div><button class="tecla" type="button">Ver no mapa</button></div></div>
+    <div class="novo"><span class="rot">Proposta</span><div class="ficha"><b>Barra de resultado</b><div class="linha"><i></i></div><button class="tecla" type="button">Ver no mapa</button></div></div>
+  </div>
+</section>
+<section>
+  <h2>O botão verde se confunde com o MDB</h2>
+  <p>No mapa de governadores, o verde pinta Goiás, do MDB. O botão da proposta tem quase o mesmo verde. O ocre é a cor do botão de hoje. Troque a cor e veja o mapa, o botão e o resto da página.</p>
+  <fieldset><legend>Cor do botão principal</legend><label><input type="radio" name="cor" id="cor-verde" value="#13864e" data-razao="1,05" checked><i style="background:#13864e"></i>Verde da proposta</label><label><input type="radio" name="cor" id="cor-escuro" value="#0b4a2c" data-razao="2,36"><i style="background:#0b4a2c"></i>Verde bem escuro</label><label><input type="radio" name="cor" id="cor-tinta" value="#1d1b17" data-razao="3,58"><i style="background:#1d1b17"></i>Preto (claro no fundo escuro)</label><label><input type="radio" name="cor" id="cor-ocre" value="#8a6d1c" data-razao="1,12"><i style="background:#8a6d1c"></i>Ocre de hoje</label></fieldset>
+  <div class="palco">
+    <svg viewBox="-2 -2 395 398" role="img" aria-label="Mapa dos governadores eleitos por partido. Goiás está no verde do MDB."><path d="M4 127L13 131L36 136L74 154L70 158L66 159L63 162L60 162L58 165L55 166L46 164L41 164L37 166L35 164L34 165L34 153L35 149L28 155L18 155L18 153L16 150L8 149L11 145L7 141L7 140L5 138L2 134L3 133L0 130L0 128L3 128L2 126L4 127Z" fill="#3498db"><title>Acre: Mailza Assis (PP)</title></path><path d="M385 143L388 144L376 160L370 155L358 148L362 144L370 149L371 148L374 148L378 147L379 144L385 143ZM387 146L387 146Z" fill="#2980b9"><title>Alagoas: JHC (PSDB)</title></path><path d="M67 35L69 38L69 43L71 43L77 47L84 45L85 48L87 46L88 46L89 43L92 42L92 43L96 40L97 41L99 39L100 35L106 33L109 33L110 35L113 36L112 39L115 45L115 50L118 58L117 62L115 63L120 66L121 69L125 71L124 69L124 64L125 62L128 60L131 61L133 64L137 62L136 60L140 52L151 52L151 58L157 66L158 67L160 66L160 69L166 72L168 72L170 74L173 75L173 77L179 75L175 79L157 120L155 122L159 129L156 133L157 136L156 143L124 143L123 142L120 144L112 135L104 135L102 138L101 138L101 141L99 142L98 145L92 145L89 149L88 148L85 148L86 150L84 149L82 151L80 149L76 149L75 151L72 153L36 136L13 131L2 126L4 123L9 120L8 115L10 112L12 106L21 100L31 99L33 96L37 96L38 99L40 98L46 66L44 62L44 60L39 57L40 49L45 48L46 49L49 48L47 44L42 44L42 38L58 38L57 37L58 35L61 37L66 32L67 35Z" fill="#0077b6"><title>Amazonas: Omar Aziz (PSD)</title></path><path d="M228 15L233 34L235 33L238 37L241 38L241 43L239 48L236 49L233 53L228 56L223 63L223 66L219 67L216 66L215 61L214 61L213 58L211 56L208 51L209 48L206 46L206 43L199 40L197 38L193 37L191 31L193 30L196 33L200 33L202 31L205 32L207 32L207 33L211 33L215 30L217 23L224 15L225 11L228 15Z" fill="#0077b6"><title>Amapá: Dr. Furlan (PSD)</title></path><path d="M347 141L348 142L352 143L353 145L354 143L355 145L357 145L358 149L360 150L360 154L362 155L363 158L361 159L362 162L358 162L358 164L362 170L367 169L360 181L356 184L354 184L350 188L351 191L350 192L351 194L349 202L351 214L348 227L349 232L344 236L343 238L338 235L338 232L334 229L335 224L337 224L337 221L338 221L341 216L338 213L334 213L332 212L327 212L326 210L322 206L319 207L308 202L305 203L301 202L302 198L298 197L279 208L280 205L280 199L281 198L277 196L278 191L278 189L280 188L277 188L277 186L279 184L277 184L277 181L278 180L276 178L276 175L278 174L276 174L277 171L279 171L275 170L274 168L278 162L282 159L284 156L288 163L291 164L294 161L297 160L299 161L303 155L302 150L305 148L307 149L310 149L312 151L318 148L322 147L326 142L329 142L333 147L332 150L334 150L337 148L338 146L340 146L341 143L343 143L343 142L347 141ZM344 236L344 236Z" fill="#cc0000"><title>Bahia: Jerônimo Rodrigues (PT)</title></path><path d="M340 83L355 92L360 98L368 103L364 104L358 114L354 118L354 123L352 125L355 128L350 133L349 134L343 128L334 129L336 123L333 122L331 115L331 107L328 104L329 97L329 95L328 95L328 92L326 89L327 86L327 84L335 83L340 83Z" fill="#cc0000"><title>Ceará: Elmano de Freitas (PT)</title></path><path d="M333 263L330 268L323 266L323 264L321 263L321 259L322 257L326 257L328 252L330 250L330 245L328 244L331 243L328 238L329 237L332 237L331 235L333 235L335 234L343 238L343 248L342 252L339 254L336 261L333 263ZM335 262L335 262ZM335 262L335 262Z" fill="#00897b"><title>Espírito Santo: Lorenzo Pazolini (REPUBLICANOS)</title></path><path d="M238 179L237 183L246 188L249 183L250 185L252 183L254 186L254 188L255 186L256 188L258 186L258 188L262 188L263 190L264 186L266 188L272 185L276 185L276 183L276 185L279 184L277 186L277 188L280 188L278 189L278 191L277 196L281 198L280 199L279 204L277 204L275 202L275 206L271 206L272 208L270 210L272 214L267 215L267 211L266 210L258 210L257 216L267 216L265 220L269 225L265 230L267 231L266 233L267 236L260 240L257 238L251 238L246 241L245 240L237 242L235 246L232 248L232 250L215 242L211 241L210 240L212 238L209 238L209 235L208 230L210 224L214 220L213 218L218 214L221 213L225 206L229 204L232 196L231 192L234 188L235 182L238 179Z" fill="#228b22"><title>Goiás: Daniel Vilela (MDB)</title></path><path d="M270 145L272 139L275 138L275 136L274 134L270 136L264 129L265 128L262 127L265 125L266 118L265 110L261 108L256 107L252 108L264 101L269 94L270 91L274 83L273 82L276 80L276 77L277 76L278 73L277 73L278 72L278 67L280 66L280 67L282 66L281 68L283 66L283 69L284 68L285 69L286 68L286 70L287 68L286 72L289 69L289 70L292 69L291 71L294 71L292 73L294 72L294 74L295 73L294 74L295 74L297 80L300 79L299 80L300 80L300 81L304 77L305 79L308 79L315 82L322 82L322 85L321 87L318 89L315 90L310 97L312 100L310 103L312 107L309 111L309 116L312 118L311 122L306 123L303 122L300 123L293 129L285 132L282 141L280 144L282 150L280 158L276 157L274 152L274 150L272 149L270 145ZM292 73L292 73ZM294 74L294 74ZM282 69L282 69ZM281 67L281 67ZM282 68L282 68ZM293 73L293 73ZM286 72L286 72ZM292 71L292 71ZM289 70L289 70ZM282 68L282 68ZM284 68L284 68ZM282 68L282 68ZM292 73L292 73ZM286 69L286 69ZM281 67L281 67ZM284 68L284 68ZM286 71L286 71Z" fill="#0077b6"><title>Maranhão: Eduardo Braide (PSD)</title></path><path d="M298 197L302 198L301 202L305 203L308 202L319 207L322 206L326 210L327 212L333 212L334 213L338 213L341 216L338 221L337 221L337 224L335 224L334 226L334 229L338 232L338 235L335 234L333 235L331 235L332 237L329 237L328 238L331 243L328 244L330 245L331 250L328 252L326 257L322 257L322 258L322 261L320 264L318 265L319 265L316 271L317 272L309 276L302 276L286 282L283 281L282 284L277 284L277 283L275 282L276 280L273 278L274 276L273 276L274 275L273 273L275 270L273 269L270 269L268 264L269 261L267 260L267 257L265 255L261 255L261 256L258 255L258 256L252 257L251 259L250 257L248 258L248 255L245 254L241 254L235 253L230 256L230 250L232 250L232 248L235 246L237 242L245 240L246 241L251 238L257 238L260 240L267 236L266 233L267 231L265 229L269 225L265 220L267 215L272 214L270 210L272 208L271 206L275 206L274 203L275 202L277 204L280 204L280 208L294 198L298 197Z" fill="#00897b"><title>Minas Gerais: Cleitinho Azevedo (REPUBLICANOS)</title></path><path d="M201 234L209 235L209 238L212 238L210 240L211 241L215 242L220 245L229 248L231 251L230 252L230 256L224 261L224 264L221 266L221 268L219 270L219 272L216 276L204 284L203 288L200 290L199 295L197 296L193 293L186 295L185 291L184 282L182 278L178 278L176 276L172 278L160 276L162 264L161 264L161 262L160 262L158 257L161 255L159 253L163 245L162 244L164 237L165 237L162 231L165 234L170 232L173 228L176 228L179 227L189 232L194 230L197 232L199 231L203 227L203 232L201 232L201 234Z" fill="#3498db"><title>Mato Grosso do Sul: Eduardo Riedel (PP)</title></path><path d="M136 188L139 184L139 181L142 178L139 173L139 171L141 169L140 166L136 166L135 165L125 165L125 159L124 156L125 151L124 148L125 147L125 144L124 143L156 143L157 136L156 133L159 128L164 137L164 143L168 144L172 149L238 153L234 162L233 169L234 179L233 181L235 184L231 192L232 196L229 204L225 206L221 213L218 214L213 218L214 220L210 224L208 228L208 232L209 235L200 234L201 232L203 232L203 227L199 231L197 232L194 230L189 232L179 227L176 228L173 228L170 232L165 234L163 230L160 230L156 227L155 222L157 218L138 218L138 210L134 206L138 206L137 201L135 197L136 195L135 193L133 192L136 190L136 188Z" fill="#00897b"><title>Mato Grosso: Otaviano Pivetta (REPUBLICANOS)</title></path><path d="M270 62L270 64L272 62L272 64L274 63L273 65L276 64L276 66L276 65L277 66L278 64L277 67L278 65L278 67L279 65L278 72L277 73L278 73L277 76L276 77L276 80L273 82L274 83L270 91L269 94L264 100L252 108L256 109L259 111L257 113L258 114L256 117L256 119L254 120L253 122L248 124L248 127L246 130L248 133L248 137L244 143L240 148L238 153L172 149L168 144L164 143L164 137L155 122L157 120L175 79L179 75L173 77L173 75L170 74L168 72L166 72L160 69L160 66L158 67L156 65L151 58L151 43L155 42L155 40L157 39L160 40L160 38L165 38L167 35L169 35L172 36L175 35L180 36L181 35L179 32L180 30L186 31L190 29L192 33L193 37L197 38L199 40L206 43L206 46L209 48L208 51L211 56L213 58L214 61L215 61L216 66L219 67L223 66L223 63L228 56L233 53L236 49L238 48L239 52L243 51L246 55L251 57L256 58L255 60L260 62L261 60L262 62L263 60L265 63L266 61L268 62L268 63L269 62L269 63L270 62Z" fill="#16a085"><title>Pará: Dr. Daniel (PODE)</title></path><path d="M368 115L368 116L366 118L365 122L367 122L368 123L372 122L373 125L375 123L375 121L376 121L375 120L376 118L380 120L390 120L392 126L392 130L389 129L385 129L385 132L376 133L374 136L370 138L368 135L366 135L368 133L368 131L370 130L368 128L359 133L357 133L356 132L354 132L353 131L355 128L352 125L354 123L355 119L354 119L355 118L359 120L362 117L368 115Z" fill="#3498db"><title>Paraíba: Lucas Ribeiro (PP)</title></path><path d="M368 128L370 130L368 131L368 133L366 135L368 135L370 138L374 136L376 133L385 132L385 129L389 129L392 130L392 135L388 144L381 144L379 145L378 147L374 148L371 148L370 149L362 144L358 148L357 145L355 145L355 144L354 145L352 143L348 142L346 140L341 143L340 146L338 146L337 148L334 150L332 150L333 147L331 143L326 142L334 136L335 133L333 133L333 130L334 129L343 128L349 134L353 131L354 132L356 132L357 133L359 133L365 129L368 128Z" fill="#0077b6"><title>Pernambuco: Raquel Lyra (PSD)</title></path><path d="M323 83L327 85L326 89L328 92L328 95L329 95L329 97L328 104L331 107L331 115L333 122L336 123L334 129L333 130L333 133L335 133L334 136L326 142L322 147L318 148L312 151L310 149L307 149L305 148L302 150L303 155L299 161L297 160L294 161L291 164L288 163L286 161L286 160L284 156L282 158L280 157L282 150L280 144L282 141L285 132L287 131L293 129L300 123L303 122L306 123L311 122L312 118L309 116L309 111L312 107L310 103L312 100L310 97L315 90L318 89L322 85L322 83L323 83Z" fill="#cc0000"><title>Piauí: Rafael Fonteles (PT)</title></path><path d="M219 280L227 282L233 285L240 284L243 286L244 289L244 294L248 298L247 302L254 302L254 306L258 305L258 307L260 307L254 315L248 315L245 317L241 315L237 316L234 315L233 317L228 318L228 321L226 322L225 321L221 321L218 319L205 318L202 315L201 311L199 311L199 310L196 312L194 311L197 299L197 296L199 294L200 290L203 288L204 284L210 281L218 282L219 280Z" fill="#1d4690"><title>Paraná: Sergio Moro (PL)</title></path><path d="M295 288L293 289L291 288L292 285L297 283L298 282L294 281L292 279L302 276L309 276L317 272L316 271L319 265L318 265L321 263L323 264L323 266L330 268L329 270L330 275L320 280L320 282L321 282L320 285L310 285L309 282L307 283L308 284L307 285L303 286L304 286L301 284L298 286L296 285L297 284L293 286L293 287L295 288ZM306 285L306 285ZM298 286L299 287L296 287L298 286Z" fill="#1d4690"><title>Rio de Janeiro: Douglas Ruas (PL)</title></path><path d="M368 104L373 106L380 105L385 107L387 110L390 120L380 120L376 118L375 120L376 121L375 121L375 123L373 125L372 122L368 123L367 122L365 122L368 116L362 117L359 120L354 118L356 116L359 114L364 104L368 103L368 104Z" fill="#cc0000"><title>Rio Grande do Norte: Cadu de Lula (PT)</title></path><path d="M75 154L72 153L75 151L76 149L80 149L82 151L84 149L86 150L85 148L88 148L89 149L92 145L99 144L99 142L101 141L101 138L102 138L104 135L111 135L115 139L116 139L117 141L118 141L119 143L121 144L123 142L125 144L125 147L124 148L125 151L124 156L125 159L125 165L135 165L136 166L140 166L141 169L139 171L139 173L142 178L139 181L139 184L137 186L136 190L133 192L130 190L122 190L118 186L112 185L108 181L107 182L102 179L97 180L93 176L92 177L92 175L90 175L89 172L87 172L88 170L86 168L88 165L86 160L87 157L86 152L84 153L82 152L75 154Z" fill="#1d4690"><title>Rondônia: Marcos Rogério (PL)</title></path><path d="M141 24L140 28L141 31L143 32L142 36L148 41L151 42L151 52L140 52L136 60L137 62L135 64L132 64L131 61L129 60L126 61L124 68L125 71L121 69L120 66L115 63L117 62L118 58L115 50L115 44L112 39L113 36L106 33L106 31L103 31L99 30L100 27L98 24L98 19L92 13L94 14L98 14L100 16L103 16L103 15L105 17L106 15L108 15L108 17L110 19L113 18L112 15L114 15L116 13L121 14L124 12L127 10L130 10L134 6L133 3L138 2L140 5L138 10L143 11L143 13L145 16L141 19L142 22L141 24Z" fill="#1d4690"><title>Roraima: Arthur Henrique (PL)</title></path><path d="M220 371L217 374L219 375L219 377L217 379L214 386L206 392L205 391L206 387L207 386L209 383L210 382L211 384L212 384L214 380L213 378L214 376L212 378L213 379L209 382L206 381L204 379L202 376L199 374L194 370L188 368L184 363L180 366L180 363L172 356L169 356L168 358L164 357L170 351L174 346L176 346L181 339L183 339L182 337L190 334L189 333L191 333L192 330L197 330L198 328L201 326L204 327L206 326L207 327L210 326L210 327L218 328L221 330L224 330L229 333L234 339L242 340L243 341L241 342L240 346L238 348L240 348L239 348L240 347L243 348L232 366L219 377L219 373L222 374L226 371L226 370L228 370L228 366L230 365L230 364L233 362L233 358L234 360L234 357L231 359L228 357L227 355L227 358L229 359L227 360L227 362L226 362L226 366L224 366L224 368L221 368L220 372L220 371Z" fill="#1d4690"><title>Rio Grande do Sul: Zucco (PL)</title></path><path d="M203 321L204 318L207 318L209 319L213 318L221 321L225 321L226 322L228 321L228 318L233 317L234 315L237 316L241 315L245 317L248 315L254 315L255 317L253 322L254 323L254 326L255 326L254 328L255 328L254 330L254 334L253 340L243 348L240 347L239 348L239 348L238 347L240 346L241 342L243 341L242 340L234 339L229 333L224 330L221 330L218 328L210 327L210 326L207 327L206 326L205 327L202 327L203 324L203 321ZM256 329L254 333L255 330L256 329Z" fill="#1d4690"><title>Santa Catarina: Jorginho Mello (PL)</title></path><path d="M360 150L370 155L376 160L372 162L365 170L360 169L360 167L358 164L358 162L362 162L361 159L363 158L362 155L360 154L360 150Z" fill="#0077b6"><title>Sergipe: Fábio (PSD)</title></path><path d="M279 294L278 295L276 295L271 298L262 305L259 308L260 307L258 307L258 305L254 306L255 302L254 302L247 302L248 298L244 294L244 289L243 287L240 284L233 285L227 282L223 282L219 280L218 282L209 281L216 276L219 272L219 270L221 268L221 266L224 264L224 261L234 253L247 255L248 258L250 257L251 259L252 257L258 256L258 255L261 256L261 255L265 255L268 257L267 260L269 262L268 264L270 269L273 269L275 270L273 273L274 275L273 276L274 276L273 278L276 280L275 282L277 283L276 284L282 284L283 281L286 282L292 279L294 281L298 282L297 283L292 285L291 287L293 289L291 288L286 291L286 293L282 293L279 294ZM287 294L285 294L287 292L288 294L287 294Z" fill="#00897b"><title>São Paulo: Tarcísio (REPUBLICANOS)</title></path><path d="M270 145L272 149L274 150L274 152L276 157L282 158L283 157L282 159L278 162L274 168L275 170L279 171L277 171L276 174L278 174L276 175L276 178L278 180L277 181L277 184L279 184L276 185L276 183L276 185L272 185L266 188L264 186L263 190L262 188L258 188L258 186L256 188L255 186L254 188L254 186L251 183L250 185L249 183L248 184L246 188L237 183L239 179L236 180L235 184L234 183L233 170L234 162L240 148L247 139L248 133L246 130L248 127L248 124L253 122L255 118L256 119L256 117L258 114L257 113L259 111L256 109L252 109L255 107L261 107L265 110L266 118L265 125L262 127L265 128L264 129L270 136L274 134L275 135L275 138L272 139L270 145Z" fill="#2980b9"><title>Tocantins: Vicentinho Júnior (PSDB)</title></path><path d="M267 215L257 216L258 210L266 210L267 211L267 215Z" fill="#3498db"><title>Distrito Federal: Celina Leão (PP)</title></path><text x="243" y="216" fill="#fff" font-size="12" font-weight="600" text-anchor="middle">GO</text></svg>
+    <div>
+      <div class="lado"><div class="bt">Botão</div><div style="background:#228b22">MDB</div></div>
+      <p style="color:#fff;font-size:14px">Contraste entre os dois: <b id="razao">1,05</b> para 1. Em 1 para 1, têm a mesma luminosidade.</p>
+      <div class="fila"><button class="tecla" type="button">Ver Goiás</button></div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>O que decidir</h2>
+  <ol>
+    <li>A letra sem serifa fica no lugar da atual?</li>
+    <li>O resultado pode ocupar 88 px?</li>
+    <li>Os cantos ficam retos?</li>
+    <li>Qual cor vai no botão: verde, verde bem escuro, preto ou o ocre de hoje?</li>
+  </ol>
+  <p class="nota">Página gerada com os tokens de docs/design. O tema claro ou escuro segue o do aparelho.</p>
+</section>
+</main>
+<script>
+{
+  const raiz = document.documentElement;
+  const tema = () => {
+    const t = raiz.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    raiz.dataset.tema = t === 'dark' ? 'escuro' : 'claro';
+  };
+  tema();
+  const olho = new MutationObserver(tema);
+  olho.observe(raiz, {attributes: true, attributeFilter: ['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
+  document.querySelectorAll('[name=cor]').forEach(r => r.addEventListener('change', () => {
+    raiz.dataset.botao = r.id.slice(4);
+    raiz.style.setProperty('--acao', r.value);
+    document.getElementById('razao').textContent = r.dataset.razao;
+  }));
+}
+</script>
+</body>
+</html>

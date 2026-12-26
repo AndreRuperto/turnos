@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Amostra Boletim de urna</title>
+<meta name="claude:search" content="Amostra visual da identidade Boletim de urna para o site 1e2turnos: resultado em 88 px, letra sem serifa, cantos retos e botão verde ao lado do verde do MDB no mapa. A pessoa compara o visual de hoje com o proposto e troca a cor do botão. Guia de estilo, style tile, protótipo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@700&display=swap">
+<style>
+{{TOKENS}}
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--acao:#13864e}
+[data-tema=escuro]{color-scheme:dark}
+body{margin:0;background:var(--cor-fundo-base);color:var(--cor-texto-primario);font:400 16px/1.5 var(--fonte-texto);overflow-x:clip}
+.aviso{background:var(--cor-texto-primario);color:var(--cor-fundo-superficie);padding:10px 16px;font-size:14px;text-align:center}
+main{max-width:880px;margin:0 auto;background:var(--cor-fundo-superficie);border-inline:1px solid var(--cor-borda-padrao)}
+section{padding:32px clamp(16px,5vw,48px)}
+section+section{border-top:1px dashed var(--cor-borda-picote)}
+h1,h2,.marca,.num{font-family:var(--fonte-titulo);font-stretch:75%;font-weight:800;margin:0;text-wrap:balance}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.5px}
+h2{font-size:24px;line-height:1.15}
+p{margin:8px 0 0;max-width:68ch}
+.nota{font-size:13px;line-height:1.4;color:var(--cor-texto-secundario)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:12px clamp(16px,5vw,48px);border-bottom:2px solid var(--cor-borda-forte);font-size:14px;font-weight:600}
+.marca{font-size:24px;margin-right:auto}
+nav span[aria-current]{border-bottom:3px solid var(--cor-texto-primario)}
+.ident{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:10px;font:500 14px/1.4 var(--fonte-dados);color:var(--cor-texto-secundario)}
+.placar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.placar>:last-child{text-align:right}
+.num{font-size:clamp(56px,14vw,88px);line-height:.95;letter-spacing:-2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font-size:.5em;letter-spacing:0}
+.l{color:var(--cor-candidato-lula-texto)}.f{color:var(--cor-candidato-flavio-texto)}
+.votos{font:500 15px/1.4 var(--fonte-dados)}
+.barra{display:flex;height:28px;margin-top:16px;background:var(--cor-candidato-flavio-area)}
+.barra i{background:var(--cor-candidato-lula-area);border-right:2px solid var(--cor-fundo-superficie)}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{padding:10px 0;border-bottom:1px solid var(--cor-borda-padrao);text-align:right}
+th:first-child{text-align:left}
+thead th{font-size:14px;border-bottom:2px solid var(--cor-borda-forte)}
+tbody th{font-weight:400}
+td{font:500 15px/1.4 var(--fonte-dados)}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:20px}
+.rot{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.hoje .t{font:700 32px/1.15 'Source Serif 4',Georgia,serif}
+.novo .t{font:800 36px/1.05 var(--fonte-titulo);font-stretch:75%}
+.hoje .n,.novo .n{display:block;margin-top:10px}
+.hoje .n{font:700 44px/1.1 'Source Serif 4',Georgia,serif}
+.novo .n{font:800 52px/1 var(--fonte-titulo);font-stretch:75%}
+.tamanho{overflow:hidden;margin-top:16px}
+.tamanho .num{font-size:88px}
+.ficha{border:1px solid var(--cor-borda-controle);background:var(--cor-fundo-superficie);padding:16px}
+.ficha .linha{display:flex;height:22px;margin:10px 0 16px;overflow:hidden;background:var(--cor-candidato-flavio-area)}
+.ficha .linha i{width:62.4%;background:var(--cor-candidato-lula-area)}
+.hoje .ficha{border-radius:10px}.hoje .linha{border-radius:6px}.hoje .tecla{border-radius:8px;background:#8a6d1c;color:#fff;box-shadow:none}
+.tecla{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:var(--raio-tecla);background:var(--acao);color:var(--na-acao,#fffdf8);font:600 14px/1.3 var(--fonte-texto);box-shadow:var(--sombra-tecla);cursor:pointer}
+.sec{background:var(--cor-fundo-superficie);color:var(--cor-texto-primario);border:1px solid var(--cor-borda-controle)}
+[data-botao=tinta] .palco,[data-tema=escuro][data-botao=tinta]{--acao:#e9e8e5!important;--na-acao:#1d1b17}
+[data-botao=tinta] .lado .bt{color:#1d1b17}
+:focus-visible{outline:3px solid var(--cor-acao-foco);outline-offset:2px}
+.palco{background:#14130f;margin:20px calc(-1*clamp(16px,5vw,48px)) 0;padding:16px clamp(16px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;align-items:center}
+.palco svg{display:block;width:100%;max-height:400px}
+.palco path{stroke:#14130f;stroke-width:1.5}
+.lado{display:grid;grid-template-columns:1fr 1fr;color:#fff;font-size:14px}
+.lado div{height:110px;display:flex;align-items:flex-end;padding:10px;font-weight:600}
+.lado .bt{background:var(--acao)}
+fieldset{border:0;padding:0;margin:20px 0 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+legend{padding:0;font-weight:600;margin-bottom:8px}
+label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:1px solid var(--cor-borda-controle);border-radius:6px;cursor:pointer}
+label:has(:checked){border:2px solid var(--cor-borda-forte);padding:0 11px;font-weight:600}
+label i{width:24px;height:24px;border:1px solid var(--cor-borda-controle)}
+ol{padding-left:22px;margin:12px 0 0}li{margin:8px 0;max-width:66ch}
+.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="aviso">Só uma amostra. Nada daqui está no site.</div>
+<main>
+<nav><span class="marca">1e2turnos</span><span>1º turno</span><span aria-current="page">2º turno</span><span>Mapa</span><span>Análise</span></nav>
+<section>
+  <h1>Lula é eleito presidente</h1>
+  <div class="ident"><span>2º turno</span><span>25/10/2026</span><span>Presidente</span><span>Brasil e exterior</span></div>
+  <div class="placar">
+    <div><b>Lula (PT)</b><div class="num l">{{LP}}<small>%</small></div><span class="votos">{{LV}}</span></div>
+    <div><b>Flávio (PL)</b><div class="num f">{{FP}}<small>%</small></div><span class="votos">{{FV}}</span></div>
+  </div>
+  <div class="barra" role="img" aria-label="Lula {{LP}}%, Flávio {{FP}}%"><i style="width:{{LW}}%"></i></div>
+  <p>Diferença de {{MARGEM}} votos.</p>
+  <div class="fila"><button class="tecla" type="button">Ver no mapa</button><button class="tecla sec" type="button">Comparar com o 1º turno</button></div>
+  <table>
+    <thead><tr><th scope="col">Estado</th><th scope="col">Lula %</th><th scope="col">Flávio %</th><th scope="col">Diferença</th></tr></thead>
+    <tbody>{{LINHAS}}</tbody>
+  </table>
+  <p class="nota">Fonte: boletins de urna do TSE. Os botões desta amostra não abrem nada.</p>
+</section>
+<section>
+  <h2>O resultado em 88 px</h2>
+  <p>Aqui o número tem 88 px em qualquer tela. No celular, com os dois lados juntos, ele encolhe até 56 px, como no alto desta página. Em tela larga, a proposta deixa crescer até 128 px.</p>
+  <div class="tamanho"><div class="num l">{{LP}}<small>%</small></div><div class="num f">{{FP}}<small>%</small></div></div>
+</section>
+<section>
+  <h2>A letra: com serifa ou sem</h2>
+  <div class="dois">
+    <div class="hoje"><span class="rot">Hoje: Source Serif 4</span><div class="t">Lula venceu em Minas Gerais por 109.313 votos</div><span class="n">50,4%</span></div>
+    <div class="novo"><span class="rot">Proposta: Archivo estreita</span><div class="t">Lula venceu em Minas Gerais por 109.313 votos</div><span class="n">50,4%</span></div>
+  </div>
+</section>
+<section>
+  <h2>Os cantos: redondos ou retos</h2>
+  <p>Na proposta, papel e barra têm canto reto. Só o que se aperta tem canto levemente arredondado, de 6 px.</p>
+  <div class="dois">
+    <div class="hoje"><span class="rot">Hoje</span><div class="ficha"><b>Barra de resultado</b><div class="linha"><i></i></div><button class="tecla" type="button">Ver no mapa</button></div></div>
+    <div class="novo"><span class="rot">Proposta</span><div class="ficha"><b>Barra de resultado</b><div class="linha"><i></i></div><button class="tecla" type="button">Ver no mapa</button></div></div>
+  </div>
+</section>
+<section>
+  <h2>O botão verde se confunde com o MDB</h2>
+  <p>No mapa de governadores, o verde pinta Goiás, do MDB. O botão da proposta tem quase o mesmo verde. O ocre é a cor do botão de hoje. Troque a cor e veja o mapa, o botão e o resto da página.</p>
+  <fieldset><legend>Cor do botão principal</legend>{{BOTOES}}</fieldset>
+  <div class="palco">
+    <svg viewBox="-2 -2 395 398" role="img" aria-label="Mapa dos governadores eleitos por partido. Goiás está no verde do MDB.">{{ESTADOS}}<text x="243" y="216" fill="#fff" font-size="12" font-weight="600" text-anchor="middle">GO</text></svg>
+    <div>
+      <div class="lado"><div class="bt">Botão</div><div style="background:{{MDB}}">MDB</div></div>
+      <p style="color:#fff;font-size:14px">Contraste entre os dois: <b id="razao">{{RAZAO}}</b> para 1. Em 1 para 1, têm a mesma luminosidade.</p>
+      <div class="fila"><button class="tecla" type="button">Ver Goiás</button></div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>O que decidir</h2>
+  <ol>
+    <li>A letra sem serifa fica no lugar da atual?</li>
+    <li>O resultado pode ocupar 88 px?</li>
+    <li>Os cantos ficam retos?</li>
+    <li>Qual cor vai no botão: verde, verde bem escuro, preto ou o ocre de hoje?</li>
+  </ol>
+  <p class="nota">Página gerada com os tokens de docs/design. O tema claro ou escuro segue o do aparelho.</p>
+</section>
+</main>
+<script>
+{
+  const raiz = document.documentElement;
+  const tema = () => {
+    const t = raiz.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    raiz.dataset.tema = t === 'dark' ? 'escuro' : 'claro';
+  };
+  tema();
+  const olho = new MutationObserver(tema);
+  olho.observe(raiz, {attributes: true, attributeFilter: ['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
+  document.querySelectorAll('[name=cor]').forEach(r => r.addEventListener('change', () => {
+    raiz.dataset.botao = r.id.slice(4);
+    raiz.style.setProperty('--acao', r.value);
+    document.getElementById('razao').textContent = r.dataset.razao;
+  }));
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ version: alpha
 name: "1e2turnos"
 description: "Tokens do 1e2turnos. Formato DTCG 2025.10. Fonte de verdade visual; o CSS sai do tokens.mjs da skill /prancha. Ainda não aplicados às páginas (parte 2 do lote 3)."
 colors:
-  primary: "#13864e"
+  primary: "#1d1b17"
   on-primary: "#fffdf8"
   fundo-base: "#f3f0e6"
   fundo-superficie: "#fffdf8"
@@ -15,15 +15,15 @@ colors:
   texto-secundario: "#5c5850"
   texto-desabilitado: "#797568"
   texto-na-acao: "#fffdf8"
-  texto-link: "#116d3f"
+  texto-link: "#1d1b17"
   borda-padrao: "#d6d2c0"
   borda-controle: "#8b887e"
   borda-forte: "#1d1b17"
   borda-picote: "#8b887e"
-  acao-primaria: "#13864e"
-  acao-primaria-hover: "#007843"
-  acao-primaria-pressionada: "#116d3f"
-  acao-foco: "#116d3f"
+  acao-primaria: "#1d1b17"
+  acao-primaria-hover: "#5c5850"
+  acao-primaria-pressionada: "#282621"
+  acao-foco: "#1d1b17"
   acao-destrutiva: "#9a490a"
   candidato-lula-texto: "#a9261f"
   candidato-lula-area: "#a9261f"
@@ -76,15 +76,16 @@ colors:
     texto-primario: "#e9e8e5"
     texto-secundario: "#a6a59e"
     texto-desabilitado: "#77756e"
-    texto-link: "#6cb888"
+    texto-na-acao: "#1d1b17"
+    texto-link: "#e9e8e5"
     borda-padrao: "#3a3935"
     borda-controle: "#77756e"
     borda-forte: "#e9e8e5"
     borda-picote: "#66655f"
-    acao-primaria: "#13864e"
-    acao-primaria-hover: "#007843"
-    acao-primaria-pressionada: "#007843"
-    acao-foco: "#6cb888"
+    acao-primaria: "#e9e8e5"
+    acao-primaria-hover: "#fffdf8"
+    acao-primaria-pressionada: "#fffdf8"
+    acao-foco: "#e9e8e5"
     acao-destrutiva: "#d89359"
     candidato-lula-texto: "#ea7f78"
     candidato-lula-area: "#e0625a"
@@ -179,11 +180,12 @@ motion:
 Leia antes de criar ou mudar uma tela. A fonte de verdade é [`tokens.json`](tokens.json) (tema escuro em
 [`tokens.escuro.json`](tokens.escuro.json)); o [`tokens.css`](tokens.css) é gerado e não se edita.
 
-**Estado em 26/12/2026:** proposta em tokens, **ainda não aplicada às páginas**. O site continua com
-`public/css/shared.css`. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
+**Estado em 26/12/2026:** proposta em tokens, aplicada **só na página do 2º turno**, por `public/css/boletim.css` e
+`public/css/tokens.css`. As outras páginas continuam só com `public/css/shared.css`. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
 fontes não foram vistas renderizadas numa tela do site.
 
 - Gerar: `node ~/.claude/skills/prancha/scripts/tokens.mjs docs/design --design-md docs/design/DESIGN.md`
+- Levar os tokens para o site: `node scripts/tokens_site.js` (troca `data-tema` por `data-theme`; `npm test` acusa se ficar para trás)
 - Conferir as páginas, depois da aplicação: `node ~/.claude/skills/prancha/scripts/sincronia.mjs docs/design public`
 
 ## Overview
@@ -191,7 +193,7 @@ fontes não foram vistas renderizadas numa tela do site.
 O resultado dos dois turnos de 2026, voto a voto, tirado dos boletins de urna.
 
 **Rota: Boletim de urna.** O site é o boletim que sai da urna no fim da votação: tira de papel, picote entre os
-trechos, nome à esquerda e número alinhado à direita. O que se aperta é tecla da urna: verde confirma, laranja corrige.
+trechos, nome à esquerda e número alinhado à direita. O que se aperta é tecla: preta para agir, laranja para corrigir.
 
 Princípios, na ordem em que decidem empates:
 
@@ -203,7 +205,7 @@ Princípios, na ordem em que decidem empates:
 Regras duras:
 
 - Vermelho e azul são dos candidatos. Botão, link, foco e aviso nunca usam essas cores.
-- O verde é da ação e do "conferido". Nunca quer dizer "venceu".
+- O verde é só do "conferido". Nunca é botão (no mapa ele é do MDB e do Republicanos) e nunca quer dizer "venceu".
 - Código usa só `var(--cor-…)`. A camada `--escala-…` não entra em componente.
 
 ## Colors
@@ -213,9 +215,9 @@ Regras duras:
 | `cor.fundo.base` / `superficie` / `sutil` | bobina (página) / papel (boletim, tabela, campo) / trilho de barra |
 | `cor.fundo.hover` / `pressionado` | passar o mouse / pressionado e selecionado |
 | `cor.texto.primario` / `secundario` / `link` | tinta / apoio e margem / link |
-| `cor.texto.na-acao` / `desabilitado` | sobre a tecla verde / controle desabilitado, com o motivo ao lado |
+| `cor.texto.na-acao` / `desabilitado` | sobre a tecla preta / controle desabilitado, com o motivo ao lado |
 | `cor.borda.padrao` / `controle` / `forte` / `picote` | divisória / contorno de campo e botão / filete de seção / linha tracejada |
-| `cor.acao.primaria` (e `-hover`, `-pressionada`) | tecla verde, uma por tela |
+| `cor.acao.primaria` (e `-hover`, `-pressionada`) | tecla em tinta, que fica clara no tema escuro; uma por tela |
 | `cor.acao.destrutiva` / `foco` | limpar filtro e desfazer / anel de foco |
 | `cor.candidato.{lula, flavio}.{texto, area, fundo}` | número e nome / barra e gráfico / fundo suave |
 | `cor.margem.*` | sete degraus da margem de vitória no mapa |
@@ -230,8 +232,7 @@ Regras duras:
 - **Herdado do site:** papel, tinta, as cores de Lula e Flávio, a escala da margem e as dos partidos. **Novo:** bobina,
   verde, laranja e os textos clareados dos candidatos no tema escuro.
 - **Tema escuro:** o site já segue o sistema e tem botão de troca, então os dois temas ficam. Só a camada de função muda.
-  **Na aplicação:** o `tokens.css` liga o escuro por `data-tema="escuro"`, e o site usa `data-theme="dark"`. É preciso
-  unificar os dois, senão o botão de tema não troca os tokens.
+  O site usa `data-theme="dark"`; o `scripts/tokens_site.js` faz essa troca ao gerar `public/css/tokens.css`.
 
 ## Typography
 
@@ -246,7 +247,7 @@ Regras duras:
 | `tipo.dado` (IBM Plex Mono 15/500) | votos, percentuais e códigos em coluna |
 
 - Archivo usa largura condensada: `font-stretch: 75%`. O token não guarda a largura, então ela vai no CSS.
-- `tipo.apuracao` é fluido: `clamp(56px, 14vw, 88px)`, até 128 px a partir de `quebra.larga`.
+- `tipo.apuracao` é fluido: `clamp(56px, 14vw, 88px)`, sem crescer além disso. Com um candidato embaixo do outro, `clamp(56px, 22vw, 88px)`.
 - Número em tabela alinha à direita com `font-variant-numeric: tabular-nums`. A unidade fica na fonte de texto.
 - Archivo e IBM Plex estão no Google Fonts. O peso de carregar Archivo e IBM Plex Mono precisa ser medido na aplicação.
 
@@ -304,7 +305,7 @@ Voz de mesário: diz o que é, de onde veio e o que falta. Sem adjetivo e sem to
 
 ## Components
 
-- **Tecla (botão):** raio 6, altura mínima 44 px, texto com verbo. Primária verde; as outras em papel com `cor.borda.controle`.
+- **Tecla (botão):** raio 6, altura mínima 44 px, texto com verbo. Primária em tinta; as outras em papel com `cor.borda.controle`.
 - **Alternador (Presidente/Governador):** teclas coladas; a ativa usa fundo `cor.texto.primario` e texto `cor.fundo.superficie`, com `aria-pressed`.
 - **Campo de busca:** contorno `cor.borda.controle`, largura toda no celular, lista aberta em `cor.fundo.superficie`.
 - **Barra de resultado:** 100% dos válidos, cantos retos, nome e percentual escritos fora da barra.
@@ -348,4 +349,5 @@ Sempre cor, ícone e palavra.
 
 ## Versões
 
+- v0.2 · 26/12/2026 · botão em tinta no lugar do verde e aplicação na página do 2º turno.
 - v0.1 · 26/12/2026 · tokens nos dois temas e este documento. Sem prancha, pesquisa, logo ou aplicação nas páginas.

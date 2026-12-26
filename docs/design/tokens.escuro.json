@@ -30,10 +30,10 @@
         "$value": "{escala.bobina-escuro.9}"
       },
       "na-acao": {
-        "$value": "{escala.papel.0}"
+        "$value": "{escala.papel.tinta}"
       },
       "link": {
-        "$value": "{escala.confirma-escuro.11}"
+        "$value": "{escala.bobina-escuro.12}"
       }
     },
     "borda": {
@@ -52,16 +52,16 @@
     },
     "acao": {
       "primaria": {
-        "$value": "{escala.confirma-escuro.9}"
+        "$value": "{escala.bobina-escuro.12}"
       },
       "primaria-hover": {
-        "$value": "{escala.confirma-escuro.10}"
+        "$value": "{escala.papel.0}"
       },
       "primaria-pressionada": {
-        "$value": "{escala.confirma-escuro.10}"
+        "$value": "{escala.papel.0}"
       },
       "foco": {
-        "$value": "{escala.confirma-escuro.11}"
+        "$value": "{escala.bobina-escuro.12}"
       },
       "destrutiva": {
         "$value": "{escala.corrige-escuro.11}"

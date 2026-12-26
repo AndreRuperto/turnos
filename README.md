@@ -8,8 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://1turno.up.railway.app">
-    <img src="https://img.shields.io/badge/live-1turno.up.railway.app-1d4690?style=flat-square" alt="Live">
+  <a href="https://1e2turnos.up.railway.app">
+    <img src="https://img.shields.io/badge/live-1e2turnos.up.railway.app-1d4690?style=flat-square" alt="Live">
   </a>
   <img src="https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS%20vanilla-f0a500?style=flat-square" alt="Stack">
   <img src="https://img.shields.io/badge/candidatos-596-a9261f?style=flat-square" alt="Candidatos">
@@ -30,7 +30,7 @@ Os números de votação vêm do **Boletim de Urna publicado pelo TSE** no Porta
 
 ## Páginas
 
-### [`index.html`](https://1turno.up.railway.app) — 1º turno (04/10/2026)
+### [`index.html`](https://1e2turnos.up.railway.app) — 1º turno (04/10/2026)
 
 | Seção | O que mostra |
 |-------|-------------|
@@ -41,7 +41,7 @@ Os números de votação vêm do **Boletim de Urna publicado pelo TSE** no Porta
 | **Congresso 2027** | Hemiciclos com 3 modos: partido, espectro detalhado, esquerda/centro/direita |
 | **Estados** | Deputados federais e estaduais de SP, RJ, DF e MG com votação individual |
 
-### [`2turno.html`](https://1turno.up.railway.app/2turno.html) — 2º turno (25/10/2026)
+### [`2turno.html`](https://1e2turnos.up.railway.app/2turno.html) — 2º turno (25/10/2026)
 
 | Seção | O que mostra |
 |-------|-------------|
@@ -54,7 +54,7 @@ Os números de votação vêm do **Boletim de Urna publicado pelo TSE** no Porta
 | **Timeline** | 21 dias entre os turnos + hora a hora do dia 25/10 |
 | **Jurídico** | A contestação, a prorrogação e a questão da isonomia |
 
-### [`politico.html`](https://1turno.up.railway.app/politico.html?id=280002551544) — Perfil do candidato
+### [`politico.html`](https://1e2turnos.up.railway.app/politico.html?id=280002551544) — Perfil do candidato
 
 Página dinâmica que carrega dados de 596 candidatos. Acesso pelo ícone ↗ ao lado de cada nome no site.
 
