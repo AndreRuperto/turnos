@@ -1,63 +1,45 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>2turno — Eleições 2026</title>
-<link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
+<title>2º turno das eleições de 2026: Lula 51,79%, Flávio 48,21% · Turnos</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon/boletim.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/boletim-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/boletim-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/shared.css">
 <link rel="stylesheet" href="css/tokens.css">
-<style>
-.tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;font-family:var(--sans);font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;animation:tipIn .4s .8s forwards,tipOut .4s 4.5s forwards}
-.tip::before{content:'';position:absolute;right:100%;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right-color:var(--accent)}
-@keyframes tipIn{to{opacity:1}}
-@keyframes tipOut{to{opacity:0}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
-.tl{position:relative;padding-left:28px;border-left:3px solid var(--line);margin-left:8px}
-.tl-item{position:relative;padding-bottom:28px}
-.tl-item:last-child{padding-bottom:0}
-.tl-item::before{content:'';position:absolute;left:-37px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--neutral);border:3px solid var(--bg)}
-.tl-final::before{background:var(--lula);width:15px;height:15px;left:-38px;top:4px}
-.tl-date{font-family:var(--serif);font-weight:700;font-size:16px;margin-bottom:4px}
-.tl-tag{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-left:6px}
-.tl-body{font-size:14px;line-height:1.6;color:var(--fg)}
-.tl-body strong{color:var(--fg)}
-</style>
 <link rel="stylesheet" href="css/boletim.css">
 
-<nav class="topnav" aria-label="Seções"><div><a href="#" class="nav-brand" aria-label="turnos"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#presidente">Mapa</a><a href="#exterior">Exterior</a><a href="#comparacao">Comparação</a><a href="#transferencia">Transferência</a><a href="#mobilizacao">Mobilização</a><a href="#perfil">Perfil</a><a href="#2022vs2026">2022 vs 2026</a><a href="#governadores">Governadores</a><a href="#govmapa">Mapa Gov.</a><a href="#timeline">Timeline</a><a href="#juridico">Jurídico</a><a href="#futuro">Futuro</a><a href="#calendario2">Calendário</a><a href="#ressalvas">Ressalvas</a><a href="#fontes">Fontes</a><a href="mapa.html" class="tecla-nav">🗺 Mapa</a><a href="analise.html" class="tecla-nav"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M11 13H7"/><path d="M19 9h-4"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Análise</a><a href="index.html" class="tecla-nav">← 1º turno</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="help-btn" aria-label="Como usar" title="Como usar">?</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
+<a class="pular" href="#resumo">Pular para o resultado</a>
+<nav class="topnav" aria-label="Seções"><div><a href="index.html" class="nav-brand" aria-label="Turnos, página inicial"><svg class="marca" viewBox="0 0 16 16" aria-hidden="true"><path class="m-papel" d="M.5.5H8v15H.5z"/><path class="m-tinta" d="M3 4.5 5 3h1.5v10H4.5V5.4L3 6.4zM8 0h8v16H8z"/><path class="m-borda" d="M.5.5h15v15H.5z"/><path class="m-papel" d="M9.5 3h5v5.2L11.8 11h2.7v2h-5v-2l3-3.6V5h-1v1.5h-2z"/></svg><span>Turnos</span></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#presidente">Mapa</a><a href="#exterior">Exterior</a><a href="#comparacao">Comparação</a><a href="#transferencia">Transferência</a><a href="#mobilizacao">Mobilização</a><a href="#perfil">Perfil</a><a href="#2022vs2026">2022 vs 2026</a><a href="#governadores">Governadores</a><a href="#govmapa">Mapa Gov.</a><a href="#timeline">Linha do tempo</a><a href="#juridico">Jurídico</a><a href="#futuro">Futuro</a><a href="#calendario2">Calendário</a><a href="#ressalvas">Ressalvas</a><a href="#fontes">Fontes</a><a href="mapa.html" class="tecla-nav">Mapa por município</a><a href="analise.html" class="tecla-nav"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M11 13H7"/><path d="M19 9h-4"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Análise</a><a href="index.html" class="tecla-nav">← 1º turno</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="help-btn" aria-label="Como usar" title="Como usar">?</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
 <script src="js/shared.js"></script>
 <script src="js/tracker.js"></script>
 
-<div class="ob-overlay" id="onboarding" hidden><div class="ob-modal">
-<button class="ob-close" id="obX" type="button" aria-label="Fechar">&times;</button>
-<h3>Como usar este relatório</h3>
-<div class="ob-grid">
-<div class="ob-card"><div class="ob-demo"><span class="ob-arr">‹</span><span class="ob-pill">Resumo</span><span class="ob-pill ob-pill-on">Mapa</span><span class="ob-pill">Gov.</span><span class="ob-pill">Timeline</span><span class="ob-arr">›</span></div><h4>Navegação</h4><p>Use as setas ‹ › no topo para rolar entre seções. Clique no título de qualquer seção para colapsar ou expandir.</p></div>
-<div class="ob-card"><div class="ob-demo"><span class="ob-th">UF ↑</span><span class="ob-th">Vencedor ⇅</span><span class="ob-th">% ⇅</span></div><h4>Tabelas ordenáveis</h4><p>Clique no cabeçalho de qualquer coluna para ordenar. Clique de novo para inverter a ordem.</p></div>
-<div class="ob-card"><div class="ob-demo"><svg viewBox="0 0 80 20" width="80" height="20"><circle cx="8" cy="10" r="5" fill="var(--flavio)"/><circle cx="22" cy="10" r="5" fill="var(--flavio)"/><circle cx="36" cy="10" r="5" fill="var(--lula)"/><circle cx="50" cy="10" r="5" fill="var(--lula)"/><circle cx="64" cy="10" r="5" fill="var(--neutral)"/></svg></div><h4>Hemiciclos</h4><p>Passe o mouse ou toque nos pontos do hemiciclo para ver o partido. Use os botões acima para alternar entre partido, espectro e esquerda/centro/direita.</p></div>
-<div class="ob-card"><div class="ob-demo"><span class="ob-btn-demo">← 1º turno</span></div><h4>Dois turnos</h4><p>Este site cobre os dois turnos. Use o botão no topo para alternar entre o 1º e o 2º turno.</p></div>
-<div class="ob-card ob-card-wide"><div class="ob-demo ob-demo-note"><span>Os votos vêm dos boletins de urna do TSE</span></div><h4>Sobre os dados</h4><p>Os votos para presidente e governador vêm dos boletins de urna do TSE. O contexto vem da imprensa, listada nas fontes. Veja também a seção Ressalvas.</p></div>
-</div>
-<div class="ob-foot"><label><span class="ob-check"><input type="checkbox" id="obDontShow" checked><span class="ob-box"></span></span> Não mostrar de novo</label><button type="button" id="obClose">Entendi</button></div>
-</div></div>
-<script>!function(){var ov=document.getElementById('onboarding'),cb=document.getElementById('obDontShow'),cls=document.getElementById('obClose'),hb=document.querySelector('.help-btn');function show(){ov.hidden=false;requestAnimationFrame(function(){ov.classList.add('show')})}function hide(){ov.classList.remove('show');setTimeout(function(){ov.hidden=true},250);if(cb.checked)localStorage.setItem('ob-seen','1')}cls.onclick=hide;document.getElementById('obX').onclick=hide;ov.onclick=function(e){if(e.target===ov)hide()};hb.onclick=function(){cb.checked=false;show()};if(!localStorage.getItem('ob-seen'))show()}()</script>
+<dialog class="janela" id="ajuda" aria-labelledby="ajudaTitulo">
+<h2 id="ajudaTitulo">Como usar esta página</h2>
+<dl>
+<dt>Navegação</dt><dd>O menu do topo leva a cada trecho. O título de um trecho abre e fecha o que está embaixo dele.</dd>
+<dt>Tabelas</dt><dd>O cabeçalho com setas ordena a coluna. De novo, inverte a ordem.</dd>
+<dt>Dois turnos</dt><dd>O botão “1º turno”, no fim do menu, leva aos resultados de 4 de outubro.</dd>
+<dt>Origem dos números</dt><dd>Cada trecho diz de onde vem o que mostra: boletim de urna do TSE, pesquisa ou imprensa.</dd>
+</dl>
+<form method="dialog"><button class="tecla">Fechar ajuda</button></form>
+</dialog>
 
 <div class="wrap">
+<main>
 
 <header>
   <div class="kicker">Eleições gerais · 2º turno em 25/10/2026</div>
   <h1>Lula vira e é reeleito: a primeira virada de turno da história democrática</h1>
-  <p class="sub">Presidente e governadores nos 6 estados com 2º turno. Resultado final de 25 de outubro. Os votos vêm dos boletins de urna do TSE; o contexto, da imprensa, listada nas fontes.</p>
-  <a href="index.html" class="tecla">← Resultados do 1º turno (04/10/2026)</a>
+  <p class="sub">Presidente e governadores de 5 estados e do DF. Votos dos boletins de urna do TSE.</p>
 </header>
 
 <section id="resumo">
   <h2>Resumo</h2>
+  <dl class="ident"><div><dt>Turno</dt><dd>2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <div class="duel apuracao">
     <div class="card b"><div class="kicker l">PT</div><img class="cand-photo" src="assets/fotos/280002542548.jpg" alt="" onerror="this.style.display='none'"><h3>Lula</h3><div class="num l">51,79%</div><div class="lbl">64.256.232 votos · eleito</div></div>
     <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="assets/fotos/280002551544.jpg" alt="" onerror="this.style.display='none'"><h3>Flávio Bolsonaro</h3><div class="num f">48,21%</div><div class="lbl">59.826.041 votos</div></div>
@@ -67,11 +49,12 @@
       <span style="width:51.79%;background:var(--lula)"></span>
       <span style="width:48.21%;background:var(--flavio)"></span>
     </div>
-    <div class="legend" style="margin-top:8px">
-      <span><i style="background:var(--lula)"></i>Lula 51,79%</span>
-      <span><i style="background:var(--flavio)"></i>Flávio 48,21%</span>
+    <div class="legend">
+      <span><i class="c-lula"></i>Lula 51,79%</span>
+      <span><i class="c-flavio"></i>Flávio 48,21%</span>
     </div>
   </div>
+  <div><a href="index.html" class="tecla">← Resultados do 1º turno (04/10/2026)</a></div>
   <p>Pela primeira vez desde a redemocratização, um candidato que terminou o 1º turno em segundo lugar venceu a eleição presidencial. Luiz Inácio Lula da Silva (PT) foi reeleito com 51,79% dos votos válidos (64.256.232 votos), contra 48,21% de Flávio Bolsonaro (PL), que recebeu 59.826.041 votos. A margem de 4,43 milhões de votos reverteu uma desvantagem de 2,2 milhões que o petista tinha após o primeiro turno.</p>
   <p>A virada se construiu em duas frentes. No Nordeste, reduto lulista, a vantagem regional saltou de 11,1 milhões para 13,65 milhões de votos entre os dois turnos. Em Minas Gerais, único estado a trocar de lado, Lula transformou uma desvantagem de 4,9 pontos em uma vitória apertada de 0,86 ponto, com 50,43% contra 49,57%.</p>
   <p>A queda na abstenção foi decisiva. O comparecimento subiu de 125,3 milhões para 128,2 milhões de eleitores, e os votos brancos e nulos caíram 30%. Com o menor índice de ausências desde 2006 (19,22%), quase três milhões de brasileiros a mais foram às urnas no segundo turno.</p>
@@ -85,23 +68,26 @@
 
 <section id="presidente">
   <details open><summary><h2>O mapa do 2º turno</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>26 estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Lula venceu em 13 estados: os nove do Nordeste, mais Amazonas, Pará, Amapá e Minas Gerais. Flávio Bolsonaro foi maioria em 14 unidades da federação: todos os estados do Sul, Centro-Oeste e Distrito Federal, além de quatro do Norte (RR, RO, AC, TO) e três do Sudeste (SP, RJ, ES). A disputa mais apertada foi em Minas Gerais, onde Lula virou com 50,43%, único estado a trocar de lado entre os turnos.</p>
   <div class="maps">
     <svg id="mapPres2" viewBox="0 0 399 470" role="img" aria-label="Cartograma do 2º turno presidencial"></svg>
     <div class="fill"><div class="scroll">
-      <table id="presTable2" style="min-width:0"><thead><tr><th class="sort">UF</th><th class="sort">Vencedor</th><th class="sort n">%</th></tr></thead><tbody id="presRows2"></tbody></table>
+      <table id="presTable2" class="curta"><thead><tr><th class="sort">UF</th><th class="sort">Vencedor</th><th class="sort n">%</th></tr></thead><tbody id="presRows2"></tbody></table>
     </div></div>
   </div>
   <div class="legend">
-    <span><i style="background:var(--flavio)"></i>Flávio Bolsonaro (PL)</span>
-    <span><i style="background:var(--lula)"></i>Lula (PT)</span>
-    <span>Tons mais escuros = acima de 60%</span>
+    <span><i class="c-lula-fraco"></i>Lula, menos de 60%</span>
+    <span><i class="c-lula-forte"></i>Lula, 60% ou mais</span>
+    <span><i class="c-flavio-fraco"></i>Flávio, menos de 60%</span>
+    <span><i class="c-flavio-forte"></i>Flávio, 60% ou mais</span>
   </div>
   <div class="note">Minas Gerais foi o único estado que trocou de lado. No 1º turno, Flávio tinha 48,24% contra 43,32% de Lula, uma vantagem de quase 5 pontos. No 2º turno, Lula virou com 50,43% contra 49,57%, uma diferença de apenas 109.313 votos.</div>
 </details></section>
 
 <section id="exterior">
   <details open><summary><h2>O voto no exterior</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Exterior</dd></div><div><dt>Origem</dt><dd>Total: boletins de urna. Por país: imprensa</dd></div></dl>
   <p>No exterior, 381.443 brasileiros votaram para presidente no 2º turno, de 916.158 eleitores aptos. Lula venceu no agregado com 53,86% dos votos, liderando em 62 países. Flávio venceu em 39, com destaque para EUA, Japão e Israel.</p>
 
   <div class="duel">
@@ -109,9 +95,9 @@
     <div class="card a"><div class="num f">46,14%</div><div class="lbl">Flávio no exterior (39 países)</div></div>
   </div>
 
-  <h3 style="margin-top:18px">Destaques por país</h3>
+  <h3>Destaques por país</h3>
   <div class="scroll">
-    <table style="min-width:0"><thead><tr><th>País/Região</th><th class="n">Lula %</th><th class="n">Flávio %</th><th>Vencedor</th></tr></thead>
+    <table class="curta"><thead><tr><th>País/Região</th><th class="n">Lula %</th><th class="n">Flávio %</th><th>Vencedor</th></tr></thead>
     <tbody>
       <tr><td>Portugal</td><td class="n">74,98%</td><td class="n">25,02%</td><td><span class="tag pt">Lula</span></td></tr>
       <tr><td>Coreia do Sul</td><td class="n">64,35%</td><td class="n">35,65%</td><td><span class="tag pt">Lula</span></td></tr>
@@ -121,11 +107,12 @@
       <tr><td>Israel</td><td class="n">19,19%</td><td class="n">80,81%</td><td><span class="tag pl">Flávio</span></td></tr>
     </tbody></table>
   </div>
-  <p class="small" style="margin-top:8px">No exterior, eleitores votam apenas para presidente. Flávio dominou nos EUA (62,65%), Japão (80,08%) e Israel (80,81%). Lula liderou na Europa e na maioria dos países da América Latina.</p>
+  <p class="small">No exterior, eleitores votam apenas para presidente. Flávio dominou nos EUA (62,65%), Japão (80,08%) e Israel (80,81%). Lula liderou na Europa e na maioria dos países da América Latina.</p>
 </details></section>
 
 <section id="comparacao">
   <details open><summary><h2>Do 1º ao 2º turno: como Lula reverteu 2,2 milhões de votos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>No primeiro turno, Flávio Bolsonaro liderou com 47,03% dos votos válidos (56.104.503 votos) contra 45,16% de Lula (53.879.536 votos), uma vantagem de 2,22 milhões. Três semanas depois, Lula somou 64.256.232 votos (51,79%), um salto de 10,38 milhões. Flávio cresceu 3,72 milhões, chegando a 59.826.041 (48,21%). A margem se inverteu para 4,43 milhões a favor do petista.</p>
   <p>O Nordeste foi o motor da virada. A vantagem regional de Lula saltou de 11,1 milhões para 13,65 milhões de votos. No mapa, os 13 estados que Lula venceu são os mesmos que deram a vitória ao PT em 2022, com uma troca: em 2026, Lula perdeu Tocantins mas conquistou o Amapá.</p>
   <div class="grid g5">
@@ -139,59 +126,60 @@
 
 <section id="transferencia">
   <details open><summary><h2>Para onde foram os votos: a aritmética da virada</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil, estados e cidades</dd></div><div><dt>Origem</dt><dd>Votos: boletins de urna. Apoios: imprensa</dd></div></dl>
   <p>Entre o 1º e o 2º turno, Lula e Flávio ganharam, juntos, 14.098.234 votos válidos. A conta fecha com duas fontes: os 9.321.993 votos dados aos candidatos que não foram ao 2º turno e os 4.776.241 votos válidos a mais, vindos do aumento do comparecimento e da queda nos brancos e nulos. São ganhos líquidos de votos: o voto é secreto, e os boletins de urna não dizem para onde foi cada eleitor.</p>
 
   <h3>Os candidatos eliminados e seus apoios</h3>
   <div class="scroll">
-    <table style="min-width:0">
+    <table class="curta">
       <thead><tr><th>Candidato</th><th>Partido</th><th class="n">Votos no 1T</th><th class="n">%</th><th>Apoio no 2T</th></tr></thead>
       <tbody>
-        <tr><td>Augusto Cury</td><td>Avante</td><td class="n">3.448.569</td><td class="n">2,89%</td><td style="color:var(--flavio);font-weight:600">Apoiou Flávio (08/10)</td></tr>
-        <tr><td>Renan Santos</td><td>Missão</td><td class="n">2.675.887</td><td class="n">2,24%</td><td style="color:var(--muted);font-weight:600">Neutro (não votou no 2T)</td></tr>
-        <tr><td>Ronaldo Caiado</td><td>PSD</td><td class="n">2.605.148</td><td class="n">2,18%</td><td style="color:var(--flavio);font-weight:600">Apoiou Flávio</td></tr>
-        <tr><td>Romeu Zema</td><td>Novo</td><td class="n">326.488</td><td class="n">0,27%</td><td style="color:var(--flavio);font-weight:600">Apoiou Flávio</td></tr>
+        <tr><td>Augusto Cury</td><td>Avante</td><td class="n">3.448.569</td><td class="n">2,89%</td><td class="f forte">Apoiou Flávio (08/10)</td></tr>
+        <tr><td>Renan Santos</td><td>Missão</td><td class="n">2.675.887</td><td class="n">2,24%</td><td class="forte">Neutro (não votou no 2T)</td></tr>
+        <tr><td>Ronaldo Caiado</td><td>PSD</td><td class="n">2.605.148</td><td class="n">2,18%</td><td class="f forte">Apoiou Flávio</td></tr>
+        <tr><td>Romeu Zema</td><td>Novo</td><td class="n">326.488</td><td class="n">0,27%</td><td class="f forte">Apoiou Flávio</td></tr>
         <tr><td>Outros sete candidatos</td><td>-</td><td class="n">265.901</td><td class="n">0,22%</td><td></td></tr>
-        <tr style="font-weight:600;border-top:2px solid var(--line)"><td colspan="2">Total</td><td class="n">9.321.993</td><td class="n">7,81%</td><td></td></tr>
+        <tr class="total"><td colspan="2">Total</td><td class="n">9.321.993</td><td class="n">7,81%</td><td></td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 style="margin-top:24px">O cálculo da redistribuição</h3>
+  <h3>O cálculo da redistribuição</h3>
   <p>Lula ganhou 10.376.696 votos entre os turnos e Flávio, 3.721.538. A soma, 14.098.234, é igual à das duas fontes: 9.321.993 votos de candidatos eliminados e 4.776.241 votos válidos a mais. Do ganho líquido, 73,60% ficou com Lula.</p>
 
   <div class="grid">
-    <div class="card" style="border-top:4px solid var(--lula)">
+    <div class="card topo-lula">
       <div class="num l">10,38M</div>
       <div class="lbl">Votos que Lula ganhou entre os turnos</div>
-      <div class="num" style="font-size:22px;margin-top:8px;color:var(--lula)">≈ 73,60%</div>
+      <div class="num media l">≈ 73,60%</div>
       <div class="lbl">do ganho líquido de votos ficou com Lula</div>
     </div>
-    <div class="card" style="border-top:4px solid var(--flavio)">
+    <div class="card topo-flavio">
       <div class="num f">3,72M</div>
       <div class="lbl">Votos que Flávio ganhou entre os turnos</div>
-      <div class="num" style="font-size:22px;margin-top:8px;color:var(--flavio)">≈ 26,40%</div>
+      <div class="num media f">≈ 26,40%</div>
       <div class="lbl">do ganho líquido de votos ficou com Flávio</div>
     </div>
   </div>
 
-  <div class="bar" style="margin-top:16px">
+  <div class="bar">
     <span style="width:73.60%;background:var(--lula)"></span>
     <span style="width:26.40%;background:var(--flavio)"></span>
   </div>
-  <div class="legend" style="margin-top:8px">
-    <span><i style="background:var(--lula)"></i>Lula ≈ 73,60%</span>
-    <span><i style="background:var(--flavio)"></i>Flávio ≈ 26,40%</span>
+  <div class="legend">
+    <span><i class="c-lula"></i>Lula ≈ 73,60%</span>
+    <span><i class="c-flavio"></i>Flávio ≈ 26,40%</span>
   </div>
 
-  <p style="margin-top:16px">Três dos quatro candidatos eliminados declararam apoio a Flávio: Cury formalizou em 08/10 após assinar termo de compromisso com oito propostas; Caiado e Zema aderiram nos dias 5 e 6. Renan Santos (2,68M votos) foi o único a se manter neutro, declarando que não votaria no 2T e que apoiar qualquer lado "comprometeria a construção de um campo próprio". Dos 9,32 milhões de votos dos eliminados, 6,38 milhões eram de candidatos que apoiaram Flávio. Mesmo assim, o ganho líquido dele entre os turnos foi de 3,72 milhões. Lula somou 10,38 milhões de votos a mais e reverteu a vantagem de Flávio.</p>
+  <p>Três dos quatro candidatos eliminados declararam apoio a Flávio: Cury formalizou em 08/10 após assinar termo de compromisso com oito propostas; Caiado e Zema aderiram nos dias 5 e 6. Renan Santos (2,68M votos) foi o único a se manter neutro, declarando que não votaria no 2T e que apoiar qualquer lado "comprometeria a construção de um campo próprio". Dos 9,32 milhões de votos dos eliminados, 6,38 milhões eram de candidatos que apoiaram Flávio. Mesmo assim, o ganho líquido dele entre os turnos foi de 3,72 milhões. Lula somou 10,38 milhões de votos a mais e reverteu a vantagem de Flávio.</p>
 
-  <h3 style="margin-top:24px">Crescimento de Lula por estado</h3>
+  <h3>Crescimento de Lula por estado</h3>
   <p>Lula cresceu nos 26 estados e no DF entre o 1º e o 2º turno. O maior avanço em pontos percentuais foi em Goiás (+9,28 pp), onde Caiado tinha forte presença no 1T. Em números absolutos, São Paulo gerou o maior ganho: +2,61 milhões de votos.</p>
   <div class="scroll">
-    <table id="crescTable"><thead><tr><th class="sort">UF</th><th class="sort n" style="color:var(--lula)">Lula 1T</th><th class="sort n" style="color:var(--lula)">Lula 2T</th><th class="sort n" style="color:var(--lula)">Δ Lula</th><th class="sort n" style="color:var(--flavio)">Flávio 1T</th><th class="sort n" style="color:var(--flavio)">Flávio 2T</th><th class="sort n" style="color:var(--flavio)">Δ Flávio</th></tr></thead><tbody id="crescRows"></tbody></table>
+    <table id="crescTable"><thead><tr><th class="sort">UF</th><th class="sort n l">Lula 1T</th><th class="sort n l">Lula 2T</th><th class="sort n l">Δ Lula</th><th class="sort n f">Flávio 1T</th><th class="sort n f">Flávio 2T</th><th class="sort n f">Δ Flávio</th></tr></thead><tbody id="crescRows"></tbody></table>
   </div>
 
-  <h3 style="margin-top:24px">O avanço nos municípios</h3>
+  <h3>O avanço nos municípios</h3>
   <div class="grid">
     <div class="card"><div class="num l">2.875</div><div class="lbl">Municípios onde Lula venceu no 2T (8% a mais que no 1T)</div></div>
     <div class="card"><div class="num f">2.695</div><div class="lbl">Municípios onde Flávio venceu no 2T</div></div>
@@ -199,42 +187,46 @@
     <div class="card"><div class="num f">1</div><div class="lbl">Município que Flávio virou do 1T pro 2T</div></div>
   </div>
 
-  <h3 style="margin-top:24px">Principais cidades e capitais</h3>
+  <h3>Principais cidades e capitais</h3>
   <p>Lula virou em duas capitais: Rio de Janeiro e Macapá. Cresceu em todas as capitais do país, incluindo redutos adversários. Em BH, ficou a 0,80 ponto de virar.</p>
   <div class="scroll">
-    <table id="cidTable"><thead><tr><th class="sort">Cidade</th><th class="sort">UF</th><th class="sort n" style="color:var(--lula)">Lula 1T</th><th class="sort n" style="color:var(--lula)">Lula 2T</th><th class="sort n" style="color:var(--lula)">Δ Lula</th><th class="sort n" style="color:var(--flavio)">Flávio 1T</th><th class="sort n" style="color:var(--flavio)">Flávio 2T</th><th class="sort n" style="color:var(--flavio)">Δ Flávio</th><th class="sort">Resultado</th></tr></thead><tbody id="cidRows"></tbody></table>
+    <table id="cidTable"><thead><tr><th class="sort">Cidade</th><th class="sort">UF</th><th class="sort n l">Lula 1T</th><th class="sort n l">Lula 2T</th><th class="sort n l">Δ Lula</th><th class="sort n f">Flávio 1T</th><th class="sort n f">Flávio 2T</th><th class="sort n f">Δ Flávio</th><th class="sort">Resultado</th></tr></thead><tbody id="cidRows"></tbody></table>
   </div>
-  <p class="small" style="margin-top:8px">Lula cresceu em todos os 399 municípios do Paraná entre os turnos, subindo de 31,20% para 37,42%. Na região Centro-Oeste, conquistou 44% mais cidades; no Sul, 42% mais.</p>
+  <p class="small">Lula cresceu em todos os 399 municípios do Paraná entre os turnos, subindo de 31,20% para 37,42%. Na região Centro-Oeste, conquistou 44% mais cidades; no Sul, 42% mais.</p>
 </details></section>
 
 <section id="mobilizacao">
   <details open><summary><h2>A mobilização que decidiu a eleição</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna. Desde 2006: imprensa</dd></div></dl>
   <p>O segundo turno registrou a menor abstenção desde 2006: 19,22% dos eleitores aptos não compareceram, contra 21,08% do primeiro turno. Quase três milhões de brasileiros a mais foram às urnas, elevando o comparecimento de 125,3 milhões para 128,2 milhões.</p>
   <p>Os votos brancos e nulos também caíram. Juntos, somaram 4.153.801, uma queda de 30% em relação ao primeiro turno. Com mais gente votando e menos brancos e nulos, o universo de votos válidos cresceu 4,78 milhões. A forma como esses votos se distribuíram, massivamente para Lula no Nordeste e entre os novos eleitores, foi o fator decisivo.</p>
   <div class="grid">
-    <div class="card"><div class="num" style="font-size:22px">21,08% → 19,22%</div><div class="lbl">Abstenção (1º → 2º turno)</div></div>
-    <div class="card"><div class="num" style="font-size:22px">1,84% → 1,12%</div><div class="lbl">Votos brancos</div></div>
-    <div class="card"><div class="num" style="font-size:22px">2,93% → 2,12%</div><div class="lbl">Votos nulos</div></div>
-    <div class="card"><div class="num" style="font-size:22px">+3 milhões</div><div class="lbl">Eleitores a mais no 2º turno</div></div>
+    <div class="card"><div class="num media">21,08% → 19,22%</div><div class="lbl">Abstenção (1º → 2º turno)</div></div>
+    <div class="card"><div class="num media">1,84% → 1,12%</div><div class="lbl">Votos brancos</div></div>
+    <div class="card"><div class="num media">2,93% → 2,12%</div><div class="lbl">Votos nulos</div></div>
+    <div class="card"><div class="num media">+3 milhões</div><div class="lbl">Eleitores a mais no 2º turno</div></div>
   </div>
 </details></section>
 
 <section id="perfil">
-  <details open><summary><h2>O perfil do voto <span class="help-tip" aria-label="Ajuda">?<span class="help-text">No Brasil, a urna eletrônica não registra dados pessoais do eleitor. Por isso, recortes por gênero, idade e renda só existem via pesquisas de opinião com amostras de eleitores, não dos resultados oficiais das urnas.</span></span></h2></summary>
-  <div class="note">
+  <details open><summary><h2>O perfil do voto</h2></summary>
+  <dl class="ident"><div><dt>Coleta</dt><dd>7 a 9/10/2026</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>2.000 entrevistas</dd></div><div><dt>Origem</dt><dd>Pesquisa DataTrends, não é urna</dd></div></dl>
+  <details class="ajuda"><summary><span>Por que não existe dado oficial?</span></summary><p>No Brasil, a urna eletrônica não registra dados pessoais do eleitor. Por isso, recortes por gênero, idade e renda só existem via pesquisas de opinião com amostras de eleitores, não dos resultados oficiais das urnas.</p></details>
+  <div class="note atencao">
+    <p class="estado"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15.5 15H.5z"/></svg>Não conferido em urna</p>
     <p><strong>Atenção: estes dados são de pesquisa eleitoral, não do resultado das urnas.</strong> No Brasil, o voto é secreto e a urna eletrônica não registra dados demográficos. Recortes por gênero, idade, escolaridade e renda só existem via pesquisas amostrais.</p>
   </div>
-  <p style="margin-top:12px">Pesquisa DataTrends/Poder360 de outubro de 2026 (2.000 entrevistados, margem de erro de ±2,19 pp, nível de confiança de 95%, coleta por telefone automatizado entre 7 e 9/10) mostra como a intenção de voto se dividiu por perfil. Lula teve vantagem entre idosos e eleitores de menor escolaridade. Flávio dominou entre jovens, homens e eleitores com ensino superior. Os percentuais não somam 100% porque incluem brancos, nulos e indecisos.</p>
+  <p>Pesquisa DataTrends/Poder360 de outubro de 2026 (2.000 entrevistados, margem de erro de ±2,19 pp, nível de confiança de 95%, coleta por telefone automatizado entre 7 e 9/10) mostra como a intenção de voto se dividiu por perfil. Lula teve vantagem entre idosos e eleitores de menor escolaridade. Flávio dominou entre jovens, homens e eleitores com ensino superior. Os percentuais não somam 100% porque incluem brancos, nulos e indecisos.</p>
 
   <h3>Por gênero</h3>
   <div class="grid">
-    <div class="card region-card"><img class="region-map" src="assets/icon-male.svg" alt="" aria-hidden="true" style="height:90%"><h3>Homens</h3><div class="num f">52,5%</div><div class="lbl">Flávio</div><div class="small">Lula: 41,5%</div></div>
-    <div class="card region-card"><img class="region-map" src="assets/icon-female.svg" alt="" aria-hidden="true" style="height:90%"><h3>Mulheres</h3><div class="num" style="color:var(--muted)">Empate técnico</div><div class="lbl">Flávio 46,9% x Lula 45,7%</div></div>
+    <div class="card region-card"><img class="region-map" src="assets/icon-male.svg" alt="" aria-hidden="true"><h3>Homens</h3><div class="num f">52,5%</div><div class="lbl">Flávio</div><div class="small">Lula: 41,5%</div></div>
+    <div class="card region-card"><img class="region-map" src="assets/icon-female.svg" alt="" aria-hidden="true"><h3>Mulheres</h3><div class="num media">Empate técnico</div><div class="lbl">Flávio 46,9% x Lula 45,7%</div></div>
   </div>
 
-  <h3 style="margin-top:18px">Por faixa etária</h3>
+  <h3>Por faixa etária</h3>
   <div class="scroll">
-    <table style="min-width:0"><thead><tr><th>Faixa</th><th class="n">Lula</th><th class="n">Flávio</th><th>Vantagem</th></tr></thead>
+    <table class="curta"><thead><tr><th>Faixa</th><th class="n">Lula</th><th class="n">Flávio</th><th>Vantagem</th></tr></thead>
     <tbody>
       <tr><td>16 a 24 anos</td><td class="n">30,9%</td><td class="n">60,2%</td><td><span class="tag pl">Flávio +29,3</span></td></tr>
       <tr><td>25 a 34 anos</td><td class="n">38,9%</td><td class="n">51,5%</td><td><span class="tag pl">Flávio +12,6</span></td></tr>
@@ -243,11 +235,11 @@
       <tr><td>60+ anos</td><td class="n">51,0%</td><td class="n">43,2%</td><td><span class="tag pt">Lula +7,8</span></td></tr>
     </tbody></table>
   </div>
-  <p class="small" style="margin-top:8px">Flávio dominou entre jovens de 16 a 24 anos com quase 30 pontos de vantagem. Lula só liderou entre eleitores acima de 60 anos.</p>
+  <p class="small">Flávio dominou entre jovens de 16 a 24 anos com quase 30 pontos de vantagem. Lula só liderou entre eleitores acima de 60 anos.</p>
 
-  <h3 style="margin-top:18px">Por escolaridade</h3>
+  <h3>Por escolaridade</h3>
   <div class="scroll">
-    <table style="min-width:0"><thead><tr><th>Escolaridade</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
+    <table class="curta"><thead><tr><th>Escolaridade</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
     <tbody>
       <tr><td>Analfabeto / Lê e escreve</td><td class="n">47,9%</td><td class="n">45,8%</td></tr>
       <tr><td>Até Ensino Fundamental</td><td class="n">50,2%</td><td class="n">45,1%</td></tr>
@@ -256,43 +248,46 @@
     </tbody></table>
   </div>
 
-  <h3 style="margin-top:18px">Por renda</h3>
+  <h3>Por renda</h3>
   <div class="scroll">
-    <table style="min-width:0"><thead><tr><th>Faixa de renda</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
+    <table class="curta"><thead><tr><th>Faixa de renda</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
     <tbody>
       <tr><td>Até 2 salários mínimos</td><td class="n">47,3%</td><td class="n">47,8%</td></tr>
       <tr><td>De 2 a 5 salários mínimos</td><td class="n">42,2%</td><td class="n">51,2%</td></tr>
       <tr><td>Acima de 5 salários mínimos</td><td class="n">37,4%</td><td class="n">50,9%</td></tr>
     </tbody></table>
   </div>
-  <p class="small" style="margin-top:8px">Fonte: DataTrends/Poder360, 2.000 entrevistados, 7 a 9/10/2026, margem ±2,19 pp, confiança 95%. Registro TSE. Entrevistas telefônicas automatizadas (URA), ponderadas por UF, sexo, idade, escolaridade e renda.</p>
+  <p class="small">Fonte: DataTrends/Poder360, 2.000 entrevistados, 7 a 9/10/2026, margem ±2,19 pp, confiança 95%. Registro TSE. Entrevistas telefônicas automatizadas (URA), ponderadas por UF, sexo, idade, escolaridade e renda.</p>
 </details></section>
 
 <section id="2022vs2026">
-  <details open><summary><h2>2022 vs 2026: duas eleições, dois Bolsonaros <span class="help-tip" aria-label="Ajuda">?<span class="help-text">Em 2022, Jair Bolsonaro (pai) disputou contra Lula. Em 2026, Flávio Bolsonaro (filho) foi o candidato do PL. Comparar as duas eleições ajuda a entender se o cenário político mudou ou se manteve padrões semelhantes.</span></span></h2></summary>
+  <details open><summary><h2>2022 vs 2026: duas eleições, dois Bolsonaros</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>2º de 2022 e de 2026</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>2026: boletins de urna. 2022: não conferido</dd></div></dl>
+  <details class="ajuda"><summary><span>Por que comparar com 2022?</span></summary><p>Em 2022, Jair Bolsonaro (pai) disputou contra Lula. Em 2026, Flávio Bolsonaro (filho) foi o candidato do PL. Comparar as duas eleições ajuda a entender se o cenário político mudou ou se manteve padrões semelhantes.</p></details>
   <p>Em 2022, Lula derrotou Jair Bolsonaro com a menor margem da história: 1,8 ponto percentual (2,1 milhões de votos). Em 2026, contra Flávio Bolsonaro, a margem foi de 3,58 pontos (4,43 milhões), mas a virada do 1T para o 2T foi inédita.</p>
 
   <div class="scroll">
-    <table style="min-width:520px"><thead><tr><th></th><th class="n">2022 (2T)</th><th class="n">2026 (2T)</th><th class="n">Diferença</th></tr></thead>
+    <table><thead><tr><th>Medida</th><th class="n">2022 (2T)</th><th class="n">2026 (2T)</th><th class="n">Diferença</th></tr></thead>
     <tbody>
-      <tr><td>Lula (% votos válidos)</td><td class="n">50,90%</td><td class="n">51,79%</td><td class="n" style="color:var(--lula)">+0,89 pp</td></tr>
-      <tr><td>Bolsonaro / Flávio (%)</td><td class="n">49,10%</td><td class="n">48,21%</td><td class="n" style="color:var(--flavio)">-0,89 pp</td></tr>
-      <tr><td>Margem (votos)</td><td class="n">~2,1 milhões</td><td class="n">~4,43 milhões</td><td class="n" style="color:var(--lula)">+2,33M</td></tr>
-      <tr><td>Margem (pp)</td><td class="n">1,80 pp</td><td class="n">3,58 pp</td><td class="n" style="color:var(--lula)">+1,78 pp</td></tr>
+      <tr><td>Lula (% votos válidos)</td><td class="n">50,90%</td><td class="n">51,79%</td><td class="n l">+0,89 pp</td></tr>
+      <tr><td>Bolsonaro / Flávio (%)</td><td class="n">49,10%</td><td class="n">48,21%</td><td class="n f">−0,89 pp</td></tr>
+      <tr><td>Margem (votos)</td><td class="n">~2,1 milhões</td><td class="n">~4,43 milhões</td><td class="n">+2,33M</td></tr>
+      <tr><td>Margem (pp)</td><td class="n">1,80 pp</td><td class="n">3,58 pp</td><td class="n">+1,78 pp</td></tr>
       <tr><td>Lula venceu em</td><td class="n">13 estados</td><td class="n">13 estados</td><td class="n">0</td></tr>
       <tr><td>Adversário venceu em</td><td class="n">14 UFs</td><td class="n">14 UFs</td><td class="n">0</td></tr>
-      <tr><td>Abstenção (2T)</td><td class="n">20,56%</td><td class="n">19,22%</td><td class="n" style="color:var(--lula)">-1,34 pp</td></tr>
-      <tr><td>Virada entre turnos?</td><td class="n">Não (Lula liderou os 2)</td><td class="n">Sim (inédita)</td><td class="n" style="color:var(--lula);font-weight:600">1ª vez</td></tr>
+      <tr><td>Abstenção (2T)</td><td class="n">20,56%</td><td class="n">19,22%</td><td class="n">−1,34 pp</td></tr>
+      <tr><td>Virada entre turnos?</td><td class="n">Não (Lula liderou os 2)</td><td class="n">Sim (inédita)</td><td class="n forte">1ª vez</td></tr>
     </tbody></table>
   </div>
 
-  <div class="note" style="margin-top:16px">
+  <div class="note">
     <p><strong>Mesmos 13 estados, mapa diferente.</strong> Lula manteve os 9 do Nordeste + AM, PA e MG em ambas as eleições. A troca: em 2022 venceu em TO, em 2026 perdeu TO mas ganhou AP.</p>
   </div>
 </details></section>
 
 <section id="governadores">
   <details open><summary><h2>Seis governadores definidos no 2º turno</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>5 estados e DF</dd></div><div><dt>Origem</dt><dd>Votos: boletins de urna. Partidos: imprensa</dd></div></dl>
   <p>Cinco estados e o Distrito Federal definiram seus governadores no segundo turno. O PP foi o grande vencedor da etapa final, saindo de dois para quatro governos com as vitórias de Mailza Assis no Acre e Celina Leão no DF. No Rio Grande do Norte, Cadu de Lula (PT) venceu com a menor margem entre todas as disputas: apenas 32.625 votos de diferença, ou 1,54 ponto percentual.</p>
   <div class="scroll">
     <table id="govTable2"><thead><tr><th class="sort">UF</th><th class="sort">Eleito</th><th class="sort">Partido</th><th class="sort n">%</th><th class="sort n">Votos</th><th class="sort">Derrotado</th><th class="sort">Partido</th><th class="sort n">%</th><th class="sort n">Votos</th></tr></thead><tbody id="govRows2"></tbody></table>
@@ -304,35 +299,39 @@
 
 <section id="govmapa">
   <details open><summary><h2>Mapa final: os 27 governadores</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>26 estados e DF</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
   <p>Após os dois turnos, oito partidos comandam os governos estaduais. O PL lidera com 6 governadores, seguido por PSD (5), PP (4), PT (4) e Republicanos (4).</p>
-  <div class="maps" style="align-items:center">
+  <div class="maps">
     <svg id="mapGov2" viewBox="0 0 399 470" role="img" aria-label="Cartograma de governadores eleitos"></svg>
-    <div>
-      <div id="govPartyFull"></div>
-    </div>
+    <div class="fill"><div class="scroll">
+      <table id="govTodos" class="curta"><thead><tr><th class="sort">UF</th><th class="sort">Governador</th><th class="sort">Partido</th></tr></thead><tbody id="govTodosRows"></tbody></table>
+    </div></div>
   </div>
-  <div class="legend" style="margin-top:10px">
-    <span><i style="background:var(--flavio)"></i>PL</span>
-    <span><i style="background:var(--lula)"></i>PT</span>
-    <span><i style="background:var(--neutral)"></i>Outros partidos</span>
+  <div class="legend">
+    <span><i class="c-flavio-forte"></i>PL</span>
+    <span><i class="c-lula-forte"></i>PT</span>
+    <span><i class="c-outros"></i>Outros partidos, com a sigla no quadrado</span>
   </div>
 </details></section>
 
 <section id="timeline">
   <details open><summary><h2>21 dias que viraram a eleição</h2></summary>
-  <p>Entre o 1º turno (4 de outubro) e o 2º turno (25 de outubro), uma sequência de movimentos políticos, debates, pesquisas e medidas de governo redefiniu a corrida presidencial. Clique em cada evento para ler os detalhes.</p>
+  <dl class="ident"><div><dt>Período</dt><dd>4 a 25/10/2026</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
+  <p>Entre o 1º turno (4 de outubro) e o 2º turno (25 de outubro), uma sequência de movimentos políticos, debates, pesquisas e medidas de governo redefiniu a corrida presidencial. Abra um evento para ler os detalhes.</p>
   <div id="tl2"></div>
 </details></section>
 
 <section id="juridico">
-  <details open><summary><h2>A contestação e a questão jurídica <span class="help-tip" aria-label="Ajuda">?<span class="help-text">Qualquer candidato pode contestar o resultado de uma eleição na Justiça Eleitoral. A anulação só acontece se ficar comprovado que irregularidades foram graves o suficiente para mudar o resultado. Na história do Brasil, nenhuma eleição presidencial foi anulada.</span></span></h2></summary>
+  <details open><summary><h2>A contestação e a questão jurídica</h2></summary>
+  <dl class="ident"><div><dt>Situação em</dt><dd>26/10/2026</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
+  <details class="ajuda"><summary><span>Uma eleição pode ser anulada?</span></summary><p>Qualquer candidato pode contestar o resultado de uma eleição na Justiça Eleitoral. A anulação só acontece se ficar comprovado que irregularidades foram graves o suficiente para mudar o resultado. Na história do Brasil, nenhuma eleição presidencial foi anulada.</p></details>
   <p>Horas após a confirmação do resultado, Flávio Bolsonaro anunciou que pediria a anulação das eleições. O argumento central: a prorrogação de duas horas determinada pelo ministro Cristiano Zanin (STF) teria violado a isonomia eleitoral, já que centenas de seções já haviam encerrado e lacrado as urnas quando a decisão foi proferida.</p>
 
   <h3>Os argumentos da contestação</h3>
   <div class="grid">
     <div class="card">
       <h3>Flávio e PL alegam:</h3>
-      <ul style="font-size:13px;padding-left:16px;margin:8px 0 0">
+      <ul class="lista">
         <li>Zanin, ex-advogado de Lula, não deveria decidir sobre a eleição do ex-cliente</li>
         <li>Urnas lacradas não foram reabertas, quebrando isonomia entre eleitores</li>
         <li>Decisão do STF "atropelou" o TSE sem consulta prévia</li>
@@ -341,7 +340,7 @@
     </div>
     <div class="card">
       <h3>TSE e especialistas respondem:</h3>
-      <ul style="font-size:13px;padding-left:16px;margin:8px 0 0">
+      <ul class="lista">
         <li>O presidente do TSE declarou ter "absoluta certeza de todo o processo eleitoral"</li>
         <li>A extensão parcial não causou distorções significativas no resultado final</li>
         <li>A margem de 4,43 milhões de votos torna improvável que 2h extras tenham decidido</li>
@@ -349,11 +348,12 @@
       </ul>
     </div>
   </div>
-  <p class="small" style="margin-top:12px">Até o fechamento deste relatório (26/10/2026), o pedido formal de anulação ainda não havia sido protocolado no TSE.</p>
+  <p class="small">Até o fechamento deste relatório (26/10/2026), o pedido formal de anulação ainda não havia sido protocolado no TSE.</p>
 </details></section>
 
 <section id="futuro">
   <details open><summary><h2>O que vem pela frente</h2></summary>
+  <dl class="ident"><div><dt>Período</dt><dd>A partir de 2027</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
   <p>Lula inicia seu quarto mandato em janeiro de 2027 diante de um cenário complexo: um Congresso com maioria conservadora, dívida pública em 82,9% do PIB, quatro vagas para indicar ao STF e sanções econômicas dos EUA.</p>
 
   <div class="grid">
@@ -378,8 +378,9 @@
 
 <section id="calendario2">
   <details open><summary><h2>Calendário pós-eleição</h2></summary>
+  <dl class="ident"><div><dt>Período</dt><dd>10/2026 a 2/2027</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Emenda Constitucional 111</dd></div></dl>
   <div class="scroll">
-    <table style="min-width:0"><thead><tr><th>Data</th><th>Evento</th></tr></thead>
+    <table class="curta"><thead><tr><th>Data</th><th>Evento</th></tr></thead>
     <tbody>
       <tr><td>25/10/2026</td><td>2º turno: Lula reeleito presidente</td></tr>
       <tr><td>26/10/2026</td><td>Início da transição de governo</td></tr>
@@ -390,11 +391,12 @@
       <tr><td>01/02/2027</td><td>Posse de deputados estaduais e distritais</td></tr>
     </tbody></table>
   </div>
-  <p class="small" style="margin-top:8px">As datas de posse seguem a Emenda Constitucional nº 111, que alterou o calendário tradicional de 1º de janeiro.</p>
+  <p class="small">As datas de posse seguem a Emenda Constitucional nº 111, que alterou o calendário tradicional de 1º de janeiro.</p>
 </details></section>
 
 <section id="ressalvas">
   <details open><summary><h2>Ressalvas</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>2º</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Página inteira</dd></div><div><dt>Origem</dt><dd>Notas desta página</dd></div></dl>
   <div class="note">
     <p><strong>Os votos para presidente e governador vêm dos boletins de urna do TSE. O contexto vem da imprensa, listada nas fontes.</strong></p>
     <ul>
@@ -410,6 +412,7 @@
 
 <section id="fontes">
   <details open><summary><h2>Fontes</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>2º</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Página inteira</dd></div><div><dt>Origem</dt><dd>TSE e imprensa</dd></div></dl>
   <div class="src">
     <p>Votos: <a href="https://dadosabertos.tse.jus.br/dataset/resultados-2026-boletim-de-urna">boletins de urna do TSE (Portal de Dados Abertos)</a>. Contexto:</p>
     <ul>
@@ -428,6 +431,7 @@
     </ul>
   </div>
 </details></section>
+</main>
 <footer class="site-footer">
   <div class="footer-main">
     <div>
@@ -446,11 +450,11 @@
       Projeto por <strong><a href="https://github.com/AndreRuperto" target="_blank" rel="noopener">André Ruperto</a></strong>
     </div>
   </div>
+  <a href="#" class="tecla-papel">↑ Voltar ao topo</a>
   <div class="footer-copy">© 2026 André Ruperto. <a href="https://github.com/AndreRuperto/1turno">Código aberto no GitHub</a>.</div>
 </footer>
 
 </div>
-<script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js" integrity="sha384-pCpzBAhbUvzob+JhWwO2IDuVvjbxosYZPe/7lSsOKZkaFA1ZrCfu4oSgZrj69AXt" crossorigin="anonymous"></script>
 <script>
 var UF = {
   RR:[1,0,'Roraima'],AP:[2,0,'Amapá'],
@@ -472,18 +476,17 @@ function drawMap(id, fn){
   var svg=document.getElementById(id), out='';
   Object.keys(UF).forEach(function(k){
     var c=UF[k][0], r=UF[k][1], x=c*(W+G)+3, y=r*(H+G)+3, d=fn(k);
-    out+='<g class="tile'+(d.neutralText?' n':'')+'"><title>'+UF[k][2]+': '+d.tip+'</title>'+
-      '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" fill="'+d.fill+'"'+(d.dash?' stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"':'')+'/>'+
-      '<text class="u" x="'+(x+W/2)+'" y="'+(y+22)+'" text-anchor="middle">'+k+'</text>'+
-      '<text class="p" x="'+(x+W/2)+'" y="'+(y+39)+'" text-anchor="middle">'+d.sub+'</text></g>';
+    out+='<g class="tile '+d.cls+'"><title>'+UF[k][2]+': '+d.tip+'</title>'+
+      '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'"/>'+
+      '<text class="u" x="'+(x+W/2)+'" y="'+(y+23)+'" text-anchor="middle">'+k+'</text>'+
+      '<text class="p" x="'+(x+W/2)+'" y="'+(y+43)+'" text-anchor="middle">'+d.sub+'</text></g>';
   });
   svg.innerHTML=out;
 }
 
 drawMap('mapPres2',function(k){
   var p=PRES2[k], f=p[0]==='F', s=p[1]>=60;
-  var fill=f?(s?'var(--flavio)':'var(--flavio-mid)'):(s?'var(--lula)':'var(--lula-mid)');
-  return {fill:fill,sub:fmt(p[1])+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%'};
+  return {cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:p[1].toFixed(1).replace('.',',')+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%'};
 });
 
 var PRES_NAMES={'F':'Flávio Bolsonaro','L':'Lula'};
@@ -519,21 +522,10 @@ var PLINKS={
 'Flávio Bolsonaro':BASE+'br/presidente/flavio-bolsonaro-pres-br-2026-280002551544',
 'Lula':BASE+'br/presidente/lula-pres-br-2026-280002542548'
 };
-var ICON='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-var TSE_REGIONS={AC:'NORTE',AM:'NORTE',AP:'NORTE',PA:'NORTE',RO:'NORTE',RR:'NORTE',TO:'NORTE',AL:'NORDESTE',BA:'NORDESTE',CE:'NORDESTE',MA:'NORDESTE',PB:'NORDESTE',PE:'NORDESTE',PI:'NORDESTE',RN:'NORDESTE',SE:'NORDESTE',DF:'CENTRO-OESTE',GO:'CENTRO-OESTE',MS:'CENTRO-OESTE',MT:'CENTRO-OESTE',ES:'SUDESTE',MG:'SUDESTE',RJ:'SUDESTE',SP:'SUDESTE',PR:'SUL',RS:'SUL',SC:'SUL',BR:'BR'};
-var TSE_CARGO={presidente:1,governador:3,senador:5};
-function tseLink(nome){
-  var mp=PLINKS[nome],candId,url;
-  if(mp){
-    var path=mp.replace('https://meuspoliticos.com.br/eleicoes/2026/','');
-    candId=path.split('/')[2].split('-').pop();
-  }
-  if(candId){
-    url='politico.html?id='+candId;
-    return '<a class="tse" href="'+url+'" title="Ver perfil de '+nome+'" aria-label="Ver perfil de '+nome+'">'+ICON+'</a>';
-  }
-  url='https://www.google.com/search?q='+encodeURIComponent(nome+' eleições 2026 TSE candidato');
-  return '<a class="tse" href="'+url+'" target="_blank" rel="noopener" title="Ver perfil de '+nome+'" aria-label="Ver perfil de '+nome+'">'+ICON+'</a>';
+// O nome é o link: alvo grande e o texto diz para onde vai
+function linkPerfil(nome){
+  var mp=PLINKS[nome];
+  return mp?'<a class="perfil" href="politico.html?id='+mp.split('-').pop()+'">'+nome+'</a>':nome;
 }
 var PHOTO_BASE='assets/fotos/';
 function photoSrc(nome){
@@ -552,7 +544,7 @@ var GOV2 = [
   ['TO','Vicentinho Júnior','PSDB',64.52,562083,'Profa Dorinha','União',35.48,309076]
 ];
 document.getElementById('govRows2').innerHTML=GOV2.map(function(r){
-  return '<tr><td>'+r[0]+'</td><td data-sort="'+r[1]+'">'+photoImg(r[1])+r[1]+tseLink(r[1])+'</td><td data-sort="'+r[2]+'">'+tag(r[2])+'</td><td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td><td class="n" data-sort="'+r[4]+'">'+fmtN(r[4])+'</td><td data-sort="'+r[5]+'">'+photoImg(r[5])+r[5]+tseLink(r[5])+'</td><td data-sort="'+r[6]+'">'+tag(r[6])+'</td><td class="n" data-sort="'+r[7]+'">'+fmt(r[7])+'%</td><td class="n" data-sort="'+r[8]+'">'+fmtN(r[8])+'</td></tr>';
+  return '<tr><td>'+r[0]+'</td><td data-sort="'+r[1]+'">'+photoImg(r[1])+linkPerfil(r[1])+'</td><td data-sort="'+r[2]+'">'+tag(r[2])+'</td><td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td><td class="n" data-sort="'+r[4]+'">'+fmtN(r[4])+'</td><td data-sort="'+r[5]+'">'+photoImg(r[5])+linkPerfil(r[5])+'</td><td data-sort="'+r[6]+'">'+tag(r[6])+'</td><td class="n" data-sort="'+r[7]+'">'+fmt(r[7])+'%</td><td class="n" data-sort="'+r[8]+'">'+fmtN(r[8])+'</td></tr>';
 }).join('');
 makeSortable(document.getElementById('govTable2'));
 // inject photos into presTable2 (rendered before photoImg was defined)
@@ -577,15 +569,13 @@ fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(
   cresc.sort(function(a,b){return (b[2]-b[1])-(a[2]-a[1])});
   document.getElementById('crescRows').innerHTML=cresc.map(function(r){
     var lc=r[2]-r[1], fc=r[4]-r[3];
-    var lop=Math.min(1,Math.max(0.3,lc/9.3));
-    var fop=Math.min(1,Math.max(0.3,fc/6));
     return '<tr><td>'+r[0]+'</td>'+
       '<td class="n" data-sort="'+r[1]+'">'+fmt(r[1])+'%</td>'+
       '<td class="n" data-sort="'+r[2]+'">'+fmt(r[2])+'%</td>'+
-      '<td class="n" data-sort="'+lc+'"><strong style="color:var(--lula);opacity:'+lop.toFixed(2)+'">'+delta(lc)+'</strong></td>'+
+      '<td class="n" data-sort="'+lc+'"><strong class="l">'+delta(lc)+'</strong></td>'+
       '<td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td>'+
       '<td class="n" data-sort="'+r[4]+'">'+fmt(r[4])+'%</td>'+
-      '<td class="n" data-sort="'+fc+'"><strong style="color:var(--flavio);opacity:'+fop.toFixed(2)+'">'+delta(fc)+'</strong></td></tr>';
+      '<td class="n" data-sort="'+fc+'"><strong class="f">'+delta(fc)+'</strong></td></tr>';
   }).join('');
 }).catch(function(){
   document.getElementById('crescRows').innerHTML='<tr><td colspan="7">Não foi possível carregar os dados. Recarregue a página.</td></tr>';
@@ -602,15 +592,15 @@ fetch('data/cidades.json').then(function(r){return r.json()}).then(function(d){
   cid.sort(function(a,b){return (b.l2-b.l1)-(a.l2-a.l1)});
   document.getElementById('cidRows').innerHTML=cid.map(function(c){
     var lc=c.l2-c.l1, fc=c.f2-c.f1;
-    var virou=c.res.indexOf('virou')>-1, cor=c.res.indexOf('Lula')===0?'var(--lula)':'var(--flavio)';
+    var virou=c.res.indexOf('virou')>-1, cor=c.res.indexOf('Lula')===0?'l':'f';
     return '<tr><td>'+c.nome+'</td><td>'+c.uf+'</td>'+
       '<td class="n" data-sort="'+c.l1+'">'+fmt(c.l1)+'%</td>'+
       '<td class="n" data-sort="'+c.l2+'">'+fmt(c.l2)+'%</td>'+
-      '<td class="n" data-sort="'+lc+'"><strong style="color:var(--lula)">'+delta(lc)+'</strong></td>'+
+      '<td class="n" data-sort="'+lc+'"><strong class="l">'+delta(lc)+'</strong></td>'+
       '<td class="n" data-sort="'+c.f1+'">'+fmt(c.f1)+'%</td>'+
       '<td class="n" data-sort="'+c.f2+'">'+fmt(c.f2)+'%</td>'+
-      '<td class="n" data-sort="'+fc+'"><strong style="color:var(--flavio)">'+delta(fc)+'</strong></td>'+
-      '<td data-sort="'+(virou?'0':'1')+c.res+'">'+(virou?'<span style="color:'+cor+';font-weight:600">':'')+c.res+(virou?'</span>':'')+'</td></tr>';
+      '<td class="n" data-sort="'+fc+'"><strong class="f">'+delta(fc)+'</strong></td>'+
+      '<td data-sort="'+(virou?'0':'1')+c.res+'">'+(virou?'<strong class="'+cor+'">':'')+c.res+(virou?'</strong>':'')+'</td></tr>';
   }).join('');
 }).catch(function(){
   document.getElementById('cidRows').innerHTML='<tr><td colspan="9">Não foi possível carregar os dados. Recarregue a página.</td></tr>';
@@ -629,32 +619,19 @@ var GOV_ALL = {
   RJ:['Douglas Ruas','PL'],SP:['Tarcísio de Freitas','Republicanos'],
   PR:['Sergio Moro','PL'],RS:['Luciano Zucco','PL'],SC:['Jorginho Mello','PL']
 };
+var SIGLA={Republicanos:'Rep.',Podemos:'Pode'};
 drawMap('mapGov2',function(k){
   var g=GOV_ALL[k];
-  var fill=g[1]==='PL'?'var(--flavio)':(g[1]==='PT'?'var(--lula)':'var(--neutral)');
-  return {fill:fill,sub:g[1].length>7?g[1].slice(0,6)+'.':g[1],tip:g[0]+' ('+g[1]+')'};
+  return {cls:g[1]==='PL'?'c-flavio-forte':(g[1]==='PT'?'c-lula-forte':'c-outros'),sub:SIGLA[g[1]]||g[1],tip:g[0]+' ('+g[1]+')'};
 });
-var gaf={};Object.keys(GOV_ALL).forEach(function(k){var p=GOV_ALL[k][1];gaf[p]=(gaf[p]||0)+1});
-var gafr=Object.keys(gaf).map(function(p){return[p,gaf[p]]}).sort(function(a,b){return b[1]-a[1]});
-bars('govPartyFull',gafr,6,tagCls);
+document.getElementById('govTodosRows').innerHTML=Object.keys(GOV_ALL).sort().map(function(k){
+  var g=GOV_ALL[k];return '<tr><td>'+k+'</td><td>'+g[0]+'</td><td data-sort="'+g[1]+'">'+tag(g[1])+'</td></tr>';
+}).join('');
+makeSortable(document.getElementById('govTodos'));
 
-// Tooltip onboarding: mostra dica na primeira summary com seta
-(function(){
-  if(sessionStorage.getItem('tip2t'))return;
-  var s=document.querySelector('section>details>summary');
-  if(!s)return;
-  s.style.position='relative';
-  var tip=document.createElement('span');
-  tip.className='tip';
-  tip.textContent='Clique para fechar seções';
-  s.appendChild(tip);
-  function rm(){tip.remove();sessionStorage.setItem('tip2t','1')}
-  s.addEventListener('click',rm,{once:true});
-  setTimeout(rm,5500);
-})();
-// ── Timeline v2 ──
+// ── Linha do tempo ──
 !function(){
-var IC={votacao:'vote',alianca:'handshake',debate:'mic',pesquisa:'chart-bar-increasing',governo:'file-text',juridico:'scale',crise:'zap'};
+var TIPO={votacao:'Votação',alianca:'Apoio',debate:'Debate',pesquisa:'Pesquisa',governo:'Governo',juridico:'Justiça',crise:'Crise'};
 var PHASES=[
 {title:'Alianças e posicionamento',sub:'4–8 out',items:[
 ['4 out','domingo','1º turno','Flávio Bolsonaro (PL) lidera com 47,03% dos votos válidos (56,1 milhões); Lula (PT) fica em 2º com 45,16% (53,9 milhões), uma diferença de 2,2 milhões de votos. Seis estados e o DF vão ao 2º turno para governador. É a primeira vez que um presidente concorrendo à reeleição perde o 1º turno.','votacao'],
@@ -696,27 +673,15 @@ var PHASES=[
 ]}
 ];
 var el=document.getElementById('tl2');
-function icon(name){return '<i data-lucide="'+name+'"></i>'}
-var html='';
-PHASES.forEach(function(ph,pi){
-  html+='<div class="tl2-phase'+(pi>2?' closed':'')+'"><button class="tl2-phase-btn" type="button">'+ph.title+' <span class="tl2-count">'+ph.items.length+'</span></button><div class="tl2-cards">';
-  ph.items.forEach(function(it){
-    var cat=it[4];
-    html+='<div class="tl2-card tl2-cat-'+cat+'"><div class="tl2-head"><div class="tl2-icon">'+icon(IC[cat])+'</div><span class="tl2-date">'+it[0]+'</span><span class="tl2-title">'+it[2]+'</span><span class="tl2-chevron">'+icon('chevron-down')+'</span></div><div class="tl2-detail">'+it[3]+'</div></div>';
-  });
-  html+='</div></div>';
-});
-el.innerHTML=html;
-lucide.createIcons({attrs:{class:''}});
-el.addEventListener('click',function(e){
-  var card=e.target.closest('.tl2-card');
-  if(card){card.classList.toggle('open');return}
-  var btn=e.target.closest('.tl2-phase-btn');
-  if(btn){btn.parentNode.classList.toggle('closed')}
-});
+el.innerHTML=PHASES.map(function(ph){
+  return '<details class="fase" open><summary><h3>'+ph.title+'</h3><span class="quando">'+ph.sub+' · '+ph.items.length+' eventos</span></summary>'+
+    ph.items.map(function(it){
+      return '<details class="evento"><summary><span class="hora">'+it[0]+'</span><span class="titulo">'+it[2]+'</span><span class="tipo">'+TIPO[it[4]]+'</span></summary><p>'+it[3]+'</p></details>';
+    }).join('')+'</details>';
+}).join('');
 }();
 </script>
 
-<a href="#" class="back-top" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></a>
-<script>!function(){var b=document.querySelector('.back-top');window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>600)},{passive:true})}()</script>
+
+<script src="js/boletim.js"></script>
 </body></html>

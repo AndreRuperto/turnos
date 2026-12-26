@@ -1,22 +1,26 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Político — Eleições 2026</title>
-<link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
+<title>Candidato · Eleições 2026 · Turnos</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon/boletim.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/boletim-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/boletim-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/boletim.css">
 
-<nav class="topnav" aria-label="Seções"><div><a href="index.html" class="nav-brand" aria-label="turnos"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#perfil">Perfil</a><a href="#resultado">Resultado</a><a href="#patrimonio">Patrimônio</a><a href="#candidaturas">Candidaturas</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><a id="backBtn" href="index.html" style="flex:none;display:flex;align-items:center;padding-block:10px;padding-inline:10px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap">← Voltar</a><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
+<a class="pular" href="#perfil">Pular para o perfil</a>
+
+<nav class="topnav" aria-label="Seções"><div><a href="index.html" class="nav-brand" aria-label="Turnos, página inicial"><svg class="marca" viewBox="0 0 16 16" aria-hidden="true"><path class="m-papel" d="M.5.5H8v15H.5z"/><path class="m-tinta" d="M3 4.5 5 3h1.5v10H4.5V5.4L3 6.4zM8 0h8v16H8z"/><path class="m-borda" d="M.5.5h15v15H.5z"/><path class="m-papel" d="M9.5 3h5v5.2L11.8 11h2.7v2h-5v-2l3-3.6V5h-1v1.5h-2z"/></svg><span>Turnos</span></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#perfil">Perfil</a><a href="#resultado">Resultado</a><a href="#patrimonio">Patrimônio</a><a href="#candidaturas">Candidaturas</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><a id="backBtn" class="voltar" href="index.html">← Voltar</a><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
 <script src="js/shared.js"></script>
 <script src="js/tracker.js"></script>
-<script>!function(){var b=document.getElementById('backBtn'),ref=document.referrer;if(ref&&ref.indexOf(location.host)!==-1){b.href='javascript:void(0)';b.onclick=function(e){e.preventDefault();history.back()}}}()</script>
+<script>!function(){var b=document.getElementById('backBtn'),ref=document.referrer;if(ref&&ref.indexOf(location.host)!==-1){b.onclick=function(e){e.preventDefault();history.back()}}}()</script>
 
 <div class="wrap">
+<main>
 
 <header class="pol-header">
   <img class="pol-photo" id="polPhoto" alt="">
@@ -24,35 +28,41 @@
     <div class="kicker" id="polKicker"></div>
     <h1 id="polNome">Carregando...</h1>
     <p class="sub" id="polSub"></p>
-    <p class="sub" id="polNomeCompleto" style="font-size:12px;margin-top:4px"></p>
-    <div id="polSocial" style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"></div>
+    <p class="sub" id="polNomeCompleto"></p>
+    <div id="polSocial" class="redes"></div>
     <a id="polTse" class="pol-tse" href="#" target="_blank" rel="noopener">Ver no TSE ↗</a>
   </div>
 </header>
 
 <section id="perfil">
   <details open><summary><h2>Perfil</h2></summary>
+  <dl class="ident"><div><dt>Eleição</dt><dd>2026</dd></div><div><dt>Origem</dt><dd>Registro de candidatura no TSE</dd></div></dl>
   <div id="perfilContent"><p class="sub">Carregando...</p></div>
   </details>
 </section>
 
 <section id="resultado">
   <details open><summary><h2>Resultado</h2></summary>
+  <dl class="ident"><div><dt>Eleição</dt><dd>2026</dd></div><div><dt>Origem</dt><dd>Resultado publicado pelo TSE</dd></div></dl>
   <div id="resultadoContent"><p class="sub">Carregando...</p></div>
   </details>
 </section>
 
 <section id="patrimonio">
   <details open><summary><h2>Patrimônio</h2></summary>
+  <dl class="ident"><div><dt>Eleições</dt><dd>As que o candidato disputou</dd></div><div><dt>Origem</dt><dd>Declaração do candidato ao TSE</dd></div></dl>
   <div id="patrimonioContent"><p class="sub">Carregando...</p></div>
   </details>
 </section>
 
 <section id="candidaturas">
   <details open><summary><h2>Candidaturas</h2></summary>
+  <dl class="ident"><div><dt>Eleições</dt><dd>As que o candidato disputou</dd></div><div><dt>Origem</dt><dd>Registro de candidatura no TSE</dd></div></dl>
   <div id="candidaturasContent"><p class="sub">Carregando...</p></div>
   </details>
 </section>
+
+</main>
 
 <footer class="site-footer">
   <div class="footer-main">
@@ -79,7 +89,7 @@
 <script>
 function showError(msg){
   var nome=document.getElementById('polNome');
-  if(nome)nome.textContent='Político não encontrado';
+  if(nome)nome.textContent='Candidato não encontrado';
   var kicker=document.getElementById('polKicker');
   if(kicker)kicker.textContent='';
   var sub=document.getElementById('polSub');
@@ -88,23 +98,19 @@ function showError(msg){
   if(tse)tse.style.display='none';
   var photo=document.getElementById('polPhoto');
   if(photo)photo.style.display='none';
-  ['resultadoContent','patrimonioContent','candidaturasContent'].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el)el.innerHTML='<p class="sub">'+(msg||'Dados não disponíveis.')+'</p>';
-  });
-  document.title='Político não encontrado — Eleições 2026';
-  var wrap=document.querySelector('.wrap');
+  document.querySelectorAll('section,.nav-links,.pular').forEach(function(e){e.hidden=true});
+  document.title='Candidato não encontrado · Turnos';
+  var wrap=document.querySelector('main');
   if(wrap){
     var err=document.createElement('div');
-    err.className='note';
-    err.style.marginTop='0';
-    err.innerHTML='Político não encontrado. <a href="index.html">← Voltar ao início</a>';
+    err.className='note atencao';
+    err.innerHTML='Este endereço não leva a nenhum candidato. Abra a ficha pelo nome, na tabela de resultados. <a href="index.html">← Voltar ao início</a>';
     wrap.prepend(err);
   }
 }
 
 function renderHeader(p,id){
-  document.title=p.nome+' — Eleições 2026';
+  document.title=p.nome+' · Eleições 2026 · Turnos';
   var photo=document.getElementById('polPhoto');
   if(p.foto){photo.src=p.foto;photo.alt=p.nome;}
   else{photo.style.display='none';}
@@ -146,7 +152,7 @@ function renderHeader(p,id){
       var u=url.toLowerCase();
       for(var k in PATTERNS){
         if(PATTERNS[k].test(u)){
-          html+='<a href="'+escH(url)+'" target="_blank" rel="noopener" title="'+k+'" style="color:var(--muted);transition:color .15s" onmouseover="this.style.color=\'var(--fg)\'" onmouseout="this.style.color=\'var(--muted)\'">'+(icons[k]||k)+'</a>';
+          html+='<a href="'+escH(url)+'" target="_blank" rel="noopener" aria-label="'+k+'" title="'+k+'">'+(icons[k]||k)+'</a>';
           return;
         }
       }
@@ -196,11 +202,11 @@ function renderPerfil(p){
 
   if(!rows.length){el.innerHTML='<p class="sub">Sem dados de perfil disponíveis.</p>';return;}
 
-  var html='<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">';
+  var html='<dl class="ficha">';
   rows.forEach(function(r){
-    html+='<div style="padding:4px 0"><span class="small" style="display:block;text-transform:uppercase;letter-spacing:.06em;font-weight:600">'+r[0]+'</span><span>'+r[1]+'</span></div>';
+    html+='<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';
   });
-  html+='</div>';
+  html+='</dl>';
   el.innerHTML=html;
 }
 
@@ -215,9 +221,9 @@ function renderResultado(p){
 
   if(p.resultado&&p.resultado2t){
     // Two rounds: duel layout
-    html+='<div class="duel">';
-    html+=renderRoundCard(p.resultado,'1º turno','a');
-    html+=renderRoundCard(p.resultado2t,'2º turno','b');
+    html+='<div class="duel placar">';
+    html+=renderRoundCard(p.resultado,'1º turno','');
+    html+=renderRoundCard(p.resultado2t,'2º turno','');
     html+='</div>';
   } else {
     var r=p.resultado||p.resultado2t;
@@ -231,14 +237,14 @@ function renderResultado(p){
 
 function renderRoundCard(r,label,side){
   var cls='card'+(side?' '+side:'');
-  var html='<div class="'+cls+'" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start">';
+  var html='<div class="'+cls+' turno">';
   html+='<div>';
   html+='<div class="kicker">'+escH(label)+'</div>';
   if(r.votos!=null) html+='<div class="num">'+fmtN(r.votos)+'</div><div class="lbl">votos</div>';
   html+='</div>';
-  html+='<div style="text-align:right">';
-  if(r.pct!=null) html+='<div class="num" style="font-size:28px">'+fmt(parseFloat(r.pct))+'%</div>';
-  if(r.situacao) html+='<div class="tag" style="margin-top:8px">'+escH(r.situacao)+'</div>';
+  html+='<div class="dir">';
+  if(r.pct!=null) html+='<div class="num media">'+fmt(parseFloat(r.pct))+'%</div>';
+  if(r.situacao) html+='<div class="tag">'+escH(r.situacao)+'</div>';
   html+='</div>';
   html+='</div>';
   return html;
@@ -247,14 +253,14 @@ function renderRoundCard(r,label,side){
 function toggleBens(btn,idx){
   var row=btn.closest('tr').nextElementSibling;
   if(row&&row.classList.contains('bens-row')){
-    row.remove();btn.textContent='▸';return;
+    row.remove();btn.textContent='▸';btn.setAttribute('aria-expanded','false');return;
   }
   var itens=window._patrimonioItens&&window._patrimonioItens[idx];
   if(!itens||!itens.length){return;}
-  btn.textContent='▾';
+  btn.textContent='▾';btn.setAttribute('aria-expanded','true');
   // Lucide SVG icons by asset type
   var _ico={};
-  function ico(paths){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:.6">'+paths+'</svg>'}
+  function ico(paths){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>'}
   _ico['Casa']=_ico['Imóvel']=_ico['Imóvel residencial']=_ico['Imóvel comercial']=_ico['Prédio residencial']=_ico['Construção']=ico('<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>');
   _ico['Apartamento']=ico('<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>');
   _ico['Terreno']=_ico['Terra nua']=_ico['Imóvel rural']=_ico['Propriedade rural']=ico('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>');
@@ -306,16 +312,16 @@ function toggleBens(btn,idx){
     groups[k].total+=(a.v||0);
   });
   var sorted=Object.keys(groups).sort(function(a,b){return groups[b].items.length-groups[a].items.length||groups[b].total-groups[a].total});
-  var html='<tr class="bens-row"><td colspan="4" style="padding:4px 12px 16px">';
-  html+='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin-top:4px">';
+  var html='<tr class="bens-row"><td colspan="4">';
+  html+='<div class="bens">';
   sorted.forEach(function(tipo){
     var g=groups[tipo];
-    html+='<div style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px">';
-    html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)">'+tipoIco(tipo)+escH(tipo)+'</span><span style="font-size:13px;font-weight:600;color:var(--fg)">'+fmtR(g.total)+'</span></div>';
+    html+='<div class="bem">';
+    html+='<div class="bem-tipo"><span>'+tipoIco(tipo)+escH(tipo)+'</span><span class="valor">'+fmtR(g.total)+'</span></div>';
     g.items.forEach(function(a){
-      html+='<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);padding:2px 0;border-top:1px solid var(--line)">';
-      html+='<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escH(a.d||tipo)+'</span>';
-      if(a.v!=null)html+='<span style="white-space:nowrap;font-variant-numeric:tabular-nums">'+fmtR(a.v)+'</span>';
+      html+='<div class="bem-item">';
+      html+='<span>'+escH(a.d||tipo)+'</span>';
+      if(a.v!=null)html+='<span class="valor">'+fmtR(a.v)+'</span>';
       html+='</div>';
     });
     html+='</div>';
@@ -341,8 +347,8 @@ function renderPatrimonio(p){
   anos.sort(function(a,b){return a.ano-b.ano});
   window._patrimonioItens={};
 
-  var html='<div class="scroll"><table style="min-width:0"><thead><tr>';
-  html+='<th style="width:30px"></th><th>Ano</th><th class="n">Valor declarado</th><th class="n">Variação</th>';
+  var html='<div class="scroll"><table class="curta"><thead><tr>';
+  html+='<th><span class="so-leitor">Bens</span></th><th>Ano</th><th class="n">Valor declarado</th><th class="n">Variação</th>';
   html+='</tr></thead><tbody>';
 
   anos.forEach(function(a,i){
@@ -351,15 +357,15 @@ function renderPatrimonio(p){
       var prev=anos[i-1].total;
       if(prev>0){
         var v=((a.total-prev)/prev)*100;
-        var cls2=v>=0?'up':'dn';
+        
         var sign=v>=0?'+':'';
-        varHtml='<span class="pat-var '+cls2+'">'+sign+fmt(v)+'%</span>';
+        varHtml=sign+fmt(v)+'%';
       }
     }
     var hasItens=a.itens&&a.itens.length>0;
     if(hasItens)window._patrimonioItens[i]=a.itens;
     html+='<tr>';
-    html+='<td>'+(hasItens?'<button onclick="toggleBens(this,'+i+')" style="background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;padding:0" title="Ver '+a.itens.length+' bens declarados">▸</button>':'')+'</td>';
+    html+='<td>'+(hasItens?'<button class="abre" onclick="toggleBens(this,'+i+')" aria-expanded="false" aria-label="Bens declarados em '+escH(String(a.ano))+': '+a.itens.length+'">▸</button>':'')+'</td>';
     html+='<td><strong>'+escH(String(a.ano))+'</strong></td>';
     html+='<td class="n">'+fmtR(a.total)+'</td>';
     html+='<td class="n">'+varHtml+'</td>';
@@ -379,18 +385,11 @@ function renderCandidaturas(p){
 
   var sorted=p.candidaturas.slice().sort(function(a,b){return (a.ano||0)-(b.ano||0)});
 
-  var html='<div class="tlx">';
+  var html='<div class="scroll"><table class="curta"><thead><tr><th>Ano</th><th>Cargo</th><th>Partido</th><th>Resultado</th></tr></thead><tbody>';
   sorted.forEach(function(c){
-    html+='<div class="tlx-item">';
-    html+='<div class="tlx-year">'+escH(String(c.ano||''))+'</div>';
-    html+='<div class="tlx-cargo">'+escH(c.cargo||'')+(c.estado?' · '+escH(c.estado):'')+'</div>';
-    html+='<div class="tlx-body">';
-    if(c.partido) html+='<strong>'+escH(c.partido)+'</strong><br>';
-    if(c.resultado) html+='<span class="tag">'+escH(c.resultado)+'</span>';
-    html+='</div>';
-    html+='</div>';
+    html+='<tr><td><strong>'+escH(String(c.ano||''))+'</strong></td><td>'+escH(c.cargo||'')+(c.estado?' ('+escH(c.estado)+')':'')+'</td><td>'+escH(c.partido||'')+'</td><td>'+escH(c.resultado||'sem dado')+'</td></tr>';
   });
-  html+='</div>';
+  html+='</tbody></table></div>';
   el.innerHTML=html;
 }
 
@@ -408,5 +407,5 @@ function renderCandidaturas(p){
   renderCandidaturas(p);
 })();
 </script>
-
+<script src="js/boletim.js"></script>
 </body></html>

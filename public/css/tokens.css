@@ -146,6 +146,10 @@
   --cor-mapa-fundo: var(--escala-mapa-fundo);
   --cor-mapa-rotulo: var(--escala-mapa-rotulo);
   --cor-mapa-divisa: var(--escala-mapa-divisa);
+  --cor-cartograma-lula-forte: var(--escala-lula-base);
+  --cor-cartograma-lula-fraco: var(--escala-lula-medio);
+  --cor-cartograma-flavio-forte: var(--escala-flavio-base);
+  --cor-cartograma-flavio-fraco: var(--escala-flavio-medio);
   --cor-partido-pt: var(--escala-partido-pt);
   --cor-partido-pl: var(--escala-partido-pl);
   --cor-partido-psd: var(--escala-partido-psd);

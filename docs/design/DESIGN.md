@@ -2,7 +2,7 @@
 # GERADO por tokens.mjs a partir de tokens.json. Não edite este bloco à mão.
 version: alpha
 name: "1e2turnos"
-description: "Tokens do 1e2turnos. Formato DTCG 2025.10. Fonte de verdade visual; o CSS sai do tokens.mjs da skill /prancha. Ainda não aplicados às páginas (parte 2 do lote 3)."
+description: "Tokens do 1e2turnos. Formato DTCG 2025.10. Fonte de verdade visual; o CSS sai do tokens.mjs da skill /prancha. Aplicados às cinco páginas do site."
 colors:
   primary: "#1d1b17"
   on-primary: "#fffdf8"
@@ -41,6 +41,10 @@ colors:
   mapa-fundo: "#14130f"
   mapa-rotulo: "#ffffff"
   mapa-divisa: "#14130f"
+  cartograma-lula-forte: "#a9261f"
+  cartograma-lula-fraco: "#cc4a43"
+  cartograma-flavio-forte: "#1d4690"
+  cartograma-flavio-fraco: "#4a74c6"
   partido-pt: "#cc0000"
   partido-pl: "#1d4690"
   partido-psd: "#0077b6"
@@ -180,8 +184,8 @@ motion:
 Leia antes de criar ou mudar uma tela. A fonte de verdade é [`tokens.json`](tokens.json) (tema escuro em
 [`tokens.escuro.json`](tokens.escuro.json)); o [`tokens.css`](tokens.css) é gerado e não se edita.
 
-**Estado em 26/12/2026:** proposta em tokens, aplicada **só na página do 2º turno**, por `public/css/boletim.css` e
-`public/css/tokens.css`. As outras páginas continuam só com `public/css/shared.css`. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
+**Estado em 26/12/2026:** aplicada **nas cinco páginas**, por `public/css/boletim.css` e
+`public/css/tokens.css`. As cores dos partidos no hemiciclo, nas barras e no mapa ainda estão escritas nas páginas. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
 fontes não foram vistas renderizadas numa tela do site.
 
 - Gerar: `node ~/.claude/skills/prancha/scripts/tokens.mjs docs/design --design-md docs/design/DESIGN.md`
@@ -222,6 +226,7 @@ Regras duras:
 | `cor.candidato.{lula, flavio}.{texto, area, fundo}` | número e nome / barra e gráfico / fundo suave |
 | `cor.margem.*` | sete degraus da margem de vitória no mapa |
 | `cor.mapa.{fundo, rotulo, divisa}` | mapa, escuro nos dois temas |
+| `cor.cartograma.{lula, flavio}.{forte, fraco}` | mapa de quadrados; iguais nos dois temas, e o forte (60% ou mais) é sempre o mais escuro |
 | `cor.partido.*` | governadores e bancadas, com a sigla ao lado |
 | `cor.estado.*` | ver "Estados do domínio" |
 
@@ -247,7 +252,7 @@ Regras duras:
 | `tipo.dado` (IBM Plex Mono 15/500) | votos, percentuais e códigos em coluna |
 
 - Archivo usa largura condensada: `font-stretch: 75%`. O token não guarda a largura, então ela vai no CSS.
-- `tipo.apuracao` é fluido: `clamp(56px, 14vw, 88px)`, sem crescer além disso. Com um candidato embaixo do outro, `clamp(56px, 22vw, 88px)`.
+- `tipo.apuracao` é fluido: `clamp(56px, 14vw, 88px)`, sem crescer além disso. Com um candidato embaixo do outro, `clamp(56px, 18vw, 88px)`, que cabe em 320 px mesmo com a letra reserva.
 - Número em tabela alinha à direita com `font-variant-numeric: tabular-nums`. A unidade fica na fonte de texto.
 - Archivo e IBM Plex estão no Google Fonts. O peso de carregar Archivo e IBM Plex Mono precisa ser medido na aplicação.
 
@@ -312,6 +317,10 @@ Voz de mesário: diz o que é, de onde veio e o que falta. Sem adjetivo e sem to
 - **Linha de boletim:** nome, partido, votos e percentual. No celular, votos e percentual empilham à direita.
 - **Legenda do mapa:** sete degraus com nome e número, clicáveis como filtro. No celular, faixa entre o mapa e o resultado.
 - **Rótulo do mapa:** sigla e valor; sem espaço, só a sigla. Nunca um sobre o outro.
+- **Identificação do trecho:** quatro campos embaixo do título (turno ou período, cargo, abrangência, origem). A origem diz quando o número não veio da urna.
+- **O que abre e fecha:** `<details>` nativo, sem script. Ajuda é um trecho que abre embaixo do título; só o "?" do topo abre janela (`<dialog>`), e nunca sozinha.
+- **Cabeçalho que ordena:** botão dentro do `th`.
+- **Marca:** a folha do 1º turno em papel e a do 2º em tinta, numa grade de 16 px. `scripts/gerar_marca.py` tira os ícones do SVG da página.
 - **Foto que falha:** círculo do mesmo tamanho com as iniciais.
 - **Foco:** anel de 3 px em `cor.acao.foco` com folga de 2 px. Sobre o mapa, anel em `cor.mapa.rotulo`.
 

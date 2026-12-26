@@ -1,0 +1,40 @@
+name: Testes do site e da tela
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm test
+
+  tela:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.56.0
+      - run: playwright install --with-deps chromium
+      - name: Página do 2º turno em 320, 412 e 1366 px, claro e escuro
+        run: python scripts/testar_tela.py --fotos fotos-tela
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-tela
+          path: fotos-tela/
+          if-no-files-found: ignore
