@@ -846,11 +846,33 @@ function updateStateListForCargo(){
   }
 }
 
+// ── Dado que não carregou ──
+// Um aviso só, acima do mapa, com tudo o que está faltando. "Tentar de novo" busca de novo o que faltou.
+const falhas = new Map();
+function lerJSON(url) {
+  return fetch(url).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+function mostrarFalhas() {
+  const caixa = document.getElementById('avisos');
+  if (!falhas.size) caixa.replaceChildren();
+  else avisarFalha(caixa, falhas.size > 1 ? 'Os dados do mapa' : falhas.values().next().value.oQue, function() {
+    const lista = Array.from(falhas.values());
+    falhas.clear();
+    lista.forEach(function(f) { f.tentar(); });
+  });
+  map.invalidateSize();
+}
+function falhou(chave, oQue, tentar) { falhas.set(chave, {oQue: oQue, tentar: tentar}); mostrarFalhas(); }
+function carregou(chave) { if (falhas.delete(chave)) mostrarFalhas(); }
+
 // ── State layer ──
 function loadStates() {
-  fetch('data/brazil-simple.json')
-    .then(function(r){return r.json()})
+  lerJSON('data/brazil-simple.json')
     .then(function(geo) {
+      carregou('estados');
       stateLayer = L.geoJSON(geo, {
         style: function(feat) {
           var uf = feat.properties.s;
@@ -913,14 +935,17 @@ function loadStates() {
         }
       }).addTo(map);
       addStateLabels();
-    });
+      // se chegou numa nova tentativa, respeita a visão e o filtro que já estão ligados
+      if (viewMode === 'municipio') updateLayers();
+      if (activeFilter) applyFilter();
+    }, function() { falhou('estados', 'Os estados', loadStates); });
 }
 
 // ── State borders (internal only) ──
 function loadStateBorders() {
-  fetch('data/state_borders.json')
-    .then(function(r){return r.json()})
+  lerJSON('data/state_borders.json')
     .then(function(geo) {
+      carregou('divisas');
       stateBordersLayer = L.geoJSON(geo, {
         style: {
           weight: 2.5,
@@ -930,18 +955,21 @@ function loadStateBorders() {
         },
         interactive: false
       });
-    });
+      if (munLayer && map.hasLayer(munLayer)) stateBordersLayer.addTo(map);
+    }, function() { falhou('divisas', 'Os contornos dos estados', loadStateBorders); });
 }
 
 // ── Municipality layer ──
 function loadMunicipalities() {
   if (munLoaded) return;
   munLoaded = true;
-  document.getElementById('zoom-hint').textContent = 'Carregando municípios...';
+  const dica = document.getElementById('zoom-hint');
+  const textoDica = dica.textContent;
+  dica.textContent = 'Carregando municípios...';
 
-  fetch('data/mun_geo.json')
-    .then(function(r){return r.json()})
+  lerJSON('data/mun_geo.json')
     .then(function(geo) {
+      carregou('municipios');
       munLayer = L.geoJSON(geo, {
         style: function(feat) {
           var d = feat.properties.d;
@@ -1009,9 +1037,10 @@ function loadMunicipalities() {
       updateLayers();
       // Notify search index that municipalities are ready
       if (typeof window._onMunReady === 'function') window._onMunReady();
-    })
-    .catch(function(err) {
-      document.getElementById('zoom-hint').textContent = 'Erro ao carregar municípios: ' + err.message;
+    }, function() {
+      munLoaded = false;
+      dica.textContent = textoDica;
+      falhou('municipios', 'Os municípios', loadMunicipalities);
     });
 }
 
@@ -1019,9 +1048,9 @@ function loadMunicipalities() {
 function loadRA() {
   if (raLoaded) return;
   raLoaded = true;
-  fetch('data/ra_geo.json')
-    .then(function(r){return r.json()})
+  lerJSON('data/ra_geo.json')
     .then(function(geo) {
+      carregou('ra');
       raLayer = L.geoJSON(geo, {
         style: function(feat) {
           var d = feat.properties.d;
@@ -1058,6 +1087,9 @@ function loadRA() {
         }
       });
       updateRA();
+    }, function() {
+      raLoaded = false;
+      falhou('ra', 'As regiões do Distrito Federal', loadRA);
     });
 }
 
@@ -1076,9 +1108,9 @@ function updateRA() {
 function loadZZ() {
   if (zzLoaded) return;
   zzLoaded = true;
-  fetch('data/zz_data.json')
-    .then(function(r){return r.json()})
+  lerJSON('data/zz_data.json')
     .then(function(cities){
+      carregou('exterior');
       zzLayer = L.layerGroup();
       for (var i=0;i<cities.length;i++) {
         var c = cities[i];
@@ -1113,7 +1145,10 @@ function loadZZ() {
         })(c,lula,flavio,aptos,comp,brancos,nulos,marker);
         zzLayer.addLayer(marker);
       }
-      zzLayer.addTo(map);
+      if (cargoMode !== 'governador') zzLayer.addTo(map);
+    }, function() {
+      zzLoaded = false;
+      falhou('exterior', 'Os votos no exterior', loadZZ);
     });
 }
 
@@ -1194,10 +1229,14 @@ loadZZ();
 
 // ── Highlights dropdown ──
 var munGovData=null;
-fetch('data/mun_gov_geo.json').then(function(r){return r.json()}).then(function(d){
-  munGovData=d;
-  if (cargoMode==='governador') recolorMunGov();
-});
+function loadGovMun(){
+  lerJSON('data/mun_gov_geo.json').then(function(d){
+    carregou('gov-mun');
+    munGovData=d;
+    if (cargoMode==='governador') recolorMunGov();
+  }, function(){ falhou('gov-mun', 'Os governadores por município', loadGovMun); });
+}
+loadGovMun();
 
 var highlightsData=null;
 var highlightMarkers=L.layerGroup();
@@ -1205,7 +1244,13 @@ var ddEl=document.getElementById('dd-highlights');
 var ddBtn=document.getElementById('dd-btn');
 var ddMenu=document.getElementById('dd-menu');
 
-fetch('data/highlights.json').then(function(r){return r.json()}).then(function(d){highlightsData=d});
+function loadHighlights(){
+  lerJSON('data/highlights.json').then(function(d){
+    carregou('destaques');
+    highlightsData=d;
+  }, function(){ falhou('destaques', 'Os destaques', loadHighlights); });
+}
+loadHighlights();
 
 ddBtn.addEventListener('click',function(e){e.stopPropagation();ddEl.classList.toggle('open')});
 document.addEventListener('click',function(){ddEl.classList.remove('open')});
@@ -1576,7 +1621,9 @@ buildStateList();
   });
 
   // Load mun index immediately from GeoJSON (don't wait for map layer)
-  fetch('data/mun_geo.json').then(function(r){return r.json()}).then(function(geo){
+  function loadIndex(){
+  lerJSON('data/mun_geo.json').then(function(geo){
+    carregou('busca');
     for (var i = 0; i < geo.features.length; i++) {
       var f = geo.features[i];
       var p = f.properties;
@@ -1587,7 +1634,11 @@ buildStateList();
       var wp = isL ? pct(lula, total) : pct(flavio, total);
       index.push({name: p.n, uf: p.u, type: 'municipio', pct: wp, isL: isL, munCode: p.c, munData: p.d, p: p});
     }
-  });
+    // numa nova tentativa a camada pode já estar pronta
+    if (munLayer) window._onMunReady();
+  }, function(){ falhou('busca', 'Os municípios da busca', loadIndex); });
+  }
+  loadIndex();
 
   // When munLayer loads, link layers to search index for zoom-on-click
   window._onMunReady = function() {

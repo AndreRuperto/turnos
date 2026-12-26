@@ -196,6 +196,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
 @media(max-width:380px){.banner .seg button{font-size:12px;padding-inline:5px}.dd-btn{padding-inline:10px}}
 /* sigla e percentual na tinta; a cor do partido vai no quadrado ao lado */
 main.mapa{flex:1;min-height:0;gap:0}
+#avisos .sem-dado{margin:8px 12px}
 .p-cor{color:var(--fg)}
 .p-cor::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.35em;background:var(--p);box-shadow:0 0 0 1px var(--cor-borda-controle)}
 .ap.p-cor::before{display:none}
@@ -261,6 +262,8 @@ main.mapa{flex:1;min-height:0;gap:0}
     </div>
   </div>
 </div>
+
+<div id="avisos"></div>
 
 <div class="map-wrap">
   <div id="map" style="position:relative">
