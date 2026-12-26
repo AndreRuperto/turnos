@@ -43,7 +43,7 @@
 - [x] Lote 4 (README, sobras, licença MIT, privacidade e retenção de 90 dias): PR 16 com merge e conferido no ar em 26/12/2026. O servidor apaga visitas com mais de 90 dias ao subir e de hora em hora.
 - [x] Título do 1º turno e rodapés com o nome atual: PR 17 com merge e conferido no ar em 26/12/2026.
 - [x] Exterior por país (Portugal e América Latina corrigidos, países conferidos com os boletins): PR 18 com merge e conferido no ar em 26/12/2026.
-- [ ] Governadores, 2022, abstenção desde 2006 e pesquisas da página do 2º turno conferidos com fontes (`fix/numeros-2t-fontes`): falta o merge. Referências em `scripts/referencias_2t.json`.
+- [x] Governadores, 2022, abstenção desde 2006 e pesquisas da página do 2º turno conferidos com fontes (`fix/numeros-2t-fontes`): PR 19 com merge e conferido no ar em 26/12/2026. Referências em `scripts/referencias_2t.json`.
 - [ ] Pesquisa DataTrends: confirmar as faixas de 35 a 44 e de 45 a 59 anos e os números por renda no relatório do instituto (PDF no Poder360).
 - [ ] Linha do tempo do 2º turno: o debate do SBT de 15/10 parece não ter acontecido. O Congresso em Foco diz que o da Band, em 18/10, foi o primeiro. Conferir também o resto da linha do tempo, o jurídico e a economia.
 - [ ] CSP completa.
