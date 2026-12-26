@@ -100,7 +100,7 @@
 
 <section id="exterior">
   <details open><summary><h2>O voto no exterior</h2></summary>
-  <p>Quase 1 milhão de brasileiros residentes no exterior votaram para presidente. Lula venceu no agregado com 53,86% dos votos, liderando em 62 países. Flávio venceu em 39, com destaque para EUA, Japão e Israel.</p>
+  <p>No exterior, 381.443 brasileiros votaram para presidente no 2º turno, de 916.158 eleitores aptos. Lula venceu no agregado com 53,86% dos votos, liderando em 62 países. Flávio venceu em 39, com destaque para EUA, Japão e Israel.</p>
 
   <div class="duel">
     <div class="card b"><div class="num l">53,86%</div><div class="lbl">Lula no exterior (62 países)</div></div>
@@ -398,8 +398,8 @@
     <ul>
       <li>Percentuais são de <strong>votos válidos</strong> (excluindo brancos e nulos), salvo indicação contrária.</li>
       <li>Arredondamentos podem gerar diferenças de ±0,1 p.p. entre fontes.</li>
-      <li>Dados de abstenção, brancos e nulos referem-se ao total de eleitores aptos.</li>
-      <li>A tabela "Principais cidades e capitais" ainda não foi refeita com os boletins de urna, com exceção de Brasília, e pode divergir deles.</li>
+      <li>O percentual de abstenção é sobre o total de eleitores aptos. Os de brancos e nulos são sobre o comparecimento.</li>
+      <li>"Virou" quer dizer que o candidato estava atrás do outro no 1º turno e ficou à frente no 2º. Município empatado no 1º turno não conta como virada.</li>
       <li>Governo do Tocantins: Vicentinho Júnior teve 562.083 votos e Profa Dorinha, 309.076.</li>
       <li>Para os resultados do 1º turno, consulte a <a href="index.html">página do 1º turno</a>.</li>
     </ul>
@@ -591,44 +591,29 @@ fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(
 });
 makeSortable(document.getElementById('crescTable'));
 
-// Principais cidades e capitais
-// [cidade, UF, Lula1T, Lula2T, Flavio1T, Flavio2T, resultado]
-var CID = [
-  ['São Paulo (capital)','SP',49.80,55.50,44.20,44.50,'Lula venceu nos 2 turnos'],
-  ['Rio de Janeiro','RJ',43.91,51.54,47.88,48.46,'Lula virou no 2T'],
-  ['Salvador','BA',66.50,72.80,26.50,27.20,'Lula ampliou'],
-  ['Belo Horizonte','MG',44.20,49.20,47.80,50.80,'Flávio manteve'],
-  ['Fortaleza','CE',60.10,66.07,32.90,33.93,'Lula ampliou'],
-  ['Brasília','DF',38.11,45.72,51.31,54.28,'Flávio manteve'],
-  ['Recife','PE',59.30,64.27,33.70,35.73,'Lula ampliou'],
-  ['Curitiba','PR',29.50,35.20,62.50,64.80,'Flávio manteve'],
-  ['Manaus','AM',46.20,52.10,44.80,47.90,'Lula virou no 2T'],
-  ['Porto Alegre','RS',40.80,46.30,52.20,53.70,'Flávio manteve'],
-  ['Belém','PA',52.30,57.40,39.70,42.60,'Lula ampliou'],
-  ['Goiânia','GO',28.50,37.80,56.50,62.20,'Flávio manteve'],
-  ['São Luís','MA',62.05,68.05,30.95,31.95,'Lula ampliou'],
-  ['Macapá','AP',44.80,52.30,43.20,47.70,'Lula virou no 2T'],
-  ['Aracaju','SE',62.07,68.07,30.93,31.93,'Lula ampliou'],
-  ['Guarulhos','SP',51.20,56.80,42.80,43.20,'Lula ampliou'],
-  ['Campinas','SP',42.10,47.50,51.90,52.50,'Flávio manteve'],
-  ['São Gonçalo','RJ',40.20,45.80,52.80,54.20,'Flávio manteve'],
-  ['Duque de Caxias','RJ',44.50,50.90,48.50,49.10,'Lula virou no 2T'],
-  ['Osasco','SP',50.30,55.90,43.70,44.10,'Lula ampliou']
-];
-CID.sort(function(a,b){return (b[3]-b[2])-(a[3]-a[2])});
-document.getElementById('cidRows').innerHTML=CID.map(function(r){
-  var lc=(r[3]-r[2]).toFixed(2);
-  var fc=(r[5]-r[4]).toFixed(2);
-  var virou=r[6].indexOf('virou')>-1;
-  return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td>'+
-    '<td class="n" data-sort="'+r[2]+'">'+fmt(r[2])+'%</td>'+
-    '<td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td>'+
-    '<td class="n" data-sort="'+lc+'"><strong style="color:var(--lula)">+'+lc.replace('.',',')+'</strong></td>'+
-    '<td class="n" data-sort="'+r[4]+'">'+fmt(r[4])+'%</td>'+
-    '<td class="n" data-sort="'+r[5]+'">'+fmt(r[5])+'%</td>'+
-    '<td class="n" data-sort="'+fc+'"><strong style="color:var(--flavio)">+'+fc.replace('.',',')+'</strong></td>'+
-    '<td data-sort="'+(virou?'0':'1')+r[6]+'">'+(virou?'<span style="color:var(--lula);font-weight:600">':'')+r[6]+(virou?'</span>':'')+'</td></tr>';
-}).join('');
+// Principais cidades e capitais, dos boletins de urna (data/cidades.json, de scripts/gerar_cidades.py)
+fetch('data/cidades.json').then(function(r){return r.json()}).then(function(d){
+  var cid=d.cidades.map(function(c){
+    return {nome:c.nome,uf:c.uf,res:c.resultado,
+      l1:c.lula_1t/c.validos_1t*100,l2:c.lula_2t/c.validos_2t*100,
+      f1:c.flavio_1t/c.validos_1t*100,f2:c.flavio_2t/c.validos_2t*100};
+  });
+  cid.sort(function(a,b){return (b.l2-b.l1)-(a.l2-a.l1)});
+  document.getElementById('cidRows').innerHTML=cid.map(function(c){
+    var lc=c.l2-c.l1, fc=c.f2-c.f1;
+    var virou=c.res.indexOf('virou')>-1, cor=c.res.indexOf('Lula')===0?'var(--lula)':'var(--flavio)';
+    return '<tr><td>'+c.nome+'</td><td>'+c.uf+'</td>'+
+      '<td class="n" data-sort="'+c.l1+'">'+fmt(c.l1)+'%</td>'+
+      '<td class="n" data-sort="'+c.l2+'">'+fmt(c.l2)+'%</td>'+
+      '<td class="n" data-sort="'+lc+'"><strong style="color:var(--lula)">'+delta(lc)+'</strong></td>'+
+      '<td class="n" data-sort="'+c.f1+'">'+fmt(c.f1)+'%</td>'+
+      '<td class="n" data-sort="'+c.f2+'">'+fmt(c.f2)+'%</td>'+
+      '<td class="n" data-sort="'+fc+'"><strong style="color:var(--flavio)">'+delta(fc)+'</strong></td>'+
+      '<td data-sort="'+(virou?'0':'1')+c.res+'">'+(virou?'<span style="color:'+cor+';font-weight:600">':'')+c.res+(virou?'</span>':'')+'</td></tr>';
+  }).join('');
+}).catch(function(){
+  document.getElementById('cidRows').innerHTML='<tr><td colspan="9">Não foi possível carregar os dados. Recarregue a página.</td></tr>';
+});
 makeSortable(document.getElementById('cidTable'));
 
 // Mapa de todos os governadores

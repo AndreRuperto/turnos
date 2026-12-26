@@ -5,7 +5,9 @@ Lê data/turnos_data.json e compara com index.html, 2turno.html e mapa.html:
   - totais nacionais de presidente nos dois turnos, e as contas que saem deles;
   - todo número com 7 dígitos ou mais (votos) que aparece nas três páginas;
   - listas por UF dentro dos scripts (CRESC, PRES, PRES2, GOV, RUN, GOV2, D_UF);
-  - percentuais por UF e por região citados no texto.
+  - percentuais por UF e por região citados no texto;
+  - data/cidades.json (percentuais, rótulos e, se o CSV por município existir ao lado do
+    repositório, os votos) e as frases que citam cidades e municípios.
 
 Tolerância: 0,01 ponto em percentual e zero em contagem de votos. Número
 arredondado no texto ("10,38 milhões") tem que ser o arredondamento certo.
@@ -14,6 +16,7 @@ Uma regra que não acha mais o seu trecho também conta como divergência: se a 
 mudou, a regra muda junto, senão o número deixa de ser conferido sem ninguém notar.
 """
 import argparse
+import importlib.util
 import json
 import re
 import sys
@@ -47,8 +50,6 @@ REGIOES = {
 
 # O que está nas páginas e este script não tem como conferir com os dados do repositório.
 NAO_CONFERIDOS = [
-    ("2turno.html", "lista CID (cidades e capitais): o 1º turno por município não está em data/"),
-    ("2turno.html", "contagem de municípios vencidos e virados: idem"),
     ("2turno.html", "governadores e bancadas por partido, pesquisas e resultados de 2022"),
     ("index.html", "percentuais de governador no 1º turno: dependem de votos anulados e "
                    "redistribuídos pela Justiça Eleitoral; só os votos são conferidos"),
@@ -105,6 +106,7 @@ class Conferidor:
     def __init__(self, pasta, base):
         self.pasta, self.b = pasta, base
         self.itens, self.conferidos = [], 0
+        self.csv = None
         self.txt = {a: (pasta / a).read_text(encoding="utf-8")
                     for a in ("index.html", "2turno.html", "mapa.html")}
 
@@ -254,6 +256,9 @@ class Conferidor:
         self.regra(a, "comparecimento", r"de ([\d,]+) milhões para ([\d,]+) milhões de eleitores",
                    (n1["comp"], mi), (n2["comp"], mi))
         self.regra(a, "válidos a mais", r"válidos cresceu ([\d,]+) milhões", (n2["validos"] - n1["validos"], mi))
+        self.regra(a, "comparecimento e aptos no exterior",
+                   r"No exterior, ([\d.]+) brasileiros votaram para presidente no 2º turno, de ([\d.]+) eleitores aptos",
+                   (EXTERIOR["pres_2t"]["comp"], "votos"), (EXTERIOR["pres_2t"]["aptos"], "votos"))
         ext = EXTERIOR["pres_2t"]["votos"]
         self.regra(a, "Lula no exterior", r"([\d,]+)%</div><div class=\"lbl\">Lula no exterior",
                    (100 * ext["13"] / sum(ext.values()), "pct"))
@@ -287,8 +292,6 @@ class Conferidor:
             quem = max(("13", "22"), key=lambda k: b.regiao("pres_2t", nome)[k])
             self.regra(a, "região " + nome, rf"<h3>{nome}</h3><div class=\"num [lf]\">(?:Lula|Flávio) ([\d,]+)%",
                        (b.regiao("pres_2t", nome)[quem], "pct"))
-        self.regra(a, "DF na tabela de cidades", r"\['Brasília','DF',([\d.]+),([\d.]+),([\d.]+),([\d.]+)",
-                   *[(b.pct(t, "DF", k), "ponto") for k in (13, 22) for t in ("pres_1t", "pres_2t")])
 
         a = "index.html"
         self.regra(a, "AP, empate técnico", r"AP, empate técnico \(Lula ([\d,]+)% e Flávio ([\d,]+)%",
@@ -355,18 +358,84 @@ class Conferidor:
                 if certo is not None:
                     self.compara(a, ini + m.start(), f"D_UF {m[1]}.{campo}", texto, certo, "votos")
 
-    def rodar(self):
+    def igual(self, arq, campo, valor, certo):
+        self.conferidos += 1
+        if valor != certo:
+            self.item(arq, None, campo, valor, certo)
+
+    def cidades(self, caminho_csv):
+        arq, a = "data/cidades.json", "2turno.html"
+        d = json.loads((self.pasta / arq).read_text(encoding="utf-8"))
+        lider = lambda l, f: "Lula" if l > f else "Flávio" if f > l else None
+        self.igual(arq, "número de cidades", len(d["cidades"]), 20)
+        for c in d["cidades"]:
+            for t in ("1t", "2t"):
+                for quem in ("lula", "flavio"):
+                    self.igual(arq, f"{c['nome']}: % de {quem} no {t}", c[f"pct_{quem}_{t}"],
+                               round(100 * c[f"{quem}_{t}"] / c[f"validos_{t}"], 2))
+            self.igual(arq, f"{c['nome']}: válidos do 2t são só dos dois", c["validos_2t"], c["lula_2t"] + c["flavio_2t"])
+            antes, depois = lider(c["lula_1t"], c["flavio_1t"]), lider(c["lula_2t"], c["flavio_2t"])
+            if antes and depois:
+                self.igual(arq, f"{c['nome']}: resultado", c["resultado"],
+                           f"{depois} manteve" if antes == depois else f"{depois} virou no 2T")
+        por_nome = {c["nome"]: c for c in d["cidades"]}
+        # Brasília é o DF inteiro: tem que ser igual ao turnos_data.json.
+        for t in ("1t", "2t"):
+            for quem, k in (("lula", 13), ("flavio", 22)):
+                self.igual(arq, f"Brasília: votos de {quem} no {t}", por_nome["Brasília"][f"{quem}_{t}"],
+                           self.b.votos("pres_" + t, "DF", k))
+
+        if "var CID" in self.txt[a]:
+            self.item(a, self.linha(a, self.txt[a].index("var CID")), "tabela de cidades",
+                      "lista CID digitada", "ler data/cidades.json")
+        m, cap = d["municipios"], d["capitais"]
+        self.igual(arq, "municípios: vencidos + empates = total",
+                   m["lula_venceu_2t"] + m["flavio_venceu_2t"] + m["empate_2t"], m["total"])
+        alta = lambda antes, depois: (100 * (depois / antes - 1), 1)
+        reg = m["lula_venceu_por_regiao"]
+        cartao = lambda texto: r'>([\d.]+)</div><div class="lbl">' + texto
+        self.regra(a, "municípios de Lula no 2T", cartao(r"Municípios onde Lula venceu no 2T \((\d+)% a mais"),
+                   (m["lula_venceu_2t"], "votos"), alta(m["lula_venceu_1t"], m["lula_venceu_2t"]))
+        self.regra(a, "municípios de Flávio no 2T", cartao("Municípios onde Flávio venceu"), (m["flavio_venceu_2t"], "votos"))
+        self.regra(a, "municípios que Lula virou", cartao("Municípios que Lula virou"), (m["lula_virou"], "votos"))
+        self.regra(a, "municípios que Flávio virou", cartao("Município que Flávio virou"), (m["flavio_virou"], "votos"))
+        self.regra(a, "municípios do Paraná", r"Lula cresceu em todos os (\d+) municípios do Paraná", (m["parana_total"], "votos"))
+        self.igual(arq, "Paraná: Lula cresceu em todos", m["parana_lula_cresceu"], m["parana_total"])
+        self.regra(a, "cidades a mais por região", r"Centro-Oeste, conquistou (\d+)% mais cidades; no Sul, (\d+)% mais",
+                   alta(reg["Centro-Oeste"]["1t"], reg["Centro-Oeste"]["2t"]), alta(reg["Sul"]["1t"], reg["Sul"]["2t"]))
+        bh = por_nome["Belo Horizonte"]
+        self.regra(a, "BH, distância da virada", r"Em BH, ficou a ([\d,]+) ponto de virar", (50 - bh["pct_lula_2t"], "pct"))
+        frase = re.search(r"Lula virou em duas capitais: (.+?) e (.+?)\.", self.txt[a])
+        self.igual(a, "capitais que Lula virou", sorted(x.upper() for x in frase.groups()) if frase else None, cap["lula_virou"])
+        self.igual(arq, "Lula cresceu em todas as capitais", [cap["lula_cresceu"], cap["total"]], [27, 27])
+
+        if not caminho_csv.is_file():
+            self.csv = f"pulado: {caminho_csv} não existe (normal no CI)"
+            return
+        spec = importlib.util.spec_from_file_location("gerar_cidades", Path(__file__).with_name("gerar_cidades.py"))
+        g = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(g)
+        do_csv = g.monta(g.ler_csv(caminho_csv))
+        for c, certo in zip(d["cidades"], do_csv["cidades"]):
+            self.igual(arq, f"{c['nome']}: igual ao CSV", c, certo)
+        for bloco in ("municipios", "capitais"):
+            self.igual(arq, f"{bloco}: igual ao CSV", d[bloco], do_csv[bloco])
+        self.csv = f"comparado com {caminho_csv}"
+
+    def rodar(self, caminho_csv):
         self.base_externa()
         self.votos_grandes()
         self.nacionais()
         self.texto_por_uf()
         self.listas_por_uf()
+        self.cidades(caminho_csv)
         cresc = [i for i in self.itens if i.get("lista") == "CRESC"]
         return {
             "divergencias": len(self.itens),
             "numeros_conferidos": self.conferidos,
             "cresc_ufs_divergentes": len({i["uf"] for i in cresc}),
             "cresc_ufs_acima_de_0_1": len({i["uf"] for i in cresc if abs(i["diferenca"]) > 0.1}),
+            "cidades_csv": self.csv,
             "itens": self.itens,
             "nao_conferidos": [{"arquivo": a, "o_que": o} for a, o in NAO_CONFERIDOS],
         }
@@ -379,6 +448,8 @@ def main():
                "código de saída: 0 sem divergência, 1 com divergência, 2 se faltar arquivo")
     ap.add_argument("--json", action="store_true", help="saída em JSON")
     ap.add_argument("--pasta", type=Path, help="pasta com as páginas e data/ (padrão: public/ se existir, senão a raiz)")
+    ap.add_argument("--csv", type=Path, default=RAIZ.parent / "apuracao-urnas" / "mun_turnos.csv",
+                    help="CSV por município; se não existir, essa comparação é pulada")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -386,7 +457,7 @@ def main():
     pasta = args.pasta or (RAIZ / "public" if (RAIZ / "public" / "index.html").exists() else RAIZ)
     try:
         dados = json.loads((pasta / "data" / "turnos_data.json").read_text(encoding="utf-8"))
-        r = Conferidor(pasta, Base(dados)).rodar()
+        r = Conferidor(pasta, Base(dados)).rodar(args.csv)
     except FileNotFoundError as e:
         print(f"Arquivo não encontrado: {e.filename}. Use --pasta para dizer onde estão as páginas.", file=sys.stderr)
         return 2
@@ -397,6 +468,7 @@ def main():
         for i in r["itens"]:
             print(f"{i['arquivo']}:{i['linha'] or '?'}  {i['campo']}: página {i['valor_pagina']}, dados {i['valor_dados']}")
         print(f"{r['divergencias']} divergência(s) em {r['numeros_conferidos']} números conferidos.")
+        print(f"cidades.json contra o CSV: {r['cidades_csv']}")
         for n in r["nao_conferidos"]:
             print(f"não conferido: {n['arquivo']}, {n['o_que']}")
     return 1 if r["divergencias"] else 0
