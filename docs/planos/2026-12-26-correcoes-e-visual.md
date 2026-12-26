@@ -92,8 +92,28 @@ prazo de retenção, `PROXIMOS_PASSOS.md`.
 
 **Prova:** todos os links do README respondem 200; `grep` não acha referência aos arquivos apagados.
 
-## Estado
+## Estado (26/12/2026, noite)
 
-- [ ] Lote 1 · [ ] Lote 2 · [ ] Lote 3 · [ ] Lote 4
+- [x] **Lote 1, dados.** Branch `fix/numeros-dos-boletins` (10 commits, até `34ceb02`), sem push. Conferido pelo
+  planejador: `python scripts/conferir_numeros.py --json` dá 0 divergências em 624 números (antes das correções: 99);
+  211 municípios virados recontados no CSV; tabela de cidades gerada de `data/cidades.json` (4 vencedores estavam
+  trocados: Manaus, Duque de Caxias, Guarulhos, Porto Alegre).
+- [x] **Lote 2, segurança.** Branch `fix/seguranca-painel-e-estaticos`, **empilhada sobre o lote 1** (16 commits à
+  frente da `main`), sem push. Conferido: arquivos fora de `public/` dão 404, `/admin` redireciona, cookie malformado
+  dá 401, `npm test` 21/21, cinco páginas sem erro de JavaScript em 1366 e 412 px, conferidor continua em 0.
+- [ ] Lote 3, visual, acessibilidade e busca.
+- [ ] Lote 4, casa em ordem.
+
+**Ordem de merge:** lote 1, depois lote 2. Como o 2 contém o 1, um PR só da branch do lote 2 também serve.
+**Antes do merge do lote 2:** a Railway precisa de `ADMIN_PASSWORD`, `SECRET` e `NODE_ENV=production`.
+
+**Pendências achadas na execução (não feitas):**
+- `index.html`: percentuais de governador no 1º turno de SE (59,27 × 57,71) e RJ (50,88 × 49,27) diferem do JSON.
+- `data/mun_geo.json`: 9 polígonos sem dado; a camada por município não soma o total em GO, MG, MT, RN, RR e SP.
+- `2turno.html`, seção do exterior: "62 países", "39 países" e percentuais por país não conferidos.
+- `docs/DADOS.md` diz 53.879.538 para Lula no 1º turno; o CSV dá 53.879.536. Causa no Parquet do `D:` (desligado).
+- CSP completa (as páginas usam script embutido e `onclick`) e `npm test` no CI.
+- Inconclusivo: se a Railway sobrescreve um `X-Real-IP` forjado; teste com Postgres real; seed com a flag.
+- O teste de XSS com navegador foi feito pelo executor (0 imagens no painel novo, 11 no antigo), não refeito.
 
 O visual da central de colaboração do Radar GitHub é outro projeto: ganha plano próprio, em `radar-github`.
