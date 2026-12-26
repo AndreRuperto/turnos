@@ -259,7 +259,7 @@ details>.mais{display:inline-flex;font-size:var(--tipo-controle-font-size);font-
 
 /* 1º turno (index.html) */
 .votos{text-align:right}
-.total{font-family:var(--serif);font-size:44px;font-weight:700;fill:var(--fg)}
+text.total{font-family:var(--serif);font-size:44px;font-weight:700;fill:var(--fg)}
 .unidade{font-size:14px;fill:var(--muted)}
 .abre-linhas{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .abre-linhas::before{content:"▸";display:inline-block;width:1.2em}
