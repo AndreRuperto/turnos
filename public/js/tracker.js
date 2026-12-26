@@ -75,14 +75,6 @@
     });
   }
 
-  document.addEventListener('mouseover', debounce(function(e) {
-    var tile = e.target.closest && e.target.closest('.tile');
-    if (tile) {
-      var u = tile.querySelector('.u');
-      track('hover', 'mapa.' + (u ? u.textContent : 'tile'));
-    }
-  }, 500));
-
   function debounce(fn, ms) {
     var t;
     return function() {
