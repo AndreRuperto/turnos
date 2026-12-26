@@ -169,8 +169,49 @@ th.sort button:focus-visible{outline:var(--foco-largura) solid var(--cor-acao-fo
 /* foto e nome na mesma linha, qualquer que seja o tamanho do nome */
 td:has(>.cand-photo){padding-left:44px}
 td>.cand-photo{float:left;margin:-2px 0 0 -34px}
-.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.visually-hidden,.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(forced-colors:active){.bar,.bar span,.legend i,.hb .t,.hb .t b,.tile rect,.tile text{forced-color-adjust:none}}
+
+/* rótulo e valor em linhas, no lugar dos cartões de número. <dl class="linhas-boletim"><div><dt/><dd/></div></dl> */
+.linhas-boletim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 var(--espaco-8);margin:0}
+.linhas-boletim>div{display:flex;align-items:baseline;align-items:last baseline;gap:var(--espaco-2);min-width:0;padding-block:var(--espaco-2)}
+.linhas-boletim dt{flex:1;display:flex;align-items:baseline;align-items:last baseline;gap:var(--espaco-2);min-width:0;color:var(--muted);font-size:var(--tipo-dado-font-size);overflow-wrap:anywhere}
+.linhas-boletim dt::after{content:'';flex:1 0 var(--espaco-4);border-bottom:2px dotted var(--cor-borda-picote)}
+.linhas-boletim dd{flex:none;margin:0;font-family:var(--fonte-dados);font-size:20px;font-weight:var(--tipo-dado-font-weight);line-height:1.2;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* o vencedor mudou, ou não, entre os turnos: ícone e palavra. O ícone é máscara, na cor do texto */
+.estado-virou,.estado-manteve{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid var(--line);font-size:var(--tipo-margem-font-size);line-height:var(--tipo-margem-line-height);white-space:nowrap}
+.estado-virou{border-color:var(--cor-estado-virou-borda);background:var(--cor-estado-virou-fundo);color:var(--cor-estado-virou-texto);font-weight:600}
+.estado-manteve{color:var(--muted)}
+.estado-virou::before,.estado-manteve::before,.sem-dado::before{content:'';flex:none;width:14px;height:14px;background:currentColor;mask:var(--icone) center/contain no-repeat}
+.estado-virou::before{--icone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M1 5h13M10.5 1.5 14 5l-3.5 3.5M15 11H2M5.5 7.5 2 11l3.5 3.5'/%3E%3C/svg%3E")}
+.estado-manteve::before{--icone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='black' stroke-width='2'%3E%3Cpath d='M2 5.5h12M2 10.5h12'/%3E%3C/svg%3E")}
+@media(forced-colors:active){.estado-virou::before,.estado-manteve::before,.sem-dado::before{forced-color-adjust:none;background:CanvasText}}
+
+/* o dado não carregou: avisarFalha(), em js/shared.js */
+.sem-dado{display:flex;flex-wrap:wrap;align-items:center;gap:var(--espaco-3);padding:var(--espaco-3) var(--espaco-4);border:1px solid var(--cor-estado-sem-dado-borda);background:var(--cor-estado-sem-dado-fundo);color:var(--fg);font-size:var(--tipo-dado-font-size)}
+.sem-dado::before{--icone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='black' stroke-width='2'%3E%3Cpath d='M2 8h12'/%3E%3C/svg%3E")}
+.sem-dado p{flex:1 1 180px;max-width:none;margin:0}
+/* dentro de tabela larga, o aviso fica na parte que aparece */
+td>.sem-dado{position:sticky;left:var(--espaco-3);width:min(100%,calc(100vw - 2*var(--lateral) - 2*var(--espaco-4)))}
+
+/* tabela que rola: sombra à direita enquanto há o que ver, e o nome da linha parado no celular.
+   A faixa de papel rola com a tabela (local) e cobre a sombra quando chega ao fim. */
+.scroll{background:
+  linear-gradient(var(--surface),var(--surface)) right/20px 100% no-repeat local,
+  linear-gradient(to left,color-mix(in srgb,var(--cor-texto-primario) 30%,transparent),transparent) right/14px 100% no-repeat scroll,
+  var(--surface)}
+/* nome da linha em th scope="row": parece célula, não cabeçalho */
+tbody th{position:static;background:none;color:inherit;font-size:inherit;font-weight:inherit}
+@media(max-width:600px){
+  .scroll :is(thead,tbody,tfoot)>tr>:first-child:not([colspan]){position:sticky;left:0;z-index:1;background-color:var(--surface);box-shadow:inset -1px 0 var(--line)}
+  .scroll thead>tr>:first-child:not([colspan]){z-index:2;background-color:var(--bg)}
+}
+
+/* foto que falhou (js/shared.js). O tamanho e o lugar vêm da classe ou do estilo da foto trocada:
+   por isso o :where, que perde de qualquer regra da foto */
+:where(.iniciais){width:48px;height:48px;border:2px solid var(--cor-borda-controle);border-radius:var(--raio-foto);background:var(--neutral-soft)}
+.iniciais{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;color:var(--fg);font-family:var(--sans);font-weight:600;line-height:1;letter-spacing:0;vertical-align:middle}
 
 /* ficha do candidato (politico.html) */
 .voltar{flex:none;display:flex;align-items:center;min-height:var(--alvo-minimo);padding-inline:var(--espaco-3);color:var(--fg);font-size:var(--tipo-controle-font-size);font-weight:600;white-space:nowrap}
@@ -218,7 +259,7 @@ details>.mais{display:inline-flex;font-size:var(--tipo-controle-font-size);font-
 
 /* 1º turno (index.html) */
 .votos{text-align:right}
-.total{font-family:var(--serif);font-size:44px;font-weight:700;fill:var(--fg)}
+text.total{font-family:var(--serif);font-size:44px;font-weight:700;fill:var(--fg)}
 .unidade{font-size:14px;fill:var(--muted)}
 .abre-linhas{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .abre-linhas::before{content:"▸";display:inline-block;width:1.2em}
