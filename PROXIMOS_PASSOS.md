@@ -33,15 +33,15 @@
 - [x] Textos da linha do tempo e 2º turno nas 14 fichas: PR 9 com merge e conferido no ar em 26/12/2026.
 - [x] Nota do RJ na ficha de Eduardo Paes: PR 10 com merge e conferido no ar em 26/12/2026.
 - [x] Mapa: destaques com lista completa e Brasil inteiro no celular. PR 11 com merge e conferido no ar em 26/12/2026.
-- [ ] **PR do contorno** (`fix/mapa-contorno-destaque`): esperando o merge do André. Ao trocar de destaque, o contorno amarelo do anterior ficava no mapa.
+- [x] Contorno que sobrava ao trocar de destaque: PR 12 com merge e conferido no ar em 26/12/2026.
 - [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
 - [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
-- [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
+- [ ] **PR dos municípios** (`fix/mapa-municipios-sem-dado`): esperando o merge do André. Os 5.571 municípios têm contorno e resultado: 9 polígonos ligados aos dados e 5 contornos novos do IBGE.
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
   - A ajuda da legenda diz que cor escura é vitória acima de 60%, mas na escala a cor fica mais viva com a margem.
 - [ ] Lote 4: README, sobras, licença e privacidade.
-- [ ] Pendências de dados: governador 1T de SE e RJ no `index.html`, 9 polígonos sem dado em `mun_geo.json`, países na seção do exterior.
+- [ ] Pendências de dados: governador 1T de SE e RJ no `index.html`, países na seção do exterior.
 - [ ] CSP completa.
 
 ## Comandos

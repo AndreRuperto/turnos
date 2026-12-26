@@ -70,6 +70,7 @@ def br(valor, casas=0):
     return s.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
+
 class Base:
     """Números certos, calculados a partir dos boletins."""
 
@@ -474,6 +475,10 @@ class Conferidor:
             return
         geo = json.loads((self.pasta / "data/mun_geo.json").read_text(encoding="utf-8"))["features"]
         uf_de = {f["properties"]["c"]: f["properties"].get("u") for f in geo}
+        # contorno sem resultado aparece cinza no mapa; município sem contorno nem aparece
+        self.igual("data/mun_geo.json", "contornos sem resultado",
+                   [f["properties"]["c"] for f in geo if not f["properties"].get("d")], [])
+        self.igual(a, "municípios sem contorno no mapa", sorted(k for k in d["mun"] if k.startswith("tse:")), [])
         soma, votos = {}, {}
         for cod, m in d["mun"].items():
             uf = cod[4:6] if cod.startswith("tse:") else uf_de[cod]
