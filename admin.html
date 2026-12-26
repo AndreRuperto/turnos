@@ -106,13 +106,36 @@ tr:last-child td{border-bottom:none}
     });
   }
 
+  // Tudo que vem do banco pode ter sido escrito por um visitante: entra na página
+  // só como texto, por aqui. Nunca use innerHTML neste arquivo.
+  function el(tag, props, filhos) {
+    var no = document.createElement(tag);
+    if (props && props.className) no.className = props.className;
+    if (props && props.style) no.style.cssText = props.style;
+    [].concat(filhos == null ? [] : filhos).forEach(function(f) {
+      no.append(f instanceof Node ? f : String(f));
+    });
+    return no;
+  }
+
+  function preencher(id, nos) {
+    var alvo = document.getElementById(id);
+    alvo.replaceChildren.apply(alvo, nos);
+  }
+
+  function linha(celulas) {
+    return el('tr', null, celulas.map(function(c) { return el('td', null, c); }));
+  }
+
   function makeBars(container, data, nameKey, valKey, color) {
-    var el = document.getElementById(container);
     var max = Math.max.apply(null, data.map(function(d) { return Number(d[valKey]); })) || 1;
-    el.innerHTML = data.slice(0, 8).map(function(d) {
+    preencher(container, data.slice(0, 8).map(function(d) {
       var pct = Math.max(2, (Number(d[valKey]) / max) * 100);
-      return '<div class="bar-row"><span class="name">' + d[nameKey] + '</span><div class="bar" style="width:' + pct + '%;background:' + (color || 'var(--accent)') + '">' + fmtN(d[valKey]) + '</div></div>';
-    }).join('');
+      return el('div', { className: 'bar-row' }, [
+        el('span', { className: 'name' }, d[nameKey]),
+        el('div', { className: 'bar', style: 'width:' + pct + '%;background:' + (color || 'var(--accent)') }, fmtN(d[valKey]))
+      ]);
+    }));
   }
 
   function load() {
@@ -124,9 +147,9 @@ tr:last-child td{border-bottom:none}
     });
 
     api('referrers').then(function(rows) {
-      document.getElementById('refTable').innerHTML = rows.map(function(r) {
-        return '<tr><td>' + r.source + '</td><td>' + fmtN(r.visits) + '</td><td>' + fmtN(r.sessions) + '</td></tr>';
-      }).join('');
+      preencher('refTable', rows.map(function(r) {
+        return linha([r.source, fmtN(r.visits), fmtN(r.sessions)]);
+      }));
     });
 
     api('utm').then(function(rows) { makeBars('utmBars', rows, 'source', 'sessions'); });
@@ -134,40 +157,47 @@ tr:last-child td{border-bottom:none}
     api('pages').then(function(rows) { makeBars('pageBars', rows, 'page', 'views', 'var(--lula)'); });
 
     api('scroll').then(function(rows) {
-      var pages = {};
+      var pages = Object.create(null);
       rows.forEach(function(r) { if (!pages[r.page]) pages[r.page] = {}; pages[r.page][r.depth] = Number(r.n); });
-      var el = document.getElementById('scrollBars');
-      el.innerHTML = Object.keys(pages).map(function(p) {
+      preencher('scrollBars', Object.keys(pages).map(function(p) {
         var d = pages[p];
-        return '<div style="margin-bottom:8px"><span style="font-size:13px;color:var(--muted)">' + p + '</span>' +
-          [25,50,75,100].map(function(depth) {
-            return '<span style="display:inline-block;margin-left:8px;font-size:12px;color:var(--fg)">' + depth + '%: ' + (d[depth] || 0) + '</span>';
-          }).join('') + '</div>';
-      }).join('');
+        return el('div', { style: 'margin-bottom:8px' }, [
+          el('span', { style: 'font-size:13px;color:var(--muted)' }, p)
+        ].concat([25,50,75,100].map(function(depth) {
+          return el('span', { style: 'display:inline-block;margin-left:8px;font-size:12px;color:var(--fg)' }, depth + '%: ' + (d[depth] || 0));
+        })));
+      }));
     });
 
     api('clicks').then(function(rows) {
-      document.getElementById('clickTable').innerHTML = rows.map(function(r) {
-        return '<tr><td>' + r.target + '</td><td>' + fmtN(r.clicks) + '</td></tr>';
-      }).join('');
+      preencher('clickTable', rows.map(function(r) {
+        return linha([r.target, fmtN(r.clicks)]);
+      }));
     });
 
     api('sections').then(function(rows) {
       var max = Math.max.apply(null, rows.map(function(r) { return Number(r.visitors); })) || 1;
-      document.getElementById('funnel').innerHTML = rows.map(function(r) {
+      preencher('funnel', rows.map(function(r) {
         var pct = Math.max(5, (Number(r.visitors) / max) * 100);
-        return '<div class="row"><span class="sect">' + r.section + '</span><div class="fbar" style="width:' + pct + '%">' + r.avg_time + 's · ' + fmtN(r.visitors) + ' vis</div></div>';
-      }).join('');
+        return el('div', { className: 'row' }, [
+          el('span', { className: 'sect' }, r.section),
+          el('div', { className: 'fbar', style: 'width:' + pct + '%' }, r.avg_time + 's · ' + fmtN(r.visitors) + ' vis')
+        ]);
+      }));
     });
   }
 
   function loadLive() {
     api('live').then(function(rows) {
-      document.getElementById('live').innerHTML = rows.map(function(r) {
+      preencher('live', rows.map(function(r) {
         var d = new Date(r.created_at);
         var time = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        return '<div class="ev"><span class="time">' + time + '</span><span class="type">' + r.type + '</span><span>' + (r.target || r.page || '') + '</span></div>';
-      }).join('');
+        return el('div', { className: 'ev' }, [
+          el('span', { className: 'time' }, time),
+          el('span', { className: 'type' }, r.type),
+          el('span', null, r.target || r.page || '')
+        ]);
+      }));
     });
   }
 
