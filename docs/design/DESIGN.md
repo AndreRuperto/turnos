@@ -377,7 +377,7 @@ Voz de mesário: diz o que é, de onde veio e o que falta. Sem adjetivo e sem to
 - **Foto que falha (`.iniciais`):** círculo do mesmo tamanho com as iniciais, posto por `shared.js`. A página só escreve `data-nome` na foto; `data-cor` pinta a borda e `data-iniciais` troca as letras. Foto sem nome e logo que falham somem.
 - **Linhas de boletim (`.linhas-boletim`):** rótulo, pontilhado e número em fonte de dado à direita, no lugar de cartão de número. É um `<dl>` com um `<div>` por linha; `.l` ou `.f` no `<dd>` pinta só o número, e o rótulo diz o nome do candidato. Duas colunas quando cabem.
 - **Virou e manteve (`.estado-virou`, `.estado-manteve`):** ícone e palavra. Setas trocadas com contorno em tinta para o que mudou; sinal de igual, em cinza, para o que ficou.
-- **Não carregou (`.sem-dado`):** traço, frase na voz do site e a tecla "Tentar de novo". Quem escreve é `avisarFalha(alvo, 'Os municípios', carregar)`, de `boletim.js`; em tabela, o `alvo` é o `<tbody>`.
+- **Não carregou (`.sem-dado`):** traço, frase na voz do site e a tecla "Tentar de novo". Quem escreve é `avisarFalha(alvo, 'Os municípios', carregar)`, de `shared.js`; em tabela, o `alvo` é o `<tbody>`.
 - **Tabela que rola (`.scroll`):** sombra na borda direita enquanto há coluna escondida. Abaixo de 600 px a primeira coluna fica parada, com fundo opaco.
 - **Só para leitor de tela (`.visually-hidden`):** legenda de tabela e texto de apoio que não aparecem.
 - **Foco:** anel de 3 px em `cor.acao.foco` com folga de 2 px. Sobre o mapa, anel em `cor.mapa.rotulo`.

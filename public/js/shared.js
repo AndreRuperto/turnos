@@ -65,6 +65,30 @@ document.addEventListener('error',function(e){
   img.replaceWith(s);
 },true);
 
+// --- Dado que não carregou ---
+// Fica aqui, e não em boletim.js, porque um fetch pode falhar antes de o fim da página carregar.
+// Diz o que faltou e deixa tentar de novo.
+//   avisarFalha(document.getElementById('cidRows'),'Os municípios',carregar)
+// oQue vem com artigo: "Os" e "As" pedem "carregaram"; o resto, "carregou". Sem tentarDeNovo, recarrega a página.
+window.avisarFalha=function(alvo,oQue,tentarDeNovo){
+  var aviso=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button'),fora=aviso;
+  aviso.className='sem-dado';aviso.setAttribute('role','alert');
+  p.textContent=oQue+(/^[oa]s\s/i.test(oQue)?' não carregaram.':' não carregou.')+' Tente de novo.';
+  b.type='button';b.className='tecla';b.textContent='Tentar de novo';
+  b.addEventListener('click',function(){
+    if(!tentarDeNovo)return location.reload();
+    // o botão some junto com o aviso: o foco fica no lugar onde o dado vai entrar
+    fora.remove();alvo.tabIndex=-1;alvo.focus({preventScroll:true});
+    tentarDeNovo();
+  });
+  aviso.append(p,b);
+  if(alvo.tagName==='TBODY'){
+    var tr=document.createElement('tr'),td=document.createElement('td'),cab=alvo.parentNode.querySelector('thead tr');
+    td.colSpan=cab?cab.cells.length:1;td.append(aviso);tr.append(td);fora=tr;
+  }
+  alvo.replaceChildren(fora);
+};
+
 // --- Sortable tables ---
 function makeSortable(table){
   var tbody=table.querySelector('tbody');
