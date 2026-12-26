@@ -22,3 +22,10 @@ test('toda variável de cor antiga do shared.css está ligada a um token', () =>
 test('a página do 2º turno não depende de script de outro site', () => {
   assert.deepStrictEqual(ler('2turno.html').match(/<script[^>]+src="https?:[^"]+"/g), null);
 });
+
+test('nenhuma página usa o nome antigo, e toda página se chama Turnos', () => {
+  for (const f of fs.readdirSync(path.join(__dirname, '..', 'public')).filter(f => f.endsWith('.html'))) {
+    assert.ok(!/1turno/i.test(ler(f)), `${f}: troque "1turno" por "Turnos" (repositório: github.com/AndreRuperto/turnos)`);
+    assert.match(ler(f), /<title>[^<]+ · Turnos<\/title>/, `${f}: o título termina em "· Turnos"`);
+  }
+});

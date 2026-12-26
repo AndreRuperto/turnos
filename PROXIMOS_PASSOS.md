@@ -41,8 +41,7 @@
 - [x] Municípios: PR 13 com merge e conferido no ar em 26/12/2026. Os 5.571 municípios têm contorno e resultado: 9 polígonos ligados aos dados e 5 contornos novos do IBGE.
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
 - [x] Lote 4 (README, sobras, licença MIT, privacidade e retenção de 90 dias): PR 16 com merge e conferido no ar em 26/12/2026. O servidor apaga visitas com mais de 90 dias ao subir e de hora em hora.
-- [ ] O `index.html` ainda tem o título "1turno".
-- [ ] Os rodapés apontam para `github.com/AndreRuperto/1turno` (redireciona para `turnos`).
+- [ ] **PR do título e dos rodapés** (`fix/titulo-e-rodapes`): esperando o merge do André.
 - [ ] Pendências de dados: países na seção do exterior.
 - [ ] CSP completa.
 
