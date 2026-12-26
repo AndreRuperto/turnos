@@ -1,13 +1,26 @@
 /**
  * Seed analytics data — generates 30 days of realistic traffic
- * Run: node scripts/seed_analytics.js
+ *
+ * ATENÇÃO: apaga TODOS os registros da tabela events antes de gravar os falsos.
+ * Só para banco de desenvolvimento. Os registros falsos têm session_id "seed-...".
+ *
+ * Uso: node scripts/seed_analytics.js --sim-apagar-tudo
  */
 require('dotenv').config();
 const { Pool } = require('pg');
 
+function recusar(motivo) {
+  console.error(`Nada foi apagado. ${motivo}\n` +
+    'Este script apaga TODOS os registros da tabela events do banco em DATABASE_URL e grava 30 dias de tráfego falso.');
+  process.exit(1);
+}
+if (process.env.NODE_ENV === 'production') recusar('Ele não roda com NODE_ENV=production.');
+if (!process.argv.includes('--sim-apagar-tudo')) recusar('Para confirmar, rode com a flag --sim-apagar-tudo.');
+if (!process.env.DATABASE_URL) recusar('Falta a variável DATABASE_URL.');
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+  ssl: false
 });
 
 // Config
@@ -102,7 +115,7 @@ function hourWeight(hour) {
 }
 
 function generateSessionId() {
-  return crypto.randomUUID ? crypto.randomUUID().slice(0,8) : Math.random().toString(36).slice(2,10);
+  return 'seed-' + (crypto.randomUUID ? crypto.randomUUID().slice(0,8) : Math.random().toString(36).slice(2,10));
 }
 
 async function seed() {
