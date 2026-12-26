@@ -1,3 +1,10 @@
+// A primeira coluna diz de quem é a linha. As tabelas escritas no HTML ficam com <td>, que é o formato
+// que scripts/conferir_numeros.py lê, e viram <th scope="row"> aqui.
+document.querySelectorAll('main tbody td:first-child').forEach(function(td){
+  var th=document.createElement('th');
+  th.scope='row';th.append.apply(th,td.childNodes);td.replaceWith(th);
+});
+
 var UF = {
   RR:[1,0,'Roraima'],AP:[2,0,'Amapá'],
   AM:[1,1,'Amazonas'],PA:[2,1,'Pará'],MA:[3,1,'Maranhão'],CE:[4,1,'Ceará'],RN:[5,1,'Rio Grande do Norte'],
@@ -35,7 +42,7 @@ var PRES_NAMES={'F':'Flávio Bolsonaro','L':'Lula'};
 var pr2=Object.keys(PRES2).sort(function(a,b){return PRES2[b][1]-PRES2[a][1]}).sort(function(a,b){return (PRES2[a][0]==='F'?0:1)-(PRES2[b][0]==='F'?0:1)});
 document.getElementById('presRows2').innerHTML=pr2.map(function(k){
   var p=PRES2[k],f=p[0]==='F',nome=PRES_NAMES[p[0]];
-  return '<tr><td>'+k+'</td><td data-sort="'+nome+'"><span class="tag '+(f?'pl':'pt')+'">'+nome+'</span></td><td class="n" data-sort="'+p[1]+'">'+fmt(p[1])+'%</td></tr>';
+  return '<tr><th scope="row">'+k+'</th><td data-sort="'+nome+'"><span class="tag '+(f?'pl':'pt')+'">'+nome+'</span></td><td class="n" data-sort="'+p[1]+'">'+fmt(p[1])+'%</td></tr>';
 }).join('');
 makeSortable(document.getElementById('presTable2'));
 
@@ -86,7 +93,7 @@ var GOV2 = [
   ['TO','Vicentinho Júnior','PSDB',64.52,562083,'Profa Dorinha','União',35.48,309076]
 ];
 document.getElementById('govRows2').innerHTML=GOV2.map(function(r){
-  return '<tr><td>'+r[0]+'</td><td data-sort="'+r[1]+'">'+photoImg(r[1])+linkPerfil(r[1])+'</td><td data-sort="'+r[2]+'">'+tag(r[2])+'</td><td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td><td class="n" data-sort="'+r[4]+'">'+fmtN(r[4])+'</td><td data-sort="'+r[5]+'">'+photoImg(r[5])+linkPerfil(r[5])+'</td><td data-sort="'+r[6]+'">'+tag(r[6])+'</td><td class="n" data-sort="'+r[7]+'">'+fmt(r[7])+'%</td><td class="n" data-sort="'+r[8]+'">'+fmtN(r[8])+'</td></tr>';
+  return '<tr><th scope="row">'+r[0]+'</th><td data-sort="'+r[1]+'">'+photoImg(r[1])+linkPerfil(r[1])+'</td><td data-sort="'+r[2]+'">'+tag(r[2])+'</td><td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td><td class="n" data-sort="'+r[4]+'">'+fmtN(r[4])+'</td><td data-sort="'+r[5]+'">'+photoImg(r[5])+linkPerfil(r[5])+'</td><td data-sort="'+r[6]+'">'+tag(r[6])+'</td><td class="n" data-sort="'+r[7]+'">'+fmt(r[7])+'%</td><td class="n" data-sort="'+r[8]+'">'+fmtN(r[8])+'</td></tr>';
 }).join('');
 makeSortable(document.getElementById('govTable2'));
 // inject photos into presTable2 (rendered before photoImg was defined)
@@ -113,7 +120,7 @@ fetch('data/turnos_data.json').then(lerJson).then(function(d){
   cresc.sort(function(a,b){return (b[2]-b[1])-(a[2]-a[1])});
   document.getElementById('crescRows').innerHTML=cresc.map(function(r){
     var lc=r[2]-r[1], fc=r[4]-r[3];
-    return '<tr><td>'+r[0]+'</td>'+
+    return '<tr><th scope="row">'+r[0]+'</th>'+
       '<td class="n" data-sort="'+r[1]+'">'+fmt(r[1])+'%</td>'+
       '<td class="n" data-sort="'+r[2]+'">'+fmt(r[2])+'%</td>'+
       '<td class="n" data-sort="'+lc+'"><strong class="l">'+delta(lc)+'</strong></td>'+
@@ -140,7 +147,7 @@ fetch('data/cidades.json').then(lerJson).then(function(d){
   document.getElementById('cidRows').innerHTML=cid.map(function(c){
     var lc=c.l2-c.l1, fc=c.f2-c.f1;
     var virou=c.res.indexOf('virou')>-1, cor=c.res.indexOf('Lula')===0?'l':'f';
-    return '<tr><td>'+c.nome+'</td><td>'+c.uf+'</td>'+
+    return '<tr><th scope="row">'+c.nome+'</th><td>'+c.uf+'</td>'+
       '<td class="n" data-sort="'+c.l1+'">'+fmt(c.l1)+'%</td>'+
       '<td class="n" data-sort="'+c.l2+'">'+fmt(c.l2)+'%</td>'+
       '<td class="n" data-sort="'+lc+'"><strong class="l">'+delta(lc)+'</strong></td>'+
@@ -174,7 +181,7 @@ drawMap('mapGov2',function(k){
   return {cls:g[1]==='PL'?'c-flavio-forte':(g[1]==='PT'?'c-lula-forte':'c-outros'),sub:SIGLA[g[1]]||g[1],tip:g[0]+' ('+g[1]+')'};
 });
 document.getElementById('govTodosRows').innerHTML=Object.keys(GOV_ALL).sort().map(function(k){
-  var g=GOV_ALL[k];return '<tr><td>'+k+'</td><td>'+g[0]+'</td><td data-sort="'+g[1]+'">'+tag(g[1])+'</td></tr>';
+  var g=GOV_ALL[k];return '<tr><th scope="row">'+k+'</th><td>'+g[0]+'</td><td data-sort="'+g[1]+'">'+tag(g[1])+'</td></tr>';
 }).join('');
 makeSortable(document.getElementById('govTodos'));
 

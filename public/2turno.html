@@ -12,6 +12,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/boletim-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/boletim-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
+<style>
+.total th{border-top:2px solid var(--cor-borda-forte)}
+</style>
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +84,7 @@
   <div class="maps">
     <svg id="mapPres2" viewBox="0 0 399 470" role="img" aria-label="Cartograma do 2º turno presidencial"></svg>
     <div class="fill"><div class="scroll">
-      <table id="presTable2" class="curta"><thead><tr><th class="sort">UF</th><th class="sort">Vencedor</th><th class="sort n">%</th></tr></thead><tbody id="presRows2"></tbody></table>
+      <table id="presTable2" class="curta"><caption class="visually-hidden">Vencedor do 2º turno para presidente em cada estado e no DF, com o percentual dos votos válidos</caption><thead><tr><th class="sort">UF</th><th class="sort">Vencedor</th><th class="sort n">%</th></tr></thead><tbody id="presRows2"></tbody></table>
     </div></div>
   </div>
   <div class="legend">
@@ -105,7 +108,7 @@
 
   <h3>Destaques por país</h3>
   <div class="scroll">
-    <table class="curta"><thead><tr><th>País</th><th class="n">Lula %</th><th class="n">Flávio %</th><th>Vencedor</th></tr></thead>
+    <table class="curta"><caption class="visually-hidden">Votos no exterior em seis países no 2º turno para presidente</caption><thead><tr><th>País</th><th class="n">Lula %</th><th class="n">Flávio %</th><th>Vencedor</th></tr></thead>
     <tbody>
       <tr><td>Portugal</td><td class="n">59,42%</td><td class="n">40,58%</td><td><span class="tag pt">Lula</span></td></tr>
       <tr><td>Coreia do Sul</td><td class="n">64,35%</td><td class="n">35,65%</td><td><span class="tag pt">Lula</span></td></tr>
@@ -140,14 +143,15 @@
   <h3>Os candidatos eliminados e seus apoios</h3>
   <div class="scroll">
     <table class="curta">
+      <caption class="visually-hidden">Candidatos a presidente que não foram ao 2º turno: votos no 1º turno e apoio declarado</caption>
       <thead><tr><th>Candidato</th><th>Partido</th><th class="n">Votos no 1T</th><th class="n">%</th><th>Apoio no 2T</th></tr></thead>
       <tbody>
-        <tr><td>Augusto Cury</td><td>Avante</td><td class="n">3.448.569</td><td class="n">2,89%</td><td class="f forte">Apoiou Flávio (08/10)</td></tr>
-        <tr><td>Renan Santos</td><td>Missão</td><td class="n">2.675.887</td><td class="n">2,24%</td><td class="forte">Neutro (disse que não votaria)</td></tr>
-        <tr><td>Ronaldo Caiado</td><td>PSD</td><td class="n">2.605.148</td><td class="n">2,18%</td><td class="f forte">Apoiou Flávio</td></tr>
-        <tr><td>Romeu Zema</td><td>Novo</td><td class="n">326.488</td><td class="n">0,27%</td><td class="f forte">Apoiou Flávio</td></tr>
-        <tr><td>Outros sete candidatos</td><td>-</td><td class="n">265.901</td><td class="n">0,22%</td><td></td></tr>
-        <tr class="total"><td colspan="2">Total</td><td class="n">9.321.993</td><td class="n">7,81%</td><td></td></tr>
+        <tr><th scope="row">Augusto Cury</th><td>Avante</td><td class="n">3.448.569</td><td class="n">2,89%</td><td class="f forte">Apoiou Flávio (08/10)</td></tr>
+        <tr><th scope="row">Renan Santos</th><td>Missão</td><td class="n">2.675.887</td><td class="n">2,24%</td><td class="forte">Neutro (disse que não votaria)</td></tr>
+        <tr><th scope="row">Ronaldo Caiado</th><td>PSD</td><td class="n">2.605.148</td><td class="n">2,18%</td><td class="f forte">Apoiou Flávio</td></tr>
+        <tr><th scope="row">Romeu Zema</th><td>Novo</td><td class="n">326.488</td><td class="n">0,27%</td><td class="f forte">Apoiou Flávio</td></tr>
+        <tr><th scope="row">Outros sete candidatos</th><td>-</td><td class="n">265.901</td><td class="n">0,22%</td><td></td></tr>
+        <tr class="total"><th scope="row" colspan="2">Total</th><td class="n">9.321.993</td><td class="n">7,81%</td><td></td></tr>
       </tbody>
     </table>
   </div>
@@ -184,7 +188,7 @@
   <h3>Crescimento de Lula por estado</h3>
   <p>Lula cresceu nos 26 estados e no DF entre o 1º e o 2º turno. O maior avanço em pontos percentuais foi em Goiás (+9,28 pp), onde Caiado tinha forte presença no 1T. Em números absolutos, São Paulo gerou o maior ganho: +2,61 milhões de votos.</p>
   <div class="scroll">
-    <table id="crescTable"><thead><tr><th class="sort">UF</th><th class="sort n l">Lula 1T</th><th class="sort n l">Lula 2T</th><th class="sort n l">Δ Lula</th><th class="sort n f">Flávio 1T</th><th class="sort n f">Flávio 2T</th><th class="sort n f">Δ Flávio</th></tr></thead><tbody id="crescRows"></tbody></table>
+    <table id="crescTable"><caption class="visually-hidden">Percentual dos votos válidos de Lula e de Flávio em cada estado, nos dois turnos</caption><thead><tr><th class="sort">UF</th><th class="sort n l">Lula 1T</th><th class="sort n l">Lula 2T</th><th class="sort n l">Δ Lula</th><th class="sort n f">Flávio 1T</th><th class="sort n f">Flávio 2T</th><th class="sort n f">Δ Flávio</th></tr></thead><tbody id="crescRows"></tbody></table>
   </div>
 
   <h3>O avanço nos municípios</h3>
@@ -198,7 +202,7 @@
   <h3>Principais cidades e capitais</h3>
   <p>Lula virou em duas capitais: Rio de Janeiro e Macapá. Cresceu em todas as capitais do país, incluindo redutos adversários. Em BH, ficou a 0,80 ponto de virar.</p>
   <div class="scroll">
-    <table id="cidTable"><thead><tr><th class="sort">Cidade</th><th class="sort">UF</th><th class="sort n l">Lula 1T</th><th class="sort n l">Lula 2T</th><th class="sort n l">Δ Lula</th><th class="sort n f">Flávio 1T</th><th class="sort n f">Flávio 2T</th><th class="sort n f">Δ Flávio</th><th class="sort">Resultado</th></tr></thead><tbody id="cidRows"></tbody></table>
+    <table id="cidTable"><caption class="visually-hidden">Percentual dos votos válidos de Lula e de Flávio em capitais e grandes cidades, nos dois turnos, e quem virou ou manteve</caption><thead><tr><th class="sort">Cidade</th><th class="sort">UF</th><th class="sort n l">Lula 1T</th><th class="sort n l">Lula 2T</th><th class="sort n l">Δ Lula</th><th class="sort n f">Flávio 1T</th><th class="sort n f">Flávio 2T</th><th class="sort n f">Δ Flávio</th><th class="sort">Resultado</th></tr></thead><tbody id="cidRows"></tbody></table>
   </div>
   <p class="small">Lula cresceu em todos os 399 municípios do Paraná entre os turnos, subindo de 31,20% para 37,42%. Na região Centro-Oeste, conquistou 44% mais cidades; no Sul, 42% mais.</p>
 </details></section>
@@ -234,7 +238,7 @@
 
   <h3>Por faixa etária</h3>
   <div class="scroll">
-    <table class="curta"><thead><tr><th>Faixa</th><th class="n">Lula</th><th class="n">Flávio</th><th>Vantagem</th></tr></thead>
+    <table class="curta"><caption class="visually-hidden">Intenção de voto por faixa etária, na pesquisa DataTrends</caption><thead><tr><th>Faixa</th><th class="n">Lula</th><th class="n">Flávio</th><th>Vantagem</th></tr></thead>
     <tbody>
       <tr><td>16 a 24 anos</td><td class="n">30,9%</td><td class="n">60,2%</td><td><span class="tag pl">Flávio +29,3</span></td></tr>
       <tr><td>25 a 34 anos</td><td class="n">38,9%</td><td class="n">51,5%</td><td><span class="tag pl">Flávio +12,6</span></td></tr>
@@ -247,7 +251,7 @@
 
   <h3>Por escolaridade</h3>
   <div class="scroll">
-    <table class="curta"><thead><tr><th>Escolaridade</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
+    <table class="curta"><caption class="visually-hidden">Intenção de voto por escolaridade, na pesquisa DataTrends</caption><thead><tr><th>Escolaridade</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
     <tbody>
       <tr><td>Analfabeto / Lê e escreve</td><td class="n">47,9%</td><td class="n">45,8%</td></tr>
       <tr><td>Até Ensino Fundamental</td><td class="n">50,2%</td><td class="n">45,1%</td></tr>
@@ -258,7 +262,7 @@
 
   <h3>Por renda</h3>
   <div class="scroll">
-    <table class="curta"><thead><tr><th>Faixa de renda</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
+    <table class="curta"><caption class="visually-hidden">Intenção de voto por renda, na pesquisa DataTrends</caption><thead><tr><th>Faixa de renda</th><th class="n">Lula</th><th class="n">Flávio</th></tr></thead>
     <tbody>
       <tr><td>Até 2 salários mínimos</td><td class="n">47,3%</td><td class="n">47,8%</td></tr>
       <tr><td>De 2 a 5 salários mínimos</td><td class="n">42,2%</td><td class="n">51,2%</td></tr>
@@ -275,7 +279,7 @@
   <p>Em 2022, Lula derrotou Jair Bolsonaro com a menor margem da história: 1,8 ponto percentual (2,1 milhões de votos). Em 2026, contra Flávio Bolsonaro, a margem foi de 3,57 pontos (4,43 milhões), mas a virada do 1T para o 2T foi inédita.</p>
 
   <div class="scroll">
-    <table><thead><tr><th>Medida</th><th class="n">2022 (2T)</th><th class="n">2026 (2T)</th><th class="n">Diferença</th></tr></thead>
+    <table><caption class="visually-hidden">Resultado do 2º turno para presidente em 2022 e em 2026</caption><thead><tr><th>Medida</th><th class="n">2022 (2T)</th><th class="n">2026 (2T)</th><th class="n">Diferença</th></tr></thead>
     <tbody>
       <tr><td>Lula (% votos válidos)</td><td class="n">50,90%</td><td class="n">51,79%</td><td class="n l">+0,89 pp</td></tr>
       <tr><td>Bolsonaro / Flávio (%)</td><td class="n">49,10%</td><td class="n">48,21%</td><td class="n f">−0,89 pp</td></tr>
@@ -298,7 +302,7 @@
   <dl class="ident"><div><dt>Turno</dt><dd>2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>5 estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Cinco estados e o Distrito Federal definiram seus governadores no segundo turno. O PP foi o grande vencedor da etapa final, saindo de dois para quatro governos com as vitórias de Mailza Assis no Acre e Celina Leão no DF. No Rio Grande do Norte, Cadu de Lula (PT) venceu com a menor margem entre todas as disputas: apenas 32.625 votos de diferença, ou 1,54 ponto percentual.</p>
   <div class="scroll">
-    <table id="govTable2"><thead><tr><th class="sort">UF</th><th class="sort">Eleito</th><th class="sort">Partido</th><th class="sort n">%</th><th class="sort n">Votos</th><th class="sort">Derrotado</th><th class="sort">Partido</th><th class="sort n">%</th><th class="sort n">Votos</th></tr></thead><tbody id="govRows2"></tbody></table>
+    <table id="govTable2"><caption class="visually-hidden">Governadores eleitos e derrotados no 2º turno, com percentual e votos</caption><thead><tr><th class="sort">UF</th><th class="sort">Eleito</th><th class="sort">Partido</th><th class="sort n">%</th><th class="sort n">Votos</th><th class="sort">Derrotado</th><th class="sort">Partido</th><th class="sort n">%</th><th class="sort n">Votos</th></tr></thead><tbody id="govRows2"></tbody></table>
   </div>
   <h3>Governadores por partido</h3>
   <p>Com os resultados do 2º turno, oito partidos comandam os 27 governos estaduais. O PL lidera com seis governadores, seguido por PSD (5), PP (4), PT (4) e Republicanos (4).</p>
@@ -312,7 +316,7 @@
   <div class="maps">
     <svg id="mapGov2" viewBox="0 0 399 470" role="img" aria-label="Cartograma de governadores eleitos"></svg>
     <div class="fill"><div class="scroll">
-      <table id="govTodos" class="curta"><thead><tr><th class="sort">UF</th><th class="sort">Governador</th><th class="sort">Partido</th></tr></thead><tbody id="govTodosRows"></tbody></table>
+      <table id="govTodos" class="curta"><caption class="visually-hidden">Governador eleito e partido em cada estado e no DF</caption><thead><tr><th class="sort">UF</th><th class="sort">Governador</th><th class="sort">Partido</th></tr></thead><tbody id="govTodosRows"></tbody></table>
     </div></div>
   </div>
   <div class="legend">
@@ -391,7 +395,7 @@
   <details open><summary><h2>Calendário pós-eleição</h2></summary>
   <dl class="ident"><div><dt>Período</dt><dd>10/2026 a 2/2027</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Emenda Constitucional 111</dd></div></dl>
   <div class="scroll">
-    <table class="curta"><thead><tr><th>Data</th><th>Evento</th></tr></thead>
+    <table class="curta"><caption class="visually-hidden">Datas da diplomação e das posses</caption><thead><tr><th>Data</th><th>Evento</th></tr></thead>
     <tbody>
       <tr><td>25/10/2026</td><td>2º turno: Lula reeleito presidente</td></tr>
       <tr><td>10/12/2026</td><td>Diplomação de Lula e Geraldo Alckmin no TSE</td></tr>
