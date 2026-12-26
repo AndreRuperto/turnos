@@ -31,7 +31,8 @@ CONTRASTE = r"""() => {
     if (['SCRIPT', 'STYLE', 'TITLE'].includes(el.tagName.toUpperCase())) continue;
     const cs = getComputedStyle(el), svg = el.namespaceURI.endsWith('svg');
     let fundo = [255, 255, 255, 1];
-    if (svg) fundo = cor(getComputedStyle(el.parentNode.querySelector('rect')).fill);
+    const placa = svg && el.parentNode.querySelector('rect');
+    if (placa) fundo = cor(getComputedStyle(placa).fill);
     else for (let p = el; p; p = p.parentElement) { const c = cor(getComputedStyle(p).backgroundColor); if (c[3] === 1) { fundo = c; break; } }
     const px = parseFloat(cs.fontSize), grande = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700);
     const r = razao(cor(svg ? cs.fill : cs.color), fundo);
@@ -200,6 +201,11 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
         pg.wait_for_timeout(150)
         ok(js("document.querySelectorAll('.nav-links a.on[aria-current]').length") == 1, "o menu não marca o trecho atual")
     ok(not js("[...document.querySelectorAll('main a')].some(a=>a.checkVisibility()&&/^rgb\\(0, 0, 238|^rgb\\(158, 158, 255/.test(getComputedStyle(a).color))"), "link na cor padrão do navegador")
+    vaza = js("[...document.querySelectorAll('.tile text')].filter(t=>t.getBBox().width>t.parentNode.querySelector('rect').getBBox().width).map(t=>t.textContent)")
+    ok(not vaza, "texto maior que o quadrado do mapa", vaza[:6])
+    if nome == "index":
+        pg.click("#presSummary button")
+        ok(js("[...document.querySelectorAll('.pres-extra')].every(r=>r.checkVisibility())"), "os demais candidatos não abrem")
     ruins = js(CONTRASTE)
     ok(not ruins, "contraste abaixo do mínimo", ruins[:6])
     ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com tudo aberto")
@@ -215,6 +221,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
 # nome, endereço e o que esperar antes de medir
 PAGINAS = [
     ("2turno", "/2turno.html", "document.querySelectorAll('#crescRows tr').length===27"),
+    ("index", "/index.html", "document.querySelectorAll('#govRows tr').length===21 && document.querySelectorAll('#hemCam circle').length===513"),
     ("analise", "/analise.html", "document.querySelectorAll('#bnRows tr').length===28 && document.querySelectorAll('#transfRows tr').length>8"),
     ("politico", "/politico.html?id=280002542548", "document.querySelector('#candidaturasContent table')"),
     ("politico-sem-id", "/politico.html", "document.querySelector('main>.note')"),

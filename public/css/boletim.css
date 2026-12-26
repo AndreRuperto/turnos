@@ -1,4 +1,4 @@
-/* Identidade "Boletim de urna" (docs/design/DESIGN.md). Páginas que já usam: 2turno.html, politico.html e analise.html.
+/* Identidade "Boletim de urna" (docs/design/DESIGN.md). Páginas que já usam: index.html, 2turno.html, analise.html e politico.html.
    Entra depois de shared.css e tokens.css. Nenhuma cor escrita aqui: tudo vem de tokens.css. */
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
   --bg:var(--cor-fundo-base); --surface:var(--cor-fundo-superficie); --fg:var(--cor-texto-primario); --muted:var(--cor-texto-secundario);
@@ -212,3 +212,20 @@ details>.mais{display:inline-flex;font-size:var(--tipo-controle-font-size);font-
 @media(max-width:560px){.duel:not(.apuracao):not(.placar) .num{font-size:26px}}
 .fluxo{display:grid;grid-template-columns:40px minmax(80px,170px) minmax(0,1fr) minmax(90px,auto);gap:var(--espaco-3);align-items:center;margin-block:var(--espaco-2);font-size:var(--tipo-dado-font-size)}
 @media(max-width:560px){.fluxo{grid-template-columns:40px minmax(0,1fr) auto;padding-bottom:var(--espaco-2);border-bottom:1px solid var(--line)}.fluxo>:nth-child(3){grid-column:1/-1;grid-row:2}}
+
+/* 1º turno (index.html) */
+.votos{text-align:right}
+.total{font-family:var(--serif);font-size:44px;font-weight:700;fill:var(--fg)}
+.unidade{font-size:14px;fill:var(--muted)}
+.abre-linhas{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.abre-linhas::before{content:"▸";display:inline-block;width:1.2em}
+.abre-linhas[aria-expanded="true"]::before{content:"▾"}
+.seg,.seg button,.stack{border-radius:var(--raio-papel)}
+.seg button{min-height:44px}
+#mapGov .p{font-size:14px}
+.tile rect[stroke-dasharray]{stroke:var(--fg);stroke-width:2}
+thead th{vertical-align:middle}
+.c-aberto{fill:var(--surface)}
+.tile.c-aberto .u,.tile.c-aberto .p{fill:var(--fg)}
+.stcols{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+a.tse{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px}

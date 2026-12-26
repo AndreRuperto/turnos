@@ -1,45 +1,48 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>1turno — Eleições 2026</title>
-<link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon/boletim.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/boletim-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/boletim-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/boletim.css">
 
-<nav class="topnav" aria-label="Seções"><div><a href="#" class="nav-brand" aria-label="1turno"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#presidente">Presidente</a><a href="#mapa">Mapa</a><a href="#governadores">Governadores</a><a href="#senado">Senado</a><a href="#camara">Câmara</a><a href="#congresso">Congresso 2027</a><a href="#estados">Estados</a><a href="#calendario">Calendário</a><a href="#ressalvas">Ressalvas</a><a href="#fontes">Fontes</a><a href="mapa.html" style="background:var(--accent);color:#fff;border-radius:99px;white-space:nowrap">🗺 Mapa</a><a href="analise.html" style="background:var(--accent);color:#fff;border-radius:99px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13H7"/><path d="M19 9h-4"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Análise</a><a href="2turno.html" style="background:var(--accent);color:#fff;border-radius:99px">2º turno →</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="help-btn" aria-label="Como usar" title="Como usar">?</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
+<a class="pular" href="#resumo">Pular para o resumo</a>
+
+<nav class="topnav" aria-label="Seções"><div><a href="index.html" class="nav-brand" aria-label="Turnos, página inicial"><svg class="marca" viewBox="0 0 16 16" aria-hidden="true"><path class="m-papel" d="M.5.5H8v15H.5z"/><path class="m-tinta" d="M3 4.5 5 3h1.5v10H4.5V5.4L3 6.4zM8 0h8v16H8z"/><path class="m-borda" d="M.5.5h15v15H.5z"/><path class="m-papel" d="M9.5 3h5v5.2L11.8 11h2.7v2h-5v-2l3-3.6V5h-1v1.5h-2z"/></svg><span>Turnos</span></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#presidente">Presidente</a><a href="#mapa">Mapa</a><a href="#governadores">Governadores</a><a href="#senado">Senado</a><a href="#camara">Câmara</a><a href="#congresso">Congresso 2027</a><a href="#estados">Estados</a><a href="#calendario">Calendário</a><a href="#ressalvas">Ressalvas</a><a href="#fontes">Fontes</a><a href="mapa.html" class="tecla-nav">Mapa por cidade</a><a href="analise.html" class="tecla-nav">Análise</a><a href="2turno.html" class="tecla-nav">2º turno →</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="help-btn" aria-label="Como usar" title="Como usar">?</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
 <script src="js/shared.js"></script>
 <script src="js/tracker.js"></script>
 
-<div class="ob-overlay" id="onboarding" hidden><div class="ob-modal">
-<button class="ob-close" id="obX" type="button" aria-label="Fechar">&times;</button>
-<h3>Como usar este relatório</h3>
-<div class="ob-grid">
-<div class="ob-card"><div class="ob-demo"><span class="ob-arr">‹</span><span class="ob-pill">Resumo</span><span class="ob-pill">Presidente</span><span class="ob-pill ob-pill-on">Mapa</span><span class="ob-pill">Gov.</span><span class="ob-arr">›</span></div><h4>Navegação</h4><p>Use as setas ‹ › no topo para rolar entre seções. Clique no título de qualquer seção para colapsar ou expandir.</p></div>
-<div class="ob-card"><div class="ob-demo"><span class="ob-th">UF ↑</span><span class="ob-th">Vencedor ⇅</span><span class="ob-th">% ⇅</span></div><h4>Tabelas ordenáveis</h4><p>Clique no cabeçalho de qualquer coluna para ordenar. Clique de novo para inverter a ordem.</p></div>
-<div class="ob-card"><div class="ob-demo"><svg viewBox="0 0 80 20" width="80" height="20"><circle cx="8" cy="10" r="5" fill="var(--flavio)"/><circle cx="22" cy="10" r="5" fill="var(--flavio)"/><circle cx="36" cy="10" r="5" fill="var(--lula)"/><circle cx="50" cy="10" r="5" fill="var(--lula)"/><circle cx="64" cy="10" r="5" fill="var(--neutral)"/></svg></div><h4>Hemiciclos</h4><p>Passe o mouse ou toque nos pontos do hemiciclo para ver o partido. Use os botões acima para alternar entre partido, espectro e esquerda/centro/direita.</p></div>
-<div class="ob-card"><div class="ob-demo"><span class="ob-btn-demo">2º turno →</span></div><h4>Dois turnos</h4><p>Este site cobre os dois turnos. Use o botão no topo para alternar entre o 1º e o 2º turno.</p></div>
-<div class="ob-card ob-card-wide"><div class="ob-demo ob-demo-note"><span>Os votos vêm dos boletins de urna do TSE</span></div><h4>Sobre os dados</h4><p>Os votos para presidente e governador vêm dos boletins de urna do TSE. O contexto vem da imprensa, listada nas fontes. Veja também a seção Ressalvas.</p></div>
-</div>
-<div class="ob-foot"><label><span class="ob-check"><input type="checkbox" id="obDontShow" checked><span class="ob-box"></span></span> Não mostrar de novo</label><button type="button" id="obClose">Entendi</button></div>
-</div></div>
-<script>!function(){var ov=document.getElementById('onboarding'),cb=document.getElementById('obDontShow'),cls=document.getElementById('obClose'),hb=document.querySelector('.help-btn');function show(){ov.hidden=false;requestAnimationFrame(function(){ov.classList.add('show')})}function hide(){ov.classList.remove('show');setTimeout(function(){ov.hidden=true},250);if(cb.checked)localStorage.setItem('ob-seen','1')}cls.onclick=hide;document.getElementById('obX').onclick=hide;ov.onclick=function(e){if(e.target===ov)hide()};hb.onclick=function(){cb.checked=false;show()};if(!localStorage.getItem('ob-seen'))show()}()</script>
+<dialog class="janela" id="ajuda" aria-labelledby="ajudaTitulo">
+<h2 id="ajudaTitulo">Como usar esta página</h2>
+<dl>
+<dt>Navegação</dt><dd>O menu do topo leva a cada trecho. O título de um trecho abre e fecha o que está embaixo dele.</dd>
+<dt>Tabelas</dt><dd>O cabeçalho com setas ordena a coluna. De novo, inverte a ordem.</dd>
+<dt>Cadeiras do Congresso</dt><dd>Cada ponto é uma cadeira. Os botões acima do desenho trocam as cores entre partido e posição política.</dd>
+<dt>Dois turnos</dt><dd>O botão “2º turno”, no fim do menu, leva aos resultados de 25 de outubro.</dd>
+<dt>Origem dos números</dt><dd>Os votos para presidente e governador vêm dos boletins de urna do TSE. O resto vem da imprensa, listada nas fontes.</dd>
+</dl>
+<form method="dialog"><button class="tecla">Fechar ajuda</button></form>
+</dialog>
 
 <div class="wrap">
+<main>
 
 <header>
   <div class="kicker">Eleições gerais · 1º turno em 04/10/2026</div>
   <h1>Flávio e Lula vão ao 2º turno, e o PL sai das urnas como a maior força do Congresso</h1>
   <p class="sub">Presidente, governadores, senadores e deputados federais nos 26 estados e no Distrito Federal. Os votos para presidente e governador vêm dos boletins de urna do TSE; o contexto e a composição do Congresso, da imprensa, listada nas fontes.</p>
-  <a href="2turno.html" style="display:inline-block;margin-top:14px;padding:10px 20px;background:var(--accent);color:#fff;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px">→ Ver resultados do 2º turno (25/10/2026)</a>
+  <a href="2turno.html" class="tecla">Ver resultados do 2º turno (25/10/2026)</a>
 </header>
 
 <section id="resumo">
   <h2>Resumo</h2>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Boletins de urna e imprensa</dd></div></dl>
   <p>Flávio Bolsonaro (PL) e Lula (PT) disputam o 2º turno para presidente em 25 de outubro.</p>
   <div class="grid">
     <div class="card"><div class="num">21</div><div class="lbl">Governadores eleitos no 1º turno. As outras 6 UFs (5 estados e o DF) vão ao 2º turno</div></div>
@@ -51,8 +54,10 @@
 
 <section id="presidente">
   <details open><summary><h2>Presidente da República</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
+  <details class="ajuda"><summary><span>O que são votos válidos?</span></summary><p>Votos válidos são os votos que contam para decidir o vencedor: exclui votos em branco e nulos. Os percentuais nesta página são calculados sobre os votos válidos.</p></details>
   <div class="duel">
-    <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="assets/fotos/280002551544.jpg" alt="" onerror="this.style.display='none'"><h3>Flávio Bolsonaro</h3><div class="num f">47,03%</div><div class="lbl">56.104.503 votos válidos <span class="help-tip" aria-label="Ajuda" style="width:18px;height:18px;font-size:11px">?<span class="help-text">Votos válidos são os votos que contam para decidir o vencedor: exclui votos em branco e nulos. Os percentuais nesta página são calculados sobre os votos válidos.</span></span>. Venceu em 14 estados e no DF</div></div>
+    <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="assets/fotos/280002551544.jpg" alt="" onerror="this.style.display='none'"><h3>Flávio Bolsonaro</h3><div class="num f">47,03%</div><div class="lbl">56.104.503 votos válidos. Venceu em 14 estados e no DF</div></div>
     <div class="card b"><div class="kicker l">PT</div><img class="cand-photo" src="assets/fotos/280002542548.jpg" alt="" onerror="this.style.display='none'"><h3>Lula</h3><div class="num l">45,16%</div><div class="lbl">53.879.536 votos válidos. Venceu em 12 estados</div></div>
   </div>
   <div>
@@ -75,7 +80,7 @@
       <tr><td>Escritor Augusto Cury</td><td><span class="tag">Avante</span></td><td class="n">2,89</td><td class="n">3.448.569</td><td>Eliminado</td></tr>
       <tr><td>Renan Santos</td><td><span class="tag">Missão</span></td><td class="n">2,24</td><td class="n">2.675.887</td><td>Eliminado</td></tr>
       <tr><td>Ronaldo Caiado</td><td><span class="tag">PSD</span></td><td class="n">2,18</td><td class="n">2.605.148</td><td>Eliminado</td></tr>
-      <tr id="presSummary" style="cursor:pointer"><td>▸ Demais candidatos (7)</td><td>-</td><td class="n">0,48</td><td class="n">587.143</td><td>Eliminados</td></tr>
+      <tr id="presSummary"><td><button type="button" class="abre-linhas" aria-expanded="false">Demais candidatos (7)</button></td><td>-</td><td class="n">0,48</td><td class="n">587.143</td><td>Eliminados</td></tr>
       <tr hidden class="pres-extra"><td>Zema</td><td><span class="tag">Novo</span></td><td class="n">0,27</td><td class="n">326.488</td><td>Eliminado</td></tr>
       <tr hidden class="pres-extra"><td>Samara</td><td><span class="tag">UP</span></td><td class="n">0,10</td><td class="n">122.911</td><td>Eliminada</td></tr>
       <tr hidden class="pres-extra"><td>Hertz Dias</td><td><span class="tag">PSTU</span></td><td class="n">0,04</td><td class="n">43.103</td><td>Eliminado</td></tr>
@@ -89,16 +94,18 @@
 </details></section>
 
 <section id="mapa">
-  <details open><summary><h2>Mapa: quem liderou em cada estado <span class="help-tip" aria-label="Ajuda">?<span class="help-text">Este é um cartograma: cada estado tem o mesmo tamanho, independente da área real. Isso facilita comparar estados pequenos como Sergipe com estados grandes como Amazonas. Os tons mais escuros indicam vitória com mais de 60% dos votos.</span></span></h2></summary>
+  <details open><summary><h2>Mapa: quem liderou em cada estado</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
+  <details class="ajuda"><summary><span>Por que os estados têm o mesmo tamanho?</span></summary><p>Este é um cartograma: cada estado tem o mesmo tamanho, independente da área real. Isso facilita comparar estados pequenos como Sergipe com estados grandes como Amazonas. Os tons mais escuros indicam vitória com mais de 60% dos votos.</p></details>
   <p>Cada quadrado é uma UF (cartograma, não respeita a área real). O número é o percentual de votos válidos do vencedor no estado. Tom escuro indica 60% ou mais.</p>
   <div class="maps">
     <div>
       <svg id="mapPres" viewBox="0 0 396 464" role="img" aria-label="Cartograma do Brasil com o candidato à Presidência mais votado em cada UF"></svg>
       <div class="legend" style="margin-top:10px">
-        <span><i style="background:var(--flavio)"></i>Flávio 60%+</span>
-        <span><i style="background:var(--flavio-mid)"></i>Flávio menos de 60%</span>
-        <span><i style="background:var(--lula-mid)"></i>Lula menos de 60%</span>
-        <span><i style="background:var(--lula)"></i>Lula 60%+</span>
+        <span><i class="c-flavio-forte"></i>Flávio 60%+</span>
+        <span><i class="c-flavio-fraco"></i>Flávio menos de 60%</span>
+        <span><i class="c-lula-fraco"></i>Lula menos de 60%</span>
+        <span><i class="c-lula-forte"></i>Lula 60%+</span>
       </div>
       <p class="small" style="margin-top:8px">Contorno tracejado: AP, empate técnico (Lula 45,71% e Flávio 45,66%).</p>
     </div>
@@ -112,19 +119,20 @@
 
 <section id="governadores">
   <details open><summary><h2>Governadores</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>Estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>21 foram eleitos no 1º turno (recorde). Seis disputas vão ao 2º turno em 25/10: AC, AM, DF, ES, RN e TO. O RJ, que iria ao 2º turno, teve Douglas Ruas (PL) declarado eleito após redistribuição de votos com a retirada de recurso de Garotinho — atingindo 50,88%.</p>
-  <div class="maps" style="align-items:center">
+  <div class="maps">
     <div>
       <svg id="mapGov" viewBox="0 0 396 464" role="img" aria-label="Cartograma dos governadores: eleitos no 1º turno e estados com 2º turno"></svg>
       <div class="legend" style="margin-top:10px">
-        <span><i style="background:var(--flavio)"></i>PL</span>
-        <span><i style="background:var(--lula)"></i>PT</span>
-        <span><i style="background:var(--neutral)"></i>Outros partidos</span>
+        <span><i class="c-flavio-forte"></i>PL</span>
+        <span><i class="c-lula-forte"></i>PT</span>
+        <span><i class="c-outros"></i>Outros partidos</span>
         <span><i style="border:2px dashed var(--fg);background:transparent"></i>2º turno</span>
       </div>
     </div>
-    <div style="align-self:center">
-      <h3 style="margin-bottom:8px">Eleitos no 1º turno por partido</h3>
+    <div>
+      <h3>Eleitos no 1º turno por partido</h3>
       <div id="govParty"></div>
       <p class="small" style="margin-top:8px">PL 6, PSD 4, PT 3, Republicanos 3, PP 2, PSDB 1, MDB 1, Podemos 1. Dez reeleições. Raquel Lyra (PE) é a única mulher eleita no 1º turno.</p>
     </div>
@@ -143,7 +151,9 @@
 </details></section>
 
 <section id="senado">
-  <details open><summary><h2>Senado: 54 eleitos <span class="help-tip" aria-label="Ajuda">?<span class="help-text">O Brasil elege 2 senadores por estado a cada 8 anos, alternando entre 1 e 2 vagas. Em 2026, foram 2 vagas por estado, totalizando 54 senadores eleitos.</span></span></h2></summary>
+  <details open><summary><h2>Senado: 54 eleitos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Senador</dd></div><div><dt>Abrangência</dt><dd>Estados e DF</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
+  <details class="ajuda"><summary><span>Quantos senadores cada estado elege?</span></summary><p>O Brasil elege 2 senadores por estado a cada 8 anos, alternando entre 1 e 2 vagas. Em 2026, foram 2 vagas por estado, totalizando 54 senadores eleitos.</p></details>
   <p>Eleição majoritária, dois por UF. O PL elegeu 19, quase o dobro da bancada que tinha. Somando os 9 senadores do partido com mandato até 2031, o PL terá 28 das 81 cadeiras a partir de 2027, mais de um terço da Casa.</p>
   <div id="senParty"></div>
   <div class="scroll"><table id="senTable">
@@ -153,7 +163,9 @@
 </details></section>
 
 <section id="camara">
-  <details open><summary><h2>Câmara dos Deputados: 513 eleitos <span class="help-tip" aria-label="Ajuda">?<span class="help-text">O hemiciclo é uma representação visual das cadeiras do parlamento. Cada bolinha é um deputado eleito. As cores indicam o partido. Passe o mouse sobre as bolinhas para ver detalhes.</span></span></h2></summary>
+  <details open><summary><h2>Câmara dos Deputados: 513 eleitos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Deputado federal</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
+  <details class="ajuda"><summary><span>Como ler o desenho das cadeiras?</span></summary><p>O hemiciclo é uma representação visual das cadeiras do parlamento. Cada bolinha é um deputado eleito. As cores indicam o partido. Passe o mouse sobre as bolinhas para ver detalhes.</p></details>
   <p>Eleição proporcional. O PL elegeu 121, a maior bancada de um único partido desde 1990. A federação PT/PCdoB/PV vem em segundo com 88 (70 do PT).</p>
   <div id="camBars"></div>
   <div class="grid">
@@ -165,7 +177,9 @@
 </details></section>
 
 <section id="congresso">
-  <details open><summary><h2>Como fica o Congresso em 2027 <span class="help-tip" aria-label="Ajuda">?<span class="help-text">O Congresso Nacional tem duas casas: a Câmara dos Deputados (513 cadeiras, renovada a cada 4 anos) e o Senado Federal (81 cadeiras, renovado parcialmente). Para aprovar leis, é preciso maioria em ambas as casas.</span></span></h2></summary>
+  <details open><summary><h2>Como fica o Congresso em 2027</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Senador e deputado federal</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
+  <details class="ajuda"><summary><span>O que cada casa faz?</span></summary><p>O Congresso Nacional tem duas casas: a Câmara dos Deputados (513 cadeiras, renovada a cada 4 anos) e o Senado Federal (81 cadeiras, renovado parcialmente). Para aprovar leis, é preciso maioria em ambas as casas.</p></details>
   <p>Cada ponto é uma cadeira, da esquerda para a direita (ordem aproximada, não oficial). Passe o mouse ou toque num ponto para ver o partido.</p>
   <div class="seg" role="group" aria-label="Colorir cadeiras por"><button type="button" data-mode="partido" aria-pressed="true">Por partido</button><button type="button" data-mode="esp3" aria-pressed="false">Esquerda, centro e direita</button><button type="button" data-mode="esp" aria-pressed="false">Espectro detalhado</button></div>
   <p class="small" id="specNote" hidden>Classificação aproximada, não oficial, baseada em como a imprensa costuma agrupar os partidos. Na versão de três grupos, centro-esquerda conta como esquerda e centro-direita como direita. Federações seguem o partido principal (PT/PCdoB/PV na esquerda, União/PP na centro-direita). O posicionamento de partidos de centro como PSD, MDB e Podemos varia conforme o tema e a fonte.</p>
@@ -186,6 +200,7 @@
 
 <section id="estados">
   <details open><summary><h2>Principais estados: federais e estaduais</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Deputados</dd></div><div><dt>Abrangência</dt><dd>SP, RJ, DF e MG</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
   <p>Eleitos para a Câmara dos Deputados e para as assembleias de SP, RJ e DF, com votos de cada um. Contagem por partido (não por federação), feita a partir das listas. BA, RS e PR ainda não entraram: as listas de 2026 desses estados não estavam disponíveis nas fontes consultadas.</p>
   <div id="stateBlocks" style="display:flex;flex-direction:column;gap:34px"></div>
   <div class="note">Fontes dessas listas: Gazeta de São Paulo (federais SP, fonte única), Exame e Gazeta do Povo (federais RJ, concordam entre si), Diário do Rio e Gazeta do Povo (estaduais RJ; a votação de Índia Armelau aparece como 248.312 e 248.504), CNN Brasil (distritais DF), CNN Brasil e Metrópoles (estaduais SP, concordam entre si; o nome aparece como Franco Sardelli e Franco Sardeli), CNN Brasil, Gazeta do Povo e Estado de Minas (federais MG, concordam entre si; uma lista do Metrópoles traz 9 nomes diferentes e foi descartada), Rede 98 (estaduais MG, com votos; nomes e partidos conferidos com a DCI). Confira no painel do TSE antes de citar.</div>
@@ -193,6 +208,7 @@
 
 <section id="calendario">
   <details open><summary><h2>Calendário</h2></summary>
+  <dl class="ident"><div><dt>Período</dt><dd>10/2026 a 2/2027</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
   <div class="scroll"><table>
     <tbody>
       <tr><td>25/10/2026</td><td>2º turno: presidente e 6 governos (AC, AM, DF, ES, RN, TO)</td></tr>
@@ -206,6 +222,7 @@
 
 <section id="ressalvas">
   <details open><summary><h2>Ressalvas sobre os dados</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Página inteira</dd></div><div><dt>Origem</dt><dd>Notas desta página</dd></div></dl>
   <div class="note">
     Os votos para presidente e governador vêm dos boletins de urna do TSE. A composição do Congresso e o contexto vêm da imprensa, listada nas fontes. Onde as reportagens divergem, o relatório indica:
     <ul>
@@ -223,6 +240,7 @@
 
 <section class="src" id="fontes">
   <details open><summary><h2>Fontes</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Página inteira</dd></div><div><dt>Origem</dt><dd>TSE e imprensa</dd></div></dl>
   <ul>
     <li><a href="https://www12.senado.leg.br/noticias/materias/2026/10/04/flavio-bolsonaro-e-lula-disputam-o-segundo-turno-das-eleicoes-para-presidente">Agência Senado: Flávio e Lula no 2º turno</a></li>
     <li><a href="https://plural.jor.br/flavio-bolsonaro-e-lula-vao-ao-segundo-turno-direita-amplia-dominio-nos-estados/">Plural: resultado por estado</a></li>
@@ -243,6 +261,8 @@
   </ul>
 </details></section>
 
+</main>
+
 <footer class="site-footer">
   <div class="footer-main">
     <div>
@@ -261,13 +281,14 @@
       Projeto por <strong><a href="https://github.com/AndreRuperto" target="_blank" rel="noopener">André Ruperto</a></strong>
     </div>
   </div>
+  <a href="#" class="tecla-papel">↑ Voltar ao topo</a>
   <div class="footer-copy">© 2026 André Ruperto. <a href="https://github.com/AndreRuperto/1turno">Código aberto no GitHub</a>.</div>
 </footer>
 
 </div>
 
 <script>
-!function(){var sum=document.getElementById('presSummary'),td=sum.querySelector('td:first-child'),rows=document.querySelectorAll('.pres-extra'),open=false;sum.onclick=function(){open=!open;rows.forEach(function(r){r.hidden=!open});td.innerHTML=open?'▾ Demais candidatos (7)':'▸ Demais candidatos (7)'}}();
+!function(){var b=document.querySelector('#presSummary button'),rows=document.querySelectorAll('.pres-extra');b.onclick=function(){var abrir=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',abrir);rows.forEach(function(r){r.hidden=!abrir})}}();
 var UF = {
   RR:[1,0,'Roraima'],AP:[2,0,'Amapá'],
   AM:[1,1,'Amazonas'],PA:[2,1,'Pará'],MA:[3,1,'Maranhão'],CE:[4,1,'Ceará'],RN:[5,1,'Rio Grande do Norte'],
@@ -910,8 +931,8 @@ function drawMap(id, fn){
   var svg=document.getElementById(id), out='';
   Object.keys(UF).forEach(function(k){
     var c=UF[k][0], r=UF[k][1], x=c*(W+G)+3, y=r*(H+G)+3, d=fn(k);
-    out+='<g class="tile'+(d.neutralText?' n':'')+'"><title>'+UF[k][2]+': '+d.tip+'</title>'+
-      '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="6" fill="'+d.fill+'"'+(d.dash?' stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"':'')+'/>'+
+    out+='<g class="tile '+d.cls+'"><title>'+UF[k][2]+': '+d.tip+'</title>'+
+      '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'"'+(d.dash?' stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"':'')+'/>'+
       '<text class="u" x="'+(x+W/2)+'" y="'+(y+22)+'" text-anchor="middle">'+k+'</text>'+
       '<text class="p" x="'+(x+W/2)+'" y="'+(y+39)+'" text-anchor="middle">'+d.sub+'</text></g>';
   });
@@ -919,15 +940,14 @@ function drawMap(id, fn){
 }
 drawMap('mapPres',function(k){
   var p=PRES[k], f=p[0]==='F', s=p[1]>=60;
-  var fill=f?(s?'var(--flavio)':'var(--flavio-mid)'):(s?'var(--lula)':'var(--lula-mid)');
-  return {fill:fill,sub:fmt(p[1])+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%',dash:k==='AP'};
+  return {cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:fmt(p[1])+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%',dash:k==='AP'};
 });
 var RUNUF={}; RUN.forEach(function(r){RUNUF[r[0]]=r});
 drawMap('mapGov',function(k){
-  if(GOV[k]){var g=GOV[k];var fill=g[1]==='PL'?'var(--flavio)':(g[1]==='PT'?'var(--lula)':'var(--neutral)');
-    return {fill:fill,sub:g[1].length>7?g[1].slice(0,6)+'.':g[1],tip:g[0]+' ('+g[1]+') '+fmt(g[2])+'%'};}
+  if(GOV[k]){var g=GOV[k];
+    return {cls:g[1]==='PL'?'c-flavio-forte':(g[1]==='PT'?'c-lula-forte':'c-outros'),sub:g[1].length>7?g[1].slice(0,6)+'.':g[1],tip:g[0]+' ('+g[1]+') '+fmt(g[2])+'%'};}
   var r=RUNUF[k];
-  return {fill:'var(--surface)',sub:'2º turno',tip:r[1]+' x '+r[4]+' (2º turno)',dash:true,neutralText:true};
+  return {cls:'c-aberto',sub:'2º turno',tip:r[1]+' x '+r[4]+' (2º turno)',dash:true};
 });
 
 var pr=Object.keys(PRES).sort(function(a,b){return PRES[b][1]-PRES[a][1]}).sort(function(a,b){return (PRES[a][0]==='F'?0:1)-(PRES[b][0]==='F'?0:1)});
@@ -955,8 +975,8 @@ makeSortable(document.getElementById('govTable'));
 
 document.getElementById('runRows').innerHTML=RUN.map(function(r){
   return '<tr><td>'+r[0]+'</td>'+
-    '<td data-sort="'+r[1]+'"><div class="split"><span>'+photoImg(r[1])+r[1]+tseLink(r[1])+' '+tag(r[2])+'</span><span class="pct-r">'+fmt(r[3])+'%</span></div><div class="small" style="text-align:right">'+fmtN(r[4])+' votos</div></td>'+
-    '<td data-sort="'+r[5]+'"><div class="split"><span>'+photoImg(r[5])+r[5]+tseLink(r[5])+' '+tag(r[6])+'</span><span class="pct-r">'+fmt(r[7])+'%</span></div><div class="small" style="text-align:right">'+fmtN(r[8])+' votos</div></td>'+
+    '<td data-sort="'+r[1]+'"><div class="split"><span>'+photoImg(r[1])+r[1]+tseLink(r[1])+' '+tag(r[2])+'</span><span class="pct-r">'+fmt(r[3])+'%</span></div><div class="small votos">'+fmtN(r[4])+' votos</div></td>'+
+    '<td data-sort="'+r[5]+'"><div class="split"><span>'+photoImg(r[5])+r[5]+tseLink(r[5])+' '+tag(r[6])+'</span><span class="pct-r">'+fmt(r[7])+'%</span></div><div class="small votos">'+fmtN(r[8])+' votos</div></td>'+
   '</tr>';
 }).join('');
 makeSortable(document.getElementById('runTable'));
@@ -965,8 +985,8 @@ var sc={}; SEN.forEach(function(r){[2,5].forEach(function(i){sc[r[i]]=(sc[r[i]]|
 var scr=Object.keys(sc).map(function(p){return [p,sc[p]]}).sort(function(a,b){return b[1]-a[1]});
 bars('senParty',scr,19,tagCls);
 document.getElementById('senRows').innerHTML=SEN.map(function(r){
-  var v1=r.length>7&&r[7]?'<div class="small" style="text-align:right">'+fmtN(r[7])+' votos</div>':'';
-  var v2=r.length>8&&r[8]?'<div class="small" style="text-align:right">'+fmtN(r[8])+' votos</div>':'';
+  var v1=r.length>7&&r[7]?'<div class="small votos">'+fmtN(r[7])+' votos</div>':'';
+  var v2=r.length>8&&r[8]?'<div class="small votos">'+fmtN(r[8])+' votos</div>':'';
   return '<tr><td>'+r[0]+'</td>'+
     '<td data-sort="'+r[1]+'"><div class="split"><span>'+photoImg(r[1])+r[1]+tseLink(r[1])+' '+tag(r[2])+'</span><span class="pct-r">'+fmt(r[3])+'%</span></div>'+v1+'</td>'+
     '<td data-sort="'+r[4]+'"><div class="split"><span>'+photoImg(r[4])+r[4]+tseLink(r[4])+' '+tag(r[5])+'</span><span class="pct-r">'+fmt(r[6])+'%</span></div>'+v2+'</td>'+
@@ -1010,7 +1030,7 @@ document.getElementById('stateBlocks').innerHTML=blocks;
 document.querySelectorAll('#stateBlocks table').forEach(makeSortable);
 makeSortable(document.getElementById('presCandTable'));
 // inject photos + links into static president table
-document.querySelectorAll('#presCandTable tbody td:first-child').forEach(function(td){
+document.querySelectorAll('#presCandTable tbody tr:not(#presSummary) td:first-child').forEach(function(td){
   var nome=td.textContent.trim();
   if(nome.charAt(0)==='▸'||nome.charAt(0)==='▾'||!nome)return;
   td.innerHTML=photoImg(nome)+nome+tseLink(nome);
@@ -1052,7 +1072,7 @@ function hemi(svgId,legId,groups,total,rows,mode){
       mine.forEach(function(s,k){var old=k<(g[4]||0);
         out+='<circle cx="'+s.x.toFixed(1)+'" cy="'+s.y.toFixed(1)+'" r="'+size.toFixed(1)+'" fill="'+fill+'"'+(old?' fill-opacity=".42"':'')+'><title>'+(g[5]?g[5]+' · ':'')+g[0]+' · '+SPEC[kf(g)][0]+(g[4]!==undefined?(old?' · mandato até 2031':' · eleito em 2026'):'')+'</title></circle>'});
     });
-    out+='<text x="300" y="268" text-anchor="middle" style="font-family:var(--serif);font-size:44px;font-weight:700;fill:var(--fg)">'+total+'</text><text x="300" y="292" text-anchor="middle" style="font-size:13px;fill:var(--muted)">cadeiras</text>';
+    out+='<text x="300" y="268" text-anchor="middle" class="total">'+total+'</text><text x="300" y="292" text-anchor="middle" class="unidade">cadeiras</text>';
     svg.innerHTML=out;
   }
   var split=function(g){return g[4]&&g[1]?' <span style="opacity:.75">('+g[1]+' + '+g[4]+')</span>':''};
@@ -1080,7 +1100,6 @@ document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener(
 drawCongress('partido');
 </script>
 
-<a href="#" class="back-top" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></a>
-<script>!function(){var b=document.querySelector('.back-top');window.addEventListener('scroll',function(){b.classList.toggle('show',window.scrollY>600)},{passive:true})}()</script>
 
+<script src="js/boletim.js"></script>
 </body></html>
