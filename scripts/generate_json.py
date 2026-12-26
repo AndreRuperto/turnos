@@ -1,6 +1,6 @@
 """
 generate_json.py
-Generates data/politicos.json from hardcoded candidate data.
+Generates public/data/politicos.json from hardcoded candidate data.
 """
 
 import json
@@ -170,7 +170,7 @@ def main():
 
     out_path = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-        "data", "politicos.json",
+        "public", "data", "politicos.json",
     )
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 

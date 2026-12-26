@@ -14,11 +14,11 @@ dados_bu_zip/1t/*.zip, dados_bu_zip/2t/*.zip      (5,1 GB)
         │  juntar_bu.py      (≈7 min, DuckDB)
         ▼
 dados_bu_zip/bu_2026.parquet                       (2,1 GB, 69.947.081 linhas)
-        ├─ build_turnos_parquet.py      ──►  data/turnos_data.json
+        ├─ build_turnos_parquet.py      ──►  public/data/turnos_data.json
         └─ build_mun_turnos_parquet.py  ──►  mun_turnos.csv
                  │  build_transferencia.py (≈1 min, 1.000 bootstraps)
                  ▼
-             data/transferencia.json
+             public/data/transferencia.json
 ```
 
 ## 1. A fonte
@@ -69,13 +69,13 @@ Para cada zip, o script extrai o CSV para um arquivo temporário e converte para
 ### 2.3 Gerar os arquivos do site
 
 ```bash
-python build_turnos_parquet.py --ordem ../../data/turnos_data.json --out ../../data/turnos_data.json
+python build_turnos_parquet.py --ordem ../../public/data/turnos_data.json --out ../../public/data/turnos_data.json
 python build_mun_turnos_parquet.py
-python build_transferencia.py   # grava transferencia.json e copia para ../../data/
+python build_transferencia.py   # grava transferencia.json e copia para ../../public/data/
 ```
 
 - O `--ordem` mantém a ordem das chaves do JSON que já existe, para o diff no git ficar pequeno.
-- O `build_transferencia.py` copia o resultado para `$TURNOS_DATA_DIR`, se essa variável existir, ou para `../../data/`.
+- O `build_transferencia.py` copia o resultado para `$TURNOS_DATA_DIR`, se essa variável existir, ou para `../../public/data/`.
 
 ## 3. O que tem no Parquet
 
@@ -131,7 +131,7 @@ duckdb.sql(f"""
 
 O arquivo também abre no pandas (`pd.read_parquet`) e no Power BI. No Excel não abre: são quase 70 milhões de linhas.
 
-## 4. De onde vem cada arquivo em `data/` do site
+## 4. De onde vem cada arquivo em `public/data/` do site
 
 | Arquivo | Origem | Script |
 |---|---|---|

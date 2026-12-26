@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="css/shared.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
 <script src="js/shared.js"></script>
 <script src="js/tracker.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <style>
 /* ── Map page layout ── */
 html,body{height:100%;overflow:hidden}
@@ -225,17 +225,18 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
           <img class="photo" src="https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/20322002026/280002542548/BR" alt="Lula">
           <div class="p">51,79%</div>
           <div class="n">LULA (PT)</div>
-          <div class="v">64.255.787</div>
+          <div class="v">64.256.232</div>
         </div>
         <div style="color:var(--muted);font-size:1.3em;align-self:center">&times;</div>
         <div class="cd f">
           <img class="photo" src="https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/20322002026/280002551544/BR" alt="Flávio Bolsonaro">
           <div class="p">48,21%</div>
           <div class="n">F. BOLSONARO (PL)</div>
-          <div class="v">59.825.688</div>
+          <div class="v">59.826.041</div>
         </div>
       </div>
       <div class="result-bar"><span style="width:51.79%;background:var(--lula);display:block;height:100%"></span><span style="width:48.21%;background:var(--flavio);display:block;height:100%"></span></div>
+      <div class="nat-nota" style="font-size:.68em;color:var(--muted);margin-top:8px">Total nacional dos boletins de urna. A soma do mapa fica 798 votos abaixo: faltam nele 29 se&ccedil;&otilde;es do exterior apuradas por junta eleitoral.</div>
     </div>
     <div class="pnl">
       <div class="pnl-t">Por regi&atilde;o</div>
@@ -856,6 +857,7 @@ function updateMapForCargo(){
     document.getElementById('legend-box').style.display='none';
     // Update sidebar panel title
     document.querySelector('.nat .bdg').textContent='Governadores eleitos · 1º e 2º turno';
+    document.querySelector('.nat-nota').hidden=true;
   } else {
     document.getElementById('btnMunicipio').disabled=false;
     document.getElementById('btnMunicipio').style.opacity='1';
@@ -863,6 +865,7 @@ function updateMapForCargo(){
     // Show ZZ layer back
     if(zzLayer && !map.hasLayer(zzLayer)) zzLayer.addTo(map);
     document.querySelector('.nat .bdg').textContent='100% apurado · 2º turno';
+    document.querySelector('.nat-nota').hidden=false;
     // Re-style municipalities back to presidente colors
     if(munLayer){
       munLayer.eachLayer(function(layer){
@@ -959,14 +962,14 @@ function updateSidebarForCargo(){
         '<img class="photo" src="'+PHOTO_LULA+'" alt="Lula">'+
         '<div class="p">51,79%</div>'+
         '<div class="n">LULA (PT)</div>'+
-        '<div class="v">64.255.787</div>'+
+        '<div class="v">64.256.232</div>'+
       '</div>'+
       '<div style="color:var(--muted);font-size:1.3em;align-self:center">&times;</div>'+
       '<div class="cd f">'+
         '<img class="photo" src="'+PHOTO_FLAVIO+'" alt="Flávio Bolsonaro">'+
         '<div class="p">48,21%</div>'+
         '<div class="n">F. BOLSONARO (PL)</div>'+
-        '<div class="v">59.825.688</div>'+
+        '<div class="v">59.826.041</div>'+
       '</div>';
     barEl.innerHTML='<span style="width:51.79%;background:var(--lula);display:block;height:100%"></span><span style="width:48.21%;background:var(--flavio);display:block;height:100%"></span>';
   }

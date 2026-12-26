@@ -1,6 +1,6 @@
 node_modules/
 .claude/
-data/_*.json
+public/data/_*.json
 .env
 
 # dados gerados pelos scripts de BU (scripts/bu/) — ver docs/DADOS.md

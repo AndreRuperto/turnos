@@ -4,8 +4,8 @@ Model A2: Constrained OLS (scipy L-BFGS-B with bounds 0-1)
 Model A3: Bootstrap EI approximation (1000 bootstrap resamples of A2)
 
 Input: mun_turnos.csv
-Output: transferencia.json (also copied to the turnos repo's data/ folder when found:
-        $TURNOS_DATA_DIR, or ../../data when this script lives in turnos/scripts/bu/)
+Output: transferencia.json (also copied to the turnos repo's public/data/ folder when found:
+        $TURNOS_DATA_DIR, or ../../public/data when this script lives in turnos/scripts/bu/)
 """
 import csv, json, os, sys, time, shutil
 import numpy as np
@@ -20,7 +20,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(SCRIPT_DIR, "mun_turnos.csv")
 OUT_PATH = os.path.join(SCRIPT_DIR, "transferencia.json")
 COPY_PATH = os.path.join(
-    os.environ.get("TURNOS_DATA_DIR") or os.path.join(SCRIPT_DIR, "..", "..", "data"),
+    os.environ.get("TURNOS_DATA_DIR") or os.path.join(SCRIPT_DIR, "..", "..", "public", "data"),
     "transferencia.json")
 
 N_BOOTSTRAP = 1000
@@ -405,7 +405,7 @@ def main():
         json.dump(result, f, ensure_ascii=False, indent=2)
     print(f"\n  Saved: {OUT_PATH} ({os.path.getsize(OUT_PATH):,} bytes)")
 
-    # Copy to turnos/data/
+    # Copy to turnos/public/data/
     if os.path.isdir(os.path.dirname(COPY_PATH)):
         shutil.copy2(OUT_PATH, COPY_PATH)
         print(f"  Copied to: {COPY_PATH}")

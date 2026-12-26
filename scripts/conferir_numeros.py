@@ -1,0 +1,478 @@
+#!/usr/bin/env python3
+"""Confere os números escritos à mão nas páginas contra os boletins de urna (BU) do TSE.
+
+Lê data/turnos_data.json e compara com index.html, 2turno.html e mapa.html:
+  - totais nacionais de presidente nos dois turnos, e as contas que saem deles;
+  - todo número com 7 dígitos ou mais (votos) que aparece nas três páginas;
+  - listas por UF dentro dos scripts (CRESC, PRES, PRES2, GOV, RUN, GOV2, D_UF);
+  - percentuais por UF e por região citados no texto;
+  - data/cidades.json (percentuais, rótulos e, se o CSV por município existir ao lado do
+    repositório, os votos) e as frases que citam cidades e municípios.
+
+Tolerância: 0,01 ponto em percentual e zero em contagem de votos. Número
+arredondado no texto ("10,38 milhões") tem que ser o arredondamento certo.
+
+Uma regra que não acha mais o seu trecho também conta como divergência: se a frase
+mudou, a regra muda junto, senão o número deixa de ser conferido sem ninguém notar.
+"""
+import argparse
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+TOL_PCT = 0.01
+
+# O turnos_data.json só tem as 27 UFs (docs/DADOS.md, seção 6, item 2). O total nacional
+# inclui o exterior, que vem destas somas das linhas ZZ de mun_turnos.csv, gerado por
+# scripts/bu/build_mun_turnos_parquet.py. conferir_base() cruza estes valores com o
+# transferencia.json e com o zz_data.json, para um erro de digitação aqui não passar.
+EXTERIOR = {
+    "pres_1t": {
+        "votos": {"13": 157385, "22": 143900, "55": 4708, "70": 9734, "14": 8580, "28": 123,
+                  "30": 3329, "80": 1053, "27": 825, "16": 373, "21": 421, "35": 373, "29": 199},
+        "brancos": 5816, "nulos": 4945, "aptos": 916009, "comp": 341764,
+    },
+    "pres_2t": {
+        "votos": {"13": 200154, "22": 171497},
+        "brancos": 4675, "nulos": 5117, "aptos": 916158, "comp": 381443,
+    },
+}
+# As 29 seções do exterior apuradas por junta no 2º turno, que faltam no mapa.
+JUNTA_2T = {"13": 445, "22": 353}
+
+REGIOES = {
+    "Norte": "ac am ap pa ro rr to", "Nordeste": "al ba ce ma pb pe pi rn se",
+    "Centro-Oeste": "df go ms mt", "Sudeste": "es mg rj sp", "Sul": "pr rs sc",
+}
+
+# O que está nas páginas e este script não tem como conferir com os dados do repositório.
+NAO_CONFERIDOS = [
+    ("2turno.html", "governadores e bancadas por partido, pesquisas e resultados de 2022"),
+    ("index.html", "percentuais de governador no 1º turno: dependem de votos anulados e "
+                   "redistribuídos pela Justiça Eleitoral; só os votos são conferidos"),
+    ("index.html", "Senado, Câmara e assembleias: não estão no turnos_data.json"),
+]
+# Votos de deputados citados no texto do index.html, fora do turnos_data.json.
+VOTOS_FORA_DA_BASE = {"index.html": {3038185, 1956238, 3119318}}
+
+
+def num(texto):
+    """'56.104.503' -> 56104503.0; '47,03' -> 47.03"""
+    return float(texto.replace(".", "").replace(",", "."))
+
+
+def br(valor, casas=0):
+    s = f"{valor:,.{casas}f}"
+    return s.replace(",", "_").replace(".", ",").replace("_", ".")
+
+
+class Base:
+    """Números certos, calculados a partir dos boletins."""
+
+    def __init__(self, dados):
+        self.d = dados
+        self.nac = {t: self._nacional(t) for t in ("pres_1t", "pres_2t")}
+
+    def _nacional(self, turno):
+        ext = EXTERIOR[turno]
+        tot = {"votos": dict(ext["votos"])}
+        for campo in ("brancos", "nulos", "aptos", "comp"):
+            tot[campo] = ext[campo] + sum(u[campo] for u in self.d[turno].values())
+        for uf in self.d[turno].values():
+            for n, q in uf["votos"].items():
+                tot["votos"][n] = tot["votos"].get(n, 0) + q
+        tot["validos"] = sum(tot["votos"].values())
+        return tot
+
+    def pct(self, turno, uf, numero):
+        v = self.d[turno][uf.lower()]["votos"]
+        return 100 * v.get(str(numero), 0) / sum(v.values())
+
+    def votos(self, turno, uf, numero):
+        return self.d[turno][uf.lower()]["votos"].get(str(numero), 0)
+
+    def regiao(self, turno, nome):
+        ufs = REGIOES[nome].split()
+        lula = sum(self.votos(turno, u, 13) for u in ufs)
+        flavio = sum(self.votos(turno, u, 22) for u in ufs)
+        validos = sum(sum(self.d[turno][u]["votos"].values()) for u in ufs)
+        return {"margem": lula - flavio, "13": 100 * lula / validos, "22": 100 * flavio / validos}
+
+
+class Conferidor:
+    def __init__(self, pasta, base):
+        self.pasta, self.b = pasta, base
+        self.itens, self.conferidos = [], 0
+        self.csv = None
+        self.txt = {a: (pasta / a).read_text(encoding="utf-8")
+                    for a in ("index.html", "2turno.html", "mapa.html")}
+
+    def linha(self, arq, pos):
+        return self.txt[arq].count("\n", 0, pos) + 1
+
+    def item(self, arq, linha, campo, pagina, dados, **extra):
+        self.itens.append({"arquivo": arq, "linha": linha, "campo": campo,
+                           "valor_pagina": pagina, "valor_dados": dados, **extra})
+
+    def compara(self, arq, pos, campo, texto, certo, tipo, **extra):
+        """tipo: 'votos' (exato), 'pct' (0,01), 'ponto' (percentual com ponto decimal, nos
+        scripts da página) ou o divisor de um número arredondado no texto (ex.: 1e6)."""
+        self.conferidos += 1
+        if tipo == "ponto":
+            texto, tipo = texto.replace(".", ","), "pct"
+        valor = num(texto)
+        if tipo == "votos":
+            ok, mostra = valor == certo, br(certo)
+        elif tipo == "pct":
+            ok, mostra = abs(valor - certo) <= TOL_PCT + 1e-9, br(certo, 2)
+            extra["diferenca"] = round(valor - certo, 2)
+        else:
+            casas = len(texto.split(",")[1]) if "," in texto else 0
+            certo = certo / tipo
+            ok, mostra = abs(valor - certo) <= 0.5 * 10 ** -casas + 1e-9, br(certo, casas)
+        if not ok:
+            self.item(arq, self.linha(arq, pos), campo, texto, mostra, **extra)
+
+    def regra(self, arq, campo, padrao, *esperados):
+        """Cada grupo do padrão é comparado com o (valor, tipo) da mesma posição."""
+        achou = False
+        for m in re.finditer(padrao, self.txt[arq]):
+            achou = True
+            for i, (certo, tipo) in enumerate(esperados, 1):
+                self.compara(arq, m.start(i), campo, m.group(i), certo, tipo)
+        if not achou:
+            self.item(arq, None, campo, "trecho não encontrado", "atualize a regra no script")
+
+    def bloco(self, arq, inicio, fim):
+        t = self.txt[arq]
+        i = t.find(inicio)
+        return (None, "") if i < 0 else (i, t[i:t.index(fim, i)])
+
+    # ---------------------------------------------------------------- checagens
+
+    def base_externa(self):
+        """O bloco EXTERIOR deste script fecha com os outros JSONs do repositório?"""
+        ler = lambda n: json.loads((self.pasta / "data" / n).read_text(encoding="utf-8"))
+        n1, n2 = self.b.nac["pres_1t"], self.b.nac["pres_2t"]
+        modelo = ler("transferencia.json")["model_a2"]
+        pares = [(f"votos do {k} no 1º turno", n1["votos"][k], v["votes_total"])
+                 for k, v in modelo.items() if k.isdigit()]
+        pares += [
+            ("queda dos brancos", n1["brancos"] - n2["brancos"], modelo["brancos"]["votes_total"]),
+            ("queda dos nulos", n1["nulos"] - n2["nulos"], modelo["nulos"]["votes_total"]),
+            ("aumento do comparecimento", n2["comp"] - n1["comp"],
+             modelo["novos_eleitores"]["votes_total"]),
+        ]
+        cidades = ler("zz_data.json")
+        for k, i in (("13", 2), ("22", 3)):
+            pares.append((f"exterior, 2º turno, {k}: zz_data.json + seções de junta",
+                          EXTERIOR["pres_2t"]["votos"][k],
+                          sum(c["d"][i] for c in cidades) + JUNTA_2T[k]))
+        for turno in ("pres_1t", "pres_2t"):
+            n = self.b.nac[turno]
+            pares.append((f"{turno}: válidos + brancos + nulos = comparecimento",
+                          n["validos"] + n["brancos"] + n["nulos"], n["comp"]))
+        for campo, aqui, la in pares:
+            self.conferidos += 1
+            if aqui != la:
+                self.item("scripts/conferir_numeros.py", None, "base: " + campo, br(aqui), br(la))
+
+    def votos_grandes(self):
+        """Todo número de 7 dígitos ou mais tem que existir na base."""
+        n1, n2 = self.b.nac["pres_1t"], self.b.nac["pres_2t"]
+        fora = n1["validos"] - n1["votos"]["13"] - n1["votos"]["22"]
+        certos = set(n1["votos"].values()) | set(n2["votos"].values())
+        certos |= {n["brancos"] for n in (n1, n2)} | {n["nulos"] for n in (n1, n2)}
+        certos |= {n["brancos"] + n["nulos"] for n in (n1, n2)}
+        # O TSE anulou os votos do 28; a página inicial os conta como nulos.
+        certos.add(n1["nulos"] + n1["votos"]["28"])
+        certos |= {
+            fora, n2["validos"] - n1["validos"], fora + n2["validos"] - n1["validos"],
+            n2["votos"]["13"] - n1["votos"]["13"], n2["votos"]["22"] - n1["votos"]["22"],
+            sum(n1["votos"][k] for k in ("70", "14", "55", "30")),
+        }
+        for arq, t in self.txt.items():
+            for m in re.finditer(r"(?<![\d.,])\d{1,3}(?:\.\d{3}){2,}(?![\d.]\d)", t):
+                v = int(num(m.group()))
+                if v in VOTOS_FORA_DA_BASE.get(arq, ()):
+                    continue
+                self.conferidos += 1
+                if v not in certos:
+                    perto = min(certos, key=lambda c: abs(c - v))
+                    self.item(arq, self.linha(arq, m.start()), "votos (total nacional)",
+                              m.group(), br(perto) + " (valor mais próximo na base)")
+
+    def nacionais(self):
+        n1, n2 = self.b.nac["pres_1t"], self.b.nac["pres_2t"]
+        p = lambda n, k: (100 * n["votos"][k] / n["validos"], "pct")
+        l1, f1, l2, f2 = p(n1, "13"), p(n1, "22"), p(n2, "13"), p(n2, "22")
+        demais = (100 - l1[0] - f1[0], "pct")
+        mi = 1e6
+        gl, gf = n2["votos"]["13"] - n1["votos"]["13"], n2["votos"]["22"] - n1["votos"]["22"]
+        margem1 = n1["votos"]["22"] - n1["votos"]["13"]
+        margem2 = n2["votos"]["13"] - n2["votos"]["22"]
+        abst = lambda n: (100 * (n["aptos"] - n["comp"]) / n["aptos"], "pct")
+
+        a = "index.html"
+        self.regra(a, "Flávio 1T, cartão", r'<div class="num f">([\d,]+)%', f1)
+        self.regra(a, "Lula 1T, cartão", r'<div class="num l">([\d,]+)%', l1)
+        self.regra(a, "barra 1T", r"Votos válidos: Flávio ([\d,]+)%, Lula ([\d,]+)%, demais ([\d,]+)%",
+                   f1, l1, demais)
+        self.regra(a, "legenda 1T",
+                   r"Flávio ([\d,]+)%</span>\s*<span><i[^>]*></i>Lula ([\d,]+)%</span>\s*"
+                   r"<span><i[^>]*></i>Demais ([\d,]+)%", f1, l1, demais)
+        self.regra(a, "tabela 1T, Flávio", r'<td>Flávio Bolsonaro</td>.*?<td class="n">([\d,]+)</td>', f1)
+        self.regra(a, "tabela 1T, Lula", r'<td>Lula</td>.*?<td class="n">([\d,]+)</td>', l1)
+        self.regra(a, "ressalva Lula 1T", r"53\.\d{3}\.\d{3}, ([\d,]+)%\)", l1)
+        self.regra(a, "abstenção e comparecimento 1T",
+                   r'"num">([\d,]+)%</div><div class="lbl">Abstenção \(comparecimento de ([\d,]+)%',
+                   abst(n1), (100 - abst(n1)[0], "pct"))
+        larg = list(re.finditer(r"width:([\d.]+)%;background:var\(--(flavio|lula|neutral)\)", self.txt[a]))
+        for m in larg[:3]:
+            certo = {"flavio": f1, "lula": l1, "neutral": demais}[m.group(2)][0]
+            self.compara(a, m.start(), "largura da barra 1T", m.group(1), certo, "ponto")
+
+        a = "2turno.html"
+        self.regra(a, "Lula 2T", r"(?:foi reeleito com|</i>Lula|TSE confirma: Lula) ([\d,]+)%", l2)
+        self.regra(a, "Flávio 2T", r"contra (48,\d\d)% de Flávio", f2)
+        self.regra(a, "1T no texto da comparação",
+                   r"liderou com ([\d,]+)% dos votos válidos \([\d.]+ votos\) contra ([\d,]+)% de Lula "
+                   r"\([\d.]+ votos\), uma vantagem de ([\d,]+) milhões", f1, l1, (margem1, mi))
+        self.regra(a, "salto de Lula", r"um salto de ([\d,]+) milhões", (gl, mi))
+        self.regra(a, "crescimento de Flávio", r"Flávio cresceu ([\d,]+) milhões", (gf, mi))
+        self.regra(a, "ganho de Lula, cartões", r'>([\d,]+)M</div>\s*<div class="lbl">Votos que Lula ganhou', (gl, mi))
+        self.regra(a, "ganho de Flávio, cartão", r'>([\d,]+)M</div>\s*<div class="lbl">Votos que Flávio ganhou', (gf, mi))
+        self.regra(a, "margem 2T", r"([\d,]+)M</div><div class=\"lbl\">Margem de vitória", (margem2, mi))
+        self.regra(a, "margem 2T no texto", r"[Mm]argem (?:de|se inverteu para|foi de [\d,]+ pontos \() ?([\d,]+) milhões", (margem2, mi))
+        self.regra(a, "parte do ganho líquido", r"≈ (7\d,\d\d)%", (100 * gl / (gl + gf), "pct"))
+        self.regra(a, "parte do ganho líquido", r"≈ (2\d,\d\d)%", (100 * gf / (gl + gf), "pct"))
+        self.regra(a, "abstenção 1T e 2T", r"([\d,]+)% → ([\d,]+)%</div><div class=\"lbl\">Abstenção", abst(n1), abst(n2))
+        for campo, nome in (("brancos", "Votos brancos"), ("nulos", "Votos nulos")):
+            self.regra(a, nome, r"([\d,]+)% → ([\d,]+)%</div><div class=\"lbl\">" + nome,
+                       (100 * n1[campo] / n1["comp"], "pct"), (100 * n2[campo] / n2["comp"], "pct"))
+        self.regra(a, "comparecimento", r"de ([\d,]+) milhões para ([\d,]+) milhões de eleitores",
+                   (n1["comp"], mi), (n2["comp"], mi))
+        self.regra(a, "válidos a mais", r"válidos cresceu ([\d,]+) milhões", (n2["validos"] - n1["validos"], mi))
+        self.regra(a, "comparecimento e aptos no exterior",
+                   r"No exterior, ([\d.]+) brasileiros votaram para presidente no 2º turno, de ([\d.]+) eleitores aptos",
+                   (EXTERIOR["pres_2t"]["comp"], "votos"), (EXTERIOR["pres_2t"]["aptos"], "votos"))
+        ext = EXTERIOR["pres_2t"]["votos"]
+        self.regra(a, "Lula no exterior", r"([\d,]+)%</div><div class=\"lbl\">Lula no exterior",
+                   (100 * ext["13"] / sum(ext.values()), "pct"))
+
+        a = "mapa.html"
+        self.regra(a, "Lula 2T", r'<div class="p">([\d,]+)%</div>[^<]*<div class="n">LULA', l2)
+        self.regra(a, "Flávio 2T", r'<div class="p">([\d,]+)%</div>[^<]*<div class="n">F\. BOLSONARO', f2)
+
+    def texto_por_uf(self):
+        b, a = self.b, "2turno.html"
+        pc = lambda t, u, k: (b.pct(t, u, k), "pct")
+        mg1 = b.pct("pres_1t", "MG", 22) - b.pct("pres_1t", "MG", 13)
+        mg2 = b.pct("pres_2t", "MG", 13) - b.pct("pres_2t", "MG", 22)
+        self.regra(a, "MG, vantagem de Flávio no 1T e de Lula no 2T",
+                   r"desvantagem de ([\d,]+) pontos em uma vitória apertada de ([\d,]+) ponto, com ([\d,]+)% contra ([\d,]+)%",
+                   (mg1, 1), (mg2, "pct"), pc("pres_2t", "MG", 13), pc("pres_2t", "MG", 22))
+        self.regra(a, "MG, nota do mapa",
+                   r"Flávio tinha ([\d,]+)% contra ([\d,]+)% de Lula.*?virou com ([\d,]+)% contra ([\d,]+)%, uma diferença de apenas ([\d.]+) votos",
+                   pc("pres_1t", "MG", 22), pc("pres_1t", "MG", 13), pc("pres_2t", "MG", 13), pc("pres_2t", "MG", 22),
+                   (b.votos("pres_2t", "MG", 13) - b.votos("pres_2t", "MG", 22), "votos"))
+        cresc = lambda u: b.pct("pres_2t", u, 13) - b.pct("pres_1t", u, 13)
+        maior = max(b.d["pres_1t"], key=cresc)
+        self.regra(a, f"maior avanço de Lula ({maior.upper()})", r"foi em Goiás \(\+([\d,]+) pp\)", (cresc(maior), "pct"))
+        self.regra(a, "SP, ganho de Lula", r"São Paulo gerou o maior ganho: \+([\d,]+) milhões",
+                   (b.votos("pres_2t", "SP", 13) - b.votos("pres_1t", "SP", 13), 1e6))
+        self.regra(a, "PR, Lula", r"Paraná entre os turnos, subindo de ([\d,]+)% para ([\d,]+)%",
+                   pc("pres_1t", "PR", 13), pc("pres_2t", "PR", 13))
+        self.regra(a, "vantagem no Nordeste", r"saltou de ([\d,]+) milhões para ([\d,]+) milhões",
+                   (b.regiao("pres_1t", "Nordeste")["margem"], 1e6), (b.regiao("pres_2t", "Nordeste")["margem"], 1e6))
+        for nome in REGIOES:
+            quem = max(("13", "22"), key=lambda k: b.regiao("pres_2t", nome)[k])
+            self.regra(a, "região " + nome, rf"<h3>{nome}</h3><div class=\"num [lf]\">(?:Lula|Flávio) ([\d,]+)%",
+                       (b.regiao("pres_2t", nome)[quem], "pct"))
+
+        a = "index.html"
+        self.regra(a, "AP, empate técnico", r"AP, empate técnico \(Lula ([\d,]+)% e Flávio ([\d,]+)%",
+                   pc("pres_1t", "AP", 13), pc("pres_1t", "AP", 22))
+        self.regra(a, "MG, ressalva", r"Minas Gerais na Presidência:.*?Flávio com ([\d,]+)%", pc("pres_1t", "MG", 22))
+
+    def listas_por_uf(self):
+        b = self.b
+        # CRESC: [UF, Lula1T, Lula2T, Flávio1T, Flávio2T], se ainda estiver digitada.
+        a = "2turno.html"
+        ini, corpo = self.bloco(a, "var CRESC", ";")
+        for m in re.finditer(r"\['(\w\w)',([\d.]+),([\d.]+),([\d.]+),([\d.]+)\]", corpo):
+            cols = (("Lula 1T", "pres_1t", 13), ("Lula 2T", "pres_2t", 13),
+                    ("Flávio 1T", "pres_1t", 22), ("Flávio 2T", "pres_2t", 22))
+            for i, (nome, t, k) in enumerate(cols, 2):
+                self.compara(a, ini + m.start(), f"CRESC {m[1]} {nome}", m[i], b.pct(t, m[1], k), "ponto",
+                           lista="CRESC", uf=m[1])
+
+        # Mapas por UF: vencedor e percentual (e votos, no 1º turno).
+        for a, nome, turno in (("index.html", "PRES", "pres_1t"), ("2turno.html", "PRES2", "pres_2t")):
+            ini, corpo = self.bloco(a, f"var {nome} =", "};")
+            ufs = set()
+            for m in re.finditer(r"(\w\w):\['([FL])',([\d.]+)(?:,(\d+))?\]", corpo):
+                ufs.add(m[1])
+                pos, k = ini + m.start(), {"F": 22, "L": 13}[m[2]]
+                if b.votos(turno, m[1], k) <= b.votos(turno, m[1], 35 - k):
+                    self.item(a, self.linha(a, pos), f"{nome} {m[1]} vencedor", m[2], "o outro candidato")
+                self.compara(a, pos, f"{nome} {m[1]} %", m[3], b.pct(turno, m[1], k), "ponto")
+                if m[4]:
+                    self.compara(a, pos, f"{nome} {m[1]} votos", m[4], b.votos(turno, m[1], k), "votos")
+            if len(ufs) != 27:
+                self.item(a, None, nome, f"{len(ufs)} UFs", "27 UFs")
+
+        # Governador, 1º turno: os votos têm que existir na UF (o JSON guarda o número, não o nome).
+        a = "index.html"
+        for nome, fim, padrao in (("GOV", "};", r"(\w\w):\['[^']+','[^']+',[\d.]+,(\d+)\]"),
+                                  ("RUN", "];", r"\['(\w\w)','[^']+','[^']+',[\d.]+,(\d+),'[^']+','[^']+',[\d.]+,(\d+)\]")):
+            ini, corpo = self.bloco(a, f"var {nome} =", fim)
+            for m in re.finditer(padrao, corpo):
+                mais = sorted(b.d["gov_1t"][m[1].lower()]["votos"].values(), reverse=True)
+                for texto, certo in zip(m.groups()[1:], mais):
+                    self.compara(a, ini + m.start(), f"{nome} {m[1]} votos", texto, certo, "votos")
+
+        a = "2turno.html"
+        ini, corpo = self.bloco(a, "var GOV2 =", "];")
+        for m in re.finditer(r"\['(\w\w)','[^']+','[^']+',([\d.]+),(\d+),'[^']+','[^']+',([\d.]+),(\d+)\]", corpo):
+            mais = sorted(b.d["gov_2t"][m[1].lower()]["votos"].values(), reverse=True)
+            for i, v in enumerate(mais[:2]):
+                self.compara(a, ini + m.start(), f"GOV2 {m[1]} %", m[2 + 2 * i], 100 * v / sum(mais), "ponto")
+                self.compara(a, ini + m.start(), f"GOV2 {m[1]} votos", m[3 + 2 * i], v, "votos")
+
+        # Mapa: dados do 2º turno por UF embutidos na página. ZZ fica sem as seções de junta.
+        a = "mapa.html"
+        ini, corpo = self.bloco(a, "const D_UF=", "};")
+        for m in re.finditer(r"(\w\w):\{a:(\d+),c:(\d+),v:(\d+),b:(\d+),n:(\d+),l:(\d+),f:(\d+)\}", corpo):
+            if m[1] == "ZZ":
+                v = EXTERIOR["pres_2t"]["votos"]
+                certos = [None] * 5 + [v["13"] - JUNTA_2T["13"], v["22"] - JUNTA_2T["22"]]
+            else:
+                u = b.d["pres_2t"][m[1].lower()]
+                certos = [u["aptos"], u["comp"], sum(u["votos"].values()), u["brancos"], u["nulos"],
+                          u["votos"]["13"], u["votos"]["22"]]
+            for campo, texto, certo in zip("acvbnlf", m.groups()[1:], certos):
+                if certo is not None:
+                    self.compara(a, ini + m.start(), f"D_UF {m[1]}.{campo}", texto, certo, "votos")
+
+    def igual(self, arq, campo, valor, certo):
+        self.conferidos += 1
+        if valor != certo:
+            self.item(arq, None, campo, valor, certo)
+
+    def cidades(self, caminho_csv):
+        arq, a = "data/cidades.json", "2turno.html"
+        d = json.loads((self.pasta / arq).read_text(encoding="utf-8"))
+        lider = lambda l, f: "Lula" if l > f else "Flávio" if f > l else None
+        self.igual(arq, "número de cidades", len(d["cidades"]), 20)
+        for c in d["cidades"]:
+            for t in ("1t", "2t"):
+                for quem in ("lula", "flavio"):
+                    self.igual(arq, f"{c['nome']}: % de {quem} no {t}", c[f"pct_{quem}_{t}"],
+                               round(100 * c[f"{quem}_{t}"] / c[f"validos_{t}"], 2))
+            self.igual(arq, f"{c['nome']}: válidos do 2t são só dos dois", c["validos_2t"], c["lula_2t"] + c["flavio_2t"])
+            antes, depois = lider(c["lula_1t"], c["flavio_1t"]), lider(c["lula_2t"], c["flavio_2t"])
+            if antes and depois:
+                self.igual(arq, f"{c['nome']}: resultado", c["resultado"],
+                           f"{depois} manteve" if antes == depois else f"{depois} virou no 2T")
+        por_nome = {c["nome"]: c for c in d["cidades"]}
+        # Brasília é o DF inteiro: tem que ser igual ao turnos_data.json.
+        for t in ("1t", "2t"):
+            for quem, k in (("lula", 13), ("flavio", 22)):
+                self.igual(arq, f"Brasília: votos de {quem} no {t}", por_nome["Brasília"][f"{quem}_{t}"],
+                           self.b.votos("pres_" + t, "DF", k))
+
+        if "var CID" in self.txt[a]:
+            self.item(a, self.linha(a, self.txt[a].index("var CID")), "tabela de cidades",
+                      "lista CID digitada", "ler data/cidades.json")
+        m, cap = d["municipios"], d["capitais"]
+        self.igual(arq, "municípios: vencidos + empates = total",
+                   m["lula_venceu_2t"] + m["flavio_venceu_2t"] + m["empate_2t"], m["total"])
+        alta = lambda antes, depois: (100 * (depois / antes - 1), 1)
+        reg = m["lula_venceu_por_regiao"]
+        cartao = lambda texto: r'>([\d.]+)</div><div class="lbl">' + texto
+        self.regra(a, "municípios de Lula no 2T", cartao(r"Municípios onde Lula venceu no 2T \((\d+)% a mais"),
+                   (m["lula_venceu_2t"], "votos"), alta(m["lula_venceu_1t"], m["lula_venceu_2t"]))
+        self.regra(a, "municípios de Flávio no 2T", cartao("Municípios onde Flávio venceu"), (m["flavio_venceu_2t"], "votos"))
+        self.regra(a, "municípios que Lula virou", cartao("Municípios que Lula virou"), (m["lula_virou"], "votos"))
+        self.regra(a, "municípios que Flávio virou", cartao("Município que Flávio virou"), (m["flavio_virou"], "votos"))
+        self.regra(a, "municípios do Paraná", r"Lula cresceu em todos os (\d+) municípios do Paraná", (m["parana_total"], "votos"))
+        self.igual(arq, "Paraná: Lula cresceu em todos", m["parana_lula_cresceu"], m["parana_total"])
+        self.regra(a, "cidades a mais por região", r"Centro-Oeste, conquistou (\d+)% mais cidades; no Sul, (\d+)% mais",
+                   alta(reg["Centro-Oeste"]["1t"], reg["Centro-Oeste"]["2t"]), alta(reg["Sul"]["1t"], reg["Sul"]["2t"]))
+        bh = por_nome["Belo Horizonte"]
+        self.regra(a, "BH, distância da virada", r"Em BH, ficou a ([\d,]+) ponto de virar", (50 - bh["pct_lula_2t"], "pct"))
+        frase = re.search(r"Lula virou em duas capitais: (.+?) e (.+?)\.", self.txt[a])
+        self.igual(a, "capitais que Lula virou", sorted(x.upper() for x in frase.groups()) if frase else None, cap["lula_virou"])
+        self.igual(arq, "Lula cresceu em todas as capitais", [cap["lula_cresceu"], cap["total"]], [27, 27])
+
+        if not caminho_csv.is_file():
+            self.csv = f"pulado: {caminho_csv} não existe (normal no CI)"
+            return
+        spec = importlib.util.spec_from_file_location("gerar_cidades", Path(__file__).with_name("gerar_cidades.py"))
+        g = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(g)
+        do_csv = g.monta(g.ler_csv(caminho_csv))
+        for c, certo in zip(d["cidades"], do_csv["cidades"]):
+            self.igual(arq, f"{c['nome']}: igual ao CSV", c, certo)
+        for bloco in ("municipios", "capitais"):
+            self.igual(arq, f"{bloco}: igual ao CSV", d[bloco], do_csv[bloco])
+        self.csv = f"comparado com {caminho_csv}"
+
+    def rodar(self, caminho_csv):
+        self.base_externa()
+        self.votos_grandes()
+        self.nacionais()
+        self.texto_por_uf()
+        self.listas_por_uf()
+        self.cidades(caminho_csv)
+        cresc = [i for i in self.itens if i.get("lista") == "CRESC"]
+        return {
+            "divergencias": len(self.itens),
+            "numeros_conferidos": self.conferidos,
+            "cresc_ufs_divergentes": len({i["uf"] for i in cresc}),
+            "cresc_ufs_acima_de_0_1": len({i["uf"] for i in cresc if abs(i["diferenca"]) > 0.1}),
+            "cidades_csv": self.csv,
+            "itens": self.itens,
+            "nao_conferidos": [{"arquivo": a, "o_que": o} for a, o in NAO_CONFERIDOS],
+        }
+
+
+def main():
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="exemplos:\n  python scripts/conferir_numeros.py\n  python scripts/conferir_numeros.py --json\n\n"
+               "código de saída: 0 sem divergência, 1 com divergência, 2 se faltar arquivo")
+    ap.add_argument("--json", action="store_true", help="saída em JSON")
+    ap.add_argument("--pasta", type=Path, help="pasta com as páginas e data/ (padrão: public/ se existir, senão a raiz)")
+    ap.add_argument("--csv", type=Path, default=RAIZ.parent / "apuracao-urnas" / "mun_turnos.csv",
+                    help="CSV por município; se não existir, essa comparação é pulada")
+    args = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    pasta = args.pasta or (RAIZ / "public" if (RAIZ / "public" / "index.html").exists() else RAIZ)
+    try:
+        dados = json.loads((pasta / "data" / "turnos_data.json").read_text(encoding="utf-8"))
+        r = Conferidor(pasta, Base(dados)).rodar(args.csv)
+    except FileNotFoundError as e:
+        print(f"Arquivo não encontrado: {e.filename}. Use --pasta para dizer onde estão as páginas.", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2))
+    else:
+        for i in r["itens"]:
+            print(f"{i['arquivo']}:{i['linha'] or '?'}  {i['campo']}: página {i['valor_pagina']}, dados {i['valor_dados']}")
+        print(f"{r['divergencias']} divergência(s) em {r['numeros_conferidos']} números conferidos.")
+        print(f"cidades.json contra o CSV: {r['cidades_csv']}")
+        for n in r["nao_conferidos"]:
+            print(f"não conferido: {n['arquivo']}, {n['o_que']}")
+    return 1 if r["divergencias"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
