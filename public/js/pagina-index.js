@@ -1,4 +1,4 @@
-!function(){var b=document.querySelector('#presSummary button'),rows=document.querySelectorAll('.pres-extra');b.onclick=function(){var abrir=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',abrir);rows.forEach(function(r){r.hidden=!abrir})}}();
+!function(){var b=document.querySelector('#presSummary button'),rows=document.querySelectorAll('.pres-extra');b.addEventListener('click',function(){var abrir=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',abrir);rows.forEach(function(r){r.hidden=!abrir})})}();
 var UF = {
   RR:[1,0,'Roraima'],AP:[2,0,'Amapá'],
   AM:[1,1,'Amazonas'],PA:[2,1,'Pará'],MA:[3,1,'Maranhão'],CE:[4,1,'Ceará'],RN:[5,1,'Rio Grande do Norte'],
@@ -633,7 +633,7 @@ function photoSrc(nome){
   else if(PLINKS[nome]){var path=PLINKS[nome].replace(BASE,'').split('/');uf=path[0].toUpperCase();id=path[2].split('-').pop()}
   return id?PHOTO_BASE+id+'.jpg':'';
 }
-function photoImg(nome,cls){var s=photoSrc(nome);return s?'<img class="cand-photo'+(cls?' '+cls:'')+'" src="'+s+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':''}
+function photoImg(nome,cls){var s=photoSrc(nome);return s?'<img class="cand-photo'+(cls?' '+cls:'')+'" src="'+s+'" alt="" data-nome="'+escH(nome)+'" loading="lazy">':''}
 function tagCls(p){return p==='PL'?'pl':(p==='PT'?'pt':'')}
 function tag(p){return '<span class="tag '+tagCls(p)+'">'+p+'</span>'}
 var NS='http://www.w3.org/2000/svg', W=60, H=52, G=6;
