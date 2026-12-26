@@ -30,6 +30,8 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
 .banner h1 b{color:var(--lula)}
 .banner .tm{color:var(--muted);font-size:.82em;margin-left:8px}
 .banner .seg{margin-left:auto}
+.segs{display:flex;gap:8px}
+.banner-ctl{display:flex;gap:8px;margin-left:auto;flex-shrink:0;align-items:center}
 
 /* ── National result panel ── */
 .nat{text-align:center;padding:14px;border-bottom:1px solid var(--line)}
@@ -163,12 +165,34 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
 
 /* ── Responsive ── */
 @media(max-width:800px){
-  .map-wrap{grid-template-columns:1fr;height:auto}
-  #map{height:60vh}
-  .side{max-height:40vh}
-  .legend-box{right:10px;bottom:80px}
-  .banner{flex-wrap:wrap;gap:6px}
+  /* No celular a página rola: mapa, legenda e resultado ficam um embaixo do outro, sem cobrir nada. */
+  html,body{height:auto;overflow:visible}
+  html{overflow-x:clip}
+  .topnav{z-index:10000!important}
+  .banner{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .banner-ctl{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;margin:0}
+  .search-wrap{margin:0;min-width:0;grid-column:1}
+  .search-wrap input{width:100%;height:40px;text-overflow:ellipsis}
+  .search-results{right:auto;width:calc(100vw - 24px)}
+  .dd{grid-column:2;grid-row:1}
+  .dd-btn{height:40px}
+  .banner .segs{grid-column:1/-1;display:flex;gap:8px}
+  .banner .seg{flex:1 1 auto;flex-direction:row;margin:0;border-radius:99px}
+  .banner .seg button{flex:1 1 auto;min-height:36px;padding:6px 7px;border-radius:99px}
+  .map-wrap{display:flex;flex-direction:column;flex:none;overflow:visible}
+  #map{height:max(420px,54vh);flex:none;isolation:isolate}
+  .side{order:2;border-left:0;overflow:visible;z-index:auto}
+  .legend-box{order:1;position:relative;inset:auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 3px;border-width:1px 0;border-radius:0;box-shadow:none;padding:8px 12px;font-size:12px;z-index:5}
+  .legend-box .lg-title{grid-column:1/-1;margin:0}
+  .legend-box .lg-row{flex-direction:column;gap:3px;min-height:44px;padding:0;text-align:center;line-height:1.2}
+  .legend-box .lg-box{width:100%}
+  .legend-box .help-tip{position:static}
+  .legend-box .help-text{left:12px;right:12px;top:38px;width:auto;transform:none}
+  .legend-box .help-text::before{display:none}
+  .zoom-hint{top:auto;bottom:10px;width:max-content;max-width:calc(100% - 20px)}
+  .info-box{bottom:10px;max-width:calc(100% - 20px);padding:12px 16px}
 }
+@media(max-width:380px){.banner .seg button{font-size:12px;padding-inline:5px}.dd-btn{padding-inline:10px}}
 </style>
 
 <nav class="topnav" aria-label="Navegação" style="margin:0;position:sticky;top:0;z-index:10"><div style="max-width:none"><a href="index.html" class="nav-brand" aria-label="turnos"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>&#x2039;</button><div class="nav-links"><a href="index.html">1&ordm; turno</a><a href="2turno.html">2&ordm; turno</a><a href="mapa.html" class="on">Mapa</a><a href="analise.html">An&aacute;lise</a></div><button class="nav-arr nav-arr-r" aria-label="Pr&oacute;ximo" hidden>&#x203A;</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">&#x2600;</button></div></nav>
@@ -176,12 +200,13 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
 <div class="banner" id="banner">
   <h1><b>Lula</b> &eacute; eleito presidente</h1>
   <span class="tm">2&ordm; turno &middot; 25/10/2026</span>
-  <div style="display:flex;gap:8px;margin-left:auto;flex-shrink:0;align-items:center">
+  <div class="banner-ctl">
     <div class="search-wrap">
       <svg class="s-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <input type="text" id="search-input" placeholder="Buscar estado ou munic&iacute;pio..." autocomplete="off">
       <div class="search-results" id="search-results"></div>
     </div>
+    <div class="segs">
     <div class="seg" id="cargoToggle">
       <button id="btnPresidente" aria-pressed="true">Presidente</button>
       <button id="btnGovernador" aria-pressed="false">Governador</button>
@@ -189,6 +214,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
     <div class="seg" id="viewToggle">
       <button id="btnEstado" aria-pressed="true">Estado</button>
       <button id="btnMunicipio" aria-pressed="false">Munic&iacute;pio</button>
+    </div>
     </div>
     <div class="dd" id="dd-highlights">
       <button class="dd-btn" id="dd-btn">&#9733; Destaques <span class="dd-arrow">&#9662;</span></button>
@@ -201,7 +227,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
         <div class="dd-item" data-val="lq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--lula)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M7 20V4l10 8-10 8z"/></svg> Mais votos (qtd)</div>
         <div class="dd-item" data-val="lp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--lula)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 2v10l7 4"/></svg> Maior %</div>
         <div class="dd-sep"></div>
-        <div class="dd-label" style="color:var(--flavio)">BOLSONARO</div>
+        <div class="dd-label" style="color:var(--flavio)">FL&Aacute;VIO</div>
         <div class="dd-item" data-val="fq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--flavio)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M7 20V4l10 8-10 8z"/></svg> Mais votos (qtd)</div>
         <div class="dd-item" data-val="fp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--flavio)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 2v10l7 4"/></svg> Maior %</div>
         <div class="dd-sep"></div>
@@ -216,6 +242,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
 <div class="map-wrap">
   <div id="map" style="position:relative">
     <div class="zoom-hint" id="zoom-hint">Use scroll ou pinch para dar zoom &middot; Clique em um estado para ampliar</div>
+    <div class="info-box" id="info-box"></div>
   </div>
   <div class="side">
     <div class="nat">
@@ -247,20 +274,16 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
       <div class="slist" id="slist"></div>
     </div>
   </div>
-</div>
-
-<div class="info-box" id="info-box"></div>
-
-
-<div class="legend-box" id="legend-box">
-  <div class="lg-title">Margem de vit&oacute;ria <span class="help-tip" aria-label="Ajuda" style="width:18px;height:18px;font-size:11px">?<span class="help-text">Os tons indicam a intensidade da vitória. Cores escuras significam que o candidato teve mais de 60% dos votos naquele estado ou município. Cores claras indicam disputa mais equilibrada, abaixo de 60%.</span></span></div>
-  <div class="lg-row" data-filter="lula30"><div class="lg-box" style="background:rgb(210,40,40)"></div> Lula +30%</div>
-  <div class="lg-row" data-filter="lula15"><div class="lg-box" style="background:rgb(170,35,35)"></div> Lula +15%</div>
-  <div class="lg-row" data-filter="lula5"><div class="lg-box" style="background:rgb(130,30,30)"></div> Lula +5%</div>
-  <div class="lg-row" data-filter="marginal"><div class="lg-box" style="background:rgb(100,60,100)"></div> Marginal</div>
-  <div class="lg-row" data-filter="flavio5"><div class="lg-box" style="background:rgb(25,70,160)"></div> Bolsonaro +5%</div>
-  <div class="lg-row" data-filter="flavio15"><div class="lg-box" style="background:rgb(25,85,200)"></div> Bolsonaro +15%</div>
-  <div class="lg-row" data-filter="flavio30"><div class="lg-box" style="background:rgb(25,95,220)"></div> Bolsonaro +30%</div>
+  <div class="legend-box" id="legend-box">
+    <div class="lg-title">Margem de vit&oacute;ria <span class="help-tip" aria-label="Ajuda" style="width:18px;height:18px;font-size:11px">?<span class="help-text">Os tons indicam a intensidade da vitória. Cores escuras significam que o candidato teve mais de 60% dos votos naquele estado ou município. Cores claras indicam disputa mais equilibrada, abaixo de 60%.</span></span></div>
+    <div class="lg-row" data-filter="lula30"><div class="lg-box" style="background:rgb(210,40,40)"></div> Lula +30%</div>
+    <div class="lg-row" data-filter="lula15"><div class="lg-box" style="background:rgb(170,35,35)"></div> Lula +15%</div>
+    <div class="lg-row" data-filter="lula5"><div class="lg-box" style="background:rgb(130,30,30)"></div> Lula +5%</div>
+    <div class="lg-row" data-filter="marginal"><div class="lg-box" style="background:rgb(100,60,100)"></div> Marginal</div>
+    <div class="lg-row" data-filter="flavio5"><div class="lg-box" style="background:rgb(25,70,160)"></div> Fl&aacute;vio +5%</div>
+    <div class="lg-row" data-filter="flavio15"><div class="lg-box" style="background:rgb(25,85,200)"></div> Fl&aacute;vio +15%</div>
+    <div class="lg-row" data-filter="flavio30"><div class="lg-box" style="background:rgb(25,95,220)"></div> Fl&aacute;vio +30%</div>
+  </div>
 </div>
 
 <script>
@@ -490,7 +513,10 @@ const ID_LULA='280002542548';
 const ID_FLAVIO='280002551544';
 
 // fmt and fmtN come from shared.js; pct is map-specific
-const pct=(a,b)=>(a/b*100).toFixed(1);
+// dec e pct são para texto (vírgula); pctCss é para largura em CSS, que só aceita ponto
+const dec=n=>Number(n).toFixed(1).replace('.',',');
+const pct=(a,b)=>dec(a/b*100);
+const pctCss=(a,b)=>(a/b*100).toFixed(1);
 const fmtV=n=>n.toLocaleString('pt-BR'); // alias for vote formatting
 
 // ── Color function ──
@@ -615,14 +641,14 @@ function showInfo(name, uf, lula, flavio, aptos, comp, brancos, nulos) {
         '<div class="ib-votes">'+fmtV(lula)+'</div>' +
       '</div>' +
       '<div class="ib-cd f">' +
-        '<img src="'+PHOTO_FLAVIO+'" alt="Bolsonaro" onerror="this.style.display=\'none\'">' +
+        '<img src="'+PHOTO_FLAVIO+'" alt="Flávio Bolsonaro" onerror="this.style.display=\'none\'">' +
         '<div class="ib-pct">'+fP+'%</div>' +
-        '<div class="ib-name">Bolsonaro</div>' +
+        '<div class="ib-name">Flávio</div>' +
         '<div class="ib-votes">'+fmtV(flavio)+'</div>' +
       '</div>' +
     '</div>' +
-    '<div class="ib-bar"><div style="width:'+lP+'%;background:var(--lula)"></div><div style="width:'+fP+'%;background:var(--flavio)"></div></div>' +
-    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+(isL?'var(--lula)':'var(--flavio)')+';font-weight:700">'+(isL?'Lula':'Bolsonaro')+' +'+fmtV(diff)+'</span></div>' +
+    '<div class="ib-bar"><div style="width:'+pctCss(lula,total)+'%;background:var(--lula)"></div><div style="width:'+pctCss(flavio,total)+'%;background:var(--flavio)"></div></div>' +
+    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+(isL?'var(--lula)':'var(--flavio)')+';font-weight:700">'+(isL?'Lula':'Flávio')+' +'+fmtV(diff)+'</span></div>' +
     '<div class="ib-row"><span class="d">Comparecimento</span><span>'+pct(comp,aptos)+'%</span></div>' +
     '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(brancos)+'/'+fmtV(nulos)+'</span></div>';
   infoBox.style.display = 'block';
@@ -643,13 +669,13 @@ function showGovInfo(name, uf, g){
       '<div class="ib-vs">'+
         '<div class="ib-cd" style="flex:1">'+
           '<img src="'+wPhoto+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';margin-bottom:4px" onerror="this.style.display=\'none\'">'+
-          '<div class="ib-pct" style="color:'+partyColor(g.wp)+'">'+g.pct.toFixed(1)+'%</div>'+
+          '<div class="ib-pct" style="color:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div class="ib-name">'+g.w+'</div>'+
           '<div class="ib-votes">'+fmtV(g.wv)+'</div>'+
         '</div>'+
         '<div class="ib-cd" style="flex:1">'+
           '<img src="'+rPhoto+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.rp)+';margin-bottom:4px" onerror="this.style.display=\'none\'">'+
-          '<div class="ib-pct" style="color:'+partyColor(g.rp)+'">'+g.rpct.toFixed(1)+'%</div>'+
+          '<div class="ib-pct" style="color:'+partyColor(g.rp)+'">'+dec(g.rpct)+'%</div>'+
           '<div class="ib-name">'+g.r+'</div>'+
           '<div class="ib-votes">'+fmtV(g.rv)+'</div>'+
         '</div>'+
@@ -660,7 +686,7 @@ function showGovInfo(name, uf, g){
       '<div style="display:flex;align-items:center;gap:14px;margin:10px 0">'+
         (wPhoto ? '<img src="'+wPhoto+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';flex-shrink:0" onerror="this.style.display=\'none\'">' : '')+
         '<div>'+
-          '<div style="font-family:var(--serif);font-size:1.3em;font-weight:700;color:'+partyColor(g.wp)+'">'+g.pct.toFixed(1)+'%</div>'+
+          '<div style="font-family:var(--serif);font-size:1.3em;font-weight:700;color:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div style="font-weight:600">'+g.w+'</div>'+
           '<div style="font-size:.78em;color:'+partyColor(g.wp)+'">'+g.wp+'</div>'+
         '</div>'+
@@ -677,7 +703,7 @@ function showGovInfo(name, uf, g){
       '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(g.b)+'/'+fmtV(g.n)+'</span></div>';
   } else {
     html +=
-      '<div class="ib-row"><span class="d">2º lugar</span><span>'+g.r+' <span style="color:'+partyColor(g.rp)+'">'+g.rp+'</span> '+g.rpct.toFixed(1)+'%</span></div>'+
+      '<div class="ib-row"><span class="d">2º lugar</span><span>'+g.r+' <span style="color:'+partyColor(g.rp)+'">'+g.rp+'</span> '+dec(g.rpct)+'%</span></div>'+
       '<div class="ib-row"><span class="d">Turno</span><span>Eleito no 1º turno</span></div>';
   }
 
@@ -691,14 +717,14 @@ function makeTooltip(uf, name, lula, flavio, total) {
   if (cargoMode==='governador' && uf && D_GOV[uf]) {
     var g = D_GOV[uf];
     return flagHtml + '<b>' + (name || uf) + '</b>' + (uf && name ? ' (' + uf + ')' : '') + '<br>' +
-      '<span style="color:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') '+g.pct.toFixed(1)+'%</span>';
+      '<span style="color:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') '+dec(g.pct)+'%</span>';
   }
   var isL = lula > flavio;
   var wp = isL ? pct(lula, total) : pct(flavio, total);
   return flagHtml + '<b>' + (name || uf) + '</b>' + (uf && name ? ' (' + uf + ')' : '') + '<br>' +
     (isL
       ? '<span style="color:var(--lula)">Lula '+wp+'%</span>'
-      : '<span style="color:var(--flavio)">Bolsonaro '+wp+'%</span>');
+      : '<span style="color:var(--flavio)">Flávio '+wp+'%</span>');
 }
 
 // ── Legend filter ──
@@ -748,31 +774,66 @@ function applyFilter() {
 // ── State labels (UF + %) ──
 var stateLabelsLayer = null;
 
+// Estados estreitos do litoral: com espaço no mar, o rótulo vai para fora da costa, em uma linha.
+var ROTULO_NO_MAR = {RN:[-5.8,-34.7],PB:[-7.1,-34.3],PE:[-8.4,-34.3],AL:[-9.7,-35.0],SE:[-11.0,-36.3]};
+var ROTULO_PEQUENO = {RN:1,PB:1,PE:1,AL:1,SE:1,DF:1};
+var rotuloCtx = document.createElement('canvas').getContext('2d');
+function larguraTexto(txt, px) {
+  rotuloCtx.font = '700 ' + px + 'px "IBM Plex Sans", sans-serif';
+  return rotuloCtx.measureText(txt).width;
+}
+
+// Com o mapa afastado, os estados pequenos reservam lugar primeiro: no mar, se houver, ou só com a sigla.
+// Os outros levam sigla e valor; se encostarem em um rótulo já posto, ficam só com a sigla.
+// Quem fica sem valor no mapa continua com ele na lista por estado e no toque.
 function buildStateLabels() {
   var group = L.layerGroup();
-  for (var uf in CENTROIDS) {
-    var labelHtml;
-    if (cargoMode==='governador') {
-      var g = D_GOV[uf];
-      if (!g) continue;
-      var col = partyColor(g.wp);
-      labelHtml = '<div style="font-size:13px">'+uf+'</div><div style="font-size:9px;opacity:.85">'+g.w+'</div>';
+  var postos = [];
+  var temMar = map.getSize().x >= 700;
+  var zoom = map.getZoom();
+  var ajustes = [[0,0],[6,0],[-6,0],[0,6],[0,-6],[10,0],[-10,0],[0,10],[0,-10],[10,10],[10,-10],[-10,10],[-10,-10]];
+
+  function livre(r) {
+    return !postos.some(function(p) { return r[0] < p[2] && p[0] < r[2] && r[1] < p[3] && p[1] < r[3]; });
+  }
+  function por(ponto, w, h, html, dx, dy, ancoraEsq) {
+    var c = map.project(ponto, zoom);
+    var x = c.x + dx + (ancoraEsq ? w / 2 : 0), y = c.y + dy;
+    var folga = h > 14 ? 1 : 0; // as duas linhas sobram um pouco na caixa
+    var r = [x - w/2 - 1, y - h/2 + folga, x + w/2 + 1, y + h/2 - folga];
+    if (!livre(r)) return false;
+    postos.push(r);
+    group.addLayer(L.marker(map.unproject([x, y], zoom), {
+      icon: L.divIcon({className: 'uf-label', html: html, iconSize: [w, h], iconAnchor: [w/2, h/2]}),
+      interactive: false
+    }));
+    return true;
+  }
+
+  var ufs = Object.keys(CENTROIDS).sort(function(a, b) {
+    return (ROTULO_PEQUENO[b] || 0) - (ROTULO_PEQUENO[a] || 0);
+  });
+  ufs.forEach(function(uf) {
+    var valor, px;
+    if (cargoMode === 'governador') {
+      if (!D_GOV[uf]) return;
+      valor = D_GOV[uf].w; px = 9;
     } else {
       var d = D_UF[uf];
-      if (!d) continue;
-      var isL = d.l > d.f;
-      var wp = isL ? pct(d.l, d.v) : pct(d.f, d.v);
-      labelHtml = '<div style="font-size:13px">'+uf+'</div><div style="font-size:10px;opacity:.85">'+wp+'%</div>';
+      if (!d) return;
+      valor = pct(Math.max(d.l, d.f), d.v) + '%'; px = 10;
     }
-    var icon = L.divIcon({
-      className: 'uf-label',
-      html: labelHtml,
-      iconSize: [60, 28],
-      iconAnchor: [30, 14]
-    });
-    var marker = L.marker(CENTROIDS[uf], {icon: icon, interactive: false});
-    group.addLayer(marker);
-  }
+    var sigla = '<div style="font-size:13px">' + uf + '</div>';
+    var wValor = Math.ceil(larguraTexto(valor, px)) + 2;
+    var apertado = zoom < 5 && ROTULO_PEQUENO[uf];
+    if (apertado && temMar && ROTULO_NO_MAR[uf]) {
+      var linha = '<div style="font-size:11px;line-height:14px;text-align:left">' + uf + ' <span style="opacity:.85">' + valor + '</span></div>';
+      if (por(ROTULO_NO_MAR[uf], Math.ceil(larguraTexto(uf + ' ' + valor, 11)) + 4, 14, linha, 0, 0, true)) return;
+    }
+    if (!apertado && por(CENTROIDS[uf], Math.max(wValor, 20), 28, sigla + '<div style="font-size:' + px + 'px;opacity:.85">' + valor + '</div>', 0, 0)) return;
+    var curta = '<div style="font-size:11px;line-height:13px">' + uf + '</div>';
+    ajustes.some(function(a) { return por(CENTROIDS[uf], 17, 13, curta, a[0] + (uf === 'DF' ? 7 : 0), a[1]); });
+  });
   return group;
 }
 
@@ -934,10 +995,10 @@ function updateSidebarForCargo(){
         html+='<div class="gt-state" style="color:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') · '+turnoLabel+'</div>';
         if(g.turno===2 && g.wv){
           html+='<div class="gt-bar"><div style="width:'+barW+'%;background:'+partyColor(g.wp)+'"></div><div style="width:'+barR+'%;background:'+partyColor(g.rp)+'"></div></div>';
-          html+='<div class="gt-row"><span style="color:'+partyColor(g.wp)+'">'+wPct+'%</span><span class="d">×</span><span style="color:'+partyColor(g.rp)+'">'+rPct+'%</span></div>';
+          html+='<div class="gt-row"><span style="color:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">×</span><span style="color:'+partyColor(g.rp)+'">'+dec(rPct)+'%</span></div>';
           html+='<div class="gt-row"><span class="d">'+g.r+' ('+g.rp+')</span></div>';
         } else {
-          html+='<div class="gt-row" style="margin-top:4px"><span style="font-weight:600;color:'+partyColor(g.wp)+'">'+wPct+'%</span><span class="d">dos válidos</span></div>';
+          html+='<div class="gt-row" style="margin-top:4px"><span style="font-weight:600;color:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">dos válidos</span></div>';
         }
         html+='</div></div>';
       }
@@ -1011,7 +1072,7 @@ function updateRegionListForCargo(){
       var detailHtml='';
       for(var i=0;i<ufs.length;i++){
         var g=D_GOV[ufs[i]];
-        if(g) detailHtml+='<div style="padding:2px 0"><span style="font-weight:700;color:'+partyColor(g.wp)+'">'+ufs[i]+'</span> '+g.w+' ('+g.wp+') '+g.pct.toFixed(1)+'%</div>';
+        if(g) detailHtml+='<div style="padding:2px 0"><span style="font-weight:700;color:'+partyColor(g.wp)+'">'+ufs[i]+'</span> '+g.w+' ('+g.wp+') '+dec(g.pct)+'%</div>';
       }
       detail.innerHTML=detailHtml;
       (function(r,d){r.addEventListener('click',function(){r.classList.toggle('open');d.classList.toggle('show')})})(ri,detail);
@@ -1035,7 +1096,7 @@ function updateStateListForCargo(){
       row.innerHTML=
         '<div class="su">'+uf+'</div>'+
         '<div class="sb"><div style="width:'+g.pct+'%;background:'+partyColor(g.wp)+'"></div><div style="width:'+g.rpct+'%;background:'+partyColor(g.rp)+'"></div></div>'+
-        '<div class="sp" style="color:'+partyColor(g.wp)+'">'+g.pct.toFixed(1)+'%</div>';
+        '<div class="sp" style="color:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>';
       (function(u){row.addEventListener('click',function(){
         if(stateLayer){
           stateLayer.eachLayer(function(layer){
@@ -1189,7 +1250,7 @@ function loadMunicipalities() {
                 showGovInfo(p.n||'', p.u, munGov);
                 // Update tooltip with municipal data
                 var flg=FLAGS[p.u]?'<img class="flag" src="'+FLAGS[p.u]+'" alt=""> ':'';
-                layer.setTooltipContent(flg+'<b>'+(p.n||'')+'</b> ('+p.u+')<br><span style="color:'+partyColor(g.wp)+'">'+g.w+' '+wPct+'%</span>');
+                layer.setTooltipContent(flg+'<b>'+(p.n||'')+'</b> ('+p.u+')<br><span style="color:'+partyColor(g.wp)+'">'+g.w+' '+dec(wPct)+'%</span>');
               } else if(g){
                 showGovInfo(p.n||'', p.u, g);
               }
@@ -1319,7 +1380,7 @@ function loadZZ() {
         });
         marker.bindTooltip(
           '<b>'+c.n+'</b> (Exterior)<br>'+
-          (isL ? '<span style="color:var(--lula)">Lula '+wp+'%</span>' : '<span style="color:var(--flavio)">Bolsonaro '+wp+'%</span>'),
+          (isL ? '<span style="color:var(--lula)">Lula '+wp+'%</span>' : '<span style="color:var(--flavio)">Flávio '+wp+'%</span>'),
           {sticky:true, className:'dark-tooltip'}
         );
         (function(c,lula,flavio,aptos,comp,brancos,nulos,marker){
@@ -1404,6 +1465,9 @@ map.on('moveend', function() {
   }
 });
 
+// A largura dos rótulos depende da fonte: refaz quando ela chega.
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (stateLabelsLayer) addStateLabels(); });
+
 loadStates();
 loadStateBorders();
 loadZZ();
@@ -1476,11 +1540,11 @@ function applyHighlight(mode){
         var lb=t.nm;
         if(mode==='pop')lb+=' ('+fmtV(t.val)+')';
         else if(mode==='lq')lb+=' ('+fmtV(t.val)+' Lula)';
-        else if(mode==='lp')lb+=' ('+t.val+'% Lula)';
-        else if(mode==='fq')lb+=' ('+fmtV(t.val)+' Bolsonaro)';
-        else if(mode==='fp')lb+=' ('+t.val+'% Bolsonaro)';
-        else if(mode==='mq')lb+=' (+'+fmtV(t.val)+' '+(t.side==='L'?'Lula':'Bolsonaro')+')';
-        else if(mode==='mp')lb+=' (+'+t.val+'% '+(t.side==='L'?'Lula':'Bolsonaro')+')';
+        else if(mode==='lp')lb+=' ('+dec(t.val)+'% Lula)';
+        else if(mode==='fq')lb+=' ('+fmtV(t.val)+' Flávio)';
+        else if(mode==='fp')lb+=' ('+dec(t.val)+'% Flávio)';
+        else if(mode==='mq')lb+=' (+'+fmtV(t.val)+' '+(t.side==='L'?'Lula':'Flávio')+')';
+        else if(mode==='mp')lb+=' (+'+dec(t.val)+'% '+(t.side==='L'?'Lula':'Flávio')+')';
         var flg=FLAGS[t.uf]?'<img src="'+FLAGS[t.uf]+'" style="width:16px;height:11px;vertical-align:middle;margin-right:4px;border-radius:1px">':'';
 highlightMarkers.addLayer(L.marker(c,{icon:L.divIcon({className:'',html:'<div style="font-size:10px;font-family:var(--sans);font-weight:600;color:#fff;background:rgba(0,0,0,.85);padding:4px 10px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,215,64,.5);text-shadow:none;pointer-events:none">'+flg+lb+'</div>',iconSize:null,iconAnchor:[0,12]}),interactive:false}));
         delete tgts[key];
@@ -1503,14 +1567,14 @@ function buildRegions(){
     if(tv===0)continue;
     var lP=pct(tl,tv),fP=pct(tf,tv),isL=tl>tf;
     var diff=Math.abs(tl-tf);
-    var winner=isL?'Lula':'Bolsonaro';
+    var winner=isL?'Lula':'Flávio';
     var wColor=isL?'var(--lula)':'var(--flavio)';
     var wrap=document.createElement('div');wrap.className='ri-wrap';
     var ri=document.createElement('div');ri.className='ri';
     ri.innerHTML=
       '<div class="ap">100%</div>'+
       '<div style="flex:1"><div class="rn">'+name+'</div>'+
-      '<div class="rb"><div style="width:'+lP+'%;background:var(--lula)"></div><div style="width:'+fP+'%;background:var(--flavio)"></div></div></div>'+
+      '<div class="rb"><div style="width:'+pctCss(tl,tv)+'%;background:var(--lula)"></div><div style="width:'+pctCss(tf,tv)+'%;background:var(--flavio)"></div></div></div>'+
       '<div class="rp"><span class="r" style="font-weight:'+(isL?800:400)+'">'+lP+'%</span>'+
       '<span class="b" style="font-weight:'+(!isL?800:400)+'">'+fP+'%</span></div>'+
       '<div class="chevron">&#9660;</div>';
@@ -1536,7 +1600,7 @@ function buildStateList(){
     var row=document.createElement('div');row.className='sr';
     row.innerHTML=
       '<div class="su">'+uf+'</div>'+
-      '<div class="sb"><div style="width:'+lP+'%;background:var(--lula)"></div><div style="width:'+fP+'%;background:var(--flavio)"></div></div>'+
+      '<div class="sb"><div style="width:'+pctCss(d.l,d.v)+'%;background:var(--lula)"></div><div style="width:'+pctCss(d.f,d.v)+'%;background:var(--flavio)"></div></div>'+
       '<div class="sp" style="color:'+(isL?'var(--lula)':'var(--flavio)')+'">'+wp+'%</div>';
     (function(u){row.addEventListener('click',function(){
       if (stateLayer) {
@@ -1609,7 +1673,7 @@ buildStateList();
           var total = mgd[0] + mgd[1];
           var wPct = (mgd[0] / total * 100).toFixed(1);
           var isW = mgd[0] > mgd[1];
-          label = (isW ? g2.wp : g2.rp) + ' ' + wPct + '%';
+          label = (isW ? g2.wp : g2.rp) + ' ' + dec(wPct) + '%';
           col = partyColor(isW ? g2.wp : g2.rp);
         } else {
           label = g2.wp;
