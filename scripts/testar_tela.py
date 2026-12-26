@@ -213,6 +213,20 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
         ok(js("document.querySelectorAll('.nav-links a.on[aria-current]').length") == 1, "o menu não marca o trecho atual")
     ok(not js("[...document.querySelectorAll('main a')].some(a=>a.checkVisibility()&&/^rgb\\(0, 0, 238|^rgb\\(158, 158, 255/.test(getComputedStyle(a).color))"), "link na cor padrão do navegador")
     if nome == "mapa":
+        # a legenda e a ajuda dela seguem a regra que pinta o mapa
+        ajuda = js("document.querySelector('.lg-title .help-text').textContent")
+        ok(all(x in ajuda for x in ("5 a 15 pontos", "15 a 30", "até 5 pontos")) and "60%" not in ajuda, "ajuda da legenda não diz a margem", ajuda)
+        ok(js("""[[52,48,'marginal'],[48,52,'marginal'],[55,45,'lula5'],[45,55,'flavio5'],[60,40,'lula15'],[40,60,'flavio15'],[70,30,'lula30'],[30,70,'flavio30']]
+            .every(([l,f,c])=>marginCategory(l,f)===c)"""), "faixas da legenda mudaram: rever a ajuda")
+        fora = js("""(()=>{const n=s=>s.match(/rgb\\([^)]*\\)/g).map(c=>c.match(/\\d+/g).map(Number));
+            const meio={lula30:[[70,30]],lula15:[[61,39]],lula5:[[55,45]],marginal:[[51.25,48.75],[48.75,51.25]],flavio5:[[45,55]],flavio15:[[39,61]],flavio30:[[30,70]]};
+            return Object.entries(meio).filter(([k,v])=>{const e=getComputedStyle(document.querySelector(`[data-filter=${k}] .lg-box`)),q=n(e.backgroundImage==='none'?e.backgroundColor:e.backgroundImage);
+              return !v.every(([l,f])=>{const c=n(elColor(l,f))[0];return q.some(x=>x.every((y,i)=>Math.abs(y-c[i])<=16))})}).map(([k])=>k)})()""")
+        ok(not fora, "cor da legenda que não existe no mapa", fora)
+        pg.click(".lg-title .help-tip")
+        pg.wait_for_timeout(250)
+        ok(js("""(()=>{const r=document.querySelector('.lg-title .help-text').getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0})()"""), "ajuda da legenda cortada")
+        pg.click(".lg-title .help-tip")
         ok(not js("[...document.querySelectorAll('.ri,.sr,.lg-row,.dd-item')].filter(e=>e.tabIndex!==0||e.getAttribute('role')!=='button').length"), "linha do mapa sem teclado")
         js("document.querySelector('.ri').focus()")
         pg.keyboard.press("Enter")
