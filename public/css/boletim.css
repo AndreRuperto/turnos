@@ -1,4 +1,4 @@
-/* Identidade "Boletim de urna" (docs/design/DESIGN.md). Páginas que já usam: 2turno.html e politico.html.
+/* Identidade "Boletim de urna" (docs/design/DESIGN.md). Páginas que já usam: 2turno.html, politico.html e analise.html.
    Entra depois de shared.css e tokens.css. Nenhuma cor escrita aqui: tudo vem de tokens.css. */
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
   --bg:var(--cor-fundo-base); --surface:var(--cor-fundo-superficie); --fg:var(--cor-texto-primario); --muted:var(--cor-texto-secundario);
@@ -98,10 +98,13 @@ table.curta{min-width:0}
 .estado{display:flex;align-items:center;gap:var(--espaco-2);margin-bottom:var(--espaco-2);color:var(--warn-fg);font-weight:600}
 .estado svg{width:16px;height:16px;fill:currentColor}
 
+main a:not([class]){color:var(--cor-texto-link);text-underline-offset:3px}
+header>.tecla{margin-top:var(--espaco-4)}
+
 /* teclas */
 .tecla,.pular{display:inline-flex;align-items:center;justify-content:center;min-height:var(--alvo-minimo);padding:10px 20px;border:0;border-radius:var(--raio-tecla);background:var(--cor-acao-primaria);color:var(--cor-texto-na-acao);font:var(--tipo-controle-font-weight) var(--tipo-controle-font-size)/var(--tipo-controle-line-height) var(--fonte-texto);text-decoration:none;cursor:pointer}
 .janela .tecla{margin-top:var(--espaco-4)}
-.tecla-papel{align-self:flex-start;display:inline-flex;align-items:center;min-height:var(--alvo-minimo);padding:10px 20px;border:1px solid var(--cor-borda-controle);border-radius:var(--raio-tecla);color:var(--fg);font-size:var(--tipo-controle-font-size);font-weight:600;text-decoration:none}
+.tecla-papel{background:var(--surface);cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;min-height:var(--alvo-minimo);padding:10px 20px;border:1px solid var(--cor-borda-controle);border-radius:var(--raio-tecla);color:var(--fg);font-size:var(--tipo-controle-font-size);font-weight:600;text-decoration:none}
 .tecla-papel:hover{background:var(--cor-fundo-hover)}
 .tecla:hover{background:var(--cor-acao-primaria-hover)}
 .tecla:active{background:var(--cor-acao-primaria-pressionada)}
@@ -196,3 +199,16 @@ tr:has(>td>.abre)>td{vertical-align:middle}
 .bem-item{padding-block:var(--espaco-1);border-top:1px solid var(--line);color:var(--muted);font-size:var(--tipo-margem-font-size)}
 .bem-item span:first-child{min-width:0;overflow-wrap:anywhere}
 .valor{font-family:var(--fonte-dados);font-size:var(--tipo-margem-font-size);white-space:nowrap}
+
+/* análise (analise.html) */
+.fatias span+span{border-left:2px solid var(--surface)}
+details>.mais{display:inline-flex;font-size:var(--tipo-controle-font-size);font-weight:600}
+.mais span{text-decoration:underline;text-underline-offset:3px}
+.redondo.redondo{border-radius:50%}
+.legend .linha{width:20px;height:0;border-top:2px dashed currentColor;box-shadow:none;vertical-align:4px}
+.ponto{position:absolute;z-index:3;width:24px;height:24px;padding:0;border:0;background:radial-gradient(circle,var(--lula) 5px,var(--surface) 5.5px 7px,transparent 7.5px);transform:translate(-50%,-50%);cursor:pointer}
+.ponto:hover,.ponto:focus-visible{z-index:4;background:radial-gradient(circle,var(--lula) 8px,var(--fg) 8.5px 10px,transparent 10.5px)}
+.leitura{min-height:3em;margin-top:var(--espaco-8);font-size:var(--tipo-dado-font-size)}
+@media(max-width:560px){.duel:not(.apuracao):not(.placar) .num{font-size:26px}}
+.fluxo{display:grid;grid-template-columns:40px minmax(80px,170px) minmax(0,1fr) minmax(90px,auto);gap:var(--espaco-3);align-items:center;margin-block:var(--espaco-2);font-size:var(--tipo-dado-font-size)}
+@media(max-width:560px){.fluxo{grid-template-columns:40px minmax(0,1fr) auto;padding-bottom:var(--espaco-2);border-bottom:1px solid var(--line)}.fluxo>:nth-child(3){grid-column:1/-1;grid-row:2}}

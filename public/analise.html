@@ -1,91 +1,102 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Análise entre turnos — Eleições 2026</title>
-<link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
+<title>Análise entre os turnos das eleições de 2026 · Turnos</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon/boletim.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/boletim-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/boletim-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/boletim.css">
 
-<nav class="topnav" aria-label="Seções"><div><a href="#" class="nav-brand" aria-label="turnos"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#migracao">Migração</a><a href="#pesquisas">Pesquisas</a><a href="#transferencia">Transferência</a><a href="#crescimento">Crescimento</a><a href="#abstencao">Abstenção</a><a href="#gov-viradas">Gov: Viradas</a><a href="#gov-crescimento">Gov: Crescimento</a><a href="#participacao">Participação</a><a href="#brancos-nulos">Brancos/Nulos</a><a href="#correlacao">Correlação</a><a href="mapa.html" style="background:var(--accent);color:#fff;border-radius:99px">🗺 Mapa</a><a href="index.html" style="background:var(--accent);color:#fff;border-radius:99px">1º turno</a><a href="2turno.html" style="background:var(--accent);color:#fff;border-radius:99px">2º turno</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
+<a class="pular" href="#resumo">Pular para o resumo</a>
+
+<nav class="topnav" aria-label="Seções"><div><a href="index.html" class="nav-brand" aria-label="Turnos, página inicial"><svg class="marca" viewBox="0 0 16 16" aria-hidden="true"><path class="m-papel" d="M.5.5H8v15H.5z"/><path class="m-tinta" d="M3 4.5 5 3h1.5v10H4.5V5.4L3 6.4zM8 0h8v16H8z"/><path class="m-borda" d="M.5.5h15v15H.5z"/><path class="m-papel" d="M9.5 3h5v5.2L11.8 11h2.7v2h-5v-2l3-3.6V5h-1v1.5h-2z"/></svg><span>Turnos</span></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#migracao">Migração</a><a href="#pesquisas">Pesquisas</a><a href="#transferencia">Transferência</a><a href="#crescimento">Crescimento</a><a href="#abstencao">Abstenção</a><a href="#gov-viradas">Gov: Viradas</a><a href="#gov-crescimento">Gov: Crescimento</a><a href="#participacao">Participação</a><a href="#brancos-nulos">Brancos/Nulos</a><a href="#correlacao">Correlação</a><a href="mapa.html" class="tecla-nav">Mapa</a><a href="index.html" class="tecla-nav">1º turno</a><a href="2turno.html" class="tecla-nav">2º turno</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
 <script src="js/shared.js"></script>
 <script src="js/tracker.js"></script>
 
 <div class="wrap">
+<main>
 
 <header>
   <div class="kicker">Análise · Dados dos Boletins de Urna</div>
   <h1>Do 1º ao 2º turno: a radiografia completa da virada nas urnas</h1>
-  <p class="sub">Comparação detalhada entre os dois turnos, baseada nos Boletins de Urna (BUs) — os documentos que cada urna eletrônica emite ao final da votação. Diferente da <a href="2turno.html" style="color:var(--accent)">página do 2º turno</a> (que traz o resultado e a narrativa), esta página mergulha nos números brutos para entender como a virada aconteceu.</p>
-  <a href="2turno.html" style="display:inline-block;margin-top:14px;padding:10px 20px;background:var(--accent);color:#fff;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px">← Resultados do 2º turno</a>
+  <p class="sub">Comparação detalhada entre os dois turnos, baseada nos Boletins de Urna (BUs) — os documentos que cada urna eletrônica emite ao final da votação. Diferente da <a href="2turno.html">página do 2º turno</a> (que traz o resultado e a narrativa), esta página mergulha nos números brutos para entender como a virada aconteceu.</p>
+  <a href="2turno.html" class="tecla">← Resultados do 2º turno</a>
 </header>
 
 <section id="resumo">
   <h2>Resumo</h2>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <div class="grid" id="stats-grid">
     <div class="card"><div class="num" id="st-comp">—</div><div class="lbl">Eleitores que votaram no 2º turno</div><div class="small" id="st-comp-d"></div></div>
     <div class="card"><div class="num l" id="st-dl">—</div><div class="lbl">Votos que Lula ganhou entre turnos</div></div>
     <div class="card"><div class="num f" id="st-db">—</div><div class="lbl">Votos que Flávio ganhou entre turnos</div></div>
-    <div class="card"><div class="num" id="st-elim" style="color:var(--accent)">—</div><div class="lbl">Votos de outros candidatos no 1º turno</div></div>
+    <div class="card"><div class="num" id="st-elim">—</div><div class="lbl">Votos de outros candidatos no 1º turno</div></div>
   </div>
 </section>
 
 <section id="migracao">
-  <details open><summary><h2>Migração de votos entre turnos <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">O voto é secreto, então não sabemos quem mudou de candidato. Mas comparando os totais do 1º e do 2º turno em cada município, conseguimos calcular quanto cada candidato cresceu e estimar de onde vieram esses votos.</span></span></h2></summary>
+  <details open><summary><h2>Migração de votos entre turnos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna; cores são estimativa</dd></div></dl>
+  <details class="ajuda"><summary><span>Como dá para saber, se o voto é secreto?</span></summary><p>O voto é secreto, então não sabemos quem mudou de candidato. Mas comparando os totais do 1º e do 2º turno em cada município, conseguimos calcular quanto cada candidato cresceu e estimar de onde vieram esses votos.</p></details>
   <p>Entre o 1º e o 2º turno, milhões de votos foram redistribuídos. Eles vieram de quatro fontes: eleitores que votaram em outros candidatos no 1º turno e precisaram escolher entre Lula e Flávio; pessoas que tinham votado em branco ou nulo e desta vez escolheram um candidato; e novos eleitores que não tinham ido votar no 1º turno mas compareceram no 2º. O balanço fecha exatamente: o total de votos que entraram é igual ao total que Lula e Flávio ganharam.</p>
 
   <h3>De onde vieram os votos</h3>
   <div class="grid" id="mig-fontes"></div>
   <div id="mig-fontes-bars"></div>
 
-  <h3 style="margin-top:28px">Para onde foram</h3>
+  <h3>Para onde foram</h3>
   <div class="duel" id="mig-duel"></div>
   <div id="mig-dest-bar"></div>
 
-  <h3 style="margin-top:28px">Votos dos outros candidatos no 1T</h3>
-  <p class="small">O número é a contagem dos votos. As cores mostram a <a href="#transferencia" style="color:var(--accent)">estimativa de transferência</a>, não uma contagem.</p>
+  <h3>Votos dos outros candidatos no 1T</h3>
+  <p class="small">O número é a contagem dos votos. As cores mostram a <a href="#transferencia">estimativa de transferência</a>, não uma contagem.</p>
   <div id="mig-bars"></div>
 
   <div class="note"><p><strong>Como funciona esta conta?</strong> O voto é secreto, então não sabemos quem votou em quem. Mas sabemos o total de votos em cada município. Comparando os números do 1º turno com os do 2º turno, município a município, conseguimos ver quanto cada candidato cresceu e de onde esses votos podem ter vindo. A conta fecha: a soma de todas as fontes (outros candidatos + brancos + nulos + novos eleitores) é exatamente igual ao total de votos que Lula e Flávio ganharam.</p></div>
 
   <h3>Redistribuição por UF</h3>
-  <div class="scroll"><table id="migTable"><thead><tr><th class="sort">UF</th><th class="sort n">Outros cand. 1º turno</th><th class="sort n">Dif. brancos</th><th class="sort n">Dif. nulos</th><th class="sort n">Novos eleitores</th><th class="sort n" style="color:var(--lula)">Ganho Lula</th><th class="sort n" style="color:var(--flavio)">Ganho Flávio</th></tr></thead><tbody id="migRows"></tbody></table></div>
+  <div class="scroll"><table id="migTable"><thead><tr><th class="sort">UF</th><th class="sort n">Outros cand. 1º turno</th><th class="sort n">Dif. brancos</th><th class="sort n">Dif. nulos</th><th class="sort n">Novos eleitores</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Ganho Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Ganho Flávio</th></tr></thead><tbody id="migRows"></tbody></table></div>
 </details></section>
 
 <section id="pesquisas">
-  <details open><summary><h2>Pesquisas vs Resultado <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">Pesquisas captam intenção de voto declarada dias antes da eleição. A diferença para o resultado pode vir de: voto oculto, mudança de última hora, abstenção diferencial, ou erro amostral.</span></span></h2></summary>
+  <details open><summary><h2>Pesquisas vs Resultado</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Institutos de pesquisa</dd></div></dl>
+  <details class="ajuda"><summary><span>Por que pesquisa e resultado diferem?</span></summary><p>Pesquisas captam intenção de voto declarada dias antes da eleição. A diferença para o resultado pode vir de: voto oculto, mudança de última hora, abstenção diferencial, ou erro amostral.</p></details>
   <p>Todos os institutos de pesquisa erraram o vencedor do 2&ordm; turno. As últimas pesquisas publicadas na véspera da eleição apontavam Flávio Bolsonaro à frente — Lula venceu com 51,79%.</p>
-  <div class="grid" id="poll-summary" style="grid-template-columns:repeat(3,1fr);margin:16px 0"></div>
-  <h3 style="margin-top:20px">2&ordm; turno &mdash; Todas as pesquisas vs resultado</h3>
+  <div class="grid" id="poll-summary"></div>
+  <h3>2&ordm; turno &mdash; Todas as pesquisas vs resultado</h3>
   <div id="poll-dotplot" style="margin:16px 0"></div>
-  <h3 style="margin-top:24px">2&ordm; turno &mdash; Última pesquisa de cada instituto</h3>
+  <h3>2&ordm; turno &mdash; Última pesquisa de cada instituto</h3>
   <div class="scroll" style="margin-top:12px">
     <table id="pollTable2t">
-      <thead><tr><th class="sort">Instituto</th><th class="sort">Data</th><th class="sort n">Previsão Lula</th><th class="sort n">Previsão Flávio</th><th class="sort n" style="color:var(--lula)">Resultado Lula</th><th class="sort n" style="color:var(--flavio)">Resultado Flávio</th><th class="sort n">Erro (pp)</th><th class="sort n">Margem</th><th>Acertou?</th></tr></thead>
+      <thead><tr><th class="sort">Instituto</th><th class="sort">Data</th><th class="sort n">Previsão Lula</th><th class="sort n">Previsão Flávio</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Resultado Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Resultado Flávio</th><th class="sort n">Erro (pp)</th><th class="sort n">Margem</th><th>Acertou?</th></tr></thead>
       <tbody id="pollRows2t"></tbody>
     </table>
   </div>
-  <details style="margin-top:16px"><summary style="cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;list-style:none">Ver 1&ordm; turno</summary>
-    <h3 style="margin-top:12px">1&ordm; turno &mdash; Todas as pesquisas vs resultado</h3>
+  <details style="margin-top:16px"><summary class="mais"><span>Ver 1&ordm; turno</span></summary>
+    <h3>1&ordm; turno &mdash; Todas as pesquisas vs resultado</h3>
     <div id="poll-dotplot-1t" style="margin:16px 0"></div>
-    <h3 style="margin-top:20px">1&ordm; turno &mdash; Última pesquisa de cada instituto</h3>
+    <h3>1&ordm; turno &mdash; Última pesquisa de cada instituto</h3>
     <div class="scroll" style="margin-top:8px">
       <table id="pollTable1t">
-        <thead><tr><th class="sort">Instituto</th><th class="sort">Data</th><th class="sort n">Previsão Lula</th><th class="sort n">Previsão Flávio</th><th class="sort n" style="color:var(--lula)">Resultado Lula</th><th class="sort n" style="color:var(--flavio)">Resultado Flávio</th><th class="sort n">Erro (pp)</th><th class="sort n">Margem</th><th>Acertou?</th></tr></thead>
+        <thead><tr><th class="sort">Instituto</th><th class="sort">Data</th><th class="sort n">Previsão Lula</th><th class="sort n">Previsão Flávio</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Resultado Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Resultado Flávio</th><th class="sort n">Erro (pp)</th><th class="sort n">Margem</th><th>Acertou?</th></tr></thead>
         <tbody id="pollRows1t"></tbody>
       </table>
     </div>
   </details>
-  <div class="note" style="margin-top:16px"><p>Para a narrativa completa da noite da eleição e as controvérsias da apuração, veja a <a href="2turno.html#controversia" style="color:var(--accent);font-weight:600">página do 2&ordm; turno &rarr;</a></p></div>
+  <div class="note" style="margin-top:16px"><p>Para a narrativa completa da noite da eleição e as controvérsias da apuração, veja a <a href="2turno.html#timeline">página do 2&ordm; turno &rarr;</a></p></div>
   </details>
 </section>
 
 <section id="transferencia">
-  <details open><summary><h2>Transferência de votos (estimativa) <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">Regressão ecológica é uma técnica estatística que estima, a partir dos totais de cada município, qual fração dos eleitores de cada candidato migrou para Lula ou Flávio. É uma estimativa e pode errar bastante, principalmente para candidatos com poucos votos.</span></span></h2></summary>
+  <details open><summary><h2>Transferência de votos (estimativa)</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Municípios e exterior</dd></div><div><dt>Origem</dt><dd>Estimativa feita com os boletins</dd></div></dl>
+  <details class="ajuda"><summary><span>O que é regressão ecológica?</span></summary><p>Regressão ecológica é uma técnica estatística que estima, a partir dos totais de cada município, qual fração dos eleitores de cada candidato migrou para Lula ou Flávio. É uma estimativa e pode errar bastante, principalmente para candidatos com poucos votos.</p></details>
   <p>Para onde foram os votos dos candidatos eliminados no 1º turno? O voto é secreto, então ninguém sabe ao certo. Esta seção traz uma <strong>estimativa</strong>, feita por regressão ecológica com os totais de 5.571 municípios e 144 cidades do exterior.</p>
   <div class="duel" id="transf-summary"></div>
   <div id="transf-bars" style="margin-top:16px"></div>
@@ -94,8 +105,8 @@
       <thead><tr>
         <th class="sort">Candidato</th>
         <th class="sort n">Votos 1T</th>
-        <th class="sort n" style="color:var(--lula)">→ Lula</th>
-        <th class="sort n" style="color:var(--flavio)">→ Flávio</th>
+        <th class="sort n" style="color:var(--cor-candidato-lula-texto)">→ Lula</th>
+        <th class="sort n" style="color:var(--cor-candidato-flavio-texto)">→ Flávio</th>
         <th>IC 95%</th>
         <th style="min-width:180px">Distribuição</th>
       </tr></thead>
@@ -104,7 +115,7 @@
   </div>
   <div class="note" style="margin-top:16px">
     <p><strong>Metodologia:</strong> Regressão ecológica com restrições, usando dados de 5.571 municípios e 144 cidades do exterior. R² = 0,997.</p>
-    <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;list-style:none">Ver mais sobre a metodologia</summary>
+    <details style="margin-top:6px"><summary class="mais"><span>Ver mais sobre a metodologia</span></summary>
     <div style="margin-top:10px;font-size:13px;line-height:1.7">
       <p><strong>O problema:</strong> N&atilde;o &eacute; poss&iacute;vel saber diretamente para quem cada eleitor votou no 2&ordm; turno. O que temos s&atilde;o os totais por munic&iacute;pio em cada turno. A infer&ecirc;ncia ecol&oacute;gica estima os fluxos a partir desses agregados.</p>
       <p><strong>Modelo A2 &mdash; OLS com restri&ccedil;&otilde;es e controles regionais:</strong> Para cada munic&iacute;pio, o crescimento de votos do Lula entre turnos &eacute; modelado como uma combina&ccedil;&atilde;o linear dos votos de cada candidato eliminado no 1&ordm; turno, mais a varia&ccedil;&atilde;o de brancos, nulos e comparecimento. Os coeficientes (&beta;&#7522;) representam a fra&ccedil;&atilde;o estimada dos votos de cada candidato que migrou para o Lula. Todos os coeficientes s&atilde;o restritos ao intervalo [0, 1]. Para controlar o confounding geogr&aacute;fico (ex: um candidato forte no Nordeste poderia inflar artificialmente sua transfer&ecirc;ncia para o Lula), o modelo inclui vari&aacute;veis dummy regionais (Norte, Nordeste, Centro-Oeste e Sul, com Sudeste como base). Assim, a transfer&ecirc;ncia &eacute; estimada <em>dentro</em> de cada regi&atilde;o, reduzindo o vi&eacute;s entre regi&otilde;es. As cidades do exterior entram junto com a base. O modelo &eacute; resolvido via minimiza&ccedil;&atilde;o de m&iacute;nimos quadrados (scipy L-BFGS-B).</p>
@@ -128,17 +139,20 @@
 
 <section id="crescimento">
   <details open><summary><h2>Crescimento entre turnos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Quantos votos cada candidato ganhou (ou perdeu) entre o 1º e o 2º turno, estado por estado. Quem cresceu mais em cada UF?</p>
   <div class="duel" id="cresc-duel"></div>
   <h3>Por UF</h3>
-  <div class="scroll"><table id="crescTable2"><thead><tr><th class="sort">UF</th><th class="sort n" style="color:var(--lula)">Lula 1º turno</th><th class="sort n" style="color:var(--lula)">Lula 2º turno</th><th class="sort n" style="color:var(--lula)">Ganho Lula</th><th class="sort n" style="color:var(--flavio)">Flávio 1º turno</th><th class="sort n" style="color:var(--flavio)">Flávio 2º turno</th><th class="sort n" style="color:var(--flavio)">Ganho Flávio</th><th class="sort">Mais cresceu</th></tr></thead><tbody id="crescRows2"></tbody></table></div>
+  <div class="scroll"><table id="crescTable2"><thead><tr><th class="sort">UF</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula 1º turno</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula 2º turno</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Ganho Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio 1º turno</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio 2º turno</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Ganho Flávio</th><th class="sort">Mais cresceu</th></tr></thead><tbody id="crescRows2"></tbody></table></div>
   <h3>Municípios onde a disputa mais mudou</h3>
   <p class="small">Municípios onde a diferença entre os candidatos mais mudou entre turnos. Valor positivo = Flávio melhorou, negativo = Lula melhorou.</p>
   <div class="scroll"><table id="swingTable"><thead><tr><th class="sort">Município</th><th class="sort">UF</th><th class="sort n">Margem 1º turno</th><th class="sort n">Margem 2º turno</th><th class="sort n">Mudança</th><th class="sort n">Eleitores 1º turno</th><th class="sort n">Eleitores 2º turno</th></tr></thead><tbody id="swingRows"></tbody></table></div>
 </details></section>
 
 <section id="abstencao">
-  <details open><summary><h2>Abstenção entre turnos <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">Abstenção é quando o eleitor podia votar mas não compareceu. No Brasil o voto é obrigatório, mas quem falta paga uma multa pequena (R$ 3,51). Normalmente a abstenção sobe no 2º turno, mas em 2026 aconteceu o contrário.</span></span></h2></summary>
+  <details open><summary><h2>Abstenção entre turnos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
+  <details class="ajuda"><summary><span>O que é abstenção?</span></summary><p>Abstenção é quando o eleitor podia votar mas não compareceu. No Brasil o voto é obrigatório, mas quem falta paga uma multa pequena (R$ 3,51). Normalmente a abstenção sobe no 2º turno, mas em 2026 aconteceu o contrário.</p></details>
   <p>Quantas pessoas deixaram de votar em cada turno? A abstenção é o percentual de eleitores que podiam votar mas não compareceram.</p>
   <div class="grid" id="abs-grid"></div>
   <h3>Por UF</h3>
@@ -147,6 +161,7 @@
 
 <section id="gov-viradas">
   <details open><summary><h2>Governadores: viradas entre turnos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>5 estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Dos 6 estados que foram ao 2º turno de governador, quantos tiveram virada?</p>
   <div class="grid" id="gov-vir-grid"></div>
   <div class="scroll"><table id="govVirTable"><thead><tr><th class="sort">UF</th><th class="sort">Líder no 1º turno</th><th class="sort n">%</th><th class="sort">Vencedor no 2º turno</th><th class="sort n">%</th><th>Resultado</th></tr></thead><tbody id="govVirRows"></tbody></table></div>
@@ -154,33 +169,40 @@
 
 <section id="gov-crescimento">
   <details open><summary><h2>Governadores: crescimento entre turnos</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>5 estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Quantos votos cada finalista de governador ganhou entre o 1º e o 2º turno nos 6 estados com segundo turno.</p>
   <div class="scroll"><table id="govCrescTable"><thead><tr><th class="sort">UF</th><th class="sort">Candidato</th><th class="sort n">Votos 1º turno</th><th class="sort n">Votos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Crescimento %</th></tr></thead><tbody id="govCrescRows"></tbody></table></div>
 </details></section>
 
 <section id="participacao">
   <details open><summary><h2>Participação: quem foi votar?</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Quantos eleitores compareceram em cada turno, estado por estado. O 2º turno costuma ter menos eleitores, mas em 2026 aconteceu o contrário.</p>
   <div class="grid" id="part-grid"></div>
   <div class="scroll"><table id="partTable"><thead><tr><th class="sort">UF</th><th class="sort n">Eleitores aptos</th><th class="sort n">Votaram no 1º turno</th><th class="sort n">Votaram no 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Variação %</th></tr></thead><tbody id="partRows"></tbody></table></div>
 </details></section>
 
 <section id="brancos-nulos">
-  <details open><summary><h2>Brancos e nulos: quem protestou com o voto? <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">Voto em branco é quando o eleitor aperta 'Branco' na urna, sem escolher candidato. Voto nulo é quando digita um número que não corresponde a nenhum candidato. Nenhum dos dois conta para decidir o vencedor.</span></span></h2></summary>
+  <details open><summary><h2>Brancos e nulos: quem protestou com o voto?</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
+  <details class="ajuda"><summary><span>Qual a diferença entre branco e nulo?</span></summary><p>Voto em branco é quando o eleitor aperta 'Branco' na urna, sem escolher candidato. Voto nulo é quando digita um número que não corresponde a nenhum candidato. Nenhum dos dois conta para decidir o vencedor.</p></details>
   <p>Votar em branco ou anular o voto são formas de protesto ou indecisão. Este gráfico mostra quantos eleitores fizeram isso em cada turno. No 2º turno, com apenas dois candidatos, esses números costumam cair.</p>
   <div class="grid" id="bn-grid"></div>
   <div class="scroll"><table id="bnTable"><thead><tr><th class="sort">UF</th><th class="sort n">Brancos 1º turno</th><th class="sort n">Brancos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Nulos 1º turno</th><th class="sort n">Nulos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Total</th></tr></thead><tbody id="bnRows"></tbody></table></div>
 </details></section>
 
 <section id="correlacao">
-  <details open><summary><h2>Onde cada partido é forte, quem ganhou para presidente? <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">Esta tabela mostra coincidências geográficas, não comportamento individual. Um eleitor pode votar no PL para deputado e em Lula para presidente. Os dados mostram que, nas regiões onde certo partido é forte, um candidato presidencial tende a ir melhor — mas isso não prova que os mesmos eleitores votaram nos dois.</span></span></h2></summary>
+  <details open><summary><h2>Onde cada partido é forte, quem ganhou para presidente?</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Deputado federal e presidente</dd></div><div><dt>Abrangência</dt><dd>Estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
+  <details class="ajuda"><summary><span>O que esta tabela não prova?</span></summary><p>Esta tabela mostra coincidências geográficas, não comportamento individual. Um eleitor pode votar no PL para deputado e em Lula para presidente. Os dados mostram que, nas regiões onde certo partido é forte, um candidato presidencial tende a ir melhor — mas isso não prova que os mesmos eleitores votaram nos dois.</p></details>
   <p>Para cada partido, mostra os 5 estados onde ele mais recebeu votos para deputado federal no 1º turno. Depois, mostra como esses mesmos estados votaram para presidente no 2º turno. Isso revela padrões regionais, mas <strong>não significa que os eleitores do partido votaram necessariamente no mesmo candidato para presidente</strong> — o voto é secreto.</p>
-  <div class="scroll"><table id="corrTable"><thead><tr><th class="sort" style="vertical-align:middle">Partido</th><th class="sort n" style="vertical-align:middle">Nº</th><th class="sort n" style="vertical-align:middle">Votos para deputado (1º turno)</th><th style="vertical-align:middle">Estados mais fortes</th><th class="sort n" style="vertical-align:middle;color:var(--lula)">Lula nesses estados (2º turno)</th><th class="sort n" style="vertical-align:middle;color:var(--flavio)">Flávio nesses estados (2º turno)</th></tr></thead><tbody id="corrRows"></tbody></table></div>
+  <div class="scroll"><table id="corrTable"><thead><tr><th class="sort">Partido</th><th class="sort n">Nº</th><th class="sort n">Votos para deputado (1º turno)</th><th>Estados mais fortes</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula nesses estados (2º turno)</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio nesses estados (2º turno)</th></tr></thead><tbody id="corrRows"></tbody></table></div>
   <div class="note"><p><strong>Atenção:</strong> Esta tabela mostra coincidências geográficas, não causa e efeito. Um eleitor pode votar no PL para deputado e em Lula para presidente, ou vice-versa. Os dados dizem apenas que, nos estados onde o PL elegeu mais deputados, Flávio também foi mais votado — o que faz sentido, já que são regiões com perfil eleitoral semelhante.</p></div>
 </details></section>
 
 <section id="ressalvas">
   <details open><summary><h2>Ressalvas</h2></summary>
+  <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Todos desta página</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <div class="note">
     <p><strong>Dados processados diretamente dos Boletins de Urna (BUs) do TSE.</strong></p>
     <ul>
@@ -190,6 +212,8 @@
     </ul>
   </div>
 </details></section>
+
+</main>
 
 <footer class="site-footer">
   <div class="footer-main">
@@ -209,6 +233,7 @@
       Projeto por <strong><a href="https://github.com/AndreRuperto" target="_blank" rel="noopener">André Ruperto</a></strong>
     </div>
   </div>
+  <a href="#" class="tecla-papel">↑ Voltar ao topo</a>
   <div class="footer-copy">© 2026 André Ruperto. <a href="https://github.com/AndreRuperto/1turno">Código aberto no GitHub</a>.</div>
 </footer>
 
@@ -265,9 +290,9 @@ function icTexto(e){
 var D=null;
 var TRANSF=null;
 fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(d){D=comExterior(d);renderAll()}).catch(function(){
-  document.getElementById('stats-grid').innerHTML='<div class="card" style="grid-column:1/-1"><div class="num" style="color:var(--lula)">Dados não encontrados</div><div class="lbl">Execute: python build_turnos.py e copie turnos_data.json para data/</div></div>';
+  document.getElementById('stats-grid').innerHTML='<div class="card" style="grid-column:1/-1"><div class="num">Dados não encontrados</div><div class="lbl">Execute: python build_turnos.py e copie turnos_data.json para data/</div></div>';
 });
-fetch('data/transferencia.json').then(function(r){return r.json()}).then(function(d){TRANSF=d;if(D)renderTransferencia()}).catch(function(){});
+fetch('data/transferencia.json').then(function(r){return r.json()}).then(function(d){TRANSF=d;if(D){renderMigracao();renderTransferencia()}}).catch(function(){});
 
 function renderAll(){
   renderStats();
@@ -322,24 +347,24 @@ function renderMigracao(){
   var pNulos=(dNulos/totalFontes*100).toFixed(1);
   var pComp=(dComp/totalFontes*100).toFixed(1);
   document.getElementById('mig-fontes').innerHTML=
-    '<div class="card"><div class="num" style="color:var(--accent)">'+fmtN(elim)+'</div><div class="lbl">Outros candidatos ('+pElim+'%)</div></div>'+
+    '<div class="card"><div class="num">'+fmtN(elim)+'</div><div class="lbl">Outros candidatos ('+pElim+'%)</div></div>'+
     '<div class="card"><div class="num">'+fmtN(dComp)+'</div><div class="lbl">Novos eleitores — redução da abstenção ('+pComp+'%)</div></div>'+
     '<div class="card"><div class="num">'+fmtN(dNulos)+'</div><div class="lbl">Redução de nulos ('+pNulos+'%)</div></div>'+
     '<div class="card"><div class="num">'+fmtN(dBrancos)+'</div><div class="lbl">Redução de brancos ('+pBrancos+'%)</div></div>';
 
   // Fontes stacked bar
   document.getElementById('mig-fontes-bars').innerHTML=
-    '<div class="bar" style="margin-top:12px" role="img" aria-label="Fontes dos votos redistribuídos">'+
-      '<span style="width:'+pElim+'%;background:var(--accent)" title="Outros candidatos '+pElim+'%"></span>'+
-      '<span style="width:'+pComp+'%;background:var(--neutral)" title="Nova abstenção '+pComp+'%"></span>'+
-      '<span style="width:'+pNulos+'%;background:#9b59b6" title="Redução nulos '+pNulos+'%"></span>'+
-      '<span style="width:'+pBrancos+'%;background:#7f8c8d" title="Redução brancos '+pBrancos+'%"></span>'+
+    '<div class="bar fatias" style="margin-top:12px" role="img" aria-label="Fontes dos votos redistribuídos">'+
+      '<span style="width:'+pElim+'%;background:var(--cor-texto-primario)" title="Outros candidatos '+pElim+'%"></span>'+
+      '<span style="width:'+pComp+'%;background:var(--cor-texto-secundario)" title="Nova abstenção '+pComp+'%"></span>'+
+      '<span style="width:'+pNulos+'%;background:var(--cor-borda-controle)" title="Redução nulos '+pNulos+'%"></span>'+
+      '<span style="width:'+pBrancos+'%;background:var(--cor-fundo-pressionado)" title="Redução brancos '+pBrancos+'%"></span>'+
     '</div>'+
     '<div class="legend" style="margin-top:8px">'+
-      '<span><i style="background:var(--accent)"></i>Outros candidatos '+pElim+'%</span>'+
-      '<span><i style="background:var(--neutral)"></i>Abstenção '+pComp+'%</span>'+
-      '<span><i style="background:#9b59b6"></i>Nulos '+pNulos+'%</span>'+
-      '<span><i style="background:#7f8c8d"></i>Brancos '+pBrancos+'%</span>'+
+      '<span><i style="background:var(--cor-texto-primario)"></i>Outros candidatos '+pElim+'%</span>'+
+      '<span><i style="background:var(--cor-texto-secundario)"></i>Abstenção '+pComp+'%</span>'+
+      '<span><i style="background:var(--cor-borda-controle)"></i>Nulos '+pNulos+'%</span>'+
+      '<span><i style="background:var(--cor-fundo-pressionado)"></i>Brancos '+pBrancos+'%</span>'+
     '</div>'+
     '<p class="small" style="margin-top:8px">Total: <strong>'+fmtN(totalFontes)+'</strong> votos redistribuídos</p>';
 
@@ -347,12 +372,12 @@ function renderMigracao(){
   var pL=(dL/totalFontes*100).toFixed(1), pF=(dF/totalFontes*100).toFixed(1);
   var photoStyle='width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin-bottom:6px';
   document.getElementById('mig-duel').innerHTML=
-    '<div class="card b" style="border-top:6px solid var(--lula)"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(dL)+'</div><div class="lbl">'+pL+'% dos votos disponíveis</div></div>'+
-    '<div class="card a" style="border-top:6px solid var(--flavio)"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(dF)+'</div><div class="lbl">'+pF+'% dos votos disponíveis</div></div>';
+    '<div class="card b"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(dL)+'</div><div class="lbl">'+pL+'% dos votos disponíveis</div></div>'+
+    '<div class="card a"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(dF)+'</div><div class="lbl">'+pF+'% dos votos disponíveis</div></div>';
 
   // Destino bar
   document.getElementById('mig-dest-bar').innerHTML=
-    '<div class="bar" style="margin-top:12px">'+
+    '<div class="bar" style="margin-top:12px" role="img" aria-label="Lula '+pL+'%, Flávio '+pF+'%">'+
       '<span style="width:'+pL+'%;background:var(--lula)"></span>'+
       '<span style="width:'+pF+'%;background:var(--flavio)"></span>'+
     '</div>'+
@@ -373,7 +398,7 @@ function renderMigracao(){
     var cPhoto=PRES_PHOTOS[n]||'';
     var blocked={'28':true}; // candidatos impedidos
     var isBlocked=blocked[n];
-    var opStyle=isBlocked?'opacity:0.4;':'';
+    var opStyle='';
     var imgH=cPhoto?'<img src="'+cPhoto+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;'+opStyle+(isBlocked?'filter:grayscale(1)':'')+'" onerror="this.style.display=\'none\'" loading="lazy">':'';
     var nameExtra='';
     // Bicolor bar if transfer data is available
@@ -384,14 +409,14 @@ function renderMigracao(){
       var bolsoP=(tData.to_bolso*100).toFixed(1);
       var lulaW=(tData.to_lula*parseFloat(w)).toFixed(1);
       var bolsoW=(tData.to_bolso*parseFloat(w)).toFixed(1);
-      barHtml='<div style="background:var(--neutral-soft);border-radius:4px;height:16px;overflow:hidden;display:flex">'+
+      barHtml='<div style="background:var(--neutral-soft);height:16px;overflow:hidden;display:flex">'+
         '<div style="width:'+lulaW+'%;height:100%;background:var(--lula)" title="→ Lula '+lulaP+'%"></div>'+
         '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Flávio '+bolsoP+'%"></div>'+
       '</div>';
     }else{
-      barHtml='<div style="background:var(--neutral-soft);border-radius:4px;height:16px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:var(--accent);border-radius:4px"></div></div>';
+      barHtml='<div style="background:var(--neutral-soft);height:16px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:var(--accent);"></div></div>';
     }
-    return '<div style="display:grid;grid-template-columns:40px minmax(100px,180px) 1fr 80px;gap:10px;align-items:center;margin-block:6px;font-size:14px">'+
+    return '<div class="fluxo">'+
       imgH+
       '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'+opStyle+'">'+cName+nameExtra+'<br><span class="small">'+pName+'</span></span>'+
       barHtml+
@@ -411,8 +436,8 @@ function renderMigracao(){
       '<td class="n" data-sort="'+ufDB+'">'+sign(ufDB)+'</td>'+
       '<td class="n" data-sort="'+ufDN+'">'+sign(ufDN)+'</td>'+
       '<td class="n" data-sort="'+ufDC+'">'+sign(ufDC)+'</td>'+
-      '<td class="n" data-sort="'+ufDL+'" style="color:var(--lula)">'+sign(ufDL)+'</td>'+
-      '<td class="n" data-sort="'+ufDF+'" style="color:var(--flavio)">'+sign(ufDF)+'</td></tr>';
+      '<td class="n" data-sort="'+ufDL+'" style="color:var(--cor-candidato-lula-texto)">'+sign(ufDL)+'</td>'+
+      '<td class="n" data-sort="'+ufDF+'" style="color:var(--cor-candidato-flavio-texto)">'+sign(ufDF)+'</td></tr>';
   }).join('');
 }
 
@@ -426,8 +451,8 @@ function renderCrescimento(){
     rows.push({uf:uf,l1:l1,l2:l2,dL:l2-l1,b1:b1,b2:b2,dB:b2-b1});
   });
   document.getElementById('cresc-duel').innerHTML=
-    '<div class="card b" style="border-top:6px solid var(--lula)"><div class="kicker l">Lula</div><img src="'+PRES_PHOTOS['13']+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--lula)" onerror="this.style.display=\'none\'"><div class="num l">+'+fmtN(tL2-tL1)+'</div><div class="lbl">'+fmtN(tL1)+' → '+fmtN(tL2)+'</div></div>'+
-    '<div class="card a" style="border-top:6px solid var(--flavio)"><div class="kicker f">Flávio Bolsonaro</div><img src="'+PRES_PHOTOS['22']+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--flavio)" onerror="this.style.display=\'none\'"><div class="num f">+'+fmtN(tB2-tB1)+'</div><div class="lbl">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div></div>';
+    '<div class="card b"><div class="kicker l">Lula</div><img src="'+PRES_PHOTOS['13']+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--lula)" onerror="this.style.display=\'none\'"><div class="num l">+'+fmtN(tL2-tL1)+'</div><div class="lbl">'+fmtN(tL1)+' → '+fmtN(tL2)+'</div></div>'+
+    '<div class="card a"><div class="kicker f">Flávio Bolsonaro</div><img src="'+PRES_PHOTOS['22']+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--flavio)" onerror="this.style.display=\'none\'"><div class="num f">+'+fmtN(tB2-tB1)+'</div><div class="lbl">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div></div>';
 
   document.getElementById('crescRows2').innerHTML=rows.map(function(r){
     var winner=r.dL>r.dB?'Lula':'Flávio';
@@ -435,10 +460,10 @@ function renderCrescimento(){
     return '<tr><td>'+nomeUF(r.uf)+'</td>'+
       '<td class="n" data-sort="'+r.l1+'">'+fmtN(r.l1)+'</td>'+
       '<td class="n" data-sort="'+r.l2+'">'+fmtN(r.l2)+'</td>'+
-      '<td class="n" data-sort="'+r.dL+'" style="color:var(--lula);font-weight:600">'+sign(r.dL)+'</td>'+
+      '<td class="n" data-sort="'+r.dL+'" style="color:var(--cor-candidato-lula-texto);font-weight:600">'+sign(r.dL)+'</td>'+
       '<td class="n" data-sort="'+r.b1+'">'+fmtN(r.b1)+'</td>'+
       '<td class="n" data-sort="'+r.b2+'">'+fmtN(r.b2)+'</td>'+
-      '<td class="n" data-sort="'+r.dB+'" style="color:var(--flavio);font-weight:600">'+sign(r.dB)+'</td>'+
+      '<td class="n" data-sort="'+r.dB+'" style="color:var(--cor-candidato-flavio-texto);font-weight:600">'+sign(r.dB)+'</td>'+
       '<td data-sort="'+(r.dL>r.dB?1:0)+'">'+tag(winner,wCls)+'</td></tr>';
   }).join('');
 
@@ -458,7 +483,7 @@ function renderCrescimento(){
     if(D.swings.length>10){
       var btn=document.createElement('div');
       btn.style.cssText='text-align:center;margin-top:8px';
-      btn.innerHTML='<button onclick="document.querySelectorAll(\'.swing-extra\').forEach(function(r){r.hidden=!r.hidden});this.textContent=this.textContent===\'Ver todos ('+D.swings.length+')\' ? \'Ver menos\' : \'Ver todos ('+D.swings.length+')\'" style="background:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer">Ver todos ('+D.swings.length+')</button>';
+      btn.innerHTML='<button onclick="document.querySelectorAll(\'.swing-extra\').forEach(function(r){r.hidden=!r.hidden});this.textContent=this.textContent===\'Ver todos ('+D.swings.length+')\' ? \'Ver menos\' : \'Ver todos ('+D.swings.length+')\'" class="tecla-papel">Ver todos ('+D.swings.length+')</button>';
       document.getElementById('swingTable').parentNode.after(btn);
     }
   }
@@ -478,10 +503,10 @@ function renderAbstencao(){
   });
   var tAbs1=(1-tC1/tA)*100,tAbs2=(1-tC2/tA)*100;
   document.getElementById('abs-grid').innerHTML=
-    '<div class="card"><div class="num" style="font-size:22px">'+fmt(tAbs1)+'% → '+fmt(tAbs2)+'%</div><div class="lbl">Abstenção (1º → 2º turno)</div></div>'+
+    '<div class="card"><div class="num media">'+fmt(tAbs1)+'% → '+fmt(tAbs2)+'%</div><div class="lbl">Abstenção (1º → 2º turno)</div></div>'+
     '<div class="card"><div class="num">'+fmtN(tC1)+'</div><div class="lbl">Votaram no 1º turno</div></div>'+
     '<div class="card"><div class="num">'+fmtN(tC2)+'</div><div class="lbl">Votaram no 2º turno</div></div>'+
-    '<div class="card"><div class="num" style="color:var(--lula)">'+sign(tC2-tC1)+'</div><div class="lbl">Eleitores a mais no 2º turno</div></div>';
+    '<div class="card"><div class="num">'+sign(tC2-tC1)+'</div><div class="lbl">Eleitores a mais no 2º turno</div></div>';
 
   document.getElementById('absRows').innerHTML=rows.map(function(r){
     var lCls=r.leader==='Lula'?'pt':'pl';
@@ -516,17 +541,17 @@ function renderGovViradas(){
   });
   document.getElementById('gov-vir-grid').innerHTML=
     '<div class="card"><div class="num">'+states2t.length+'</div><div class="lbl">Estados com 2º turno de governador</div></div>'+
-    '<div class="card"><div class="num" style="color:var(--accent)">'+viradas+'</div><div class="lbl">Virada(s) — líder do 1T perdeu no 2T</div></div>';
+    '<div class="card"><div class="num">'+viradas+'</div><div class="lbl">Virada(s) — líder do 1T perdeu no 2T</div></div>';
   document.getElementById('govVirRows').innerHTML=results.map(function(r){
     var ph1=candPhoto(r.uf.toLowerCase(),r.l1n);
     var ph2=candPhoto(r.uf.toLowerCase(),r.l2n);
-    var img1=ph1?'<img src="'+ph1+'" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px" onerror="this.style.display=\'none\'">':'';
-    var img2=ph2?'<img src="'+ph2+'" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px" onerror="this.style.display=\'none\'">':'';
+    var img1=ph1?'<img src="'+ph1+'" class="cand-photo" alt="" onerror="this.style.display=\'none\'">':'';
+    var img2=ph2?'<img src="'+ph2+'" class="cand-photo" alt="" onerror="this.style.display=\'none\'">':'';
     var party1=PARTY_NUMS[r.l1n]||r.l1n;
     var party2=PARTY_NUMS[r.l2n]||r.l2n;
     return '<tr><td>'+r.uf.toUpperCase()+'</td><td>'+img1+r.l1+' <span class="small">('+party1+')</span></td><td class="n">'+r.p1+'%</td>'+
       '<td>'+img2+r.l2+' <span class="small">('+party2+')</span></td><td class="n">'+r.p2+'%</td>'+
-      '<td>'+tag(r.virou?'VIROU':'CONFIRMOU',r.virou?'pt':'')+'</td></tr>';
+      '<td>'+(r.virou?'<strong>⇄ Virou</strong>':'Confirmou')+'</td></tr>';
   }).join('');
 }
 
@@ -546,7 +571,7 @@ function renderGovCrescimento(){
   document.getElementById('govCrescRows').innerHTML=rows.map(function(r){
     var party=PARTY_NUMS[r.num]||r.num;
     var photo=candPhoto(r.uf.toLowerCase(),r.num);
-    var photoHtml=photo?'<img src="'+photo+'" style="width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px" onerror="this.style.display=\'none\'">':'';
+    var photoHtml=photo?'<img src="'+photo+'" class="cand-photo" alt="" onerror="this.style.display=\'none\'">':'';
     return '<tr><td>'+r.uf.toUpperCase()+'</td><td>'+photoHtml+r.name+' ('+party+')</td>'+
       '<td class="n" data-sort="'+r.v1+'">'+fmtN(r.v1)+'</td>'+
       '<td class="n" data-sort="'+r.v2+'">'+fmtN(r.v2)+'</td>'+
@@ -567,7 +592,7 @@ function renderParticipacao(){
   document.getElementById('part-grid').innerHTML=
     '<div class="card"><div class="num">'+fmtN(tC1)+'</div><div class="lbl">Votaram no 1º turno</div></div>'+
     '<div class="card"><div class="num">'+fmtN(tC2)+'</div><div class="lbl">Votaram no 2º turno</div></div>'+
-    '<div class="card"><div class="num" style="color:var(--lula)">'+sign(tC2-tC1)+'</div><div class="lbl">Diferença ('+(tC1?((tC2-tC1)/tC1*100).toFixed(2):'0')+'%)</div></div>';
+    '<div class="card"><div class="num">'+sign(tC2-tC1)+'</div><div class="lbl">Diferença ('+(tC1?((tC2-tC1)/tC1*100).toFixed(2):'0')+'%)</div></div>';
   document.getElementById('partRows').innerHTML=rows.map(function(r){
     return '<tr><td>'+nomeUF(r.uf)+'</td>'+
       '<td class="n" data-sort="'+r.a+'">'+fmtN(r.a)+'</td>'+
@@ -589,9 +614,9 @@ function renderBrancosNulos(){
   });
   var tDT=(tB2+tN2)-(tB1+tN1);
   document.getElementById('bn-grid').innerHTML=
-    '<div class="card"><div class="num" style="font-size:22px">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div><div class="lbl">Brancos ('+sign(tB2-tB1)+')</div></div>'+
-    '<div class="card"><div class="num" style="font-size:22px">'+fmtN(tN1)+' → '+fmtN(tN2)+'</div><div class="lbl">Nulos ('+sign(tN2-tN1)+')</div></div>'+
-    '<div class="card"><div class="num" style="color:var(--accent)">'+sign(tDT)+'</div><div class="lbl">Diferença total (brancos + nulos)</div></div>';
+    '<div class="card"><div class="num media">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div><div class="lbl">Brancos ('+sign(tB2-tB1)+')</div></div>'+
+    '<div class="card"><div class="num media">'+fmtN(tN1)+' → '+fmtN(tN2)+'</div><div class="lbl">Nulos ('+sign(tN2-tN1)+')</div></div>'+
+    '<div class="card"><div class="num">'+sign(tDT)+'</div><div class="lbl">Diferença total (brancos + nulos)</div></div>';
   document.getElementById('bnRows').innerHTML=rows.map(function(r){
     return '<tr><td>'+nomeUF(r.uf)+'</td>'+
       '<td class="n" data-sort="'+r.b1+'">'+fmtN(r.b1)+'</td>'+
@@ -622,12 +647,12 @@ function renderCorrelacao(){
     var lV=0,bV=0;
     ufVotes.forEach(function(uf){var p2=D.pres_2t[uf];if(p2){lV+=(p2.votos['13']||0);bV+=(p2.votos['22']||0)}});
     var tV=lV+bV||1;
-    return '<tr style="vertical-align:middle"><td data-sort="'+name+'" title="'+name+'" style="padding:4px;width:68px;vertical-align:middle">'+partyLogo(num)+'</td>'+
-      '<td class="n" style="vertical-align:middle">'+num+'</td>'+
-      '<td class="n" style="vertical-align:middle" data-sort="'+totals[num]+'">'+fmtN(totals[num])+'</td>'+
-      '<td style="vertical-align:middle">'+topUFs.join(', ')+'</td>'+
-      '<td class="n" style="vertical-align:middle;color:var(--lula)" data-sort="'+(lV/tV*100).toFixed(1)+'">'+(lV/tV*100).toFixed(1)+'%</td>'+
-      '<td class="n" style="vertical-align:middle;color:var(--flavio)" data-sort="'+(bV/tV*100).toFixed(1)+'">'+(bV/tV*100).toFixed(1)+'%</td></tr>';
+    return '<tr><td data-sort="'+name+'" title="'+name+'" style="padding:4px;width:68px;vertical-align:middle">'+partyLogo(num)+'</td>'+
+      '<td class="n">'+num+'</td>'+
+      '<td class="n" data-sort="'+totals[num]+'">'+fmtN(totals[num])+'</td>'+
+      '<td>'+topUFs.join(', ')+'</td>'+
+      '<td class="n" style="color:var(--cor-candidato-lula-texto)" data-sort="'+(lV/tV*100).toFixed(1)+'">'+(lV/tV*100).toFixed(1)+'%</td>'+
+      '<td class="n" style="color:var(--cor-candidato-flavio-texto)" data-sort="'+(bV/tV*100).toFixed(1)+'">'+(bV/tV*100).toFixed(1)+'%</td></tr>';
   }).join('');
 }
 
@@ -707,12 +732,9 @@ function renderPesquisas(){
   var erroMedio1t=(erros1t.reduce(function(a,b){return a+b},0)/erros1t.length).toFixed(1);
 
   document.getElementById('poll-summary').innerHTML=
-    '<div class="card" style="border-top:4px solid var(--lula)"><div class="num" style="color:var(--lula)">0 de '+t2.institutos.length+'</div><div class="lbl">Institutos acertaram o vencedor do 2T</div></div>'+
-    '<div class="card"><div class="num" style="color:var(--accent)">'+erroMedio2t+' pp</div><div class="lbl">Erro médio no 2º turno</div></div>'+
-    '<div class="card"><div class="num" style="color:var(--muted)">'+erroMedio1t+' pp</div><div class="lbl">Erro médio no 1º turno (Flávio)</div></div>';
-
-  // Reusable poll timeline chart
-  var colors={Datafolha:'#e67e22',Quaest:'#3498db',AtlasIntel:'#2ecc71','CNT/MDA':'#9b59b6','Real Time Big Data':'#e74c3c',Futura:'#1abc9c','Nexus/BTG':'#f39c12',Gerp:'#95a5a6',PoderData:'#e91e63','Veritá':'#ff9800'};
+    '<div class="card"><div class="num">0 de '+t2.institutos.length+'</div><div class="lbl">Institutos acertaram o vencedor do 2T</div></div>'+
+    '<div class="card"><div class="num">'+erroMedio2t+' pp</div><div class="lbl">Erro médio no 2º turno</div></div>'+
+    '<div class="card"><div class="num">'+erroMedio1t+' pp</div><div class="lbl">Erro médio no 1º turno (Flávio)</div></div>';
 
   function renderPollChart(targetId, timeline, resultadoLula, resultadoFlavio, cfg) {
     var minY=cfg.minY, maxY=cfg.maxY, dayMin=cfg.dayMin, dayMax=cfg.dayMax, elDay=cfg.elDay, monthLabel=cfg.monthLabel||'/10';
@@ -725,15 +747,15 @@ function renderPesquisas(){
       var yPct=((maxY-g)/range*100);
       var isMain=(g===50||(maxY<50&&g===Math.round((maxY+minY)/2)));
       chartHtml+='<div style="position:absolute;left:0;right:0;top:'+yPct+'%;height:0;border-top:1px '+(isMain?'solid var(--muted)':'dashed var(--line)')+';'+(isMain?'border-width:1.5px':'opacity:0.4')+'"></div>';
-      if(g%2===0) chartHtml+='<div style="position:absolute;left:-42px;top:'+yPct+'%;transform:translateY(-50%);font-size:11px;color:var(--muted);text-align:right;width:36px">'+g+'%</div>';
+      if(g%2===0) chartHtml+='<div style="position:absolute;left:-42px;top:'+yPct+'%;transform:translateY(-50%);font-size:12px;color:var(--muted);text-align:right;width:36px">'+g+'%</div>';
     }
     // Result lines (Lula + Flávio)
     var resLY=((maxY-resultadoLula)/range*100);
-    chartHtml+='<div style="position:absolute;left:0;right:0;top:'+resLY+'%;border-top:2px dashed var(--lula);z-index:1"></div>';
-    chartHtml+='<div style="position:absolute;right:0;top:'+resLY+'%;transform:translateY(-120%);font-size:11px;font-weight:700;color:var(--lula);background:var(--surface);padding:0 4px">Lula: '+resultadoLula+'%</div>';
+    chartHtml+='<div style="position:absolute;left:0;right:0;top:'+resLY+'%;border-top:2px dashed var(--cor-candidato-lula-texto);z-index:1"></div>';
+    chartHtml+='<div style="position:absolute;right:0;top:'+resLY+'%;transform:translateY(-120%);font-size:12px;font-weight:700;color:var(--cor-candidato-lula-texto);background:var(--surface);padding:0 4px">Lula: '+resultadoLula+'%</div>';
     var resFY=((maxY-resultadoFlavio)/range*100);
-    chartHtml+='<div style="position:absolute;left:0;right:0;top:'+resFY+'%;border-top:2px dashed var(--flavio);z-index:1"></div>';
-    chartHtml+='<div style="position:absolute;left:0;top:'+resFY+'%;transform:translateY(-120%);font-size:11px;font-weight:700;color:var(--flavio);background:var(--surface);padding:0 4px">Flávio: '+resultadoFlavio+'%</div>';
+    chartHtml+='<div style="position:absolute;left:0;right:0;top:'+resFY+'%;border-top:2px dashed var(--cor-candidato-flavio-texto);z-index:1"></div>';
+    chartHtml+='<div style="position:absolute;left:0;top:'+resFY+'%;transform:translateY(-120%);font-size:12px;font-weight:700;color:var(--cor-candidato-flavio-texto);background:var(--surface);padding:0 4px">Flávio: '+resultadoFlavio+'%</div>';
     // X-axis date labels
     var customLabels=cfg.customLabels||null;
     if(customLabels){
@@ -742,7 +764,7 @@ function renderPesquisas(){
         var xPct=((day-dayMin)/(dayMax-dayMin)*100);
         var label=customLabels[d];
         var isElection=(label==='Eleição');
-        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX(-50%);font-size:10px;'+(isElection?'font-weight:600;color:var(--accent)':'color:var(--muted)')+'">'+label+'</div>';
+        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX(-50%);font-size:12px;'+(isElection?'font-weight:600;color:var(--fg)':'color:var(--muted)')+'">'+label+'</div>';
         chartHtml+='<div style="position:absolute;left:'+xPct+'%;top:0;bottom:0;border-left:1px dashed var(--line);opacity:0.2"></div>';
       });
     } else {
@@ -751,52 +773,23 @@ function renderPesquisas(){
       xDays.forEach(function(day){
         var xPct=((day-dayMin)/(dayMax-dayMin)*100);
         var isElection=(day===elDay);
-        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX(-50%);font-size:10px;'+(isElection?'font-weight:600;color:var(--accent)':'color:var(--muted)')+'">'+
+        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX(-50%);font-size:12px;'+(isElection?'font-weight:600;color:var(--fg)':'color:var(--muted)')+'">'+
           (isElection?'Eleição':day+monthLabel)+'</div>';
         chartHtml+='<div style="position:absolute;left:'+xPct+'%;top:0;bottom:0;border-left:1px dashed var(--line);opacity:0.2"></div>';
       });
     }
-    // Plot dots — Lula (solid) + Flávio (hollow) for each poll
     timeline.forEach(function(p){
-      var xPct=dateX(p.data);
       var fVal=p.flavio!=null?p.flavio:(100-p.lula);
-      var fStr=fVal.toFixed(1);
-      var col=colors[p.nome]||'#888';
-      var erroLula=(resultadoLula-p.lula).toFixed(1);
-      // Lula dot (solid, with tooltip)
-      var yLula=((maxY-p.lula)/range*100);
-      chartHtml+='<div class="poll-dot" style="position:absolute;left:'+xPct+'%;top:'+yLula+'%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:'+col+';border:2px solid var(--surface);z-index:3;cursor:pointer;transition:transform .15s" onmouseenter="this.style.transform=\'translate(-50%,-50%) scale(1.6)\'" onmouseleave="this.style.transform=\'translate(-50%,-50%) scale(1)\'">' +
-        '<div style="display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;box-shadow:0 4px 16px rgba(0,0,0,.4);white-space:nowrap;z-index:10;font-size:12px;pointer-events:none">' +
-          '<div style="font-weight:700;color:'+col+'">'+p.nome+'</div>' +
-          '<div style="color:var(--muted);margin-top:2px">'+(p.origData||p.data)+'/2026</div>' +
-          '<div style="margin-top:4px">Lula: <b style="color:var(--lula)">'+p.lula+'%</b> &middot; Flávio: <b style="color:var(--flavio)">'+fStr+'%</b></div>' +
-          '<div style="color:var(--muted);font-weight:600;margin-top:2px">Erro Lula: <span style="color:var(--lula)">'+erroLula+' pp</span> &middot; Erro Flávio: <span style="color:var(--flavio)">'+(resultadoFlavio-fVal).toFixed(1)+' pp</span></div>' +
-        '</div></div>';
-;
+      var txt=p.nome+', '+(p.origData||p.data)+'/2026: Lula '+p.lula.toFixed(1).replace('.',',')+'%, Flávio '+fVal.toFixed(1).replace('.',',')+'%. Resultado: Lula '+fmt(resultadoLula)+'%, Flávio '+fmt(resultadoFlavio)+'%.';
+      chartHtml+='<button type="button" class="ponto" style="left:'+dateX(p.data)+'%;top:'+((maxY-p.lula)/range*100)+'%" aria-label="'+txt+'"></button>';
     });
     chartHtml+='</div>';
-    // Legend
-    var legendHtml='<div style="display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:28px;font-size:12px;color:var(--muted);justify-content:center">';
-    var seen={};
-    timeline.forEach(function(p){if(seen[p.nome])return;seen[p.nome]=true;var col=colors[p.nome]||'#888';
-      legendHtml+='<span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+col+';vertical-align:middle;margin-right:3px"></span>'+p.nome+'</span>';
-    });
-    legendHtml+='<span style="color:var(--line)">|</span>';
-    legendHtml+='<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--lula);vertical-align:middle;margin-right:3px"></span>Resultado Lula</span>';
-    legendHtml+='<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--flavio);vertical-align:middle;margin-right:3px"></span>Resultado Flávio</span>';
-    legendHtml+='<span><span style="display:inline-block;width:14px;height:0;border-top:1.5px solid var(--muted);vertical-align:middle;margin-right:3px"></span>50%</span>';
-    legendHtml+='</div>';
-    document.getElementById(targetId).innerHTML=chartHtml+legendHtml;
-    // Tooltip events
-    document.getElementById(targetId).addEventListener('mouseover',function(e){
-      var dot=e.target.closest('.poll-dot');if(!dot)return;
-      var tip=dot.firstElementChild;if(tip)tip.style.display='block';
-    });
-    document.getElementById(targetId).addEventListener('mouseout',function(e){
-      var dot=e.target.closest('.poll-dot');if(!dot)return;
-      if(dot.contains(e.relatedTarget))return;
-      var tip=dot.firstElementChild;if(tip)tip.style.display='none';
-    });
+    var alvo=document.getElementById(targetId);
+    alvo.innerHTML=chartHtml+
+      '<p class="leitura" role="status">Cada ponto é uma pesquisa. Passe o mouse, toque ou use Tab para ler.</p>'+
+      '<div class="legend"><span><i class="c-lula redondo"></i>Lula na pesquisa</span><span><i class="linha l"></i>Resultado de Lula</span><span><i class="linha f"></i>Resultado de Flávio</span></div>';
+    function mostrar(e){var b=e.target.closest('.ponto');if(b)alvo.querySelector('.leitura').textContent=b.getAttribute('aria-label')}
+    ['mouseover','focusin','click'].forEach(function(ev){alvo.addEventListener(ev,mostrar)});
   }
 
   // 2T chart
@@ -819,14 +812,14 @@ function renderPesquisas(){
   document.getElementById('pollRows2t').innerHTML=t2.institutos.map(function(p){
     var erroL=Math.abs(p.lula-rL).toFixed(1);
     var acertou=(p.lula>p.flavio)===(rL>rF);
-    var tagH=acertou?tag('ACERTOU','pt'):tag('ERROU','pl');
+    var tagH=acertou?'✓ Acertou':'✕ Errou';
     return '<tr><td style="font-weight:600">'+p.nome+'</td>'+
       '<td style="color:var(--muted);white-space:nowrap">'+(p.data||'—')+'</td>'+
       '<td class="n">'+fmt(p.lula)+'%</td>'+
       '<td class="n">'+fmt(p.flavio)+'%</td>'+
-      '<td class="n" style="color:var(--lula);font-weight:600">'+fmt(rL)+'%</td>'+
-      '<td class="n" style="color:var(--flavio);font-weight:600">'+fmt(rF)+'%</td>'+
-      '<td class="n" style="font-weight:700;color:'+(parseFloat(erroL)>2?'var(--lula)':'var(--muted)')+'">'+erroL+'</td>'+
+      '<td class="n" style="color:var(--cor-candidato-lula-texto);font-weight:600">'+fmt(rL)+'%</td>'+
+      '<td class="n" style="color:var(--cor-candidato-flavio-texto);font-weight:600">'+fmt(rF)+'%</td>'+
+      '<td class="n" style="font-weight:700;">'+erroL+'</td>'+
       '<td class="n">±'+fmt(p.margem)+'</td>'+
       '<td>'+tagH+'</td></tr>';
   }).join('');
@@ -835,14 +828,14 @@ function renderPesquisas(){
   document.getElementById('pollRows1t').innerHTML=t1.institutos.map(function(p){
     var erroF=Math.abs(p.flavio-rF1).toFixed(1);
     var acertou=(p.flavio>p.lula)===(rF1>rL1);
-    var tagH=acertou?tag('ACERTOU','pt'):tag('ERROU','pl');
+    var tagH=acertou?'✓ Acertou':'✕ Errou';
     return '<tr><td style="font-weight:600">'+p.nome+'</td>'+
       '<td style="color:var(--muted);white-space:nowrap">'+(p.data||'—')+'</td>'+
       '<td class="n">'+fmt(p.lula)+'%</td>'+
       '<td class="n">'+fmt(p.flavio)+'%</td>'+
-      '<td class="n" style="color:var(--lula);font-weight:600">'+fmt(rL1)+'%</td>'+
-      '<td class="n" style="color:var(--flavio);font-weight:600">'+fmt(rF1)+'%</td>'+
-      '<td class="n" style="font-weight:700;color:'+(parseFloat(erroF)>2?'var(--lula)':'var(--muted)')+'">'+erroF+'</td>'+
+      '<td class="n" style="color:var(--cor-candidato-lula-texto);font-weight:600">'+fmt(rL1)+'%</td>'+
+      '<td class="n" style="color:var(--cor-candidato-flavio-texto);font-weight:600">'+fmt(rF1)+'%</td>'+
+      '<td class="n" style="font-weight:700;">'+erroF+'</td>'+
       '<td class="n">±'+fmt(p.margem)+'</td>'+
       '<td>'+tagH+'</td></tr>';
   }).join('');
@@ -870,8 +863,8 @@ function renderTransferencia(){
   };
   var photoStyle='width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin-bottom:6px';
   document.getElementById('transf-summary').innerHTML=
-    '<div class="card b" style="border-top:6px solid var(--lula)"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(totalToLula)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('13'))+'</div></div>'+
-    '<div class="card a" style="border-top:6px solid var(--flavio)"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(totalToBolso)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('22'))+'</div></div>';
+    '<div class="card b"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(totalToLula)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('13'))+'</div></div>'+
+    '<div class="card a"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(totalToBolso)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('22'))+'</div></div>';
 
   // Candidate bars
   var maxV=0;
@@ -889,24 +882,24 @@ function renderTransferencia(){
     var cParty=d.party||PARTY_NUMS[n]||'';
     var cPhoto=PRES_PHOTOS[n]||'';
     var isBlocked=blocked[n];
-    var opStyle=isBlocked?'opacity:0.4;':'';
+    var opStyle='';
     var imgH=cPhoto?'<img src="'+cPhoto+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;'+opStyle+(isBlocked?'filter:grayscale(1)':'')+'" onerror="this.style.display=\'none\'" loading="lazy">':'';
     var nameExtra='';
     var ciText='';
     if(eid){
       ciText='<span class="small" style="color:var(--muted)">IC: '+icTexto(eid).replace(' do modelo','')+'</span>';
     }
-    return '<div class="transf-row" data-cand="'+n+'" style="display:grid;grid-template-columns:40px minmax(80px,140px) 1fr auto;gap:10px;align-items:center;margin-block:8px;font-size:14px;cursor:pointer">'+
+    return '<div class="fluxo" data-cand="'+n+'">'+
       imgH+
       '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'+opStyle+'">'+cName+nameExtra+'<br><span class="small">'+cParty+'</span></span>'+
       '<div>'+
-        '<div style="background:var(--neutral-soft);border-radius:4px;height:22px;overflow:hidden;display:flex">'+
+        '<div style="background:var(--neutral-soft);height:22px;overflow:hidden;display:flex">'+
           '<div style="width:'+lulaW+'%;height:100%;background:var(--lula)" title="→ Lula '+lulaP+'%"></div>'+
           '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Flávio '+bolsoP+'%"></div>'+
         '</div>'+
         '<div style="display:flex;justify-content:space-between;margin-top:2px">'+
-          '<span class="small" style="color:var(--lula);font-weight:600">'+lulaP+'% Lula</span>'+
-          '<span class="small" style="color:var(--flavio);font-weight:600">'+bolsoP+'% Flávio</span>'+
+          '<span class="small" style="color:var(--cor-candidato-lula-texto);font-weight:600">'+lulaP+'% Lula</span>'+
+          '<span class="small" style="color:var(--cor-candidato-flavio-texto);font-weight:600">'+bolsoP+'% Flávio</span>'+
         '</div>'+
       '</div>'+
       '<span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:90px">'+fmtN(d.votes_total)+
@@ -930,17 +923,17 @@ function renderTransferencia(){
       var bolsoP=(d.to_bolso*100).toFixed(1);
       var lulaW=lulaP;
       var bolsoW=bolsoP;
-      return '<div style="display:grid;grid-template-columns:48px minmax(80px,140px) 1fr auto;gap:10px;align-items:center;margin-block:8px;font-size:14px">'+
+      return '<div class="fluxo">'+
         '<span style="display:flex;justify-content:center">'+(extraIcons[k]||'')+'</span>'+
         '<span>'+extraLabels[k]+'</span>'+
         '<div>'+
-          '<div style="background:var(--neutral-soft);border-radius:4px;height:22px;overflow:hidden;display:flex">'+
+          '<div style="background:var(--neutral-soft);height:22px;overflow:hidden;display:flex">'+
             '<div style="width:'+lulaW+'%;height:100%;background:var(--lula)" title="→ Lula '+lulaP+'%"></div>'+
             '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Flávio '+bolsoP+'%"></div>'+
           '</div>'+
           '<div style="display:flex;justify-content:space-between;margin-top:2px">'+
-            '<span class="small" style="color:var(--lula);font-weight:600">'+lulaP+'% Lula</span>'+
-            '<span class="small" style="color:var(--flavio);font-weight:600">'+bolsoP+'% Flávio</span>'+
+            '<span class="small" style="color:var(--cor-candidato-lula-texto);font-weight:600">'+lulaP+'% Lula</span>'+
+            '<span class="small" style="color:var(--cor-candidato-flavio-texto);font-weight:600">'+bolsoP+'% Flávio</span>'+
           '</div>'+
         '</div>'+
         '<span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:90px">'+fmtN(d.votes_total)+'</span></div>';
@@ -962,7 +955,7 @@ function renderTransferencia(){
   };
   var maiores=candKeys.filter(function(k){return a2[k].votes_total>=150000});
   document.getElementById('transf-bars').innerHTML+=
-    '<div id="transf-leitura" style="margin-top:20px;padding:16px;background:var(--bg);border-radius:10px;border:1px solid var(--line);font-size:13px;line-height:1.7">'+
+    '<div id="transf-leitura" style="margin-top:20px;padding:16px;background:var(--bg);border:1px solid var(--line);font-size:13px;line-height:1.7">'+
       '<p style="font-weight:700;margin-bottom:10px">Como ler esta estimativa</p>'+
       '<p>"53% Lula" quer dizer que a conta do modelo fecha melhor se cerca de 53 de cada 100 votos daquele candidato tiverem ido para Lula. <strong>Não é uma contagem</strong>, e não diz o que cada eleitor fez.</p>'+
       '<p><strong>0% e 100% não são certeza.</strong> São os extremos que o modelo aceita, e várias estimativas param neles. Quando o intervalo de confiança (IC) também para no extremo, aparece "no limite".</p>'+
@@ -983,7 +976,7 @@ function renderTransferencia(){
     var cParty=isSpecial?'—':(d.party||PARTY_NUMS[k]||'');
     var cPhoto=(!isSpecial&&PRES_PHOTOS[k])?PRES_PHOTOS[k]:'';
     var isBlocked=blocked[k];
-    var imgTag=cPhoto?'<img src="'+cPhoto+'" style="width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;'+(isBlocked?'opacity:0.4;filter:grayscale(1)':'')+'" onerror="this.style.display=\'none\'">':(isSpecial&&extraIcons[k]?'<span style="vertical-align:middle;margin-right:6px;display:inline-block;width:24px;height:24px">'+extraIcons[k]+'</span>':'');
+    var imgTag=cPhoto?'<img src="'+cPhoto+'" class="cand-photo" alt="" style="'+(isBlocked?'opacity:0.4;filter:grayscale(1)':'')+'" onerror="this.style.display=\'none\'">':(isSpecial&&extraIcons[k]?'<span style="vertical-align:middle;margin-right:6px;display:inline-block;width:24px;height:24px">'+extraIcons[k]+'</span>':'');
     var lulaP=(d.to_lula*100).toFixed(1);
     var bolsoP=(d.to_bolso*100).toFixed(1);
     var votesToLula=d.votes_to_lula||Math.round(d.votes_total*d.to_lula);
@@ -993,15 +986,15 @@ function renderTransferencia(){
       ciText=icTexto(eid);
     }
     // Mini bar for table
-    var miniBar='<div style="background:var(--neutral-soft);border-radius:3px;height:14px;overflow:hidden;display:flex;min-width:120px">'+
+    var miniBar='<div style="background:var(--neutral-soft);height:14px;overflow:hidden;display:flex;min-width:120px">'+
       '<div style="width:'+lulaP+'%;height:100%;background:var(--lula)"></div>'+
       '<div style="width:'+bolsoP+'%;height:100%;background:var(--flavio)"></div>'+
     '</div>';
-    return '<tr'+(isBlocked?' style="opacity:0.5"':'')+(isSpecial?' style="font-style:italic"':'')+'>'+
+    return '<tr'+(isSpecial?' style="font-style:italic"':'')+'>'+
       '<td data-sort="'+cName+'">'+imgTag+cName+(cParty&&cParty!=='—'?' <span class="small">('+cParty+')</span>':'')+'</td>'+
       '<td class="n" data-sort="'+d.votes_total+'">'+fmtN(d.votes_total)+'</td>'+
-      '<td class="n" data-sort="'+votesToLula+'" style="color:var(--lula)">'+fmtN(votesToLula)+' ('+lulaP+'%)</td>'+
-      '<td class="n" data-sort="'+votesToBolso+'" style="color:var(--flavio)">'+fmtN(votesToBolso)+' ('+bolsoP+'%)</td>'+
+      '<td class="n" data-sort="'+votesToLula+'" style="color:var(--cor-candidato-lula-texto)">'+fmtN(votesToLula)+' ('+lulaP+'%)</td>'+
+      '<td class="n" data-sort="'+votesToBolso+'" style="color:var(--cor-candidato-flavio-texto)">'+fmtN(votesToBolso)+' ('+bolsoP+'%)</td>'+
       '<td class="n">'+ciText+'</td>'+
       '<td>'+miniBar+'</td></tr>';
   }).join('');
@@ -1011,7 +1004,7 @@ function renderTransferencia(){
 
   // Regional tooltip on hover
   var regionTip=document.createElement('div');
-  regionTip.style.cssText='display:none;position:fixed;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:2000;font-size:13px;min-width:380px;pointer-events:none;white-space:nowrap';
+  regionTip.style.cssText='display:none;position:fixed;background:var(--surface);border:1px solid var(--line);padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:2000;font-size:13px;min-width:380px;pointer-events:none;white-space:nowrap';
   document.body.appendChild(regionTip);
 
   var regionNames=['Norte','Nordeste','Centro-Oeste','Sudeste','Sul'];
@@ -1041,15 +1034,15 @@ function renderTransferencia(){
       var barW=Math.max(2,coef*100);
       html+='<tr style="border-top:1px solid var(--line)">'+
         '<td style="padding:4px 6px;font-weight:500">'+reg+'</td>'+
-        '<td style="padding:4px 6px;text-align:right;color:var(--lula);font-weight:600">'+lP+'%</td>'+
-        '<td style="padding:4px 6px;text-align:right;color:var(--flavio);font-weight:600">'+bP+'%</td>'+
+        '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-lula-texto);font-weight:600">'+lP+'%</td>'+
+        '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-flavio-texto);font-weight:600">'+bP+'%</td>'+
         '<td style="padding:4px 6px;text-align:right;color:var(--muted)">'+rd.n_municipalities+'</td></tr>';
     });
 
     html+='<tr style="border-top:2px solid var(--line);font-weight:700">'+
       '<td style="padding:4px 6px">Nacional</td>'+
-      '<td style="padding:4px 6px;text-align:right;color:var(--lula)">'+natP+'%</td>'+
-      '<td style="padding:4px 6px;text-align:right;color:var(--flavio)">'+(100-parseFloat(natP)).toFixed(1)+'%</td>'+
+      '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-lula-texto)">'+natP+'%</td>'+
+      '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-flavio-texto)">'+(100-parseFloat(natP)).toFixed(1)+'%</td>'+
       '<td style="padding:4px 6px;text-align:right;color:var(--muted)">'+meta.n_municipalities+'</td></tr>';
 
     html+='</table>';
@@ -1080,4 +1073,5 @@ function renderTransferencia(){
 
 function sign(n){return (n>=0?'+':'')+fmtN(n)}
 </script>
+<script src="js/boletim.js"></script>
 </body></html>

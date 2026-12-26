@@ -183,6 +183,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     ok(js("[...document.querySelectorAll('section')].every(s=>s.hidden) || document.activeElement.matches('.pular') && !!document.querySelector(document.activeElement.getAttribute('href'))"), "o 1º Tab não é o atalho para o conteúdo")
     ok(js("[...document.querySelectorAll('section')].every(s=>s.querySelector('.ident') && getComputedStyle(s,'::before').backgroundImage.includes('gradient'))"),
        "trecho sem picote ou sem identificação")
+    pg.wait_for_function("[...document.querySelectorAll('img')].every(i=>i.complete||i.loading==='lazy'||!i.checkVisibility())")
     ok(js("[...document.querySelectorAll('img')].every(i=>!i.checkVisibility()||(i.complete&&i.naturalWidth>0)||i.loading==='lazy')"), "imagem quebrada")
     js("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.abre').forEach(b=>b.click())")
     peq = js("""[...document.querySelectorAll('button,summary,.nav-links a,td a,.redes a,.voltar,.pol-tse,.site-footer a')].filter(e=>e.checkVisibility())
@@ -198,6 +199,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
         js("document.activeElement.blur();scrollTo(0,document.querySelectorAll('section')[1].getBoundingClientRect().top+scrollY-80)")
         pg.wait_for_timeout(150)
         ok(js("document.querySelectorAll('.nav-links a.on[aria-current]').length") == 1, "o menu não marca o trecho atual")
+    ok(not js("[...document.querySelectorAll('main a')].some(a=>a.checkVisibility()&&/^rgb\\(0, 0, 238|^rgb\\(158, 158, 255/.test(getComputedStyle(a).color))"), "link na cor padrão do navegador")
     ruins = js(CONTRASTE)
     ok(not ruins, "contraste abaixo do mínimo", ruins[:6])
     ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com tudo aberto")
@@ -213,6 +215,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
 # nome, endereço e o que esperar antes de medir
 PAGINAS = [
     ("2turno", "/2turno.html", "document.querySelectorAll('#crescRows tr').length===27"),
+    ("analise", "/analise.html", "document.querySelectorAll('#bnRows tr').length===28 && document.querySelectorAll('#transfRows tr').length>8"),
     ("politico", "/politico.html?id=280002542548", "document.querySelector('#candidaturasContent table')"),
     ("politico-sem-id", "/politico.html", "document.querySelector('main>.note')"),
 ]
