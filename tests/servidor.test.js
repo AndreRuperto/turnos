@@ -34,7 +34,7 @@ test('as páginas públicas respondem 200', async () => {
 
 test('o que está fora de public/ dá 404', async () => {
   for (const rota of ['/server.js', '/package.json', '/package-lock.json', '/README.md', '/scripts/seed_analytics.js', '/docs/DADOS.md',
-    '/admin.html', '/admin-login.html', '/tests/apoio.js', '/.gitignore', '/%2e%2e/server.js', '/..%2fserver.js']) {
+    '/admin.html', '/admin-login.html', '/csp.js', '/tests/apoio.js', '/.gitignore', '/%2e%2e/server.js', '/..%2fserver.js']) {
     const { status } = await s.pedir(rota);
     // O express responde 403 a tentativa de subir de pasta; nos dois casos o arquivo não sai.
     assert.ok(status === 404 || (rota.includes('%2') && status === 403), `${rota} deu ${status}`);

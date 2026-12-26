@@ -1,0 +1,21 @@
+// Política de segurança de conteúdo (CSP) do site, num lugar só.
+// Quem usa: scripts/testar_tela.py (roda `node csp.js`) e, na onda 3 do lote 5, o server.js.
+// style-src fica com 'unsafe-inline' porque há estilos montados em texto pelas páginas (ver o plano do lote 5).
+const politica = {
+  'default-src': ["'self'"],
+  'script-src': ["'self'", 'https://unpkg.com'],
+  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://unpkg.com'],
+  'font-src': ['https://fonts.gstatic.com'],
+  'img-src': ["'self'", 'data:', 'https://server.arcgisonline.com'],
+  'connect-src': ["'self'"],
+  'object-src': ["'none'"],
+  'base-uri': ["'self'"],
+  'form-action': ["'self'"],
+  'frame-ancestors': ["'self'"]
+};
+
+const texto = Object.entries(politica).map(([diretiva, fontes]) => `${diretiva} ${fontes.join(' ')}`).join('; ');
+
+module.exports = { politica, texto };
+
+if (require.main === module) console.log(texto);
