@@ -339,7 +339,7 @@ function imgFallback(img, label, color) {
   var span = document.createElement('span');
   span.title = img.title;
   span.textContent = label;
-  span.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:'+img.width+'px;height:'+img.height+'px;border-radius:50%;border:2px solid '+color+';font-size:10px;font-weight:700;color:'+color+';background:var(--neutral-soft)';
+  span.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:'+img.width+'px;height:'+img.height+'px;border-radius:50%;border:2px solid '+color+';font-size:12px;font-weight:700;color:var(--fg);background:var(--neutral-soft)';
   img.replaceWith(span);
 }
 

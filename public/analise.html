@@ -764,7 +764,7 @@ function renderPesquisas(){
         var xPct=((day-dayMin)/(dayMax-dayMin)*100);
         var label=customLabels[d];
         var isElection=(label==='Eleição');
-        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX(-50%);font-size:12px;'+(isElection?'font-weight:600;color:var(--fg)':'color:var(--muted)')+'">'+label+'</div>';
+        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX('+(xPct>95?-100:-50)+'%);font-size:12px;'+(isElection?'font-weight:600;color:var(--fg)':'color:var(--muted)')+'">'+label+'</div>';
         chartHtml+='<div style="position:absolute;left:'+xPct+'%;top:0;bottom:0;border-left:1px dashed var(--line);opacity:0.2"></div>';
       });
     } else {
@@ -773,7 +773,7 @@ function renderPesquisas(){
       xDays.forEach(function(day){
         var xPct=((day-dayMin)/(dayMax-dayMin)*100);
         var isElection=(day===elDay);
-        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX(-50%);font-size:12px;'+(isElection?'font-weight:600;color:var(--fg)':'color:var(--muted)')+'">'+
+        chartHtml+='<div style="position:absolute;left:'+xPct+'%;bottom:-22px;transform:translateX('+(xPct>95?-100:-50)+'%);font-size:12px;'+(isElection?'font-weight:600;color:var(--fg)':'color:var(--muted)')+'">'+
           (isElection?'Eleição':day+monthLabel)+'</div>';
         chartHtml+='<div style="position:absolute;left:'+xPct+'%;top:0;bottom:0;border-left:1px dashed var(--line);opacity:0.2"></div>';
       });

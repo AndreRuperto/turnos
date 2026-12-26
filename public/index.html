@@ -940,12 +940,12 @@ function drawMap(id, fn){
 }
 drawMap('mapPres',function(k){
   var p=PRES[k], f=p[0]==='F', s=p[1]>=60;
-  return {cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:fmt(p[1])+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%',dash:k==='AP'};
+  return {cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:(Math.round(p[1]*10)/10).toFixed(1).replace('.',',')+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%',dash:k==='AP'};
 });
 var RUNUF={}; RUN.forEach(function(r){RUNUF[r[0]]=r});
 drawMap('mapGov',function(k){
   if(GOV[k]){var g=GOV[k];
-    return {cls:g[1]==='PL'?'c-flavio-forte':(g[1]==='PT'?'c-lula-forte':'c-outros'),sub:g[1].length>7?g[1].slice(0,6)+'.':g[1],tip:g[0]+' ('+g[1]+') '+fmt(g[2])+'%'};}
+    return {cls:g[1]==='PL'?'c-flavio-forte':(g[1]==='PT'?'c-lula-forte':'c-outros'),sub:{Republicanos:'Rep.',Podemos:'Pode'}[g[1]]||g[1],tip:g[0]+' ('+g[1]+') '+fmt(g[2])+'%'};}
   var r=RUNUF[k];
   return {cls:'c-aberto',sub:'2º turno',tip:r[1]+' x '+r[4]+' (2º turno)',dash:true};
 });

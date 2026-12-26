@@ -203,8 +203,6 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
         pg.wait_for_timeout(150)
         ok(js("document.querySelectorAll('.nav-links a.on[aria-current]').length") == 1, "o menu não marca o trecho atual")
     ok(not js("[...document.querySelectorAll('main a')].some(a=>a.checkVisibility()&&/^rgb\\(0, 0, 238|^rgb\\(158, 158, 255/.test(getComputedStyle(a).color))"), "link na cor padrão do navegador")
-    vaza = js("[...document.querySelectorAll('.tile text')].filter(t=>t.getBBox().width>t.parentNode.querySelector('rect').getBBox().width).map(t=>t.textContent)")
-    ok(not vaza, "texto maior que o quadrado do mapa", vaza[:6])
     if nome == "mapa":
         ok(not js("[...document.querySelectorAll('.ri,.sr,.lg-row,.dd-item')].filter(e=>e.tabIndex!==0||e.getAttribute('role')!=='button').length"), "linha do mapa sem teclado")
         js("document.querySelector('.ri').focus()")
@@ -226,6 +224,12 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     ruins = js(CONTRASTE)
     ok(not ruins, "contraste abaixo do mínimo", ruins[:6])
     ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com tudo aberto")
+    ok(not js("[...document.querySelectorAll('.apuracao .num')].filter(e=>e.getBoundingClientRect().height>parseFloat(getComputedStyle(e).lineHeight)*1.5).length"), "percentual do resultado quebrado em duas linhas")
+    # fonte que não carregou: a letra reserva pode ser bem mais larga (é o que o CI usa)
+    pg.add_style_tag(content=':root:root:root{--fonte-titulo:Verdana,"DejaVu Sans"!important;--fonte-texto:Verdana,"DejaVu Sans"!important}')
+    ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com a letra reserva")
+    vaza = js("[...document.querySelectorAll('.tile text')].filter(t=>t.getBBox().width>t.parentNode.querySelector('rect').getBBox().width).map(t=>t.textContent)")
+    ok(not vaza, "texto maior que o quadrado do mapa", vaza[:6])
     # espaço de texto aumentado pelo leitor (WCAG 1.4.12), nas larguras em que já estourou
     pg.add_style_tag(content="*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}")
     for w in ({320: (320, 412), 412: (600, 640, 683), 1366: (800, 1024, 1366)}[largura]):

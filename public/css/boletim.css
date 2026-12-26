@@ -72,7 +72,7 @@ table.curta{min-width:0}
 .c-outros{background:var(--cor-fundo-pressionado);fill:var(--cor-fundo-pressionado)}
 .tile rect{stroke:var(--cor-borda-controle);stroke-width:1}
 .tile .u{font-size:20px;font-weight:600;fill:var(--cor-mapa-rotulo)}
-.tile .p{font-size:18px;fill:var(--cor-mapa-rotulo)}
+.tile .p{font-size:16px;fill:var(--cor-mapa-rotulo)}
 .tile.c-outros .u,.tile.c-outros .p{fill:var(--fg)}
 .legend i{width:16px;height:16px;box-shadow:0 0 0 1px var(--cor-borda-controle)}
 
@@ -80,7 +80,7 @@ table.curta{min-width:0}
 .apuracao{gap:0;border:1px solid var(--cor-borda-forte)}
 .apuracao .card{border:0;padding:var(--espaco-4) 20px 20px}
 .apuracao .card+.card{border-left:1px solid var(--line)}
-.apuracao .num{font-size:clamp(56px,18vw,var(--tipo-apuracao-font-size));line-height:var(--tipo-apuracao-line-height);letter-spacing:var(--tipo-apuracao-letter-spacing);margin-top:var(--espaco-1);white-space:nowrap}
+.apuracao .num{font-size:clamp(56px,18vw,var(--tipo-apuracao-font-size));line-height:var(--tipo-apuracao-line-height);letter-spacing:var(--tipo-apuracao-letter-spacing);margin-top:var(--espaco-1)}
 .apuracao .lbl{font-size:var(--tipo-dado-font-size);margin-top:var(--espaco-2)}
 .apuracao .cand-photo{margin-top:var(--espaco-1)}
 /* até 700 px um embaixo do outro: com o espaço entre letras aumentado, o número grande não cabe na metade */
@@ -100,6 +100,9 @@ table.curta{min-width:0}
 
 main a:not([class]){color:var(--cor-texto-link);text-underline-offset:3px}
 header>.tecla{margin-top:var(--espaco-4)}
+
+/* só quebra o número se ele não couber (letra reserva larga com texto espaçado) */
+.num{overflow-wrap:anywhere}
 
 /* teclas */
 .tecla,.pular{display:inline-flex;align-items:center;justify-content:center;min-height:var(--alvo-minimo);padding:10px 20px;border:0;border-radius:var(--raio-tecla);background:var(--cor-acao-primaria);color:var(--cor-texto-na-acao);font:var(--tipo-controle-font-weight) var(--tipo-controle-font-size)/var(--tipo-controle-line-height) var(--fonte-texto);text-decoration:none;cursor:pointer}
@@ -221,6 +224,7 @@ details>.mais{display:inline-flex;font-size:var(--tipo-controle-font-size);font-
 .abre-linhas::before{content:"▸";display:inline-block;width:1.2em}
 .abre-linhas[aria-expanded="true"]::before{content:"▾"}
 .seg,.seg button,.stack{border-radius:var(--raio-papel)}
+.seg{flex-wrap:wrap;max-width:100%}
 .seg button{min-height:44px}
 #mapGov .p{font-size:14px}
 .tile rect[stroke-dasharray]{stroke:var(--fg);stroke-width:2}
