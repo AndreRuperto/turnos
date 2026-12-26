@@ -1,6 +1,6 @@
 # Próximos passos
 
-26/12/2026. PR 3 (mapa no celular) e PR 4 (governador por município) com merge e conferidos no ar em https://1e2turnos.up.railway.app. PR 5 (visual "Boletim de urna", só na página do 2º turno) com merge e conferido no ar. PR 6 (fotos guardadas no site) com merge e conferido no ar. Análise com o exterior: branch `fix/analise-exterior`, merge autorizado pelo André.
+26/12/2026. PR 3 (mapa no celular) e PR 4 (governador por município) com merge e conferidos no ar em https://1e2turnos.up.railway.app. PR 5 (visual "Boletim de urna", só na página do 2º turno) com merge e conferido no ar. PR 6 (fotos guardadas no site) com merge e conferido no ar. PR 7 (análise com o exterior) com merge e conferido no ar.
 
 ## Feito
 - Lotes 1 (dados) e 2 (segurança) do plano `docs/planos/2026-12-26-correcoes-e-visual.md` entraram na `main` pelo PR 2 e estão no ar. A seção "Estado" do plano é anterior ao merge: vale este arquivo.
@@ -27,11 +27,17 @@
 - `scripts/seed_analytics.js` com a flag `--sim-apagar-tudo`.
 
 ## A fazer
-- [ ] André: decidir se o visual vai para as outras páginas. Avaliações da amostra em 26/12/2026:
-  - Segunda opinião (visualização de dados): sem serifa, 88 px sem crescer até 128, cantos retos, botão em tinta.
-  - Designer sênior da banca, pessoa avulsa: 6,25 proposta, não verificada, fora do histórico. Aprovaria com ressalvas; os mesmos quatro pontos, mas com 88 px também no celular e até 128 px em tela larga.
-  - Pedido dela: resultado em duas linhas, marca própria, picote só entre os turnos.
-  - As duas avaliaram antes de a amostra mostrar o botão ocre de hoje.
+- [ ] **Visual nas outras páginas: esperando a banca passar.** Regra do André (26/12/2026): nota verificada de 7 ou mais, nenhum bloqueio e segunda opinião a favor. 1ª rodada: 5,02, com um bloqueio (relatório em `_auditoria-profissional/banca/2026-12-26-turnos-boletim.md`). Segunda opinião: a favor, uma página por PR, mapa por último.
+  Corrigir na página do 2º turno, nesta ordem, e rodar a banca de novo:
+  - [ ] Linha do tempo, ordenação e ajuda "?" por teclado (bloqueio B01).
+  - [ ] Mapas no tema escuro: escala no mesmo sentido da legenda e rótulos com 4,5:1; nomes dos 27 governadores em texto.
+  - [ ] Janela de ajuda: não abrir sozinha, fechar com Esc, caber em 320 px.
+  - [ ] Picote e linha de identificação em cada trecho, como no `DESIGN.md`.
+  - [ ] Marca na família nova e logo sem o "2" solto, no `shared.css` (vale para todas as páginas).
+  - [ ] Todas as cores antigas ligadas aos tokens; vermelho e azul só para os candidatos; cor própria para "Outros candidatos".
+  - [ ] Ícones no próprio site: sem o unpkg, os 30 eventos deixam de abrir.
+  - [ ] `<main>`, link de pular, `npm test` e teste de tela no CI.
+  - Ordem depois de passar: político, 1º turno, análise, mapa.
 - [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
 - [ ] Lote 3, parte 2: aplicar os tokens nas outras páginas e o resto do lote no plano.
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
