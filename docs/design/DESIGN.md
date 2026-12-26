@@ -57,7 +57,7 @@ colors:
   partido-uniao: "#5e35b1"
   partido-pode: "#00957b"
   partido-novo: "#cb6901"
-  partido-avante: "#cb6901"
+  partido-avante: "#6c7707"
   partido-psol: "#7b2d8e"
   partido-rede: "#7b2d8e"
   partido-pcdob: "#dc5940"
@@ -125,7 +125,7 @@ colors:
     partido-uniao: "#7854d1"
     partido-pode: "#16a085"
     partido-novo: "#e67e22"
-    partido-avante: "#e67e22"
+    partido-avante: "#95a142"
     partido-psol: "#994bac"
     partido-rede: "#994bac"
     partido-pcdob: "#e05d44"
@@ -282,7 +282,7 @@ Regras duras:
   Mínimo de 4,5:1 para texto e 3:1 para foco, contorno de controle e área de gráfico.
 - **Sobre o mapa e a margem** só entra `cor.mapa.rotulo`. O gerador avisa que os outros textos não passam ali; é esperado.
 - **Partidos e espectro** passam 3:1 como área sobre `cor.fundo.base` e `cor.fundo.sutil`, nos dois temas. Não foram
-  medidos como texto: a sigla usa `cor.texto.primario`. Há cores parecidas ou iguais (Novo e Avante; PSOL e Rede), então
+  medidos como texto: a sigla usa `cor.texto.primario`. Há cores parecidas (PP, PSDB, PSD e Cidadania) ou iguais (PSOL e Rede), então
   a cor nunca identifica o partido sozinha.
 - **No JavaScript**, `corDoPartido('União')` e `corDoEspectro('CE')`, de `shared.js`, devolvem `var(--cor-…)`, que acompanha
   a troca de tema. Em `<canvas>` (o mapa do Leaflet), passe `true` no segundo argumento para receber o valor e pinte de
