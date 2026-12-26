@@ -26,10 +26,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 TOL_PCT = 0.01
 
-# O turnos_data.json só tem as 27 UFs (docs/DADOS.md, seção 6, item 2). O total nacional
-# inclui o exterior, que vem destas somas das linhas ZZ de mun_turnos.csv, gerado por
+# No turnos_data.json o exterior fica separado das 27 UFs (docs/DADOS.md, seção 6, item 2). O total
+# nacional inclui o exterior, que vem destas somas das linhas ZZ de mun_turnos.csv, gerado por
 # scripts/bu/build_mun_turnos_parquet.py. conferir_base() cruza estes valores com o
-# transferencia.json e com o zz_data.json, para um erro de digitação aqui não passar.
+# transferencia.json, o zz_data.json e o próprio turnos_data.json, para um erro de digitação aqui não passar.
 EXTERIOR = {
     "pres_1t": {
         "votos": {"13": 157385, "22": 143900, "55": 4708, "70": 9734, "14": 8580, "28": 123,
@@ -109,7 +109,7 @@ class Conferidor:
         self.itens, self.conferidos = [], 0
         self.csv = None
         self.txt = {a: (pasta / a).read_text(encoding="utf-8")
-                    for a in ("index.html", "2turno.html", "mapa.html")}
+                    for a in ("index.html", "2turno.html", "mapa.html", "analise.html")}
 
     def linha(self, arq, pos):
         return self.txt[arq].count("\n", 0, pos) + 1
@@ -167,6 +167,14 @@ class Conferidor:
             ("aumento do comparecimento", n2["comp"] - n1["comp"],
              modelo["novos_eleitores"]["votes_total"]),
         ]
+        for turno, certo in EXTERIOR.items():
+            la = self.b.d["exterior"][turno]
+            pares += [(f"exterior, {turno}, {c}", certo[c], la[c]) for c in ("brancos", "nulos", "aptos", "comp")]
+            pares += [(f"exterior, {turno}, votos do {k}", v, la["votos"].get(k)) for k, v in certo["votos"].items()]
+        for p in ler("politicos.json").values():
+            if p["cargo"] == "presidente" and p["resultado"]:
+                pares.append((f"politicos.json, votos de {p['nome']}", n1["votos"][str(p["numero"])],
+                              p["resultado"]["votos"]))
         cidades = ler("zz_data.json")
         for k, i in (("13", 2), ("22", 3)):
             pares.append((f"exterior, 2º turno, {k}: zz_data.json + seções de junta",
@@ -179,7 +187,7 @@ class Conferidor:
         for campo, aqui, la in pares:
             self.conferidos += 1
             if aqui != la:
-                self.item("scripts/conferir_numeros.py", None, "base: " + campo, br(aqui), br(la))
+                self.item("scripts/conferir_numeros.py", None, "base: " + campo, br(aqui), br(la or 0))
 
     def votos_grandes(self):
         """Todo número de 7 dígitos ou mais tem que existir na base."""
@@ -454,8 +462,21 @@ class Conferidor:
                 self.igual(a, f"{uf}, votos do {n}", v if turno == "gov_2t" else min(v, u["votos"].get(n, 0)),
                            u["votos"].get(n, 0) if turno == "gov_2t" else v)
 
+    def analise(self):
+        """Textos fixos da página de análise; os totais dela são conferidos por tests/analise.test.js."""
+        a = "analise.html"
+        meta = json.loads((self.pasta / "data" / "transferencia.json").read_text(encoding="utf-8"))["meta"]
+        muns, fora = self.b.d["migration"]["muns"], self.b.d["exterior"]["pres_2t"]["cidades"]
+        self.regra(a, "municípios e cidades do exterior na estimativa",
+                   r"([\d.]+) municípios e (\d+) cidades do exterior", (muns, "votos"), (fora, "votos"))
+        self.conferidos += 1
+        if muns + fora != meta["n_municipalities"]:
+            self.item(a, None, "lugares usados na estimativa", br(muns + fora), br(meta["n_municipalities"]))
+        self.regra(a, "R² da estimativa", r"o modelo explica ([\d,]+)%", (100 * meta["r_squared"], "pct"))
+
     def rodar(self, caminho_csv):
         self.base_externa()
+        self.analise()
         self.votos_grandes()
         self.nacionais()
         self.texto_por_uf()

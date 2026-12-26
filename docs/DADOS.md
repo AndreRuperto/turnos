@@ -145,7 +145,8 @@ O arquivo também abre no pandas (`pd.read_parquet`) e no Power BI. No Excel nã
 | `politicos.json`, `politicos.js` | candidatos, bens e histórico | API Eleições.dev (`scripts/generate_json.py`) |
 
 O que o `turnos_data.json` contém:
-- `pres_1t`, `pres_2t`, `gov_1t`, `gov_2t`: por UF, com aptos, comparecimento, votos por número, brancos e nulos. O exterior fica de fora.
+- `pres_1t`, `pres_2t`, `gov_1t`, `gov_2t`: por UF, com aptos, comparecimento, votos por número, brancos e nulos, sem o exterior.
+- `exterior`: os mesmos campos para presidente no exterior, por turno, e o número de cidades. A página de análise soma isso às UFs.
 - `depfed_partidos`: votos para deputado federal (nominais e de legenda) por partido, usando os 2 primeiros dígitos do número.
 - `migration` e `swings`: comparação entre turnos por município.
 
@@ -173,7 +174,7 @@ compressão. Só entram os candidatos citados nas páginas. `python scripts/foto
 Depois de regerar, estes números têm que bater:
 
 - Presidente por UF (votos em candidatos, brancos e nulos) bate entre o Parquet e o `turnos_data.json` nas 27 UFs, nos dois turnos.
-- Presidente, 1º turno, Brasil incluindo o exterior: Flávio Bolsonaro 56.104.503, Lula 53.879.538, Augusto Cury 3.448.569, Renan Santos 2.675.887, Ronaldo Caiado 2.605.148.
+- Presidente, 1º turno, Brasil incluindo o exterior: Flávio Bolsonaro 56.104.503, Lula 53.879.536, Augusto Cury 3.448.569, Renan Santos 2.675.887, Ronaldo Caiado 2.605.148.
 - `transferencia.json`: 5.715 municípios, R² do A2 = 0,997462.
 - O `build_mun_turnos_parquet.py --sem-junta` reproduz exatamente os totais e o A2 dos arquivos antigos, que vinham do crawler. É a prova de que a única diferença são as seções apuradas por junta.
 
@@ -183,7 +184,7 @@ Depois de regerar, estes números têm que bater:
    - 1º turno: 30 seções (1.348 comparecimentos), sendo 2 em MG (Belo Horizonte z39 s168 e Piedade dos Gerais z47 s41) e 28 no exterior.
    - 2º turno: 29 seções, todas no exterior (831 comparecimentos).
    - O BU do Portal **inclui** essas seções. O crawler antigo de `bu.dat` deixava todas de fora.
-2. **Exterior (ZZ).** O `turnos_data.json` não inclui o exterior, como sempre foi. O `transferencia.json` inclui. 27 cidades do exterior só têm seção apurada por junta num dos turnos, por isso só aparecem com os dados novos.
+2. **Exterior (ZZ).** No `turnos_data.json` o exterior fica separado, na chave `exterior` (desde 26/12/2026). O `transferencia.json` já soma tudo: são 5.571 municípios e 144 cidades do exterior. 27 cidades do exterior só têm seção apurada por junta num dos turnos, por isso só aparecem com os dados novos.
 3. **Aptos e comparecimento se repetem em todas as linhas da seção.** Some uma vez por seção (`SELECT DISTINCT ...`), senão o total fica multiplicado pelo número de candidatos.
 4. **Código de município do TSE é diferente do IBGE.** Para juntar com mapas, use a tabela de correspondência (o `build_mapa_mun.py` casa por nome e UF).
 5. **Duas linhas sem cargo no 2º turno.** São seções de Trípoli e Ciudad Guayana (ZZ) com comparecimento zero: `CD_CARGO_PERGUNTA = −1` e nenhum voto. Não afetam nenhuma soma.

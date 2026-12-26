@@ -47,6 +47,7 @@
   <div id="mig-dest-bar"></div>
 
   <h3 style="margin-top:28px">Votos dos outros candidatos no 1T</h3>
+  <p class="small">O número é a contagem dos votos. As cores mostram a <a href="#transferencia" style="color:var(--accent)">estimativa de transferência</a>, não uma contagem.</p>
   <div id="mig-bars"></div>
 
   <div class="note"><p><strong>Como funciona esta conta?</strong> O voto é secreto, então não sabemos quem votou em quem. Mas sabemos o total de votos em cada município. Comparando os números do 1º turno com os do 2º turno, município a município, conseguimos ver quanto cada candidato cresceu e de onde esses votos podem ter vindo. A conta fecha: a soma de todas as fontes (outros candidatos + brancos + nulos + novos eleitores) é exatamente igual ao total de votos que Lula e Flávio ganharam.</p></div>
@@ -84,8 +85,8 @@
 </section>
 
 <section id="transferencia">
-  <details open><summary><h2>Transferência de votos (estimativa) <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">Regressão ecológica é uma técnica estatística que estima, a partir dos totais de cada município, qual fração dos eleitores de cada candidato migrou para Lula ou Flávio. Não é 100% precisa, mas dá uma boa aproximação.</span></span></h2></summary>
-  <p>Para onde foram os votos dos candidatos eliminados no 1º turno? Usando regressão ecológica em 5.688 municípios, estimamos a fração que migrou para cada finalista.</p>
+  <details open><summary><h2>Transferência de votos (estimativa) <span class="help-tip" aria-label="Ajuda" onclick="this.classList.toggle('active');event.preventDefault();event.stopPropagation()">?<span class="help-text">Regressão ecológica é uma técnica estatística que estima, a partir dos totais de cada município, qual fração dos eleitores de cada candidato migrou para Lula ou Flávio. É uma estimativa e pode errar bastante, principalmente para candidatos com poucos votos.</span></span></h2></summary>
+  <p>Para onde foram os votos dos candidatos eliminados no 1º turno? O voto é secreto, então ninguém sabe ao certo. Esta seção traz uma <strong>estimativa</strong>, feita por regressão ecológica com os totais de 5.571 municípios e 144 cidades do exterior.</p>
   <div class="duel" id="transf-summary"></div>
   <div id="transf-bars" style="margin-top:16px"></div>
   <div class="scroll" style="margin-top:20px">
@@ -94,7 +95,7 @@
         <th class="sort">Candidato</th>
         <th class="sort n">Votos 1T</th>
         <th class="sort n" style="color:var(--lula)">→ Lula</th>
-        <th class="sort n" style="color:var(--flavio)">→ Bolsonaro</th>
+        <th class="sort n" style="color:var(--flavio)">→ Flávio</th>
         <th>IC 95%</th>
         <th style="min-width:180px">Distribuição</th>
       </tr></thead>
@@ -102,21 +103,22 @@
     </table>
   </div>
   <div class="note" style="margin-top:16px">
-    <p><strong>Metodologia:</strong> Regressão ecológica com restrições, usando dados de 5.688 municípios. R² = 0,997.</p>
+    <p><strong>Metodologia:</strong> Regressão ecológica com restrições, usando dados de 5.571 municípios e 144 cidades do exterior. R² = 0,997.</p>
     <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;list-style:none">Ver mais sobre a metodologia</summary>
     <div style="margin-top:10px;font-size:13px;line-height:1.7">
       <p><strong>O problema:</strong> N&atilde;o &eacute; poss&iacute;vel saber diretamente para quem cada eleitor votou no 2&ordm; turno. O que temos s&atilde;o os totais por munic&iacute;pio em cada turno. A infer&ecirc;ncia ecol&oacute;gica estima os fluxos a partir desses agregados.</p>
-      <p><strong>Modelo A2 &mdash; OLS com restri&ccedil;&otilde;es e controles regionais:</strong> Para cada munic&iacute;pio, o crescimento de votos do Lula entre turnos &eacute; modelado como uma combina&ccedil;&atilde;o linear dos votos de cada candidato eliminado no 1&ordm; turno, mais a varia&ccedil;&atilde;o de brancos, nulos e comparecimento. Os coeficientes (&beta;&#7522;) representam a fra&ccedil;&atilde;o estimada dos votos de cada candidato que migrou para o Lula. Todos os coeficientes s&atilde;o restritos ao intervalo [0, 1]. Para controlar o confounding geogr&aacute;fico (ex: um candidato forte no Nordeste poderia inflar artificialmente sua transfer&ecirc;ncia para o Lula), o modelo inclui vari&aacute;veis dummy regionais (Norte, Nordeste, Centro-Oeste e Sul, com Sudeste como base). Assim, a transfer&ecirc;ncia &eacute; estimada <em>dentro</em> de cada regi&atilde;o, eliminando o vi&eacute;s entre regi&otilde;es. O modelo &eacute; resolvido via minimiza&ccedil;&atilde;o de m&iacute;nimos quadrados (scipy L-BFGS-B).</p>
+      <p><strong>Modelo A2 &mdash; OLS com restri&ccedil;&otilde;es e controles regionais:</strong> Para cada munic&iacute;pio, o crescimento de votos do Lula entre turnos &eacute; modelado como uma combina&ccedil;&atilde;o linear dos votos de cada candidato eliminado no 1&ordm; turno, mais a varia&ccedil;&atilde;o de brancos, nulos e comparecimento. Os coeficientes (&beta;&#7522;) representam a fra&ccedil;&atilde;o estimada dos votos de cada candidato que migrou para o Lula. Todos os coeficientes s&atilde;o restritos ao intervalo [0, 1]. Para controlar o confounding geogr&aacute;fico (ex: um candidato forte no Nordeste poderia inflar artificialmente sua transfer&ecirc;ncia para o Lula), o modelo inclui vari&aacute;veis dummy regionais (Norte, Nordeste, Centro-Oeste e Sul, com Sudeste como base). Assim, a transfer&ecirc;ncia &eacute; estimada <em>dentro</em> de cada regi&atilde;o, reduzindo o vi&eacute;s entre regi&otilde;es. As cidades do exterior entram junto com a base. O modelo &eacute; resolvido via minimiza&ccedil;&atilde;o de m&iacute;nimos quadrados (scipy L-BFGS-B).</p>
       <p><strong>Modelo A3 &mdash; Bootstrap para intervalos de confian&ccedil;a:</strong> O modelo A2 (com controles regionais) &eacute; executado 1.000 vezes, cada vez com uma reamostragem aleat&oacute;ria de 80% dos munic&iacute;pios (com reposi&ccedil;&atilde;o). A varia&ccedil;&atilde;o dos coeficientes entre as reamostras produz uma distribui&ccedil;&atilde;o que permite calcular intervalos de confian&ccedil;a de 95%.</p>
       <p><strong>An&aacute;lise regional:</strong> Al&eacute;m do modelo nacional, o A2 &eacute; executado separadamente para cada regi&atilde;o (Norte, Nordeste, Centro-Oeste, Sudeste, Sul). Ao passar o mouse sobre cada candidato, uma tabela mostra como o coeficiente varia por regi&atilde;o. Quando h&aacute; grande varia&ccedil;&atilde;o regional, &eacute; sinal de que a estimativa nacional pode ser influenciada pela distribui&ccedil;&atilde;o geogr&aacute;fica do candidato.</p>
       <p><strong>Limita&ccedil;&otilde;es:</strong></p>
       <ul style="margin:4px 0 8px 20px">
         <li><strong>Fal&aacute;cia ecol&oacute;gica:</strong> O modelo estima padr&otilde;es agregados, n&atilde;o comportamento individual. A transfer&ecirc;ncia real pode variar de munic&iacute;pio para munic&iacute;pio.</li>
-        <li><strong>Candidatos pequenos:</strong> Candidatos com menos de 50 mil votos t&ecirc;m estimativas com alta incerteza (intervalos de confian&ccedil;a muito amplos).</li>
+        <li><strong>Candidatos pequenos:</strong> Candidatos com menos de 150 mil votos t&ecirc;m estimativas com alta incerteza (intervalos de confian&ccedil;a muito amplos).</li>
         <li><strong>Colinearidade:</strong> Candidatos de esquerda menores (UP, PSTU, PCB, PCO) tendem a ter distribui&ccedil;&atilde;o geogr&aacute;fica semelhante, dificultando a separa&ccedil;&atilde;o individual.</li>
         <li><strong>Premissa de linearidade:</strong> O modelo assume que a fra&ccedil;&atilde;o de transfer&ecirc;ncia &eacute; constante em todos os munic&iacute;pios. Na realidade, pode haver varia&ccedil;&atilde;o regional.</li>
+        <li><strong>Resultados no limite:</strong> 0% e 100% s&atilde;o os extremos que o modelo aceita. Uma estimativa parada neles, mesmo com intervalo estreito, n&atilde;o &eacute; certeza.</li>
       </ul>
-      <p><strong>Qualidade do ajuste:</strong> R&sup2; = 0,9973 &mdash; o modelo explica 99,73% da varia&ccedil;&atilde;o observada no crescimento de votos do Lula entre turnos.</p>
+      <p><strong>Qualidade do ajuste:</strong> R&sup2; = 0,9975 &mdash; o modelo explica 99,75% da varia&ccedil;&atilde;o observada no crescimento de votos do Lula entre turnos. Isso mede o acerto do total em cada lugar, e n&atilde;o prova para onde foram os votos de cada candidato.</p>
       <p style="margin-top:10px;color:var(--muted);font-size:12px"><strong>Refer&ecirc;ncias:</strong> <a href="https://en.wikipedia.org/wiki/Ecological_inference" target="_blank">Ecological Inference &mdash; Wikipedia</a> &middot; <a href="https://gking.harvard.edu/eicamera/kinroot.html" target="_blank">Gary King &mdash; A Solution to the Ecological Inference Problem</a></p>
     </div>
     </details>
@@ -182,9 +184,9 @@
   <div class="note">
     <p><strong>Dados processados diretamente dos Boletins de Urna (BUs) do TSE.</strong></p>
     <ul>
-      <li>Dados de 27 estados (todas as seções apuradas). Exterior (ZZ) não está incluído porque no 1º turno só há voto para presidente no exterior, sem os demais cargos.</li>
+      <li>Para presidente, os totais somam os 26 estados, o DF e o exterior, como na página do 2º turno. No exterior só há voto para presidente, então governador e deputado não têm essa linha.</li>
       <li>Estimativas de migração de votos são baseadas em comparação município a município, não em rastreamento individual — o voto é secreto.</li>
-      <li>Pequenas diferenças nos totais em relação à página do 2º turno podem ocorrer porque esta análise soma só as 27 UFs, e a outra página inclui o exterior. As duas usam os Boletins de Urna (BUs).</li>
+      <li>A soma da estimativa de transferência não é igual ao ganho real de cada candidato: o modelo aproxima, não conta.</li>
     </ul>
   </div>
 </details></section>
@@ -252,9 +254,17 @@ function candPhoto(uf,num){var g=GOV_PHOTOS[uf];return g&&g[num]?g[num]:(PRES_PH
 function tagCls(p){return p==='PL'||p==='22'?'pl':p==='PT'||p==='13'?'pt':''}
 function tag(t,cls){return '<span class="tag '+(cls||'')+'">'+t+'</span>'}
 
+// O exterior só vota para presidente. Entra como mais uma linha ('zz'), para os totais daqui baterem com os da página do 2º turno.
+function comExterior(d){d.pres_1t.zz=d.exterior.pres_1t;d.pres_2t.zz=d.exterior.pres_2t;return d}
+function nomeUF(uf){return uf==='zz'?'Exterior':uf.toUpperCase()}
+// 0% e 100% são os limites que o modelo aceita: intervalo colado neles não é certeza.
+function icTexto(e){
+  if(e.ci_low>=0.9995||e.ci_high<=0.0005)return 'no limite do modelo';
+  return (e.ci_low*100).toFixed(0)+'%–'+(e.ci_high*100).toFixed(0)+'%';
+}
 var D=null;
 var TRANSF=null;
-fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(d){D=d;renderAll()}).catch(function(){
+fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(d){D=comExterior(d);renderAll()}).catch(function(){
   document.getElementById('stats-grid').innerHTML='<div class="card" style="grid-column:1/-1"><div class="num" style="color:var(--lula)">Dados não encontrados</div><div class="lbl">Execute: python build_turnos.py e copie turnos_data.json para data/</div></div>';
 });
 fetch('data/transferencia.json').then(function(r){return r.json()}).then(function(d){TRANSF=d;if(D)renderTransferencia()}).catch(function(){});
@@ -376,7 +386,7 @@ function renderMigracao(){
       var bolsoW=(tData.to_bolso*parseFloat(w)).toFixed(1);
       barHtml='<div style="background:var(--neutral-soft);border-radius:4px;height:16px;overflow:hidden;display:flex">'+
         '<div style="width:'+lulaW+'%;height:100%;background:var(--lula)" title="→ Lula '+lulaP+'%"></div>'+
-        '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Bolsonaro '+bolsoP+'%"></div>'+
+        '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Flávio '+bolsoP+'%"></div>'+
       '</div>';
     }else{
       barHtml='<div style="background:var(--neutral-soft);border-radius:4px;height:16px;overflow:hidden"><div style="width:'+w+'%;height:100%;background:var(--accent);border-radius:4px"></div></div>';
@@ -396,7 +406,7 @@ function renderMigracao(){
     var ufDC=p2.comp-p1.comp;
     var ufDL=(p2.votos['13']||0)-(p1.votos['13']||0);
     var ufDF=(p2.votos['22']||0)-(p1.votos['22']||0);
-    return '<tr><td>'+uf.toUpperCase()+'</td>'+
+    return '<tr><td>'+nomeUF(uf)+'</td>'+
       '<td class="n" data-sort="'+ufElim+'">'+fmtN(ufElim)+'</td>'+
       '<td class="n" data-sort="'+ufDB+'">'+sign(ufDB)+'</td>'+
       '<td class="n" data-sort="'+ufDN+'">'+sign(ufDN)+'</td>'+
@@ -420,9 +430,9 @@ function renderCrescimento(){
     '<div class="card a" style="border-top:6px solid var(--flavio)"><div class="kicker f">Flávio Bolsonaro</div><img src="'+PRES_PHOTOS['22']+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--flavio)" onerror="this.style.display=\'none\'"><div class="num f">+'+fmtN(tB2-tB1)+'</div><div class="lbl">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div></div>';
 
   document.getElementById('crescRows2').innerHTML=rows.map(function(r){
-    var winner=r.dL>r.dB?'Lula':'Bolsonaro';
+    var winner=r.dL>r.dB?'Lula':'Flávio';
     var wCls=r.dL>r.dB?'pt':'pl';
-    return '<tr><td>'+r.uf.toUpperCase()+'</td>'+
+    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
       '<td class="n" data-sort="'+r.l1+'">'+fmtN(r.l1)+'</td>'+
       '<td class="n" data-sort="'+r.l2+'">'+fmtN(r.l2)+'</td>'+
       '<td class="n" data-sort="'+r.dL+'" style="color:var(--lula);font-weight:600">'+sign(r.dL)+'</td>'+
@@ -462,7 +472,7 @@ function renderAbstencao(){
     var a=p2.aptos,abs1=(1-p1.comp/p1.aptos)*100,abs2=(1-p2.comp/a)*100;
     var dPP=abs2-abs1,dA=p2.comp-p1.comp;
     var l1=p1.votos['13']||0,b1=p1.votos['22']||0;
-    var leader=l1>b1?'Lula':'Bolsonaro';
+    var leader=l1>b1?'Lula':'Flávio';
     tC1+=p1.comp;tC2+=p2.comp;tA+=a;
     rows.push({uf:uf,a:a,c1:p1.comp,c2:p2.comp,abs1:abs1,abs2:abs2,dPP:dPP,dA:dA,leader:leader});
   });
@@ -475,7 +485,7 @@ function renderAbstencao(){
 
   document.getElementById('absRows').innerHTML=rows.map(function(r){
     var lCls=r.leader==='Lula'?'pt':'pl';
-    return '<tr><td>'+r.uf.toUpperCase()+'</td>'+
+    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
       '<td class="n" data-sort="'+r.a+'">'+fmtN(r.a)+'</td>'+
       '<td class="n" data-sort="'+r.c1+'">'+fmtN(r.c1)+'</td>'+
       '<td class="n" data-sort="'+(r.c1/r.a*100).toFixed(2)+'">'+fmt(r.c1/r.a*100)+'%</td>'+
@@ -559,7 +569,7 @@ function renderParticipacao(){
     '<div class="card"><div class="num">'+fmtN(tC2)+'</div><div class="lbl">Votaram no 2º turno</div></div>'+
     '<div class="card"><div class="num" style="color:var(--lula)">'+sign(tC2-tC1)+'</div><div class="lbl">Diferença ('+(tC1?((tC2-tC1)/tC1*100).toFixed(2):'0')+'%)</div></div>';
   document.getElementById('partRows').innerHTML=rows.map(function(r){
-    return '<tr><td>'+r.uf.toUpperCase()+'</td>'+
+    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
       '<td class="n" data-sort="'+r.a+'">'+fmtN(r.a)+'</td>'+
       '<td class="n" data-sort="'+r.c1+'">'+fmtN(r.c1)+'</td>'+
       '<td class="n" data-sort="'+r.c2+'">'+fmtN(r.c2)+'</td>'+
@@ -583,7 +593,7 @@ function renderBrancosNulos(){
     '<div class="card"><div class="num" style="font-size:22px">'+fmtN(tN1)+' → '+fmtN(tN2)+'</div><div class="lbl">Nulos ('+sign(tN2-tN1)+')</div></div>'+
     '<div class="card"><div class="num" style="color:var(--accent)">'+sign(tDT)+'</div><div class="lbl">Diferença total (brancos + nulos)</div></div>';
   document.getElementById('bnRows').innerHTML=rows.map(function(r){
-    return '<tr><td>'+r.uf.toUpperCase()+'</td>'+
+    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
       '<td class="n" data-sort="'+r.b1+'">'+fmtN(r.b1)+'</td>'+
       '<td class="n" data-sort="'+r.b2+'">'+fmtN(r.b2)+'</td>'+
       '<td class="n" data-sort="'+r.dB+'">'+sign(r.dB)+'</td>'+
@@ -855,10 +865,13 @@ function renderTransferencia(){
     totalToLula+=(a2[k].votes_to_lula||0);
     totalToBolso+=(a2[k].votes_to_bolso||0);
   });
+  var ganho=function(n){
+    return Object.keys(D.pres_1t).reduce(function(s,uf){return s+(D.pres_2t[uf].votos[n]||0)-(D.pres_1t[uf].votos[n]||0)},0);
+  };
   var photoStyle='width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin-bottom:6px';
   document.getElementById('transf-summary').innerHTML=
-    '<div class="card b" style="border-top:6px solid var(--lula)"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(totalToLula)+'</div><div class="lbl">votos estimados recebidos</div></div>'+
-    '<div class="card a" style="border-top:6px solid var(--flavio)"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(totalToBolso)+'</div><div class="lbl">votos estimados recebidos</div></div>';
+    '<div class="card b" style="border-top:6px solid var(--lula)"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(totalToLula)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('13'))+'</div></div>'+
+    '<div class="card a" style="border-top:6px solid var(--flavio)"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(totalToBolso)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('22'))+'</div></div>';
 
   // Candidate bars
   var maxV=0;
@@ -881,9 +894,7 @@ function renderTransferencia(){
     var nameExtra='';
     var ciText='';
     if(eid){
-      var ciLow=(eid.ci_low*100).toFixed(0);
-      var ciHigh=(eid.ci_high*100).toFixed(0);
-      ciText='<span class="small" style="color:var(--muted)">IC: '+ciLow+'%–'+ciHigh+'% → Lula</span>';
+      ciText='<span class="small" style="color:var(--muted)">IC: '+icTexto(eid).replace(' do modelo','')+'</span>';
     }
     return '<div class="transf-row" data-cand="'+n+'" style="display:grid;grid-template-columns:40px minmax(80px,140px) 1fr auto;gap:10px;align-items:center;margin-block:8px;font-size:14px;cursor:pointer">'+
       imgH+
@@ -891,11 +902,11 @@ function renderTransferencia(){
       '<div>'+
         '<div style="background:var(--neutral-soft);border-radius:4px;height:22px;overflow:hidden;display:flex">'+
           '<div style="width:'+lulaW+'%;height:100%;background:var(--lula)" title="→ Lula '+lulaP+'%"></div>'+
-          '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Bolsonaro '+bolsoP+'%"></div>'+
+          '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Flávio '+bolsoP+'%"></div>'+
         '</div>'+
         '<div style="display:flex;justify-content:space-between;margin-top:2px">'+
           '<span class="small" style="color:var(--lula);font-weight:600">'+lulaP+'% Lula</span>'+
-          '<span class="small" style="color:var(--flavio);font-weight:600">'+bolsoP+'% Bolsonaro</span>'+
+          '<span class="small" style="color:var(--flavio);font-weight:600">'+bolsoP+'% Flávio</span>'+
         '</div>'+
       '</div>'+
       '<span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:90px">'+fmtN(d.votes_total)+
@@ -925,11 +936,11 @@ function renderTransferencia(){
         '<div>'+
           '<div style="background:var(--neutral-soft);border-radius:4px;height:22px;overflow:hidden;display:flex">'+
             '<div style="width:'+lulaW+'%;height:100%;background:var(--lula)" title="→ Lula '+lulaP+'%"></div>'+
-            '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Bolsonaro '+bolsoP+'%"></div>'+
+            '<div style="width:'+bolsoW+'%;height:100%;background:var(--flavio)" title="→ Flávio '+bolsoP+'%"></div>'+
           '</div>'+
           '<div style="display:flex;justify-content:space-between;margin-top:2px">'+
             '<span class="small" style="color:var(--lula);font-weight:600">'+lulaP+'% Lula</span>'+
-            '<span class="small" style="color:var(--flavio);font-weight:600">'+bolsoP+'% Bolsonaro</span>'+
+            '<span class="small" style="color:var(--flavio);font-weight:600">'+bolsoP+'% Flávio</span>'+
           '</div>'+
         '</div>'+
         '<span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:600;min-width:90px">'+fmtN(d.votes_total)+'</span></div>';
@@ -939,21 +950,27 @@ function renderTransferencia(){
   document.getElementById('transf-bars').innerHTML+=
     '<div class="legend" style="margin-top:12px">'+
       '<span><i style="background:var(--lula)"></i>→ Lula</span>'+
-      '<span><i style="background:var(--flavio)"></i>→ Bolsonaro</span>'+
+      '<span><i style="background:var(--flavio)"></i>→ Flávio</span>'+
     '</div>';
 
-  // Interpretive summary
+  // Leitura dos resultados, montada com os números do próprio modelo
+  var pc=function(x){return (x*100).toFixed(0)+'%'};
+  var regioes=Object.keys(byRegion);
+  var faixa=function(k){
+    var v=regioes.map(function(r){return {r:r,p:byRegion[r].coefficients[k].to_lula}}).sort(function(a,b){return a.p-b.p});
+    return 'de '+pc(v[0].p)+' ('+v[0].r+') a '+pc(v[v.length-1].p)+' ('+v[v.length-1].r+')';
+  };
+  var maiores=candKeys.filter(function(k){return a2[k].votes_total>=150000});
   document.getElementById('transf-bars').innerHTML+=
-    '<div style="margin-top:20px;padding:16px;background:var(--bg);border-radius:10px;border:1px solid var(--line);font-size:13px;line-height:1.7">'+
-      '<p style="font-weight:700;margin-bottom:10px">Como ler os resultados</p>'+
-      '<p>Cada candidato tem um coeficiente que indica a fração estimada dos seus votos do 1º turno que migrou para o Lula no 2º turno. Por exemplo, "53% Lula" significa que a cada 100 votos que esse candidato recebeu no 1T, estimamos que 53 foram para o Lula e 47 para o Bolsonaro.</p>'+
-      '<p>O <b>IC 95%</b> (intervalo de confiança) mostra a faixa de incerteza: se o IC é 44–81%, significa que o valor real provavelmente está entre 44% e 81%. ICs apertados (como 0–0% do Zema) indicam alta confiança. ICs largos (como 0–100%) indicam que o modelo não consegue estimar com precisão — geralmente candidatos com poucos votos.</p>'+
-      '<p style="font-weight:700;margin-top:14px;margin-bottom:8px">Interpretação por candidato</p>'+
-      '<p><b style="color:#e67e22">Augusto Cury (Avante)</b> — 3,4M votos → <b style="color:var(--lula)">100% Lula</b>. Apesar de ter declarado apoio ao Flávio entre turnos, o modelo indica que seus eleitores migraram para o Lula. IC apertado (100–100%) confirma alta confiança.</p>'+
-      '<p><b style="color:#e74c3c">Renan Santos (Missão)</b> — 2,7M votos → <b style="color:var(--flavio)">74% Bolsonaro</b>. Líder do MBL, direita. IC largo (0–68%) porque a base dele é concentrada em SP.</p>'+
-      '<p><b style="color:#2ecc71">Ronaldo Caiado (PSD)</b> — 2,6M votos → <b>53% Lula / 47% Bolsonaro</b>. Centro-direita, eleitores divididos quase meio a meio. IC 44–81% mostra incerteza moderada.</p>'+
-      '<p><b style="color:#3498db">Zema (Novo)</b> — 326K votos → <b style="color:var(--flavio)">100% Bolsonaro</b>. Liberal/direita. IC 0–0% = certeza máxima.</p>'+
-      '<p style="color:var(--muted)"><b>Candidatos menores</b> (UP, PSTU, DC, PCB, PMB, PCO) — todos mostram 100% → Lula, coerente com esquerda/extrema-esquerda. Porém o IC 0–100% indica que o modelo não tem poder estatístico para estimá-los com confiança.</p>'+
+    '<div id="transf-leitura" style="margin-top:20px;padding:16px;background:var(--bg);border-radius:10px;border:1px solid var(--line);font-size:13px;line-height:1.7">'+
+      '<p style="font-weight:700;margin-bottom:10px">Como ler esta estimativa</p>'+
+      '<p>"53% Lula" quer dizer que a conta do modelo fecha melhor se cerca de 53 de cada 100 votos daquele candidato tiverem ido para Lula. <strong>Não é uma contagem</strong>, e não diz o que cada eleitor fez.</p>'+
+      '<p><strong>0% e 100% não são certeza.</strong> São os extremos que o modelo aceita, e várias estimativas param neles. Quando o intervalo de confiança (IC) também para no extremo, aparece "no limite".</p>'+
+      '<p>O resultado muda muito quando a conta é feita região por região, sinal de que o número nacional é frágil:</p>'+
+      '<ul style="margin:4px 0 8px 20px">'+maiores.map(function(k){
+        return '<li><strong>'+a2[k].name+' ('+a2[k].party+')</strong>: '+pc(a2[k].to_lula)+' para Lula no modelo nacional; por região, '+faixa(k)+'.</li>';
+      }).join('')+'</ul>'+
+      '<p style="color:var(--muted)">Os outros candidatos tiveram menos de 150 mil votos cada. É pouco para o modelo separar um do outro: não tire conclusão deles.</p>'+
     '</div>';
 
   // Table rows
@@ -973,7 +990,7 @@ function renderTransferencia(){
     var votesToBolso=d.votes_to_bolso||Math.round(d.votes_total*d.to_bolso);
     var ciText='—';
     if(eid){
-      ciText=(eid.ci_low*100).toFixed(0)+'%–'+(eid.ci_high*100).toFixed(0)+'%';
+      ciText=icTexto(eid);
     }
     // Mini bar for table
     var miniBar='<div style="background:var(--neutral-soft);border-radius:3px;height:14px;overflow:hidden;display:flex;min-width:120px">'+
@@ -1012,7 +1029,7 @@ function renderTransferencia(){
     var html='<div style="font-weight:700;margin-bottom:8px">'+
       (natD.name||cand)+' — por região</div>'+
       '<table style="width:100%;border-collapse:collapse;font-size:12px">'+
-      '<tr style="color:var(--muted)"><td style="padding:3px 6px">Região</td><td style="padding:3px 6px;text-align:right">→ Lula</td><td style="padding:3px 6px;text-align:right">→ Bolsonaro</td><td style="padding:3px 6px;text-align:right">Municípios</td></tr>';
+      '<tr style="color:var(--muted)"><td style="padding:3px 6px">Região</td><td style="padding:3px 6px;text-align:right">→ Lula</td><td style="padding:3px 6px;text-align:right">→ Flávio</td><td style="padding:3px 6px;text-align:right">Municípios</td></tr>';
 
     regionNames.forEach(function(reg){
       var rd=byRegion[reg];

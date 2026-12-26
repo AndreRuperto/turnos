@@ -6,7 +6,7 @@
 
 Diferença para o build_turnos.py: a fonte é o BU publicado pelo TSE no Portal de Dados Abertos
 (juntar_bu.py), que inclui as seções apuradas por junta (só busa.dat, sem bu.dat), que o
-crawler de bu.dat deixava de fora. Exterior (ZZ) continua fora, como antes.
+crawler de bu.dat deixava de fora. O exterior (ZZ) fica separado, na chave "exterior", só com presidente.
 
 Uso:
     python build_turnos_parquet.py                 # grava turnos_data.json
@@ -23,9 +23,9 @@ UFS = "ac al am ap ba ce df es go ma mg ms mt pa pb pe pi pr rj rn ro rr rs sc s
 FINALISTAS = {"13", "22"}
 
 
-def agrega(con, turno, cargo):
+def agrega(con, turno, cargo, exterior=False):
     """{uf: {cd_mun: {nome, aptos, comp, votos{num: n}, brancos, nulos}}} para um cargo."""
-    base = f"""FROM '{PARQUET}' WHERE NR_TURNO={turno} AND CD_CARGO_PERGUNTA={cargo} AND SG_UF<>'ZZ'"""
+    base = f"""FROM '{PARQUET}' WHERE NR_TURNO={turno} AND CD_CARGO_PERGUNTA={cargo} AND SG_UF{'=' if exterior else '<>'}'ZZ'"""
     mun = collections.defaultdict(lambda: collections.defaultdict(
         lambda: {"nome": "", "aptos": 0, "comp": 0, "votos": {}, "brancos": 0, "nulos": 0}))
     # aptos/comparecimento: uma vez por seção
@@ -130,6 +130,11 @@ def main():
         result["swings"].extend(compute_swings(mun1, mun2, uf))
         print(f"{uf.upper()}: pres 1T {sum(result['pres_1t'][uf]['votos'].values()):,} | "
               f"2T {sum(result['pres_2t'][uf]['votos'].values()):,}", flush=True)
+
+    result["exterior"] = {}
+    for turno in (1, 2):
+        cidades = agrega(con, turno, 1, exterior=True)["zz"]
+        result["exterior"][f"pres_{turno}t"] = {**soma_uf(cidades), "cidades": len(cidades)}
 
     result["swings"].sort(key=lambda x: x["swing"])
     result["swings"] = result["swings"][:30] + result["swings"][-30:]
