@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo/turnos-horizontal-preto.svg" alt="turnos" width="200">
+  <img src="public/assets/logo/turnos-horizontal-preto.svg" alt="turnos" width="200">
 </p>
 
 <p align="center">
@@ -85,10 +85,10 @@ Página dinâmica que carrega dados de 596 candidatos. Acesso pelo ícone ↗ ao
 ```bash
 git clone https://github.com/AndreRuperto/1turno.git
 cd 1turno
-npx http-server . -o -c-1
+npx http-server public -o -c-1
 ```
 
-Ou abra `index.html` direto no browser (todas as features funcionam via `file://`).
+Ou abra `public/index.html` direto no browser (todas as features funcionam via `file://`).
 
 ---
 

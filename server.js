@@ -259,6 +259,6 @@ app.get('/admin', (req, res) => {
 });
 
 // --- Static files (must be last) ---
-app.use(express.static('.', { maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0 }));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0 }));
 
 app.listen(PORT, () => console.log(`turnos listening on :${PORT}`));

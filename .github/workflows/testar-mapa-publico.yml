@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "mapa.html"
+      - "public/mapa.html"
       - "scripts/testar-mapa-publico.cjs"
       - ".github/workflows/testar-mapa-publico.yml"
   workflow_dispatch:
