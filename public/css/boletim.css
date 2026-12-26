@@ -155,3 +155,4 @@ th.sort button:focus-visible{outline:var(--foco-largura) solid var(--cor-acao-fo
 .footer-right>a{width:var(--alvo-minimo);height:var(--alvo-minimo);justify-content:center}
 .footer-right{flex-wrap:wrap}
 @media(max-width:480px){.nav-brand span{display:none}.nav-brand{padding-right:var(--espaco-2)}}
+@media(max-width:760px){.maps{grid-template-columns:minmax(0,1fr)}}

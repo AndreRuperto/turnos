@@ -150,6 +150,9 @@ def testar(nav, base, largura, tema, fotos):
         ok(js("!document.querySelector('dialog[open]') && document.activeElement.matches('.help-btn')"), "Esc não fecha a ajuda ou o foco se perde")
     else:
         ok(False, "a ajuda não é uma janela <dialog>")
+    # fonte que não carregou: a letra reserva pode ser bem mais larga
+    pg.add_style_tag(content=':root:root:root{--fonte-titulo:Verdana,"DejaVu Sans"!important;--fonte-texto:Verdana,"DejaVu Sans"!important}')
+    ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com a letra reserva")
     ctx.close()
     return falhas
 
