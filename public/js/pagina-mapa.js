@@ -113,14 +113,6 @@ const D_GOV={
   TO:{w:'Vicentinho Júnior',wp:'PSDB',pct:64.5,r:'Prof. Dorinha',rp:'UNIÃO',rpct:35.5,turno:2,wv:562083,rv:309076,a:1180466,c:953385,b:20323,n:61903}
 };
 
-// ── Party color mapping ──
-const PARTY_COLORS={
-  PT:'#cc0000',PL:'#1d4690',PSD:'#0077b6',MDB:'#228b22',PP:'#3498db',
-  REPUBLICANOS:'#00897b',PSDB:'#2980b9',PDT:'#d35400',PSB:'#e74c3c',
-  'UNIÃO':'#5e35b1',PODE:'#16a085',NOVO:'#e67e22',AVANTE:'#e67e22'
-};
-function partyColor(p){return PARTY_COLORS[p]||'#7d776c'}
-
 // Full state names with proper accents
 const NM={
   AC:'Acre',AL:'Alagoas',AM:'Amazonas',AP:'Amapá',BA:'Bahia',CE:'Ceará',
@@ -357,14 +349,14 @@ function showGovInfo(name, uf, g){
     html +=
       '<div class="ib-vs">'+
         '<div class="ib-cd" style="flex:1">'+
-          '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';margin-bottom:4px">'+
-          '<div class="ib-pct p-cor" style="--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
+          '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.wp)+';margin-bottom:4px">'+
+          '<div class="ib-pct p-cor" style="--p:'+corDoPartido(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div class="ib-name">'+g.w+'</div>'+
           '<div class="ib-votes">'+fmtV(g.wv)+'</div>'+
         '</div>'+
         '<div class="ib-cd" style="flex:1">'+
-          '<img src="'+rPhoto+'" data-nome="'+escH(g.r)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.rp)+';margin-bottom:4px">'+
-          '<div class="ib-pct p-cor" style="--p:'+partyColor(g.rp)+'">'+dec(g.rpct)+'%</div>'+
+          '<img src="'+rPhoto+'" data-nome="'+escH(g.r)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.rp)+';margin-bottom:4px">'+
+          '<div class="ib-pct p-cor" style="--p:'+corDoPartido(g.rp)+'">'+dec(g.rpct)+'%</div>'+
           '<div class="ib-name">'+g.r+'</div>'+
           '<div class="ib-votes">'+fmtV(g.rv)+'</div>'+
         '</div>'+
@@ -373,26 +365,26 @@ function showGovInfo(name, uf, g){
     // 1º turno: only winner photo, runner-up as secondary text
     html +=
       '<div style="display:flex;align-items:center;gap:14px;margin:10px 0">'+
-        (wPhoto ? '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';flex-shrink:0">' : '')+
+        (wPhoto ? '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+corDoPartido(g.wp)+';flex-shrink:0">' : '')+
         '<div>'+
-          '<div class="p-cor" style="font-family:var(--serif);font-size:1.3em;font-weight:700;--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
+          '<div class="p-cor" style="font-family:var(--serif);font-size:1.3em;font-weight:700;--p:'+corDoPartido(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div style="font-weight:600">'+g.w+'</div>'+
-          '<div class="p-cor" style="font-size:var(--tipo-margem-font-size);--p:'+partyColor(g.wp)+'">'+g.wp+'</div>'+
+          '<div class="p-cor" style="font-size:var(--tipo-margem-font-size);--p:'+corDoPartido(g.wp)+'">'+g.wp+'</div>'+
         '</div>'+
       '</div>';
   }
 
-  html += '<div class="ib-bar"><div style="width:'+g.pct+'%;background:'+partyColor(g.wp)+'"></div><div style="width:'+g.rpct+'%;background:'+partyColor(g.rp)+'"></div></div>';
+  html += '<div class="ib-bar"><div style="width:'+g.pct+'%;background:'+corDoPartido(g.wp)+'"></div><div style="width:'+g.rpct+'%;background:'+corDoPartido(g.rp)+'"></div></div>';
 
   if (g.turno === 2 && g.wv) {
     var diff2 = Math.abs(g.wv - g.rv);
     html +=
-      '<div class="ib-row"><span class="d">Margem</span><span class="p-cor" style="--p:'+partyColor(g.wp)+';font-weight:700">'+g.w+' +'+fmtV(diff2)+'</span></div>'+
+      '<div class="ib-row"><span class="d">Margem</span><span class="p-cor" style="--p:'+corDoPartido(g.wp)+';font-weight:700">'+g.w+' +'+fmtV(diff2)+'</span></div>'+
       '<div class="ib-row"><span class="d">Comparecimento</span><span>'+pct(g.c,g.a)+'%</span></div>'+
       '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(g.b)+'/'+fmtV(g.n)+'</span></div>';
   } else {
     html +=
-      '<div class="ib-row"><span class="d">2º lugar</span><span>'+g.r+' <span class="p-cor" style="--p:'+partyColor(g.rp)+'">'+g.rp+'</span> '+dec(g.rpct)+'%</span></div>'+
+      '<div class="ib-row"><span class="d">2º lugar</span><span>'+g.r+' <span class="p-cor" style="--p:'+corDoPartido(g.rp)+'">'+g.rp+'</span> '+dec(g.rpct)+'%</span></div>'+
       '<div class="ib-row"><span class="d">Turno</span><span>Eleito no 1º turno</span></div>';
   }
 
@@ -412,7 +404,7 @@ function govDoMun(p) {
   }
   return {a: cand(0), b: cand(2), validos: m[4], aptos: m[5], comp: m[6], brancos: m[7], nulos: m[8]};
 }
-function govMunCor(r) { return !r ? '#333' : r.b && r.a.votos === r.b.votos ? '#7d776c' : partyColor(r.a.partido); }
+function govMunCor(r) { return !r ? '#333' : r.b && r.a.votos === r.b.votos ? corDoPartido('', true) : corDoPartido(r.a.partido, true); }
 function govMunOpacidade(r) {
   return r ? Math.min(0.8, 0.35 + (r.a.votos - (r.b ? r.b.votos : 0)) / r.validos * 0.5) : 0.3;
 }
@@ -427,19 +419,19 @@ function showGovMunInfo(p) {
   var lados = r.b ? [r.a, r.b] : [r.a];
   html += '<div class="ib-vs">' + lados.map(function(c) {
     var foto = c.nome === g.w ? govPhoto(p.u) : c.nome === g.r ? govPhotoR(p.u) : '';
-    var cor = partyColor(c.partido);
+    var cor = corDoPartido(c.partido);
     return '<div class="ib-cd" style="flex:1">'+
       (foto ? '<img src="'+foto+'" alt="" data-nome="'+escH(c.nome)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+cor+';margin-bottom:4px">' : '')+
-      '<div class="ib-pct" style="color:'+cor+'">'+pct(c.votos, r.validos)+'%</div>'+
+      '<div class="ib-pct p-cor" style="--p:'+cor+'">'+pct(c.votos, r.validos)+'%</div>'+
       '<div class="ib-name">'+c.nome+' ('+c.partido+')</div>'+
       '<div class="ib-votes">'+fmtV(c.votos)+'</div></div>';
   }).join('') + '</div>';
   html += '<div class="ib-bar">' + lados.map(function(c) {
-    return '<div style="width:'+pctCss(c.votos, r.validos)+'%;background:'+partyColor(c.partido)+'"></div>';
+    return '<div style="width:'+pctCss(c.votos, r.validos)+'%;background:'+corDoPartido(c.partido)+'"></div>';
   }).join('') + '</div>';
   var dif = r.a.votos - (r.b ? r.b.votos : 0);
   html +=
-    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+govMunCor(r)+';font-weight:700">'+(dif ? r.a.nome+' +'+fmtV(dif) : 'Empate')+'</span></div>'+
+    '<div class="ib-row"><span class="d">Margem</span><span class="p-cor" style="--p:'+corDoPartido(dif ? r.a.partido : '')+';font-weight:700">'+(dif ? r.a.nome+' +'+fmtV(dif) : 'Empate')+'</span></div>'+
     '<div class="ib-row"><span class="d">Comparecimento</span><span>'+pct(r.comp, r.aptos)+'%</span></div>'+
     '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(r.brancos)+'/'+fmtV(r.nulos)+'</span></div>'+
     '<div class="ib-row"><span class="d">Turno</span><span>'+g.turno+'º turno</span></div>'+
@@ -454,7 +446,7 @@ function makeTooltip(uf, name, lula, flavio, total) {
   if (cargoMode==='governador' && uf && D_GOV[uf]) {
     var g = D_GOV[uf];
     return flagHtml + '<b>' + (name || uf) + '</b>' + (uf && name ? ' (' + uf + ')' : '') + '<br>' +
-      '<span class="p-cor" style="--p:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') '+dec(g.pct)+'%</span>';
+      '<span class="p-cor" style="--p:'+corDoPartido(g.wp)+'">'+g.w+' ('+g.wp+') '+dec(g.pct)+'%</span>';
   }
   var isL = lula > flavio;
   var wp = isL ? pct(lula, total) : pct(flavio, total);
@@ -602,6 +594,19 @@ function recolorMunGov(){
   });
 }
 
+// ── Troca de tema ──
+// O canvas não acompanha var(): as cores de partido têm de ser pintadas de novo.
+function repintarPartidos(){
+  if(cargoMode!=='governador')return;
+  if(stateLayer)stateLayer.eachLayer(function(layer){
+    var g=D_GOV[layer.feature.properties.s];
+    if(g)layer.setStyle({fillColor:corDoPartido(g.wp,true)});
+  });
+  recolorMunGov();
+}
+new MutationObserver(repintarPartidos).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',repintarPartidos);
+
 // ── Cargo toggle: restyle map for presidente/governador ──
 function updateMapForCargo(){
   // Re-style states
@@ -615,7 +620,7 @@ function updateMapForCargo(){
       } else {
         var g=D_GOV[uf];
         if(!g)return;
-        layer.setStyle({fillColor:partyColor(g.wp),fillOpacity:0.65});
+        layer.setStyle({fillColor:corDoPartido(g.wp,true),fillOpacity:0.65});
       }
     });
   }
@@ -705,7 +710,7 @@ function updateSidebarForCargo(){
       var p=sorted[i];
       var govs=partyGovs[p]||[];
       html+='<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">';
-      html+='<div class="p-cor" style="font-family:var(--serif);font-size:1.1em;font-weight:700;--p:'+partyColor(p)+';min-width:20px;text-align:right">'+partyCounts[p]+'</div>';
+      html+='<div class="p-cor" style="font-family:var(--serif);font-size:1.1em;font-weight:700;--p:'+corDoPartido(p)+';min-width:20px;text-align:right">'+partyCounts[p]+'</div>';
       html+='<div style="font-size:var(--tipo-margem-font-size);color:var(--muted);min-width:50px;white-space:nowrap">'+p+'</div>';
       html+='<div style="display:flex;flex-wrap:wrap;gap:3px;flex:1;justify-content:center">';
       for(var j=0;j<govs.length;j++){
@@ -717,16 +722,16 @@ function updateSidebarForCargo(){
         var barR=(100-parseFloat(barW)).toFixed(1);
         var fl=FLAGS[gv.uf]?'<img class="flag" src="'+FLAGS[gv.uf]+'" alt="" style="width:16px;height:11px;vertical-align:middle;margin-right:3px;border-radius:2px">':'';
         html+='<div class="gov-photo">';
-        html+='<img src="'+(gv.photo||'')+'" data-nome="'+escH(gv.name)+'" data-iniciais="'+gv.uf+'" style="width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid '+partyColor(p)+'">';
+        html+='<img src="'+(gv.photo||'')+'" data-nome="'+escH(gv.name)+'" data-iniciais="'+gv.uf+'" style="width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid '+corDoPartido(p)+'">';
         html+='<div class="gov-tip-data" hidden>';
         html+='<div class="gt-name">'+fl+(NM[gv.uf]||gv.uf)+'</div>';
-        html+='<div class="gt-state p-cor" style="--p:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') · '+turnoLabel+'</div>';
+        html+='<div class="gt-state p-cor" style="--p:'+corDoPartido(g.wp)+'">'+g.w+' ('+g.wp+') · '+turnoLabel+'</div>';
         if(g.turno===2 && g.wv){
-          html+='<div class="gt-bar"><div style="width:'+barW+'%;background:'+partyColor(g.wp)+'"></div><div style="width:'+barR+'%;background:'+partyColor(g.rp)+'"></div></div>';
-          html+='<div class="gt-row"><span class="p-cor" style="--p:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">×</span><span class="p-cor" style="--p:'+partyColor(g.rp)+'">'+dec(rPct)+'%</span></div>';
+          html+='<div class="gt-bar"><div style="width:'+barW+'%;background:'+corDoPartido(g.wp)+'"></div><div style="width:'+barR+'%;background:'+corDoPartido(g.rp)+'"></div></div>';
+          html+='<div class="gt-row"><span class="p-cor" style="--p:'+corDoPartido(g.wp)+'">'+dec(wPct)+'%</span><span class="d">×</span><span class="p-cor" style="--p:'+corDoPartido(g.rp)+'">'+dec(rPct)+'%</span></div>';
           html+='<div class="gt-row"><span class="d">'+g.r+' ('+g.rp+')</span></div>';
         } else {
-          html+='<div class="gt-row" style="margin-top:4px"><span class="p-cor" style="font-weight:600;--p:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">dos válidos</span></div>';
+          html+='<div class="gt-row" style="margin-top:4px"><span class="p-cor" style="font-weight:600;--p:'+corDoPartido(g.wp)+'">'+dec(wPct)+'%</span><span class="d">dos válidos</span></div>';
         }
         html+='</div></div>';
       }
@@ -738,7 +743,7 @@ function updateSidebarForCargo(){
     for(var i=0;i<sorted.length;i++){
       var p=sorted[i];
       var pctW=(partyCounts[p]/27*100).toFixed(1);
-      barHtml+='<span style="width:'+pctW+'%;background:'+partyColor(p)+';display:block;height:100%"></span>';
+      barHtml+='<span style="width:'+pctW+'%;background:'+corDoPartido(p)+';display:block;height:100%"></span>';
     }
     barEl.innerHTML=barHtml;
   } else {
@@ -787,20 +792,20 @@ function updateRegionListForCargo(){
       for(var j=0;j<sorted.length;j++){
         var p=sorted[j];
         var w=(partyCounts[p]/ufs.length*100).toFixed(1);
-        barHtml+='<div style="width:'+w+'%;background:'+partyColor(p)+'"></div>';
+        barHtml+='<div style="width:'+w+'%;background:'+corDoPartido(p)+'"></div>';
       }
       var topParty=sorted[0];
       ri.innerHTML=
-        '<div class="ap p-cor" style="border-color:'+partyColor(topParty)+';--p:'+partyColor(topParty)+'">'+ufs.length+'</div>'+
+        '<div class="ap p-cor" style="border-color:'+corDoPartido(topParty)+';--p:'+corDoPartido(topParty)+'">'+ufs.length+'</div>'+
         '<div style="flex:1"><div class="rn">'+name+'</div>'+
         '<div class="rb">'+barHtml+'</div></div>'+
-        '<div class="rp"><span class="p-cor" style="--p:'+partyColor(topParty)+';font-weight:700">'+topParty+'</span></div>'+
+        '<div class="rp"><span class="p-cor" style="--p:'+corDoPartido(topParty)+';font-weight:700">'+topParty+'</span></div>'+
         '<div class="chevron">&#9660;</div>';
       var detail=document.createElement('div');detail.className='ri-detail';
       var detailHtml='';
       for(var i=0;i<ufs.length;i++){
         var g=D_GOV[ufs[i]];
-        if(g) detailHtml+='<div style="padding:2px 0"><span class="p-cor" style="font-weight:700;--p:'+partyColor(g.wp)+'">'+ufs[i]+'</span> '+g.w+' ('+g.wp+') '+dec(g.pct)+'%</div>';
+        if(g) detailHtml+='<div style="padding:2px 0"><span class="p-cor" style="font-weight:700;--p:'+corDoPartido(g.wp)+'">'+ufs[i]+'</span> '+g.w+' ('+g.wp+') '+dec(g.pct)+'%</div>';
       }
       detail.innerHTML=detailHtml;
       (function(r,d){r.addEventListener('click',function(){r.classList.toggle('open');d.classList.toggle('show')})})(ri,detail);
@@ -823,8 +828,8 @@ function updateStateListForCargo(){
       var row=document.createElement('div');row.className='sr';
       row.innerHTML=
         '<div class="su">'+uf+'</div>'+
-        '<div class="sb"><div style="width:'+g.pct+'%;background:'+partyColor(g.wp)+'"></div><div style="width:'+g.rpct+'%;background:'+partyColor(g.rp)+'"></div></div>'+
-        '<div class="sp p-cor" style="--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>';
+        '<div class="sb"><div style="width:'+g.pct+'%;background:'+corDoPartido(g.wp)+'"></div><div style="width:'+g.rpct+'%;background:'+corDoPartido(g.rp)+'"></div></div>'+
+        '<div class="sp p-cor" style="--p:'+corDoPartido(g.wp)+'">'+dec(g.pct)+'%</div>';
       (function(u){row.addEventListener('click',function(){
         if(stateLayer){
           stateLayer.eachLayer(function(layer){
@@ -852,7 +857,7 @@ function loadStates() {
           if (cargoMode==='governador') {
             var g = D_GOV[uf];
             return {
-              fillColor: g ? partyColor(g.wp) : '#333',
+              fillColor: g ? corDoPartido(g.wp, true) : '#333',
               fillOpacity: 0.65,
               weight: 1.5,
               color: 'rgba(20,19,15,0.8)',
@@ -895,7 +900,7 @@ function loadStates() {
           layer.on('mouseout', function() {
             if(cargoMode==='governador'){
               var g=D_GOV[uf];
-              if(g) layer.setStyle({fillColor:partyColor(g.wp),fillOpacity:0.65,weight:1.5,color:'rgba(20,19,15,0.8)'});
+              if(g) layer.setStyle({fillColor:corDoPartido(g.wp,true),fillOpacity:0.65,weight:1.5,color:'rgba(20,19,15,0.8)'});
             } else {
               if (stateLayer) stateLayer.resetStyle(layer);
             }
@@ -971,7 +976,7 @@ function loadMunicipalities() {
               var r=govDoMun(p);
               showGovMunInfo(p);
               layer.setTooltipContent((FLAGS[p.u]?'<img class="flag" src="'+FLAGS[p.u]+'" alt=""> ':'')+'<b>'+(p.n||'')+'</b> ('+p.u+')<br>'+
-                (r ? '<span class="p-cor" style="--p:'+partyColor(r.a.partido)+'">'+r.a.nome+' ('+r.a.partido+') '+pct(r.a.votos,r.validos)+'%</span>' : 'Sem dado'));
+                (r ? '<span class="p-cor" style="--p:'+corDoPartido(r.a.partido)+'">'+r.a.nome+' ('+r.a.partido+') '+pct(r.a.votos,r.validos)+'%</span>' : 'Sem dado'));
             } else {
               showInfo(p.n||'', p.u||'', lula, flavio, aptos, comp, brancos, nulos);
               // Restore presidente tooltip (may have been changed by governor mode)
@@ -1152,7 +1157,7 @@ function updateLayers() {
       stateLayer.eachLayer(function(layer){
         var uf=layer.feature.properties.s;
         var g=D_GOV[uf];
-        if(g) layer.setStyle({fillColor:partyColor(g.wp),fillOpacity:0.65});
+        if(g) layer.setStyle({fillColor:corDoPartido(g.wp,true),fillOpacity:0.65});
       });
     }
     // Color municipalities by governor results
@@ -1454,14 +1459,14 @@ buildStateList();
       var g = D_GOV[m.uf];
       if (g) {
         label = g.w + ' (' + g.wp + ')';
-        col= partyColor(g.wp);
+        col= corDoPartido(g.wp);
       } else {
         label = m.pct + '%'; col= m.isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)';
       }
     } else if (cargoMode === 'governador' && m.type === 'municipio') {
       var r = m.p && govDoMun(m.p);
       label = r ? r.a.nome + ' (' + r.a.partido + ') ' + pct(r.a.votos, r.validos) + '%' : 'Sem dado';
-      col= r ? partyColor(r.a.partido) : 'var(--muted)';
+      col= r ? corDoPartido(r.a.partido) : 'var(--muted)';
     } else {
       label = m.pct + '%';
       col= m.isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)';
