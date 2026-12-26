@@ -175,6 +175,9 @@ class Conferidor:
             if p["cargo"] == "presidente" and p["resultado"]:
                 pares.append((f"politicos.json, votos de {p['nome']}", n1["votos"][str(p["numero"])],
                               p["resultado"]["votos"]))
+        self.fichas_2t(ler("politicos.json"), "politicos.json", pares)
+        js = (self.pasta / "data" / "politicos.js").read_text(encoding="utf-8")
+        self.fichas_2t(json.loads(js[js.index("{"):js.rindex("}") + 1]), "politicos.js", pares)
         cidades = ler("zz_data.json")
         for k, i in (("13", 2), ("22", 3)):
             pares.append((f"exterior, 2º turno, {k}: zz_data.json + seções de junta",
@@ -188,6 +191,30 @@ class Conferidor:
             self.conferidos += 1
             if aqui != la:
                 self.item("scripts/conferir_numeros.py", None, "base: " + campo, br(aqui), br(la or 0))
+
+    def fichas_2t(self, fichas, arq, pares):
+        """Todo finalista do 2º turno mostra os votos dele na ficha, e só eles."""
+        certos = {("BR", k): v for k, v in self.b.nac["pres_2t"]["votos"].items()}
+        for uf, u in self.b.d["gov_2t"].items():
+            certos.update({(uf.upper(), k): v for k, v in u["votos"].items()})
+        grupos = {}
+        for p in fichas.values():
+            if p["cargo"] not in ("presidente", "governador"):
+                continue
+            chave, r = (p["estado"], str(p["numero"])), p.get("resultado2t") or {}
+            votos = certos.pop(chave, None)
+            if votos is None and not r:
+                continue
+            pares.append((f"{arq}, 2º turno de {p['nome']}", votos or 0, r.get("votos")))
+            grupos.setdefault(chave[0], []).append((votos or 0, r, p["nome"]))
+        pares.append((f"{arq}, finalistas sem ficha", 0, len(certos)))
+        for lista in grupos.values():
+            total, maior = sum(v for v, _, _ in lista), max(v for v, _, _ in lista)
+            for v, r, nome in lista:
+                pares.append((f"{arq}, % em centésimos de {nome} no 2º turno",
+                              round(10000 * v / total) if total else 0, round(100 * (r.get("pct") or 0))))
+                pares.append((f"{arq}, {nome} eleito no 2º turno (1 = sim)", int(v == maior),
+                              int(r.get("situacao") == "Eleito")))
 
     def votos_grandes(self):
         """Todo número de 7 dígitos ou mais tem que existir na base."""
