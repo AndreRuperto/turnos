@@ -154,7 +154,7 @@ O que o `mun_gov_geo.json` contém (refeito em 26/12/2026):
 - `cand`: por UF, número → nome e partido.
 - `mun`: por código do IBGE, `[nº do 1º, votos, nº do 2º, votos, válidos, aptos, comparecimento, brancos, nulos]`. O 1º é o mais votado **no município**, que pode não ser o eleito: em 703 dos 5.571 municípios não foi.
 - O percentual é sobre os votos nominais dos boletins. No 1º turno de SE e RJ ele difere do resultado oficial por causa de votos anulados depois.
-- 5 municípios não têm polígono em `mun_geo.json` (Santa Cruz de Minas, Boa Esperança do Norte, Águas de São Pedro, Rio Grande da Serra e Taboão da Serra). Entram com a chave `tse:UFccccc`, para a soma fechar com o total do estado, e não aparecem no mapa.
+- Boa Esperança do Norte (MT) não tem polígono em `mun_geo.json`: a API de malhas do IBGE ainda não traz o município. Entra com a chave `tse:MT73709`, para a soma fechar com o total do estado, e não aparece no mapa. Os contornos de Santa Cruz de Minas, Águas de São Pedro, Rio Grande da Serra e Taboão da Serra vieram dessa API em 26/12/2026.
 - A versão anterior guardava só `[mais votado, segundo]`, sem dizer quem era quem, e o mapa dava todos os municípios ao eleito. O `conferir_numeros.py` agora confere as somas por candidato e por UF.
 
 O que o `transferencia.json` contém: uma regressão ecológica por município, incluindo as cidades do exterior, que estima para onde foram os votos de cada candidato eliminado.

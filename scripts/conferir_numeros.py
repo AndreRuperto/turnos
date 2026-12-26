@@ -70,8 +70,8 @@ def br(valor, casas=0):
     return s.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-# Santa Cruz de Minas, Boa Esperança do Norte, Águas de São Pedro, Rio Grande da Serra e Taboão da Serra
-SEM_CONTORNO = ["tse:MG41467", "tse:MT73709", "tse:SP61115", "tse:SP69833", "tse:SP71579"]
+# Boa Esperança do Norte: criado depois da malha que a API do IBGE serve
+SEM_CONTORNO = ["tse:MT73709"]
 
 
 class Base:

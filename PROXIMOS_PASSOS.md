@@ -36,7 +36,7 @@
 - [x] Contorno que sobrava ao trocar de destaque: PR 12 com merge e conferido no ar em 26/12/2026.
 - [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
 - [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
-- [ ] **PR dos municípios** (`fix/mapa-municipios-sem-dado`): 9 polígonos ligados aos dados. Faltam 5 sem polígono, que dependem de baixar o contorno do IBGE (Boa Esperança do Norte saiu de Sorriso e Nova Ubiratã, então os três mudam juntos).
+- [ ] **PR dos municípios** (`fix/mapa-municipios-sem-dado`): 9 polígonos ligados aos dados e 4 contornos novos, da API do IBGE. Falta Boa Esperança do Norte (MT), que a API não traz; saiu de Sorriso e Nova Ubiratã, então os três mudam juntos. A malha está em `MT_Municipios_2025.zip` (9,5 MB), no geoftp do IBGE.
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
   - A ajuda da legenda diz que cor escura é vitória acima de 60%, mas na escala a cor fica mais viva com a margem.
