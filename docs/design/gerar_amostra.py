@@ -50,7 +50,8 @@ def contraste(a, b):
     return f"{(a + .05) / (b + .05):.2f}".replace(".", ",")
 
 
-OPCOES = [("verde", "#13864e", "Verde da proposta"), ("escuro", "#0b4a2c", "Verde bem escuro"), ("tinta", "#1d1b17", "Preto (claro no fundo escuro)")]
+OPCOES = [("verde", "#13864e", "Verde da proposta"), ("escuro", "#0b4a2c", "Verde bem escuro"), ("tinta", "#1d1b17", "Preto (claro no fundo escuro)"),
+          ("ocre", "#8a6d1c", "Ocre de hoje")]
 botoes = "".join(
     f'<label><input type="radio" name="cor" id="cor-{i}" value="{h}" data-razao="{contraste("#e9e8e5" if i == "tinta" else h, COR["MDB"])}"{" checked" if not n else ""}>'
     f'<i style="background:{h}"></i>{t}</label>' for n, (i, h, t) in enumerate(OPCOES))

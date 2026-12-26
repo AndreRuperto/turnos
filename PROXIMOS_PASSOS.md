@@ -1,6 +1,6 @@
 # Próximos passos
 
-26/12/2026. PR 3 aberto com `feat/lote-3-tokens-e-mapa`, sem merge. `fix/governador-por-municipio` sai dela, sem PR. Nada disso está no ar.
+26/12/2026. PR 3 (mapa no celular) e PR 4 (governador por município) com merge e conferidos no ar em https://1e2turnos.up.railway.app. A amostra do visual está em `design/amostra-boletim-de-urna`, sem PR e fora do site.
 
 ## Feito
 - Lotes 1 (dados) e 2 (segurança) do plano `docs/planos/2026-12-26-correcoes-e-visual.md` entraram na `main` pelo PR 2 e estão no ar. A seção "Estado" do plano é anterior ao merge: vale este arquivo.
@@ -23,7 +23,12 @@
 - `scripts/seed_analytics.js` com a flag `--sim-apagar-tudo`.
 
 ## A fazer
-- [ ] André: merge do PR 3; PR da correção de governador; aprovar ou mudar a rota do `docs/design/DESIGN.md` depois de ver `docs/design/amostra.html`.
+- [ ] André: decidir a rota do visual (pendente), depois de ver `docs/design/amostra.html`. Avaliações de 26/12/2026:
+  - Segunda opinião (visualização de dados): sem serifa, 88 px sem crescer até 128, cantos retos, botão em tinta.
+  - Designer sênior da banca, pessoa avulsa: 6,25 proposta, não verificada, fora do histórico. Aprovaria com ressalvas; os mesmos quatro pontos, mas com 88 px também no celular e até 128 px em tela larga.
+  - Pedido dela: resultado em duas linhas, marca própria, picote só entre os turnos.
+  - As duas avaliaram antes de a amostra mostrar o botão ocre de hoje.
+- [ ] Primeiro passo se aprovado: unificar `data-tema`/`data-theme`, depois aplicar só na página do 2º turno.
 - [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
 - [ ] Lote 3, parte 2: aplicar os tokens nas páginas e o resto do lote no plano. Unificar `data-tema` (tokens) com `data-theme` (site).
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
