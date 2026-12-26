@@ -137,7 +137,8 @@ O arquivo também abre no pandas (`pd.read_parquet`) e no Power BI. No Excel nã
 |---|---|---|
 | `turnos_data.json` | BU do TSE (Parquet) | `build_turnos_parquet.py` |
 | `transferencia.json` | BU do TSE → `mun_turnos.csv` | `build_mun_turnos_parquet.py` + `build_transferencia.py` |
-| `mun_geo.json`, `mun_gov_geo.json` | 2º turno por município + malha do IBGE | `build_mapa_mun.py` (ainda não migrado para o Parquet) |
+| `mun_geo.json` | presidente, 2º turno, por município + malha do IBGE | `build_mapa_mun.py` (só no projeto local `apuracao-urnas`, ainda não migrado para o Parquet) |
+| `mun_gov_geo.json` | governador por município, no turno que decidiu cada estado | `build_gov_mun.py extrair` e `montar` |
 | `zz_data.json` | 2º turno no exterior + locais de votação do TSE | `build_zz.py` (lê `dados_limpos/zz.csv`, do crawler antigo) |
 | `highlights.json` | destaques por município no 2º turno | ainda não migrado para o Parquet; os valores conferem com o BU |
 | `state_borders.json`, `brazil-simple.json`, `ra_geo.json` | geometria (IBGE; regiões administrativas do DF) | `build_borders.py` |
@@ -147,6 +148,13 @@ O que o `turnos_data.json` contém:
 - `pres_1t`, `pres_2t`, `gov_1t`, `gov_2t`: por UF, com aptos, comparecimento, votos por número, brancos e nulos. O exterior fica de fora.
 - `depfed_partidos`: votos para deputado federal (nominais e de legenda) por partido, usando os 2 primeiros dígitos do número.
 - `migration` e `swings`: comparação entre turnos por município.
+
+O que o `mun_gov_geo.json` contém (refeito em 26/12/2026):
+- `cand`: por UF, número → nome e partido.
+- `mun`: por código do IBGE, `[nº do 1º, votos, nº do 2º, votos, válidos, aptos, comparecimento, brancos, nulos]`. O 1º é o mais votado **no município**, que pode não ser o eleito: em 703 dos 5.571 municípios não foi.
+- O percentual é sobre os votos nominais dos boletins. No 1º turno de SE e RJ ele difere do resultado oficial por causa de votos anulados depois.
+- 14 municípios não têm polígono identificado em `mun_geo.json`. Entram com a chave `tse:UFccccc`, para a soma fechar com o total do estado, e não aparecem no mapa.
+- A versão anterior guardava só `[mais votado, segundo]`, sem dizer quem era quem, e o mapa dava todos os municípios ao eleito. O `conferir_numeros.py` agora confere as somas por candidato e por UF.
 
 O que o `transferencia.json` contém: uma regressão ecológica por município, incluindo as cidades do exterior, que estima para onde foram os votos de cada candidato eliminado.
 - **A2:** mínimos quadrados com coeficientes entre 0 e 1 e controles regionais.
