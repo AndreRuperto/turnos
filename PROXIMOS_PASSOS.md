@@ -40,11 +40,7 @@
 - [x] Governador no 1º turno: PR 14 com merge e conferido no ar em 26/12/2026.
 - [x] Municípios: PR 13 com merge e conferido no ar em 26/12/2026. Os 5.571 municípios têm contorno e resultado: 9 polígonos ligados aos dados e 5 contornos novos do IBGE.
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
-- [ ] Lote 4 ([PR 16](https://github.com/AndreRuperto/turnos/pull/16), **sem merge**). Decisões do André em 26/12/2026: apagar as sobras, licença MIT e retenção de 90 dias. Tudo feito na branch.
-  - **No merge**, o servidor passa a apagar do banco de produção as visitas com mais de 90 dias, ao subir e de hora em hora. Não tem volta.
-  - Depois do merge: conferir a página `/privacidade.html` no ar e o log da Railway ("Retenção: N registros...").
-  - Não testado num Postgres de verdade: o teste usa banco de mentira.
-  - Mantidos: `public/assets/simbolo/`, variações de logo e a amostra em `docs/design/`.
+- [x] Lote 4 (README, sobras, licença MIT, privacidade e retenção de 90 dias): PR 16 com merge e conferido no ar em 26/12/2026. O servidor apaga visitas com mais de 90 dias ao subir e de hora em hora.
 - [ ] O `index.html` ainda tem o título "1turno".
 - [ ] Os rodapés apontam para `github.com/AndreRuperto/1turno` (redireciona para `turnos`).
 - [ ] Pendências de dados: países na seção do exterior.
