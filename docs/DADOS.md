@@ -184,7 +184,7 @@ Depois de regerar, estes números têm que bater:
    - 1º turno: 30 seções (1.348 comparecimentos), sendo 2 em MG (Belo Horizonte z39 s168 e Piedade dos Gerais z47 s41) e 28 no exterior.
    - 2º turno: 29 seções, todas no exterior (831 comparecimentos).
    - O BU do Portal **inclui** essas seções. O crawler antigo de `bu.dat` deixava todas de fora.
-2. **Exterior (ZZ).** No `turnos_data.json` o exterior fica separado, na chave `exterior` (desde 26/12/2026). O `transferencia.json` já soma tudo: são 5.571 municípios e 144 cidades do exterior. 27 cidades do exterior só têm seção apurada por junta num dos turnos, por isso só aparecem com os dados novos.
+2. **Exterior (ZZ).** No `turnos_data.json` o exterior fica separado, na chave `exterior` (desde 26/12/2026). O `transferencia.json` já soma tudo: são 5.571 municípios e 144 cidades do exterior. 27 cidades do exterior só têm seção apurada por junta num dos turnos, por isso só aparecem com os dados novos. O país de cada cidade está em `scripts/exterior_paises.json`, com os votos do 2º turno somados. São 101 países e territórios: Guiana Francesa, Hong Kong, Palestina e Taiwan contam em separado.
 3. **Aptos e comparecimento se repetem em todas as linhas da seção.** Some uma vez por seção (`SELECT DISTINCT ...`), senão o total fica multiplicado pelo número de candidatos.
 4. **Código de município do TSE é diferente do IBGE.** Para juntar com mapas, use a tabela de correspondência (o `build_mapa_mun.py` casa por nome e UF).
 5. **Duas linhas sem cargo no 2º turno.** São seções de Trípoli e Ciudad Guayana (ZZ) com comparecimento zero: `CD_CARGO_PERGUNTA = −1` e nenhum voto. Não afetam nenhuma soma.
