@@ -17,6 +17,7 @@ Uma regra que não acha mais o seu trecho também conta como divergência: se a 
 mudou, a regra muda junto, senão o número deixa de ser conferido sem ninguém notar.
 """
 import argparse
+import csv
 import importlib.util
 import json
 import re
@@ -48,6 +49,10 @@ REGIOES = {
     "Norte": "ac am ap pa ro rr to", "Nordeste": "al ba ce ma pb pe pi rn se",
     "Centro-Oeste": "df go ms mt", "Sudeste": "es mg rj sp", "Sul": "pr rs sc",
 }
+
+# Países da América Latina com voto no 2º turno (texto da seção do exterior no 2turno.html).
+AMERICA_LATINA = """Argentina,Bolívia,Chile,Colômbia,Costa Rica,Cuba,Equador,El Salvador,Guatemala,Haiti,Honduras,
+México,Nicarágua,Panamá,Paraguai,Peru,República Dominicana,Uruguai,Venezuela""".replace("\n", "").split(",")
 
 # O que está nas páginas e este script não tem como conferir com os dados do repositório.
 NAO_CONFERIDOS = [
@@ -312,6 +317,48 @@ class Conferidor:
         self.regra(a, "Lula 2T", r'<div class="p">([\d,]+)%</div>[^<]*<div class="n">LULA', l2)
         self.regra(a, "Flávio 2T", r'<div class="p">([\d,]+)%</div>[^<]*<div class="n">F\. BOLSONARO', f2)
 
+    def exterior_por_pais(self, caminho_csv):
+        """exterior_paises.json diz de que país é cada cidade do exterior, com a soma dos boletins."""
+        a, certo = "2turno.html", EXTERIOR["pres_2t"]["votos"]
+        paises = json.loads((RAIZ / "scripts" / "exterior_paises.json").read_text(encoding="utf-8"))
+        for k in ("13", "22"):
+            self.igual("exterior_paises.json", f"soma do {k}", sum(p[k] for p in paises.values()), certo[k])
+        codigos = [c for p in paises.values() for c in p["cidades"]]
+        self.igual("exterior_paises.json", "cidades, sem repetir", len(set(codigos)), self.b.d["exterior"]["pres_2t"]["cidades"])
+        self.igual("exterior_paises.json", "cidades repetidas", len(codigos) - len(set(codigos)), 0)
+        if caminho_csv.exists():
+            with caminho_csv.open(encoding="utf-8") as arq:
+                zz = {l["cd_mun"]: l for l in csv.DictReader(arq) if l["uf"] == "ZZ"}
+            for nome, p in paises.items():
+                for k in ("13", "22"):
+                    soma = sum(int(zz[c][f"v{k}_2t"]) for c in p["cidades"] if c in zz)
+                    self.igual("exterior_paises.json", f"{nome}, votos do {k}", p[k], soma)
+
+        lula = sum(p["13"] > p["22"] for p in paises.values())
+        flavio = sum(p["22"] > p["13"] for p in paises.values())
+        self.regra(a, "países com Lula na frente", r"liderando em (\d+) países", (lula, "votos"))
+        self.regra(a, "países com Flávio na frente", r"Flávio venceu em (\d+), com destaque", (flavio, "votos"))
+        self.regra(a, "países nos cartões", r"no exterior \((\d+) países e territórios\)</div></div>\s*<div[^>]*><div[^>]*>[\d,]+%</div><div[^>]*>Flávio no exterior \((\d+) países",
+                   (lula, "votos"), (flavio, "votos"))
+        self.regra(a, "Flávio no exterior", r"([\d,]+)%</div><div class=\"lbl\">Flávio no exterior",
+                   (100 * certo["22"] / sum(certo.values()), "pct"))
+        self.regra(a, "América Latina", r"Flávio venceu em (\d+) dos (\d+) países da América Latina",
+                   (sum(paises[p]["22"] > paises[p]["13"] for p in AMERICA_LATINA), "votos"), (len(AMERICA_LATINA), "votos"))
+        ini, corpo = self.bloco(a, "<h3>Destaques por país</h3>", "</table>")
+        linhas = list(re.finditer(r"<tr><td>([^<]+)</td><td class=\"n\">([\d,]+)%</td><td class=\"n\">([\d,]+)%</td><td>.*?>(\w+)</span>", corpo))
+        self.igual(a, "destaques por país, linhas", len(linhas), corpo.count("<tr><td>"))
+        for m in linhas:
+            p = paises.get(m[1])
+            if not p:
+                self.item(a, self.linha(a, ini + m.start()), "país da tabela", m[1], "nome que está em scripts/exterior_paises.json")
+                continue
+            for i, k in ((2, "13"), (3, "22")):
+                self.compara(a, ini + m.start(), f"{m[1]}, {k} %", m[i], 100 * p[k] / (p["13"] + p["22"]), "pct")
+            self.igual(a, f"{m[1]}, vencedor", m[4], "Lula" if p["13"] > p["22"] else "Flávio")
+        for rotulo, nome in (("EUA", "Estados Unidos"), ("Japão", "Japão"), ("Israel", "Israel")):
+            p = paises[nome]
+            self.regra(a, f"{nome} no texto", rotulo + r" \(([\d,]+)%\)", (100 * p["22"] / (p["13"] + p["22"]), "pct"))
+
     def texto_por_uf(self):
         b, a = self.b, "2turno.html"
         pc = lambda t, u, k: (b.pct(t, u, k), "pct")
@@ -540,6 +587,7 @@ class Conferidor:
         self.analise()
         self.votos_grandes()
         self.nacionais()
+        self.exterior_por_pais(caminho_csv)
         self.texto_por_uf()
         self.listas_por_uf()
         self.cidades(caminho_csv)
