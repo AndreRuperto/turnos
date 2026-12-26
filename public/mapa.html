@@ -203,6 +203,16 @@ main.mapa{flex:1;min-height:0;gap:0}
 .ri,.sr,.lg-row,.dd-item{min-height:28px}
 :is(.ri,.sr,.lg-row,.dd-item):focus-visible{outline-offset:-2px}
 .side:focus{outline:0}
+/* destaques: ponto e nome no mapa, lista completa na lateral */
+.dt-ponto i{display:block;width:10px;height:10px;box-sizing:border-box;border:2px solid #ffd740;border-radius:50%}
+.dt-rot{background:var(--surface);color:var(--fg);border:1px solid var(--line);font:600 12px/18px var(--sans);text-align:center;white-space:nowrap;pointer-events:none}
+.dlist{list-style:none;margin:0;padding:0}
+.dlist button{display:flex;justify-content:space-between;align-items:center;gap:var(--espaco-2);width:100%;min-height:32px;padding:4px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.dlist button:hover{background:var(--neutral-soft)}
+.dlist b{flex-shrink:0;font-variant-numeric:tabular-nums}
+.dlist .l{color:var(--cor-candidato-lula-texto)}
+.dlist .f{color:var(--cor-candidato-flavio-texto)}
+.dt-uf{color:var(--muted)}
 </style>
 
 <a class="pular" href="#lateral">Pular para os resultados em texto</a>
@@ -234,7 +244,7 @@ main.mapa{flex:1;min-height:0;gap:0}
       <div class="dd-menu" id="dd-menu">
         <div class="dd-item" data-val=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;opacity:.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Limpar filtro</div>
         <div class="dd-sep"></div>
-        <div class="dd-item" data-val="pop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M12 21V9"/><path d="M22 21V10a1 1 0 0 0-1-1h-3"/><path d="M6 21V10a1 1 0 0 0-1-1H2"/><rect x="1" y="21" width="22" height="0"/></svg> Mais populoso</div>
+        <div class="dd-item" data-val="pop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M12 21V9"/><path d="M22 21V10a1 1 0 0 0-1-1h-3"/><path d="M6 21V10a1 1 0 0 0-1-1H2"/><rect x="1" y="21" width="22" height="0"/></svg> Mais eleitores</div>
         <div class="dd-sep"></div>
         <div class="dd-label" style="color:var(--cor-candidato-lula-texto)">LULA</div>
         <div class="dd-item" data-val="lq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--lula)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M7 20V4l10 8-10 8z"/></svg> Mais votos (qtd)</div>
@@ -258,6 +268,10 @@ main.mapa{flex:1;min-height:0;gap:0}
     <div class="info-box" id="info-box"></div>
   </div>
   <div class="side" id="lateral" tabindex="-1">
+    <div class="pnl" id="destaques" hidden>
+      <div class="pnl-t" id="destaques-t" role="status"></div>
+      <ol class="dlist" id="dlist" aria-labelledby="destaques-t"></ol>
+    </div>
     <div class="nat">
       <div class="bdg">100% apurado &middot; 2&ordm; turno</div>
       <div class="vs">
@@ -560,16 +574,27 @@ function marginCategory(lula, flavio) {
   return 'flavio30';
 }
 
+var currentHighlight=''; // destaque ligado no menu
+
 // ── Map setup ──
 const map = L.map('map', {
   center: [-14.5, -51],
   zoom: 4,
   minZoom: 3,
+  zoomSnap: .25, // em tela estreita o Brasil inteiro cabe em 3,75, não em 4
   maxZoom: 14,
   zoomControl: true,
   attributionControl: false,
   preferCanvas: true
 });
+
+// O país inteiro na tela, do Acre à Paraíba.
+var BRASIL = L.latLngBounds([[-33.8, -74.1], [5.3, -34.7]]);
+function mostrarBrasil() {
+  if (map.getSize().x < 700) map.fitBounds(BRASIL);
+  else map.setView([-14.5, -51], 4);
+}
+mostrarBrasil();
 
 // Esri Dark Gray tiles
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
@@ -840,7 +865,8 @@ var ROTULO_NO_MAR = {RN:[-5.8,-34.7],PB:[-7.1,-34.3],PE:[-8.4,-34.3],AL:[-9.7,-3
 var ROTULO_PEQUENO = {RN:1,PB:1,PE:1,AL:1,SE:1,DF:1};
 var rotuloCtx = document.createElement('canvas').getContext('2d');
 function larguraTexto(txt, px) {
-  rotuloCtx.font = '700 ' + px + 'px "IBM Plex Sans", sans-serif';
+  // a letra que está na tela, inclusive a reserva quando a fonte não carrega
+  rotuloCtx.font = '700 ' + px + 'px ' + getComputedStyle(map.getContainer()).fontFamily;
   return rotuloCtx.measureText(txt).width;
 }
 
@@ -900,6 +926,7 @@ function buildStateLabels() {
 
 function addStateLabels() {
   removeStateLabels();
+  if (currentHighlight) return; // os destaques têm os próprios nomes
   stateLabelsLayer = buildStateLabels();
   stateLabelsLayer.addTo(map);
 }
@@ -1454,7 +1481,8 @@ function updateLayers() {
   if (showMun && munLayer) {
     if (!map.hasLayer(munLayer)) munLayer.addTo(map);
     if (stateLayer && map.hasLayer(stateLayer)) map.removeLayer(stateLayer);
-    if (!map.hasLayer(labelLayer)) labelLayer.addTo(map);
+    if (currentHighlight) map.removeLayer(labelLayer);
+    else if (!map.hasLayer(labelLayer)) labelLayer.addTo(map);
     if (stateBordersLayer && !map.hasLayer(stateBordersLayer)) stateBordersLayer.addTo(map);
     if (stateBordersLayer) stateBordersLayer.bringToFront();
     removeStateLabels();
@@ -1479,6 +1507,7 @@ function updateLayers() {
     // Color municipalities by governor results
     if (munLayer && map.hasLayer(munLayer)) recolorMunGov();
   }
+  if (currentHighlight && activeFilter) pintarDestaque();
 }
 
 map.on('zoomend', function() {
@@ -1501,7 +1530,7 @@ map.on('moveend', function() {
 });
 
 // A largura dos rótulos depende da fonte: refaz quando ela chega.
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (stateLabelsLayer) addStateLabels(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { if (stateLabelsLayer) addStateLabels(); if (destaques && destaques.length) rotularDestaque(); });
 
 loadStates();
 loadStateBorders();
@@ -1519,7 +1548,6 @@ var highlightMarkers=L.layerGroup();
 var ddEl=document.getElementById('dd-highlights');
 var ddBtn=document.getElementById('dd-btn');
 var ddMenu=document.getElementById('dd-menu');
-var currentHighlight='';
 
 fetch('data/highlights.json').then(function(r){return r.json()}).then(function(d){highlightsData=d});
 
@@ -1539,61 +1567,137 @@ ddMenu.querySelectorAll('.dd-item').forEach(function(item){
   });
 });
 
+// Um município por estado: ponto nos 27, nome só onde cabe, lista completa na lateral.
+var DESTAQUES={
+  pop:'Município com mais eleitores em cada estado',
+  lq:'Município com mais votos para Lula em cada estado',
+  lp:'Maior percentual de Lula em cada estado',
+  fq:'Município com mais votos para Flávio em cada estado',
+  fp:'Maior percentual de Flávio em cada estado',
+  mq:'Maior diferença em votos em cada estado',
+  mp:'Maior diferença em pontos percentuais em cada estado'
+};
+var destaques=[],eraEstado=false;
+function nomeCidade(n){
+  return n.toLowerCase().replace(/(^|[\s'-])(\S)/g,function(m,a,b){return a+b.toUpperCase()}).replace(/ (D[aeo]s?|E) /g,function(m){return m.toLowerCase()});
+}
+function valorDestaque(mode,h){
+  if(mode==='pop'||mode==='lq'||mode==='fq')return fmtV(h[2]);
+  if(mode==='lp'||mode==='fp')return dec(h[2])+'%';
+  return '+'+(mode==='mq'?fmtV(h[2]):dec(h[2])+' p.p.');
+}
+function pintarDestaque(){
+  munLayer.eachLayer(function(ly){ly.setStyle({fillOpacity:.12,fillColor:'#333'})});
+  destaques.forEach(function(t){if(t.ly)t.ly.setStyle({fillColor:t.cor,fillOpacity:.95,weight:2.5,color:'#ffd740'})});
+}
+function rotularDestaque(){
+  highlightMarkers.clearLayers();
+  var tam=map.getSize(),largo=tam.x>=700,limite=largo?10:5,m=map.getContainer().getBoundingClientRect();
+  var naTela=destaques.filter(function(t){
+    if(!t.c)return false;
+    t.p=map.latLngToContainerPoint(t.c);
+    highlightMarkers.addLayer(L.marker(t.c,{icon:L.divIcon({className:'dt-ponto',html:'<i style="background:'+t.cor+'"></i>',iconSize:[10,10]}),interactive:false,keyboard:false}));
+    return t.p.x>=0&&t.p.y>=0&&t.p.x<=tam.x&&t.p.y<=tam.y;
+  });
+  var postos=[];
+  document.querySelectorAll('.leaflet-control-zoom,#legend-box,#zoom-hint').forEach(function(e){
+    var r=e.getBoundingClientRect();
+    if(r.width)postos.push([r.left-m.left,r.top-m.top,r.right-m.left,r.bottom-m.top]);
+  });
+  function livre(r,dono){
+    return r[0]>=2&&r[1]>=2&&r[2]<=tam.x-2&&r[3]<=tam.y-2&&
+      !postos.some(function(p){return r[0]<p[2]&&p[0]<r[2]&&r[1]<p[3]&&p[1]<r[3]})&&
+      !naTela.some(function(o){return o!==dono&&o.p.x+6>r[0]&&o.p.x-6<r[2]&&o.p.y+6>r[1]&&o.p.y-6<r[3]});
+  }
+  naTela.forEach(function(t){
+    if(!limite)return;
+    var txt=t.nome+(largo?' '+t.valor:''),w=Math.ceil(larguraTexto(txt,12))+14,h=20;
+    [[8,-h/2],[-w-8,-h/2],[-w/2,-h-8],[-w/2,8],[7,-h-5],[7,5],[-w-7,-h-5],[-w-7,5]].some(function(d){
+      var x=t.p.x+d[0],y=t.p.y+d[1],r=[x,y,x+w,y+h];
+      if(!livre(r,t))return false;
+      postos.push(r);limite--;
+      highlightMarkers.addLayer(L.marker(map.containerPointToLatLng([x,y]),{icon:L.divIcon({className:'dt-rot',html:txt,iconSize:[w,h],iconAnchor:[0,0]}),interactive:false,keyboard:false}));
+      return true;
+    });
+  });
+}
+map.on('moveend',function(){if(currentHighlight&&destaques.length)rotularDestaque()});
+
+function listarDestaque(mode){
+  var pnl=document.getElementById('destaques'),ol=document.getElementById('dlist');
+  pnl.hidden=!mode;ol.textContent='';
+  if(!mode)return;
+  document.getElementById('destaques-t').textContent=DESTAQUES[mode];
+  destaques.forEach(function(t){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';
+    b.innerHTML='<span class="dt-n">'+t.nome+' <span class="dt-uf">'+t.uf+'</span></span><b class="'+t.lado+'">'+t.valor+(t.quem?' '+t.quem:'')+'</b>';
+    b.addEventListener('click',function(){
+      if(!t.ly)return;
+      map.fitBounds(t.ly.getBounds(),{padding:[40,40],maxZoom:8});
+      var r=map.getContainer().getBoundingClientRect();
+      if(r.top<0||r.top>innerHeight/2)map.getContainer().scrollIntoView({block:'center'});
+    });
+    li.appendChild(b);ol.appendChild(li);
+  });
+}
+
 function applyHighlight(mode){
   highlightMarkers.clearLayers();
   highlightMarkers.remove();
+  destaques=[];
   if(!mode||!highlightsData){
+    currentHighlight='';
+    listarDestaque('');
     if(munLayer)munLayer.eachLayer(function(ly){munLayer.resetStyle(ly)});
-    if(activeFilter)applyFilter();
+    if(eraEstado){viewMode='estado';btnEstado.setAttribute('aria-pressed','true');btnMunicipio.setAttribute('aria-pressed','false')}
+    eraEstado=false;
+    updateLayers();
     return;
   }
   if(cargoMode!=='presidente'){document.getElementById('btnPresidente').click()}
   if(viewMode!=='municipio'){
+    eraEstado=true;
     viewMode='municipio';
     btnMunicipio.setAttribute('aria-pressed','true');
     btnEstado.setAttribute('aria-pressed','false');
     if(!munLoaded)loadMunicipalities();
-    updateLayers();
   }
+  updateLayers();
+  for(var uf in highlightsData){
+    var h=highlightsData[uf][mode];
+    if(!h)continue;
+    var quem=mode==='mq'||mode==='mp'?(h[3]==='L'?'Lula':'Flávio'):'';
+    destaques.push({uf:uf,chave:h[1].toUpperCase()+'|'+uf,nome:nomeCidade(h[1]),num:h[2],valor:valorDestaque(mode,h),quem:quem,
+      lado:mode[0]==='l'||h[3]==='L'?'l':mode[0]==='f'||h[3]==='F'?'f':'',cor:'#7d776c'});
+  }
+  destaques.sort(function(a,b){return b.num-a.num});
+  listarDestaque(mode);
   function go(){
-    if(!munLayer){setTimeout(go,500);return}
-    munLayer.eachLayer(function(ly){ly.setStyle({fillOpacity:.12,fillColor:'#333'})});
-    // Build targets by name+uf for matching
-    var tgts={};
-    for(var uf in highlightsData){
-      var h=highlightsData[uf][mode];
-      if(!h)continue;
-      var key=h[1].toUpperCase()+'|'+uf;
-      tgts[key]={uf:uf,nm:h[1],val:h[2],side:h[3]||''};
-    }
-    var pts=[];var found=0;
+    if(currentHighlight!==mode)return;
+    if(!munLayer){setTimeout(go,300);return}
+    var por={};
+    destaques.forEach(function(t){por[t.chave]=t});
     munLayer.eachLayer(function(ly){
-      var p=ly.feature.properties;
-      if(!p.d||!p.n||!p.u)return;
-      var key=p.n.toUpperCase()+'|'+p.u;
-      if(tgts[key]){
-        var t=tgts[key],lula=p.d[2],flavio=p.d[3];
-        ly.setStyle({fillColor:elColor(lula,flavio),fillOpacity:.95,weight:2.5,color:'#ffd740'});
-        var c=ly.getBounds().getCenter();pts.push(c);found++;
-        var lb=t.nm;
-        if(mode==='pop')lb+=' ('+fmtV(t.val)+')';
-        else if(mode==='lq')lb+=' ('+fmtV(t.val)+' Lula)';
-        else if(mode==='lp')lb+=' ('+dec(t.val)+'% Lula)';
-        else if(mode==='fq')lb+=' ('+fmtV(t.val)+' Flávio)';
-        else if(mode==='fp')lb+=' ('+dec(t.val)+'% Flávio)';
-        else if(mode==='mq')lb+=' (+'+fmtV(t.val)+' '+(t.side==='L'?'Lula':'Flávio')+')';
-        else if(mode==='mp')lb+=' (+'+dec(t.val)+'% '+(t.side==='L'?'Lula':'Flávio')+')';
-        var flg=FLAGS[t.uf]?'<img src="'+FLAGS[t.uf]+'" style="width:16px;height:11px;vertical-align:middle;margin-right:4px;border-radius:1px">':'';
-highlightMarkers.addLayer(L.marker(c,{icon:L.divIcon({className:'',html:'<div style="font-size:10px;font-family:var(--sans);font-weight:600;color:#fff;background:rgba(0,0,0,.85);padding:4px 10px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,215,64,.5);text-shadow:none;pointer-events:none">'+flg+lb+'</div>',iconSize:null,iconAnchor:[0,12]}),interactive:false}));
-        delete tgts[key];
-      }
+      var p=ly.feature.properties,t=p.d&&p.n&&p.u&&por[p.n.toUpperCase()+'|'+p.u];
+      if(!t||t.ly)return;
+      t.ly=ly;t.c=ly.getBounds().getCenter();t.cor=elColor(p.d[2],p.d[3]);
     });
+    pintarDestaque();
     highlightMarkers.addTo(map);
-    if(pts.length>0)map.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:6});
-    console.log('Highlights: found '+found+'/27');
+    mostrarBrasil();
+    rotularDestaque();
   }
   go();
 }
+// Trocar de cargo ou de visão encerra o destaque.
+['btnGovernador','btnEstado','btnMunicipio'].forEach(function(id){
+  document.getElementById(id).addEventListener('click',function(){
+    if(!currentHighlight)return;
+    eraEstado=false;
+    ddMenu.querySelector('.dd-item[data-val=""]').click();
+  },true);
+});
 
 // ── Sidebar: Regions ──
 function buildRegions(){

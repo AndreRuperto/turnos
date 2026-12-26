@@ -222,8 +222,30 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
         ok(js("[...document.querySelectorAll('.dd-item')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"), "menu Destaques fora da tela")
         ruins = js(CONTRASTE)
         ok(not ruins, "contraste abaixo do mínimo com o menu aberto", ruins[:6])
-        pg.click("#dd-btn")
+        # abertura: o Brasil inteiro na tela, com as 27 siglas
+        ok(js("map.getBounds().contains([[-33.7,-73.9],[5.2,-34.8]])"), "o mapa não abre com o Brasil inteiro")
+        siglas = js("new Set([...document.querySelectorAll('.uf-label')].map(e=>e.textContent.trim().slice(0,2))).size")
+        ok(siglas == 27, "faltam siglas na abertura do mapa", siglas)
+        for i, modo in enumerate(("pop", "lp", "mq")):
+            if i:
+                pg.click("#dd-btn")
+            if modo == "mq":  # letra reserva larga: o nome tem de ser medido com a letra que está na tela
+                js("""document.head.insertAdjacentHTML('beforeend','<style id="reserva">:root:root:root{--fonte-texto:Verdana,"DejaVu Sans"!important}</style>')""")
+            pg.click(f".dd-item[data-val={modo}]")
+            pg.wait_for_function("document.querySelectorAll('.dt-ponto').length===27")
+            ok(js("document.querySelectorAll('#dlist li').length") == 27, f"lista de destaques incompleta: {modo}")
+            ok(js("!document.querySelector('.uf-label')"), f"siglas por cima dos destaques: {modo}")
+            ruim = js("""(()=>{const m=document.getElementById('map').getBoundingClientRect(),r=[...document.querySelectorAll('.dt-rot')].map(e=>[e.textContent,e.getBoundingClientRect(),e.scrollWidth>e.clientWidth+1]);
+                return r.length<3?['só '+r.length+' nomes']:r.filter(([t,a,c],i)=>c||a.left<m.left||a.right>m.right||r.some(([,b],j)=>j>i&&a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)).map(x=>x[0])})()""")
+            ok(not ruim, f"nome de destaque cortado ou sobreposto: {modo}", ruim[:4])
+        js("document.getElementById('reserva').remove()")
+        ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com os destaques")
+        ruins = js(CONTRASTE)
+        ok(not ruins, "contraste abaixo do mínimo nos destaques", ruins[:6])
+        if fotos:
+            pg.screenshot(path=fotos / f"{nome}-destaques-{largura}-{tema}.png", full_page=True)
         pg.click("#btnGovernador")
+        ok(js("document.getElementById('destaques').hidden && !document.querySelector('.dt-ponto')"), "o destaque continua ligado em Governador")
         pg.wait_for_function("document.querySelectorAll('#slist .p-cor').length>=27")
         if fotos:
             pg.screenshot(path=fotos / f"{nome}-gov-{largura}-{tema}.png", full_page=True)
