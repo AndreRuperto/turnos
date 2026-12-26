@@ -6,7 +6,8 @@ const politica = {
   'script-src': ["'self'", 'https://unpkg.com'],
   'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://unpkg.com'],
   'font-src': ['https://fonts.gstatic.com'],
-  'img-src': ["'self'", 'data:', 'https://server.arcgisonline.com'],
+  // upload.wikimedia.org: as bandeiras dos estados no mapa (public/mapa.html)
+  'img-src': ["'self'", 'data:', 'https://server.arcgisonline.com', 'https://upload.wikimedia.org'],
   'connect-src': ["'self'"],
   'object-src': ["'none'"],
   'base-uri': ["'self'"],

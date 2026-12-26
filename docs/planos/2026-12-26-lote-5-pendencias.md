@@ -111,7 +111,7 @@ Passos comuns, nesta ordem, com um commit por passo:
 | 2B | `2turno.html` | gráfico da virada em duas linhas no alto (45,16 → 51,79 e 47,03 → 48,21, valores lidos de `turnos_data.json`); estado "Virou" com ícone e palavra na tabela de cidades (linha 604) e nos municípios; cartões de número viram `.linhas-boletim`; cartograma sem depender de cor | Opus |
 | 2C | `mapa.html` | vencedor sem depender de cor na lista e no detalhe (o mapa em si fica com cor, mais o texto que já tem); os dois `<style>` e os `style=` do menu ficam; `imgFallback` (linha 1070) passa para a base | Sonnet |
 | 2D | `analise.html` | 14 `on...=`; 5 imagens sem `alt`; cartões de número viram `.linhas-boletim`; linha de método em cada gráfico já existe (`.ident`): conferir que nenhum ficou sem | Sonnet |
-| 2E | `politico.html`, `admin.html`, `admin-login.html` | `toggleBens` (linha 370) por delegação; os scripts do painel vão para `admin/painel.js` e `admin/login.js`, **fora de `public/`**, servidos só por rota (a rota do painel exige login); esta é a única exceção ao "não tocar `server.js`" e ao teste, e só para essas duas rotas | Sonnet |
+| 2E | `politico.html`, `privacidade.html`, `admin.html`, `admin-login.html` | na `privacidade.html`: tags do `<head>`, sair de `PENDENTES_DE_HEAD` (em `tests/paginas.test.js`, única linha de teste que este lote toca) e citar a Wikimedia entre os outros serviços, porque o mapa busca as bandeiras lá; `toggleBens` (linha 370) por delegação; os scripts do painel vão para `admin/painel.js` e `admin/login.js`, **fora de `public/`**, servidos só por rota (a rota do painel exige login); esta é a única exceção ao "não tocar `server.js`" e ao teste, e só para essas duas rotas | Sonnet |
 
 **Prova de cada lote:** `npm test`; `python -X utf8 scripts/conferir_numeros.py` com 0 divergências e o mesmo total
 de números; `python -X utf8 scripts/testar_tela.py --fotos <pasta>` sem falha, com a página agora contada como
@@ -136,7 +136,7 @@ esses dois endereços).
 
 - **Política:** `default-src 'self'`; `script-src 'self' https://unpkg.com`; `style-src 'self' 'unsafe-inline'
   https://fonts.googleapis.com https://unpkg.com`; `font-src https://fonts.gstatic.com`; `img-src 'self' data:
-  https://server.arcgisonline.com`; `connect-src 'self'`; `object-src 'none'`; `base-uri 'self'`;
+  https://server.arcgisonline.com https://upload.wikimedia.org` (as 27 bandeiras do mapa vêm da Wikimedia); `connect-src 'self'`; `object-src 'none'`; `base-uri 'self'`;
   `form-action 'self'`; `frame-ancestors 'self'`.
 - **`style-src` fica com `'unsafe-inline'`.** Tirar exigiria reescrever 278 estilos montados em texto, com risco
   alto de quebrar tela e ganho pequeno: o que a CSP precisa barrar é script injetado, e isso ela barra.
@@ -159,6 +159,22 @@ esses dois endereços).
   branch do lote) ao fim de cada lote; em 85% da sessão, só um lote por vez; em 95%, parar e salvar.
 - **Prova que falha:** uma vez, volta ao executor com o erro exato; duas vezes, o planejador assume ou muda o plano.
 
+## O que a onda 1 ensinou (vale para a onda 2)
+
+- Funções da base, todas em `public/js/shared.js`: `corDoPartido(sigla[, true])`, `corDoEspectro(chave[, true])`
+  (com `true` devolvem o hex do tema, para o `<canvas>` do Leaflet, que precisa repintar ao trocar o tema) e
+  `avisarFalha(alvo, 'Os municípios', carregar)`. Foto: `data-nome`, `data-cor`, `data-iniciais`.
+- Classes: `.linhas-boletim` (`<dl>` com `<div><dt><dd>`), `.estado-virou`, `.estado-manteve`, `.sem-dado`,
+  `.iniciais`, `.visually-hidden`. Demonstração em `docs/design/componentes.html`.
+- O `index.html` tem uma quarta lista de cores, `CAMG`/`SENG` (hemiciclos): o 2A troca também.
+- A página passa a contar como migrada quando sai o último `on...=`. Daí até os commits de `avisarFalha` e do
+  `<head>`, as travas falham: é esperado, e a prova vale no fim do lote.
+- `tests/analise.test.js` roda o script da análise com um documento de mentira. Função nova da base chamada no
+  `renderAll` precisa de um substituto lá: o 2D pode tocar esse arquivo, e só ele.
+- Primeira coluna parada não vale para célula com `colspan` (`2turno.html`, linha "Total").
+- `testar_tela.py` pode falhar por `ERR_NO_BUFFER_SPACE` ou tempo esgotado quando dois agentes rodam juntos.
+  Se for isso, repetir a rodada antes de tratar como defeito.
+
 ## Não será conferido
 
 Safari, Firefox, celular de verdade e leitor de tela; a prévia do link dentro do WhatsApp e do LinkedIn (só o
@@ -166,8 +182,8 @@ Safari, Firefox, celular de verdade e leitor de tela; a prévia do link dentro d
 
 ## Estado
 
-- [ ] 1A. Base de design
-- [ ] 1B. Travas e busca
+- [x] 1A. Base de design: branch `feat/lote5-1a-base-design`, até `efb482a`. Conferido em 26/12: 40 testes, 0 divergências em 1.465, tela sem falha, capturas olhadas.
+- [x] 1B. Travas e busca: branch `feat/lote5-1b-travas-e-busca`, até `a5516f1`. Conferido em 26/12, junto com a 1A.
 - [ ] 2A. `index.html`
 - [ ] 2B. `2turno.html`
 - [ ] 2C. `mapa.html`
