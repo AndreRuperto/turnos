@@ -258,6 +258,7 @@ PAGINAS = [
     ("analise", "/analise.html", "document.querySelectorAll('#bnRows tr').length===28 && document.querySelectorAll('#transfRows tr').length>8"),
     ("mapa", "/mapa.html", "document.querySelectorAll('.uf-label').length>20 && document.querySelectorAll('#slist .sr').length>=27"),
     ("politico", "/politico.html?id=280002542548", "document.querySelector('#candidaturasContent table')"),
+    ("politico-nota", "/politico.html?id=190002543380", "document.querySelector('#resultadoContent .note')"),
     ("politico-sem-id", "/politico.html", "document.querySelector('main>.note')"),
 ]
 

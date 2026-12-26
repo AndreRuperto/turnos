@@ -230,6 +230,7 @@ function renderResultado(p){
     var label=p.resultado2t?'2º turno':'1º turno';
     html+=renderRoundCard(r,label,'');
   }
+  if(p.resultado&&p.resultado.nota) html+='<p class="note">'+escH(p.resultado.nota)+'</p>';
 
 
   el.innerHTML=html;
