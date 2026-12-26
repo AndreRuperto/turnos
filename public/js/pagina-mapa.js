@@ -32,39 +32,6 @@ document.querySelector('.side').addEventListener('mouseleave', function() {
   govTipEl.style.display = 'none';
 });
 
-// ── Image fallback ──
-function imgFallback(img, label, color) {
-  var span = document.createElement('span');
-  span.title = img.title;
-  span.textContent = label;
-  span.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:'+img.width+'px;height:'+img.height+'px;border-radius:50%;border:2px solid '+color+';font-size:12px;font-weight:700;color:var(--fg);background:var(--neutral-soft)';
-  img.replaceWith(span);
-}
-
-// As URLs públicas do TSE podem falhar por bloqueios, indisponibilidade ou hotlink.
-// Uma falha nunca deve deixar um círculo vazio: mantém uma identificação legível.
-function fallbackTseImage(event) {
-  var img = event.target;
-  if (!img || img.tagName !== 'IMG' || !/divulgacandcontas\.tse\.jus\.br/.test(img.currentSrc || img.src || '')) return;
-  var nome = (img.getAttribute('alt') || img.title || '').trim();
-  var partes = nome.split(/\s+/).filter(Boolean);
-  var iniciais = partes.length > 1 ? partes[0][0] + partes[partes.length - 1][0] : (partes[0] || '?').slice(0, 2);
-  var rect = img.getBoundingClientRect();
-  var css = window.getComputedStyle(img);
-  var largura = Math.round(rect.width) || parseInt(css.width, 10) || 48;
-  var altura = Math.round(rect.height) || parseInt(css.height, 10) || largura;
-  var cor = css.borderTopColor || 'var(--muted)';
-  var span = document.createElement('span');
-  span.setAttribute('role', 'img');
-  span.setAttribute('aria-label', nome ? 'Foto indisponível: ' + nome : 'Foto indisponível no TSE');
-  span.title = nome || 'Foto indisponível no TSE';
-  span.textContent = iniciais.toUpperCase();
-  span.style.cssText = 'display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:2px solid '+cor+';font-family:var(--sans);font-size:11px;font-weight:700;line-height:1;color:var(--fg);background:var(--neutral-soft);width:'+largura+'px;height:'+altura+'px';
-  img.replaceWith(span);
-}
-// Captura também erros das imagens injetadas depois, nos pop-ups e na lateral.
-document.addEventListener('error', fallbackTseImage, true);
-
 // ── Election data by UF ──
 // Keys: a=aptos, c=comparecimento, v=válidos, b=brancos, n=nulos, l=lula, f=flávio
 const D_UF={
@@ -357,13 +324,13 @@ function showInfo(name, uf, lula, flavio, aptos, comp, brancos, nulos) {
     '<div class="ib-title">' + flagHtml + name + (uf ? ' (' + uf + ')' : '') + '</div>' +
     '<div class="ib-vs">' +
       '<div class="ib-cd l">' +
-        '<img src="'+PHOTO_LULA+'" alt="Lula" onerror="this.style.display=\'none\'">' +
+        '<img src="'+PHOTO_LULA+'" alt="Lula" data-nome="Lula" data-cor="var(--lula)">' +
         '<div class="ib-pct">'+lP+'%</div>' +
         '<div class="ib-name">Lula</div>' +
         '<div class="ib-votes">'+fmtV(lula)+'</div>' +
       '</div>' +
       '<div class="ib-cd f">' +
-        '<img src="'+PHOTO_FLAVIO+'" alt="Flávio Bolsonaro" onerror="this.style.display=\'none\'">' +
+        '<img src="'+PHOTO_FLAVIO+'" alt="Flávio Bolsonaro" data-nome="Flávio Bolsonaro" data-cor="var(--flavio)">' +
         '<div class="ib-pct">'+fP+'%</div>' +
         '<div class="ib-name">Flávio</div>' +
         '<div class="ib-votes">'+fmtV(flavio)+'</div>' +
@@ -390,13 +357,13 @@ function showGovInfo(name, uf, g){
     html +=
       '<div class="ib-vs">'+
         '<div class="ib-cd" style="flex:1">'+
-          '<img src="'+wPhoto+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';margin-bottom:4px" onerror="this.style.display=\'none\'">'+
+          '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';margin-bottom:4px">'+
           '<div class="ib-pct p-cor" style="--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div class="ib-name">'+g.w+'</div>'+
           '<div class="ib-votes">'+fmtV(g.wv)+'</div>'+
         '</div>'+
         '<div class="ib-cd" style="flex:1">'+
-          '<img src="'+rPhoto+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.rp)+';margin-bottom:4px" onerror="this.style.display=\'none\'">'+
+          '<img src="'+rPhoto+'" data-nome="'+escH(g.r)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.rp)+';margin-bottom:4px">'+
           '<div class="ib-pct p-cor" style="--p:'+partyColor(g.rp)+'">'+dec(g.rpct)+'%</div>'+
           '<div class="ib-name">'+g.r+'</div>'+
           '<div class="ib-votes">'+fmtV(g.rv)+'</div>'+
@@ -406,7 +373,7 @@ function showGovInfo(name, uf, g){
     // 1º turno: only winner photo, runner-up as secondary text
     html +=
       '<div style="display:flex;align-items:center;gap:14px;margin:10px 0">'+
-        (wPhoto ? '<img src="'+wPhoto+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';flex-shrink:0" onerror="this.style.display=\'none\'">' : '')+
+        (wPhoto ? '<img src="'+wPhoto+'" data-nome="'+escH(g.w)+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';flex-shrink:0">' : '')+
         '<div>'+
           '<div class="p-cor" style="font-family:var(--serif);font-size:1.3em;font-weight:700;--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div style="font-weight:600">'+g.w+'</div>'+
@@ -462,7 +429,7 @@ function showGovMunInfo(p) {
     var foto = c.nome === g.w ? govPhoto(p.u) : c.nome === g.r ? govPhotoR(p.u) : '';
     var cor = partyColor(c.partido);
     return '<div class="ib-cd" style="flex:1">'+
-      (foto ? '<img src="'+foto+'" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+cor+';margin-bottom:4px" onerror="this.style.display=\'none\'">' : '')+
+      (foto ? '<img src="'+foto+'" alt="" data-nome="'+escH(c.nome)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+cor+';margin-bottom:4px">' : '')+
       '<div class="ib-pct" style="color:'+cor+'">'+pct(c.votos, r.validos)+'%</div>'+
       '<div class="ib-name">'+c.nome+' ('+c.partido+')</div>'+
       '<div class="ib-votes">'+fmtV(c.votos)+'</div></div>';
@@ -750,7 +717,7 @@ function updateSidebarForCargo(){
         var barR=(100-parseFloat(barW)).toFixed(1);
         var fl=FLAGS[gv.uf]?'<img class="flag" src="'+FLAGS[gv.uf]+'" alt="" style="width:16px;height:11px;vertical-align:middle;margin-right:3px;border-radius:2px">':'';
         html+='<div class="gov-photo">';
-        html+='<img src="'+(gv.photo||'')+'" style="width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid '+partyColor(p)+'" onerror="imgFallback(this,\''+gv.uf+'\',\''+partyColor(p)+'\')">';
+        html+='<img src="'+(gv.photo||'')+'" data-nome="'+escH(gv.name)+'" data-iniciais="'+gv.uf+'" style="width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid '+partyColor(p)+'">';
         html+='<div class="gov-tip-data" hidden>';
         html+='<div class="gt-name">'+fl+(NM[gv.uf]||gv.uf)+'</div>';
         html+='<div class="gt-state p-cor" style="--p:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') · '+turnoLabel+'</div>';
