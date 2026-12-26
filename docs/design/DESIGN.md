@@ -252,7 +252,7 @@ Regras duras:
 | `tipo.dado` (IBM Plex Mono 15/500) | votos, percentuais e códigos em coluna |
 
 - Archivo usa largura condensada: `font-stretch: 75%`. O token não guarda a largura, então ela vai no CSS.
-- `tipo.apuracao` é fluido: `clamp(56px, 14vw, 88px)`, sem crescer além disso. Com um candidato embaixo do outro, `clamp(56px, 22vw, 88px)`.
+- `tipo.apuracao` é fluido: `clamp(56px, 14vw, 88px)`, sem crescer além disso. Com um candidato embaixo do outro, `clamp(56px, 18vw, 88px)`, que cabe em 320 px mesmo com a letra reserva.
 - Número em tabela alinha à direita com `font-variant-numeric: tabular-nums`. A unidade fica na fonte de texto.
 - Archivo e IBM Plex estão no Google Fonts. O peso de carregar Archivo e IBM Plex Mono precisa ser medido na aplicação.
 

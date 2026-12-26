@@ -80,7 +80,7 @@ table.curta{min-width:0}
 .apuracao{gap:0;border:1px solid var(--cor-borda-forte)}
 .apuracao .card{border:0;padding:var(--espaco-4) 20px 20px}
 .apuracao .card+.card{border-left:1px solid var(--line)}
-.apuracao .num{font-size:clamp(56px,22vw,var(--tipo-apuracao-font-size));line-height:var(--tipo-apuracao-line-height);letter-spacing:var(--tipo-apuracao-letter-spacing);margin-top:var(--espaco-1);white-space:nowrap}
+.apuracao .num{font-size:clamp(56px,18vw,var(--tipo-apuracao-font-size));line-height:var(--tipo-apuracao-line-height);letter-spacing:var(--tipo-apuracao-letter-spacing);margin-top:var(--espaco-1);white-space:nowrap}
 .apuracao .lbl{font-size:var(--tipo-dado-font-size);margin-top:var(--espaco-2)}
 .apuracao .cand-photo{margin-top:var(--espaco-1)}
 @media(max-width:560px){.apuracao .card+.card{border-left:0;border-top:1px solid var(--line)}
