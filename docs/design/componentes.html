@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Componentes · Turnos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../public/css/shared.css">
+<link rel="stylesheet" href="../../public/css/tokens.css">
+<link rel="stylesheet" href="../../public/css/boletim.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Demonstração"><div>
+  <div class="nav-links">
+    <a href="#linhas">Linhas</a><a href="#estados">Estados</a><a href="#tabela">Tabela</a><a href="#falha">Falha</a><a href="#fotos">Fotos</a><a href="#partidos">Partidos</a><a href="#espectro">Espectro</a>
+  </div>
+  <button class="theme-toggle" type="button"></button>
+</div></nav>
+<script src="../../public/js/shared.js"></script>
+<div class="wrap">
+<header>
+  <p class="kicker">Demonstração para quem monta as páginas</p>
+  <h1>Componentes</h1>
+  <p class="sub">Cada trecho mostra um componente de <code>boletim.css</code>. As regras estão no <code>DESIGN.md</code>.</p>
+</header>
+<main>
+<section id="linhas">
+  <h2>Linhas de boletim</h2>
+  <dl class="linhas-boletim">
+    <div><dt>Municípios onde Lula venceu</dt><dd class="l">2.875</dd></div>
+    <div><dt>Municípios onde Flávio venceu</dt><dd class="f">2.695</dd></div>
+    <div><dt>Margem de vitória em votos</dt><dd>4.431.567</dd></div>
+    <div><dt>Governadores eleitos no 1º turno. As outras 6 UFs (5 estados e o DF) vão ao 2º turno</dt><dd>21</dd></div>
+    <div><dt>Abstenção (comparecimento de 78,92%)</dt><dd>21,08%</dd></div>
+  </dl>
+</section>
+
+<section id="estados">
+  <h2>Virou e manteve</h2>
+  <p><span class="estado-virou">Virou</span> <span class="estado-manteve">Manteve</span></p>
+</section>
+
+<section id="tabela">
+  <h2>Tabela que rola</h2>
+  <div class="scroll"><table>
+    <caption class="visually-hidden">Exemplo de tabela larga, com valores inventados</caption>
+    <thead><tr><th class="sort">Município</th><th>UF</th><th class="sort n">Lula, 1º turno</th><th class="sort n">Lula, 2º turno</th><th class="sort n">Flávio, 1º turno</th><th class="sort n">Flávio, 2º turno</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Município A</th><td>MG</td><td class="n">45,10%</td><td class="n">51,20%</td><td class="n">47,30%</td><td class="n">48,80%</td><td><span class="estado-virou">Virou</span></td></tr>
+      <tr><th scope="row">Município de nome comprido B</th><td>SP</td><td class="n">40,00%</td><td class="n">44,50%</td><td class="n">52,10%</td><td class="n">55,50%</td><td><span class="estado-manteve">Manteve</span></td></tr>
+      <tr><td>Município C</td><td>BA</td><td class="n">61,00%</td><td class="n">66,70%</td><td class="n">31,90%</td><td class="n">33,30%</td><td><span class="estado-manteve">Manteve</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="falha">
+  <h2>Não carregou</h2>
+  <div id="falhaCaixa"></div>
+  <div class="scroll"><table>
+    <caption class="visually-hidden">Exemplo de tabela que não carregou</caption>
+    <thead><tr><th>Município</th><th>UF</th><th class="n">Lula</th><th class="n">Flávio</th><th class="n">Margem</th></tr></thead>
+    <tbody id="falhaTabela"></tbody>
+  </table></div>
+</section>
+
+<section id="fotos">
+  <h2>Foto que falha</h2>
+  <p><img class="cand-photo" src="nao-existe.jpg" alt="" data-nome="Maria da Silva">Maria da Silva, foto de tabela</p>
+  <p><img class="pol-photo" src="nao-existe.jpg" alt="João Pereira"> João Pereira, foto da ficha</p>
+  <p><img src="nao-existe.jpg" alt="" data-nome="Ana Souza" data-iniciais="SP" id="fotoCor" style="width:48px;height:48px;border-radius:50%;border:3px solid"> Ana Souza, com a UF e a cor do partido na borda</p>
+  <p><img class="cand-photo" src="nao-existe.jpg" alt=""><img src="nao-existe.png" alt="Logo">Foto sem nome e logo de partido só somem</p>
+</section>
+
+<section id="partidos">
+  <h2>Partidos</h2>
+  <div class="stack" id="faixaPartidos" aria-hidden="true"></div>
+  <div class="legend" id="listaPartidos"></div>
+</section>
+
+<section id="espectro">
+  <h2>Espectro</h2>
+  <div class="stack" id="faixaEspectro" aria-hidden="true"></div>
+  <div class="legend" id="listaEspectro"></div>
+</section>
+</main>
+</div>
+<script src="../../public/js/boletim.js"></script>
+<script src="componentes.js"></script>
+</body>
+</html>
