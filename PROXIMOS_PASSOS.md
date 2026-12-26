@@ -42,7 +42,7 @@
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
 - [x] Lote 4 (README, sobras, licença MIT, privacidade e retenção de 90 dias): PR 16 com merge e conferido no ar em 26/12/2026. O servidor apaga visitas com mais de 90 dias ao subir e de hora em hora.
 - [x] Título do 1º turno e rodapés com o nome atual: PR 17 com merge e conferido no ar em 26/12/2026.
-- [ ] **PR do exterior por país** (`fix/exterior-por-pais`): esperando o merge do André. Portugal corrigido, texto da América Latina refeito e países conferidos com os boletins.
+- [x] Exterior por país (Portugal e América Latina corrigidos, países conferidos com os boletins): PR 18 com merge e conferido no ar em 26/12/2026.
 - [ ] CSP completa.
 
 ## Comandos
