@@ -4,6 +4,29 @@ function fmtN(n){return n.toLocaleString('pt-BR')}
 function fmtR(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
+// --- Cores dos partidos e do espectro (docs/design/tokens.json) ---
+// Devolvem var(--cor-…), e não o hex, para a cor acompanhar a troca de tema em style e em fill.
+// Em <canvas> (o mapa do Leaflet) var() não funciona: passe true para receber o valor do tema atual
+// e pinte de novo quando o tema mudar. Sigla ou faixa desconhecida recebe o neutro dos tokens.
+var APELIDO_PARTIDO={podemos:'pode',uniaobrasil:'uniao'};
+var ESPECTRO={E:'esquerda',CE:'centro-esquerda',C:'centro',CD:'centro-direita',D:'direita',SP:'sem-partido'};
+function corDoToken(nome,reserva,valor){
+  var css=getComputedStyle(document.documentElement);
+  if(!css.getPropertyValue(nome).trim())nome=reserva;
+  return valor?css.getPropertyValue(nome).trim():'var('+nome+')';
+}
+// Aceita 'UNIÃO', 'PC do B', 'Podemos'. Em federação, vale o primeiro partido: 'PT/PCdoB/PV', 'União/PP (federação)'.
+function corDoPartido(sigla,valor){
+  var s=String(sigla||'').split(/[\/(]/)[0].normalize('NFD').toLowerCase().replace(/[^a-z]/g,'');
+  return corDoToken('--cor-partido-'+(APELIDO_PARTIDO[s]||s||'outros'),'--cor-partido-outros',valor);
+}
+// E, CE, C, CD, D, SP; as chaves da versão em três faixas (E3, C3, D3) também valem.
+function corDoEspectro(chave,valor){
+  var k=ESPECTRO[String(chave||'').toUpperCase().replace('3','')]||'sem-partido';
+  return corDoToken('--cor-espectro-'+k,'--cor-partido-outros',valor);
+}
+window.corDoPartido=corDoPartido;window.corDoEspectro=corDoEspectro;
+
 // --- Sortable tables ---
 function makeSortable(table){
   var tbody=table.querySelector('tbody');
