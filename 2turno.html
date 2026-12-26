@@ -183,7 +183,7 @@
   <p style="margin-top:16px">Três dos quatro candidatos eliminados declararam apoio a Flávio: Cury formalizou em 08/10 após assinar termo de compromisso com oito propostas; Caiado e Zema aderiram nos dias 5 e 6. Renan Santos (2,68M votos) foi o único a se manter neutro, declarando que não votaria no 2T e que apoiar qualquer lado "comprometeria a construção de um campo próprio". Dos 9,06 milhões de votos dos eliminados, 6,38 milhões tinham direcionamento formal para Flávio. Mesmo assim, ele cresceu apenas 3,72 milhões entre os turnos. Ou seja, mesmo entre os eleitores de candidatos que apoiaram Flávio, a maioria não migrou para ele. Somados aos quase 3 milhões de novos eleitores que compareceram no 2T e à redução dos votos brancos e nulos, Lula construiu uma onda de 10,4 milhões de votos adicionais que reverteu a vantagem de Flávio.</p>
 
   <h3 style="margin-top:24px">Crescimento de Lula por estado</h3>
-  <p>Lula cresceu em todos os 27 estados e no DF entre o 1º e o 2º turno. O maior avanço em pontos percentuais foi em Goiás (+9,29 pp), onde Caiado tinha forte presença no 1T. Em números absolutos, São Paulo gerou o maior ganho: +2,61 milhões de votos.</p>
+  <p>Lula cresceu nos 26 estados e no DF entre o 1º e o 2º turno. O maior avanço em pontos percentuais foi em Goiás (+9,28 pp), onde Caiado tinha forte presença no 1T. Em números absolutos, São Paulo gerou o maior ganho: +2,61 milhões de votos.</p>
   <div class="scroll">
     <table id="crescTable"><thead><tr><th class="sort">UF</th><th class="sort n" style="color:var(--lula)">Lula 1T</th><th class="sort n" style="color:var(--lula)">Lula 2T</th><th class="sort n" style="color:var(--lula)">Δ Lula</th><th class="sort n" style="color:var(--flavio)">Flávio 1T</th><th class="sort n" style="color:var(--flavio)">Flávio 2T</th><th class="sort n" style="color:var(--flavio)">Δ Flávio</th></tr></thead><tbody id="crescRows"></tbody></table>
   </div>
@@ -562,33 +562,31 @@ document.querySelectorAll('#presTable2 tbody td:nth-child(2)').forEach(function(
 var GOV_PARTIDOS = [['PL',6],['PSD',5],['PP',4],['PT',4],['Republicanos',4],['PSDB',2],['MDB',1],['Podemos',1]];
 bars('govParty2',GOV_PARTIDOS,6,tagCls);
 
-// Crescimento por estado (1T → 2T)
-// [UF, Lula1T, Lula2T, Flavio1T, Flavio2T]
-var CRESC = [
-  ['GO',31.06,40.35,53.61,59.65],['AP',45.71,52.88,42.29,47.12],['MG',43.33,50.43,48.26,49.57],
-  ['SE',62.75,69.53,30.25,30.47],['PB',61.31,67.46,31.69,32.54],['PR',31.20,37.42,59.91,62.58],
-  ['AL',54.73,60.77,38.27,39.23],['RN',59.75,65.72,34.25,34.28],['AM',48.08,54.02,42.92,45.98],
-  ['PE',63.44,69.18,29.56,30.82],['CE',63.23,68.92,29.77,31.08],['MA',63.94,69.51,28.06,30.49],
-  ['BA',66.09,71.29,26.91,28.71],['PA',49.89,55.00,42.11,45.00],['PI',70.97,75.81,22.03,24.19],
-  ['ES',38.22,43.63,54.78,56.37],['RS',37.36,42.16,55.64,57.84],['TO',43.56,48.67,50.44,51.33],
-  ['SP',42.07,46.15,51.93,53.85],['DF',41.69,45.75,51.31,54.25],['MS',34.40,40.40,58.60,59.60],
-  ['MT',29.85,33.93,65.15,66.07],['RJ',43.91,46.90,53.01,53.10],['SC',28.35,30.58,66.65,69.42],
-  ['AC',30.44,33.44,64.56,66.56],['RO',27.55,30.39,67.45,69.61],['RR',23.94,27.55,71.06,72.45]
-];
-CRESC.sort(function(a,b){return (b[2]-b[1])-(a[2]-a[1])});
-document.getElementById('crescRows').innerHTML=CRESC.map(function(r){
-  var lc=(r[2]-r[1]).toFixed(2);
-  var fc=(r[4]-r[3]).toFixed(2);
-  var lop=Math.min(1,Math.max(0.3,parseFloat(lc)/9.3));
-  var fop=Math.min(1,Math.max(0.3,parseFloat(fc)/6));
-  return '<tr><td>'+r[0]+'</td>'+
-    '<td class="n" data-sort="'+r[1]+'">'+fmt(r[1])+'%</td>'+
-    '<td class="n" data-sort="'+r[2]+'">'+fmt(r[2])+'%</td>'+
-    '<td class="n" data-sort="'+lc+'"><strong style="color:var(--lula);opacity:'+lop.toFixed(2)+'">+'+lc.replace('.',',')+'</strong></td>'+
-    '<td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td>'+
-    '<td class="n" data-sort="'+r[4]+'">'+fmt(r[4])+'%</td>'+
-    '<td class="n" data-sort="'+fc+'"><strong style="color:var(--flavio);opacity:'+fop.toFixed(2)+'">+'+fc.replace('.',',')+'</strong></td></tr>';
-}).join('');
+// Crescimento por estado (1T → 2T), em % dos votos válidos, calculado dos boletins de urna
+// Cada linha: [UF, Lula1T, Lula2T, Flavio1T, Flavio2T]
+function pctUF(p,num){var t=0;Object.keys(p.votos).forEach(function(n){t+=p.votos[n]});return (p.votos[num]||0)/t*100}
+function delta(v){return (v<0?'−':'+')+fmt(Math.abs(v))}
+fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(d){
+  var cresc=Object.keys(d.pres_1t).map(function(uf){
+    var p1=d.pres_1t[uf],p2=d.pres_2t[uf];
+    return [uf.toUpperCase(),pctUF(p1,'13'),pctUF(p2,'13'),pctUF(p1,'22'),pctUF(p2,'22')];
+  });
+  cresc.sort(function(a,b){return (b[2]-b[1])-(a[2]-a[1])});
+  document.getElementById('crescRows').innerHTML=cresc.map(function(r){
+    var lc=r[2]-r[1], fc=r[4]-r[3];
+    var lop=Math.min(1,Math.max(0.3,lc/9.3));
+    var fop=Math.min(1,Math.max(0.3,fc/6));
+    return '<tr><td>'+r[0]+'</td>'+
+      '<td class="n" data-sort="'+r[1]+'">'+fmt(r[1])+'%</td>'+
+      '<td class="n" data-sort="'+r[2]+'">'+fmt(r[2])+'%</td>'+
+      '<td class="n" data-sort="'+lc+'"><strong style="color:var(--lula);opacity:'+lop.toFixed(2)+'">'+delta(lc)+'</strong></td>'+
+      '<td class="n" data-sort="'+r[3]+'">'+fmt(r[3])+'%</td>'+
+      '<td class="n" data-sort="'+r[4]+'">'+fmt(r[4])+'%</td>'+
+      '<td class="n" data-sort="'+fc+'"><strong style="color:var(--flavio);opacity:'+fop.toFixed(2)+'">'+delta(fc)+'</strong></td></tr>';
+  }).join('');
+}).catch(function(){
+  document.getElementById('crescRows').innerHTML='<tr><td colspan="7">Não foi possível carregar os dados. Recarregue a página.</td></tr>';
+});
 makeSortable(document.getElementById('crescTable'));
 
 // Principais cidades e capitais
