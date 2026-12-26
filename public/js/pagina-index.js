@@ -718,10 +718,9 @@ D.SPE=[["PL",27],["PT (federação)",16],["PSD",9],["União/PP (federação)",9]
 
 function parse(s){return s.split(';').map(function(x){var a=x.split('|');return [a[0],a[1],+a[2]]})}
 function countParty(l){var c={};l.forEach(function(r){c[r[1]]=(c[r[1]]||0)+1});return Object.keys(c).map(function(k){return [k,c[k]]}).sort(function(a,b){return b[1]-a[1]})}
-var PCOL={PL:'var(--flavio)',PT:'var(--lula)',PSOL:'#7b2d8e',PSB:'#e8743b',PDT:'#d6336c',MDB:'#2e8b57',PSDB:'#2b9fd8',PSD:'#8a6d3b',Podemos:'#00a99d','União':'#6c7a89',PP:'#8795a1',Republicanos:'#3b6fb6',Novo:'#f0a500','Missão':'#9b59b6',PCdoB:'#e05d44',PV:'#5aa02c',Cidadania:'#5dade2',Solidariedade:'#a0522d',PRD:'#b97a57',Agir:'#c9a227',DC:'#7f8c8d'};
 function stackHTML(rows){var t=rows.reduce(function(s,r){return s+r[1]},0);
-  return '<div><div class="stack" role="img" aria-label="'+rows.map(function(r){return r[0]+' '+r[1]}).join(', ')+'">'+rows.map(function(r){return '<span title="'+r[0]+': '+r[1]+'" style="width:'+(r[1]/t*100)+'%;background:'+(PCOL[r[0]]||'var(--neutral)')+'"></span>'}).join('')+'</div>'+
-  '<div class="legend stleg">'+rows.map(function(r){return '<span><i style="background:'+(PCOL[r[0]]||'var(--neutral)')+'"></i>'+r[0]+' <b>'+r[1]+'</b></span>'}).join('')+'</div></div>'}
+  return '<div><div class="stack" role="img" aria-label="'+rows.map(function(r){return r[0]+' '+r[1]}).join(', ')+'">'+rows.map(function(r){return '<span title="'+r[0]+': '+r[1]+'" style="width:'+(r[1]/t*100)+'%;background:'+corDoPartido(r[0])+'"></span>'}).join('')+'</div>'+
+  '<div class="legend stleg">'+rows.map(function(r){return '<span><i style="background:'+corDoPartido(r[0])+'"></i>'+r[0]+' <b>'+r[1]+'</b></span>'}).join('')+'</div></div>'}
 function barsHTML(rows){var mx=rows[0][1];return rows.map(function(r){var cl=tagCls(r[0]);return '<div class="hb '+cl+'"><span>'+r[0]+'</span><div class="t"><b style="width:'+(r[1]/mx*100)+'%"></b></div><span class="v">'+r[1]+'</span></div>'}).join('')}
 var _tblN=0;
 function tbl(l,from,to){var id='tbl'+(++_tblN);return '<div class="scroll"><table id="'+id+'" style="min-width:0"><thead><tr><th class="n">#</th><th class="sort">Eleito</th><th class="sort">Partido</th><th class="sort n">Votos</th></tr></thead><tbody>'+l.slice(from,to).map(function(r,i){return '<tr><td class="n">'+(from+i+1)+'</td><td data-sort="'+r[0].replace(/"/g,'&quot;')+'">'+photoImg(r[0])+r[0]+tseLink(r[0])+'</td><td data-sort="'+r[1]+'">'+tag(r[1])+'</td><td class="n" data-sort="'+r[2]+'">'+fmtN(r[2])+'</td></tr>'}).join('')+'</tbody></table></div>'}
@@ -747,12 +746,14 @@ document.querySelectorAll('#presCandTable tbody tr:not(#presSummary) td:first-ch
 });
 
 // espectro: classificação aproximada, como a imprensa costuma agrupar os partidos
-var SPEC={E:['Esquerda','#b2182b'],CE:['Centro-esquerda','#ef8a62'],C:['Centro','#d9b44a'],CD:['Centro-direita','#67a9cf'],D:['Direita','#2166ac'],SP:['Sem partido','#b9b3a6']};
+var SPEC={E:'Esquerda',CE:'Centro-esquerda',C:'Centro',CD:'Centro-direita',D:'Direita',SP:'Sem partido'};
 var SPEC_ORDER=['E','CE','C','CD','D','SP'];
 // versão simplificada: esquerda (E + CE), centro (C), direita (CD + D)
-SPEC.E3=['Esquerda','#b2182b'];SPEC.C3=['Centro','#d9b44a'];SPEC.D3=['Direita','#2166ac'];
+SPEC.E3='Esquerda';SPEC.C3='Centro';SPEC.D3='Direita';
 var MAP3={E:'E3',CE:'E3',C:'C3',CD:'D3',D:'D3',SP:'SP'}, SPEC_ORDER3=['E3','C3','D3','SP'];
-// grupos: [nome, cadeiras novas, cor, espectro, cadeiras com mandato até 2031 (opcional)]
+// a cor vem dos tokens (js/shared.js); em federação, vale a do primeiro partido
+function corDoGrupo(g){return g[2]==='SP'?corDoEspectro('SP'):corDoPartido(g[0])}
+// grupos: [nome, cadeiras novas, espectro, cadeiras com mandato até 2031 (opcional), quem ocupa a cadeira sem partido]
 function hemi(svgId,legId,groups,total,rows,mode){
   var cx=300,cy=300,r0=110,r1=278,dr=(r1-r0)/(rows-1),rs=[],sum=0,i;
   for(i=0;i<rows;i++){var r=r0+i*dr;rs.push(r);sum+=r}
@@ -761,8 +762,8 @@ function hemi(svgId,legId,groups,total,rows,mode){
   var seats=[];
   rs.forEach(function(r,ri){var n=cnt[ri];for(var k=0;k<n;k++){var a=Math.PI-(Math.PI*k/(n-1));seats.push({a:a,r:r,x:cx+r*Math.cos(a),y:cy-r*Math.sin(a)})}});
   var size=Math.min(dr*0.42,(Math.PI*r0/cnt[0])*0.46),idx=0,esp=mode==='esp'||mode==='esp3';
-  var kf=function(g){return mode==='esp3'?MAP3[g[3]]:g[3]};
-  var tot=function(g){return g[1]+(g[4]||0)};
+  var kf=function(g){return mode==='esp3'?MAP3[g[2]]:g[2]};
+  var tot=function(g){return g[1]+(g[3]||0)};
   seats.sort(function(p,q){return (q.a-p.a)||(p.r-q.r)});
   var svg=document.getElementById(svgId);
   var existing=svg.querySelectorAll('circle');
@@ -771,35 +772,35 @@ function hemi(svgId,legId,groups,total,rows,mode){
     var ci=0;
     groups.forEach(function(g){
       var mine=seats.slice(idx,idx+tot(g)).sort(function(p,q){return p.r-q.r});idx+=tot(g);
-      var fill=esp?SPEC[kf(g)][1]:g[2];
+      var fill=esp?corDoEspectro(kf(g)):corDoGrupo(g);
       mine.forEach(function(){existing[ci++].setAttribute('fill',fill)});
     });
   } else {
     var out='';idx=0;
     groups.forEach(function(g){
       var mine=seats.slice(idx,idx+tot(g)).sort(function(p,q){return p.r-q.r});idx+=tot(g);
-      var fill=esp?SPEC[kf(g)][1]:g[2];
-      mine.forEach(function(s,k){var old=k<(g[4]||0);
-        out+='<circle cx="'+s.x.toFixed(1)+'" cy="'+s.y.toFixed(1)+'" r="'+size.toFixed(1)+'" fill="'+fill+'"'+(old?' fill-opacity=".42"':'')+'><title>'+(g[5]?g[5]+' · ':'')+g[0]+' · '+SPEC[kf(g)][0]+(g[4]!==undefined?(old?' · mandato até 2031':' · eleito em 2026'):'')+'</title></circle>'});
+      var fill=esp?corDoEspectro(kf(g)):corDoGrupo(g);
+      mine.forEach(function(s,k){var old=k<(g[3]||0);
+        out+='<circle cx="'+s.x.toFixed(1)+'" cy="'+s.y.toFixed(1)+'" r="'+size.toFixed(1)+'" fill="'+fill+'"'+(old?' fill-opacity=".42"':'')+'><title>'+(g[4]?g[4]+' · ':'')+g[0]+' · '+SPEC[kf(g)]+(g[3]!==undefined?(old?' · mandato até 2031':' · eleito em 2026'):'')+'</title></circle>'});
     });
     out+='<text x="300" y="268" text-anchor="middle" class="total">'+total+'</text><text x="300" y="292" text-anchor="middle" class="unidade">cadeiras</text>';
     svg.innerHTML=out;
   }
-  var split=function(g){return g[4]&&g[1]?' <span style="opacity:.75">('+g[1]+' + '+g[4]+')</span>':''};
+  var split=function(g){return g[3]&&g[1]?' <span style="opacity:.75">('+g[1]+' + '+g[3]+')</span>':''};
   var items;
   if(esp){items=(mode==='esp3'?SPEC_ORDER3:SPEC_ORDER).map(function(k){var gs=groups.filter(function(g){return kf(g)===k}).sort(function(p,q){return tot(q)-tot(p)});
       return {k:k,gs:gs,n:gs.reduce(function(s,g){return s+tot(g)},0)}}).filter(function(o){return o.n}).sort(function(p,q){return q.n-p.n}).map(function(o){
-      return '<span><i style="background:'+SPEC[o.k][1]+'"></i><strong style="color:var(--fg)">'+SPEC[o.k][0]+' '+o.n+'</strong> ('+o.gs.map(function(g){return g[5]||g[0]+' '+tot(g)}).join(', ')+')</span>'});}
-  else items=groups.slice().sort(function(p,q){return tot(q)-tot(p)}).map(function(g){return '<span><i style="background:'+g[2]+'"></i>'+g[0]+(g[5]?' ('+g[5]+')':'')+' '+tot(g)+split(g)+'</span>'});
+      return '<span><i style="background:'+corDoEspectro(o.k)+'"></i><strong style="color:var(--fg)">'+SPEC[o.k]+' '+o.n+'</strong> ('+o.gs.map(function(g){return g[4]||g[0]+' '+tot(g)}).join(', ')+')</span>'});}
+  else items=groups.slice().sort(function(p,q){return tot(q)-tot(p)}).map(function(g){return '<span><i style="background:'+corDoGrupo(g)+'"></i>'+g[0]+(g[4]?' ('+g[4]+')':'')+' '+tot(g)+split(g)+'</span>'});
   var leg=document.getElementById(legId);leg.innerHTML=items.join('');leg.classList.toggle('esp',esp);
 }
 var CAMG=[
- ['PSOL/Rede',15,'#7b2d8e','E'],['PT/PCdoB/PV',88,'#c0392b','E'],['PSB',15,'#e8743b','CE'],['PDT',6,'#d6336c','CE'],['MDB',36,'#2e8b57','C'],['PSDB/Cidadania',11,'#2b9fd8','C'],
- ['PSD',43,'#8a6d3b','C'],['Avante',5,'#b5a642','C'],['Podemos',27,'#00a99d','CD'],['União/PP',87,'#6c7a89','CD'],['PRD/Solidariedade',7,'#a0522d','CD'],
- ['Republicanos',41,'#3b6fb6','CD'],['Novo',10,'#f0a500','D'],['Missão',1,'#9b59b6','D'],['PL',121,'#1d3f8f','D']];
+ ['PSOL/Rede',15,'E'],['PT/PCdoB/PV',88,'E'],['PSB',15,'CE'],['PDT',6,'CE'],['MDB',36,'C'],['PSDB/Cidadania',11,'C'],
+ ['PSD',43,'C'],['Avante',5,'C'],['Podemos',27,'CD'],['União/PP',87,'CD'],['PRD/Solidariedade',7,'CD'],
+ ['Republicanos',41,'CD'],['Novo',10,'D'],['Missão',1,'D'],['PL',121,'D']];
 var SENG=[
- ['Rede',1,'#7b2d8e','E',0],['PT',6,'#c0392b','E',3],['PSB',3,'#e8743b','CE',1],['PDT',1,'#d6336c','CE',0],['MDB',7,'#2e8b57','C',1],['PSDB',2,'#2b9fd8','C',0],['PSD',2,'#8a6d3b','C',3],
- ['Podemos',2,'#00a99d','CD',0],['União',3,'#6c7a89','CD',3],['PP',3,'#8795a1','CD',3],['Republicanos',2,'#3b6fb6','CD',3],['Sem partido',0,'#b9b3a6','SP',1,'Romário, RJ'],['Novo',3,'#f0a500','D',0],['PL',19,'#1d3f8f','D',9]];
+ ['Rede',1,'E',0],['PT',6,'E',3],['PSB',3,'CE',1],['PDT',1,'CE',0],['MDB',7,'C',1],['PSDB',2,'C',0],['PSD',2,'C',3],
+ ['Podemos',2,'CD',0],['União',3,'CD',3],['PP',3,'CD',3],['Republicanos',2,'CD',3],['Sem partido',0,'SP',1,'Romário, RJ'],['Novo',3,'D',0],['PL',19,'D',9]];
 function drawCongress(mode){
   hemi('hemCam','legCam',CAMG,513,12,mode);
   hemi('hemSen','legSen',SENG,81,4,mode);
