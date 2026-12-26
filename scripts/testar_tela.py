@@ -234,6 +234,9 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
             pg.click(f".dd-item[data-val={modo}]")
             pg.wait_for_function("document.querySelectorAll('.dt-ponto').length===27")
             ok(js("document.querySelectorAll('#dlist li').length") == 27, f"lista de destaques incompleta: {modo}")
+            pg.wait_for_function("destaques.every(t=>t.ly&&t.ly.options.color==='#ffd740')")
+            contornos = js("(()=>{let n=0;munLayer.eachLayer(l=>{n+=l.options.color==='#ffd740'});return n})()")
+            ok(contornos == 27, f"contorno de outro destaque ficou no mapa: {modo}", contornos)
             ok(js("!document.querySelector('.uf-label')"), f"siglas por cima dos destaques: {modo}")
             ruim = js("""(()=>{const m=document.getElementById('map').getBoundingClientRect(),r=[...document.querySelectorAll('.dt-rot')].map(e=>[e.textContent,e.getBoundingClientRect(),e.scrollWidth>e.clientWidth+1]);
                 return r.length<3?['só '+r.length+' nomes']:r.filter(([t,a,c],i)=>c||a.left<m.left||a.right>m.right||r.some(([,b],j)=>j>i&&a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom)).map(x=>x[0])})()""")

@@ -32,7 +32,8 @@
 - [x] Visual nas cinco páginas: PR 8 com merge e conferido no ar em 26/12/2026. Banca, 2ª rodada: 7,04, sem bloqueio (só avaliou a página do 2º turno).
 - [x] Textos da linha do tempo e 2º turno nas 14 fichas: PR 9 com merge e conferido no ar em 26/12/2026.
 - [x] Nota do RJ na ficha de Eduardo Paes: PR 10 com merge e conferido no ar em 26/12/2026.
-- [ ] **PR do mapa** (`fix/mapa-destaques-acre`): esperando o merge do André. Destaques com nomes só onde cabem e lista completa na lateral; no celular o mapa abre com o Brasil inteiro.
+- [x] Mapa: destaques com lista completa e Brasil inteiro no celular. PR 11 com merge e conferido no ar em 26/12/2026.
+- [ ] **PR do contorno** (`fix/mapa-contorno-destaque`): esperando o merge do André. Ao trocar de destaque, o contorno amarelo do anterior ficava no mapa.
 - [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
 - [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
 - [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
