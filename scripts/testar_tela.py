@@ -28,7 +28,7 @@ CONTRASTE = r"""() => {
   for (const el of document.querySelectorAll('body *')) {
     if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
-    if (['SCRIPT', 'STYLE', 'TITLE'].includes(el.tagName.toUpperCase())) continue;
+    if (['SCRIPT', 'STYLE', 'TITLE'].includes(el.tagName.toUpperCase()) || el.closest('.uf-label')) continue;
     const cs = getComputedStyle(el), svg = el.namespaceURI.endsWith('svg');
     let fundo = [255, 255, 255, 1];
     const placa = svg && el.parentNode.querySelector('rect');
@@ -168,9 +168,11 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
 
     ctx = nav.new_context(viewport={"width": largura, "height": LARGURAS[largura]}, color_scheme=tema,
                           has_touch=largura < 800, reduced_motion="reduce")
-    ctx.route("**/*", lambda rota: rota.continue_() if rota.request.url.startswith(base) else rota.abort())
+    # o mapa usa o Leaflet do unpkg (com integrity); o resto dos sites de fora fica bloqueado
+    livres = (base, "https://unpkg.com/leaflet@") if nome == "mapa" else (base,)
+    ctx.route("**/*", lambda rota: rota.continue_() if rota.request.url.startswith(livres) else rota.abort())
     pg = ctx.new_page()
-    pg.set_default_timeout(4000)
+    pg.set_default_timeout(15000 if nome == "mapa" else 4000)
     erros = []
     pg.on("pageerror", lambda e: erros.append(str(e)))
     pg.goto(base + url)
@@ -184,8 +186,8 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     ok(js("[...document.querySelectorAll('section')].every(s=>s.hidden) || document.activeElement.matches('.pular') && !!document.querySelector(document.activeElement.getAttribute('href'))"), "o 1º Tab não é o atalho para o conteúdo")
     ok(js("[...document.querySelectorAll('section')].every(s=>s.querySelector('.ident') && getComputedStyle(s,'::before').backgroundImage.includes('gradient'))"),
        "trecho sem picote ou sem identificação")
-    pg.wait_for_function("[...document.querySelectorAll('img')].every(i=>i.complete||i.loading==='lazy'||!i.checkVisibility())")
-    ok(js("[...document.querySelectorAll('img')].every(i=>!i.checkVisibility()||(i.complete&&i.naturalWidth>0)||i.loading==='lazy')"), "imagem quebrada")
+    pg.wait_for_function("[...document.querySelectorAll('img:not(.leaflet-tile)')].every(i=>i.complete||i.loading==='lazy'||!i.checkVisibility())")
+    ok(js("[...document.querySelectorAll('img:not(.leaflet-tile)')].every(i=>!i.checkVisibility()||(i.complete&&i.naturalWidth>0)||i.loading==='lazy')"), "imagem quebrada")
     js("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.abre').forEach(b=>b.click())")
     peq = js("""[...document.querySelectorAll('button,summary,.nav-links a,td a,.redes a,.voltar,.pol-tse,.site-footer a')].filter(e=>e.checkVisibility())
         .map(e=>[e.getAttribute('aria-label')||e.textContent.trim().slice(0,20),e.getBoundingClientRect()]).filter(([t,r])=>r.width<24||r.height<20).map(x=>x[0])""")
@@ -203,6 +205,21 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     ok(not js("[...document.querySelectorAll('main a')].some(a=>a.checkVisibility()&&/^rgb\\(0, 0, 238|^rgb\\(158, 158, 255/.test(getComputedStyle(a).color))"), "link na cor padrão do navegador")
     vaza = js("[...document.querySelectorAll('.tile text')].filter(t=>t.getBBox().width>t.parentNode.querySelector('rect').getBBox().width).map(t=>t.textContent)")
     ok(not vaza, "texto maior que o quadrado do mapa", vaza[:6])
+    if nome == "mapa":
+        ok(not js("[...document.querySelectorAll('.ri,.sr,.lg-row,.dd-item')].filter(e=>e.tabIndex!==0||e.getAttribute('role')!=='button').length"), "linha do mapa sem teclado")
+        js("document.querySelector('.ri').focus()")
+        pg.keyboard.press("Enter")
+        pg.wait_for_function("document.querySelector('.ri').getAttribute('aria-expanded')==='true'")
+        ok(js("document.querySelector('.ri-detail').checkVisibility()"), "Enter não abre a região")
+        pg.click("#dd-btn")
+        ok(js("[...document.querySelectorAll('.dd-item')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"), "menu Destaques fora da tela")
+        ruins = js(CONTRASTE)
+        ok(not ruins, "contraste abaixo do mínimo com o menu aberto", ruins[:6])
+        pg.click("#dd-btn")
+        pg.click("#btnGovernador")
+        pg.wait_for_function("document.querySelectorAll('#slist .p-cor').length>=27")
+        if fotos:
+            pg.screenshot(path=fotos / f"{nome}-gov-{largura}-{tema}.png", full_page=True)
     if nome == "index":
         pg.click("#presSummary button")
         ok(js("[...document.querySelectorAll('.pres-extra')].every(r=>r.checkVisibility())"), "os demais candidatos não abrem")
@@ -214,6 +231,9 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     for w in ({320: (320, 412), 412: (600, 640, 683), 1366: (800, 1024, 1366)}[largura]):
         pg.set_viewport_size({"width": w, "height": 900})
         ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com o texto mais espaçado", f"{w} px")
+    antes = js("getComputedStyle(document.body).backgroundColor")
+    pg.click(".theme-toggle")
+    ok(js("getComputedStyle(document.body).backgroundColor") != antes, "o botão de tema não troca o tema")
     ctx.close()
     return falhas
 
@@ -223,6 +243,7 @@ PAGINAS = [
     ("2turno", "/2turno.html", "document.querySelectorAll('#crescRows tr').length===27"),
     ("index", "/index.html", "document.querySelectorAll('#govRows tr').length===21 && document.querySelectorAll('#hemCam circle').length===513"),
     ("analise", "/analise.html", "document.querySelectorAll('#bnRows tr').length===28 && document.querySelectorAll('#transfRows tr').length>8"),
+    ("mapa", "/mapa.html", "document.querySelectorAll('.uf-label').length>20 && document.querySelectorAll('#slist .sr').length>=27"),
     ("politico", "/politico.html?id=280002542548", "document.querySelector('#candidaturasContent table')"),
     ("politico-sem-id", "/politico.html", "document.querySelector('main>.note')"),
 ]

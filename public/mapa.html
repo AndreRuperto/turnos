@@ -1,17 +1,17 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Mapa Eleitoral — Eleições 2026</title>
-<link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
+<title>Mapa do 2º turno por estado e município · Turnos</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon/boletim.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/boletim-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/boletim-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/boletim.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
-<script src="js/shared.js"></script>
 <script src="js/tracker.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <style>
@@ -20,14 +20,14 @@ html,body{height:100%;overflow:hidden}
 body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-direction:column}
 
 .map-wrap{display:grid;grid-template-columns:1fr 340px;flex:1;overflow:hidden;min-height:0}
-#map{background:#14130f}
+#map{background:var(--cor-mapa-fundo)}
 
 .side{background:var(--surface);border-left:1px solid var(--line);overflow-y:auto;z-index:1000}
 
 /* ── Banner (ESTADO/MUNICIPIO toggle) ── */
 .banner{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 20px;background:var(--surface);border-bottom:1px solid var(--line);z-index:9999;position:relative;overflow:visible}
-.banner h1{font-family:var(--serif);font-size:1.05em;font-weight:700;margin:0}
-.banner h1 b{color:var(--lula)}
+.banner h1{font-family:var(--serif);font-size:var(--tipo-corpo-font-size);letter-spacing:0;word-spacing:.08em;font-weight:700;margin:0}
+.banner h1 b{font-weight:inherit;color:var(--cor-candidato-lula-texto)}
 .banner .tm{color:var(--muted);font-size:.82em;margin-left:8px}
 .banner .seg{margin-left:auto}
 .segs{display:flex;gap:8px}
@@ -35,51 +35,51 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
 
 /* ── National result panel ── */
 .nat{text-align:center;padding:14px;border-bottom:1px solid var(--line)}
-.nat .bdg{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.75em;font-weight:600;background:var(--lula-soft);color:var(--lula);border:1px solid var(--lula)}
+.nat .bdg{display:inline-block;padding:3px 10px;border-radius:var(--raio-papel);font-size:var(--tipo-margem-font-size);font-weight:600;background:var(--lula-soft);color:var(--cor-candidato-lula-texto);border:1px solid var(--lula)}
 .nat .vs{display:flex;justify-content:center;gap:24px;margin-top:12px}
 .nat .cd{text-align:center}
 .nat .cd .photo{width:48px;height:48px;border-radius:50%;object-fit:cover;margin-bottom:4px;background:var(--neutral-soft);border:2px solid var(--line)}
 .nat .cd .p{font-family:var(--serif);font-size:1.4em;font-weight:700}
-.nat .cd .n{font-size:.7em;color:var(--muted)}
-.nat .cd .v{font-size:.68em;color:var(--muted);margin-top:1px}
-.nat .cd.l .p{color:var(--lula)}
+.nat .cd .n{font-size:var(--tipo-margem-font-size);color:var(--muted)}
+.nat .cd .v{font-size:var(--tipo-margem-font-size);color:var(--muted);margin-top:1px}
+.nat .cd.l .p{color:var(--cor-candidato-lula-texto)}
 .nat .cd.l .photo{border-color:var(--lula)}
-.nat .cd.f .p{color:var(--flavio)}
+.nat .cd.f .p{color:var(--cor-candidato-flavio-texto)}
 .nat .cd.f .photo{border-color:var(--flavio)}
-.nat .result-bar{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:10px}
+.nat .result-bar{display:flex;height:5px;border-radius:var(--raio-papel);overflow:hidden;margin-top:10px}
 
 /* ── Sidebar panels ── */
 .pnl{padding:14px;border-bottom:1px solid var(--line)}
-.pnl-t{font-size:.72em;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.pnl-t{font-size:var(--tipo-margem-font-size);color:var(--muted);margin-bottom:8px;font-weight:600}
 
 /* ── Region list ── */
 .rlist{display:flex;flex-direction:column;gap:4px}
-.ri-wrap{border-radius:6px;overflow:hidden}
-.ri{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:var(--bg);cursor:pointer;user-select:none}
+.ri-wrap{border-radius:var(--raio-papel);overflow:hidden}
+.ri{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--raio-papel);background:var(--bg);cursor:pointer;user-select:none}
 .ri:hover{filter:brightness(1.08)}
-.ri .ap{width:30px;height:30px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:.55em;font-weight:700;color:var(--accent);flex-shrink:0}
+.ri .ap{min-width:44px;height:30px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:var(--tipo-margem-font-size);font-weight:700;color:var(--accent);flex-shrink:0}
 .ri .rn{flex:1;font-size:.82em;font-weight:500}
 .ri .rp{display:flex;gap:8px;font-size:.82em;font-weight:700}
-.ri .rp .r{color:var(--lula)}
-.ri .rp .b{color:var(--flavio)}
-.ri .rb{width:100%;height:3px;border-radius:2px;overflow:hidden;display:flex;margin-top:2px}
-.ri .chevron{font-size:.7em;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.ri .rp .r{color:var(--cor-candidato-lula-texto)}
+.ri .rp .b{color:var(--cor-candidato-flavio-texto)}
+.ri .rb{width:100%;height:3px;border-radius:var(--raio-papel);overflow:hidden;display:flex;margin-top:2px}
+.ri .chevron{font-size:var(--tipo-margem-font-size);color:var(--muted);transition:transform .2s;flex-shrink:0}
 .ri.open .chevron{transform:rotate(180deg)}
-.ri-detail{display:none;background:var(--bg);padding:6px 12px 8px 48px;font-size:.78em;border-radius:0 0 6px 6px;margin-top:-2px}
+.ri-detail{display:none;background:var(--bg);padding:6px 12px 8px 48px;font-size:var(--tipo-margem-font-size);border-radius:var(--raio-papel);margin-top:-2px}
 .ri-detail.show{display:block}
 .ri-detail .adv{font-weight:700}
 .ri-detail .adv-votes{color:var(--muted);margin-top:2px}
 
 /* ── State list ── */
 .slist{max-height:280px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--neutral) transparent}
-.sr{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;cursor:pointer;font-size:.8em}
+.sr{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:var(--raio-papel);cursor:pointer;font-size:.8em}
 .sr:hover{background:var(--neutral-soft)}
-.sr .su{width:24px;font-weight:700}
-.sr .sb{flex:1;height:5px;border-radius:2px;overflow:hidden;display:flex}
-.sr .sp{width:44px;text-align:right;font-weight:600}
+.sr .su{width:28px;font-weight:700}
+.sr .sb{flex:1;height:5px;border-radius:var(--raio-papel);overflow:hidden;display:flex}
+.sr .sp{width:56px;text-align:right;font-weight:600}
 
 /* ── Info box (bottom-left overlay) ── */
-.info-box{position:absolute;bottom:30px;left:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;z-index:1000;min-width:280px;display:none;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.info-box{position:absolute;bottom:30px;left:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-papel);padding:16px 20px;z-index:1000;min-width:280px;display:none;box-shadow:var(--sombra-flutua)}
 .info-box .ib-title{font-family:var(--serif);font-weight:700;font-size:1.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .info-box .ib-vs{display:flex;justify-content:center;gap:24px;margin:8px 0 10px}
 .info-box .ib-cd{text-align:center}
@@ -87,78 +87,78 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
 .info-box .ib-cd.l img{border-color:var(--lula)}
 .info-box .ib-cd.f img{border-color:var(--flavio)}
 .info-box .ib-cd .ib-pct{font-family:var(--serif);font-size:1.15em;font-weight:700}
-.info-box .ib-cd.l .ib-pct{color:var(--lula)}
-.info-box .ib-cd.f .ib-pct{color:var(--flavio)}
-.info-box .ib-cd .ib-name{font-size:.68em;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.info-box .ib-cd .ib-votes{font-size:.72em;color:var(--muted);font-variant-numeric:tabular-nums}
-.info-box .ib-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:0 0 8px}
+.info-box .ib-cd.l .ib-pct{color:var(--cor-candidato-lula-texto)}
+.info-box .ib-cd.f .ib-pct{color:var(--cor-candidato-flavio-texto)}
+.info-box .ib-cd .ib-name{font-size:var(--tipo-margem-font-size);color:var(--muted);}
+.info-box .ib-cd .ib-votes{font-size:var(--tipo-margem-font-size);color:var(--muted);font-variant-numeric:tabular-nums}
+.info-box .ib-bar{display:flex;height:6px;border-radius:var(--raio-papel);overflow:hidden;margin:0 0 8px}
 .info-box .ib-row{display:flex;justify-content:space-between;font-size:.82em;padding:2px 0}
 .info-box .ib-row .d{color:var(--muted)}
 
 /* ── Legend overlay ── */
-.legend-box{position:absolute;bottom:30px;right:360px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;z-index:1000;font-size:.75em;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.legend-box{position:absolute;bottom:30px;right:360px;background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-papel);padding:10px 14px;z-index:1000;font-size:var(--tipo-margem-font-size);box-shadow:var(--sombra-flutua)}
 .legend-box .lg-title{font-weight:600;margin-bottom:6px;color:var(--muted)}
-.legend-box .lg-row{display:flex;align-items:center;gap:6px;padding:1px 0;cursor:pointer;border-radius:3px}
+.legend-box .lg-row{display:flex;align-items:center;gap:6px;padding:1px 0;cursor:pointer;border-radius:var(--raio-papel)}
 .legend-box .lg-row:hover{background:var(--neutral-soft)}
 .legend-box .lg-row.active{outline:2px solid var(--accent);outline-offset:-1px}
-.legend-box .lg-box{width:16px;height:12px;border-radius:2px}
+.legend-box .lg-box{width:16px;height:12px;border-radius:var(--raio-papel)}
 
 /* ── Zoom hint ── */
 .dd{position:relative}
-.dd-btn{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
+.dd-btn{padding:6px 14px;border-radius:var(--raio-tecla);border:1px solid var(--line);background:var(--surface);color:var(--fg);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
 .dd-btn:hover{border-color:var(--accent);background:var(--neutral-soft)}
 .dd-btn.active{border-color:var(--accent);color:var(--accent)}
-.dd-arrow{font-size:10px;color:var(--muted);transition:transform .2s}
+.dd-arrow{font-size:var(--tipo-margem-font-size);color:var(--muted);transition:transform .2s}
 .dd.open .dd-arrow{transform:rotate(180deg)}
-.dd-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 0;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:9999}
+.dd-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-papel);padding:6px 0;min-width:220px;box-shadow:var(--sombra-flutua);z-index:9999}
 .dd.open .dd-menu{display:block}
 .dd-item{padding:7px 16px;font-size:13px;cursor:pointer;transition:background .1s;color:var(--fg);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .dd-item svg{flex-shrink:0}
 .dd-item:hover{background:var(--neutral-soft)}
 .dd-item.on{background:var(--neutral-soft);color:var(--accent);font-weight:600}
-.dd-label{padding:6px 16px 2px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dd-label{padding:6px 16px 2px;font-size:var(--tipo-margem-font-size);font-weight:700;}
 .dd-sep{height:1px;background:var(--line);margin:4px 12px}
 
-.zoom-hint{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 14px;z-index:1000;font-size:.78em;color:var(--muted);pointer-events:none;opacity:1;transition:opacity 1s}
+.zoom-hint{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-papel);padding:6px 14px;z-index:1000;font-size:var(--tipo-margem-font-size);color:var(--muted);pointer-events:none;opacity:1;transition:opacity 1s}
 
 /* ── State labels (UF overlays) ── */
 .uf-label{background:none;border:none;font-family:var(--sans);font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.5);white-space:nowrap;text-align:center;line-height:1.2;pointer-events:none}
 
 /* ── Leaflet overrides (always dark map bg) ── */
-.leaflet-container{background:#14130f!important;font-family:var(--sans)!important}
+.leaflet-container{background:var(--cor-mapa-fundo)!important;font-family:var(--sans)!important}
 .leaflet-control-zoom a{background:var(--surface)!important;color:var(--fg)!important;border-color:var(--line)!important}
 .leaflet-control-zoom a:hover{background:var(--bg)!important}
-.leaflet-popup-content-wrapper{background:var(--surface);color:var(--fg);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+.leaflet-popup-content-wrapper{background:var(--surface);color:var(--fg);border-radius:var(--raio-papel);box-shadow:var(--sombra-flutua)}
 .leaflet-popup-tip{background:var(--surface)}
 
 /* ── Tooltip (dark-tooltip) ── */
-.dark-tooltip{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;border-radius:6px!important;padding:8px 12px 8px 10px!important;font-family:var(--sans)!important;font-size:.85em!important;box-shadow:0 4px 12px rgba(0,0,0,.4)!important;white-space:nowrap!important;width:max-content!important;max-width:none!important;overflow:visible!important;box-sizing:content-box!important}
+.dark-tooltip{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;border-radius:var(--raio-papel)!important;padding:8px 12px 8px 10px!important;font-family:var(--sans)!important;font-size:.85em!important;box-shadow:var(--sombra-flutua)!important;white-space:nowrap!important;width:max-content!important;max-width:none!important;overflow:visible!important;box-sizing:content-box!important}
 .dark-tooltip .leaflet-tooltip-tip{display:none}
-.dark-tooltip img.flag{width:18px;height:12px;vertical-align:middle;margin-right:3px;border-radius:2px;box-shadow:0 0 2px rgba(0,0,0,.3)}
+.dark-tooltip img.flag{width:18px;height:12px;vertical-align:middle;margin-right:3px;border-radius:var(--raio-papel);box-shadow:var(--sombra-flutua)}
 
 /* ── Governor photo tooltip ── */
 .gov-photo{position:relative;cursor:pointer}
 .gov-photo:hover{transform:scale(1.15);z-index:10;transition:transform .1s}
-.gov-tip{display:none;position:fixed;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:2000;white-space:nowrap;min-width:180px;max-width:300px;pointer-events:none}
+.gov-tip{display:none;position:fixed;background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-papel);padding:10px 14px;box-shadow:var(--sombra-flutua);z-index:2000;white-space:nowrap;min-width:180px;max-width:300px;pointer-events:none}
 .gov-tip .gt-name{font-family:var(--serif);font-weight:700;font-size:.9em;margin-bottom:2px}
-.gov-tip .gt-state{font-size:.75em;color:var(--muted)}
-.gov-tip .gt-bar{display:flex;height:4px;border-radius:2px;overflow:hidden;margin:6px 0 4px}
-.gov-tip .gt-row{display:flex;justify-content:space-between;font-size:.75em;gap:12px}
+.gov-tip .gt-state{font-size:var(--tipo-margem-font-size);color:var(--muted)}
+.gov-tip .gt-bar{display:flex;height:4px;border-radius:var(--raio-papel);overflow:hidden;margin:6px 0 4px}
+.gov-tip .gt-row{display:flex;justify-content:space-between;font-size:var(--tipo-margem-font-size);gap:12px}
 .gov-tip .gt-row .d{color:var(--muted)}
 
 /* ── Search ── */
 .search-wrap{position:relative;margin-right:8px}
-.search-wrap input{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 30px;color:var(--fg);font:inherit;font-size:13px;width:320px;outline:none}
-.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(138,109,28,.15)}
+.search-wrap input{background:var(--bg);border:1px solid var(--line);border-radius:var(--raio-tecla);padding:6px 12px 6px 30px;color:var(--fg);font:inherit;font-size:13px;width:320px;outline:none}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:var(--sombra-flutua)}
 .search-wrap input::placeholder{color:var(--muted)}
 .search-wrap .s-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;width:15px;height:15px}
-.search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;max-height:280px;overflow-y:auto;z-index:2000;display:none;box-shadow:0 8px 24px rgba(0,0,0,.2);scrollbar-width:thin;scrollbar-color:var(--neutral) transparent}
-.search-results .sr-section{padding:6px 12px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.search-results{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--raio-papel);max-height:280px;overflow-y:auto;z-index:2000;display:none;box-shadow:var(--sombra-flutua);scrollbar-width:thin;scrollbar-color:var(--neutral) transparent}
+.search-results .sr-section{padding:6px 12px 4px;font-size:var(--tipo-margem-font-size);font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
 .search-results .sr-section:hover{color:var(--fg)}
-.search-results .sr-section .sr-chevron{font-size:10px;transition:transform .2s}
+.search-results .sr-section .sr-chevron{font-size:var(--tipo-margem-font-size);transition:transform .2s}
 .search-results .sr-section.collapsed .sr-chevron{transform:rotate(-90deg)}
 .search-results .sr-item{padding:8px 12px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.search-results .sr-item:last-child{border-radius:0 0 10px 10px}
+.search-results .sr-item:last-child{border-radius:var(--raio-papel)}
 .search-results .sr-item:hover,.search-results .sr-item.sel{background:var(--neutral-soft)}
 .search-results .sr-item .sr-uf{color:var(--muted);font-size:.9em;margin-left:2px}
 .search-results .sr-item .sr-pct{font-weight:600;font-size:.9em;font-variant-numeric:tabular-nums;flex-shrink:0}
@@ -169,6 +169,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
   html,body{height:auto;overflow:visible}
   html{overflow-x:clip}
   .topnav{z-index:10000!important}
+  main.mapa{flex:none}
   .banner{flex-wrap:wrap;gap:8px;padding:8px 12px}
   .banner-ctl{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;margin:0}
   .search-wrap{margin:0;min-width:0;grid-column:1}
@@ -176,13 +177,13 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
   .search-results{right:auto;width:calc(100vw - 24px)}
   .dd{grid-column:2;grid-row:1}
   .dd-btn{height:40px}
-  .banner .segs{grid-column:1/-1;display:flex;gap:8px}
-  .banner .seg{flex:1 1 auto;flex-direction:row;margin:0;border-radius:99px}
-  .banner .seg button{flex:1 1 auto;min-height:36px;padding:6px 7px;border-radius:99px}
+  .banner .segs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+  .banner .seg{flex:1 1 auto;flex-direction:row;margin:0;border-radius:var(--raio-tecla)}
+  .banner .seg button{flex:1 1 auto;min-height:36px;padding:6px 7px;border-radius:var(--raio-tecla)}
   .map-wrap{display:flex;flex-direction:column;flex:none;overflow:visible}
   #map{height:max(420px,54vh);flex:none;isolation:isolate}
   .side{order:2;border-left:0;overflow:visible;z-index:auto}
-  .legend-box{order:1;position:relative;inset:auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 3px;border-width:1px 0;border-radius:0;box-shadow:none;padding:8px 12px;font-size:12px;z-index:5}
+  .legend-box{order:1;position:relative;inset:auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 3px;border-width:1px 0;border-radius:var(--raio-papel);box-shadow:none;padding:8px 12px;font-size:12px;z-index:5}
   .legend-box .lg-title{grid-column:1/-1;margin:0}
   .legend-box .lg-row{flex-direction:column;gap:3px;min-height:44px;padding:0;text-align:center;line-height:1.2}
   .legend-box .lg-box{width:100%}
@@ -193,17 +194,29 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
   .info-box{bottom:10px;max-width:calc(100% - 20px);padding:12px 16px}
 }
 @media(max-width:380px){.banner .seg button{font-size:12px;padding-inline:5px}.dd-btn{padding-inline:10px}}
+/* sigla e percentual na tinta; a cor do partido vai no quadrado ao lado */
+main.mapa{flex:1;min-height:0;gap:0}
+.p-cor{color:var(--fg)}
+.p-cor::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.35em;background:var(--p);box-shadow:0 0 0 1px var(--cor-borda-controle)}
+.ap.p-cor::before{display:none}
+.dd-label{color:var(--muted)}
+.ri,.sr,.lg-row,.dd-item{min-height:28px}
+:is(.ri,.sr,.lg-row,.dd-item):focus-visible{outline-offset:-2px}
+.side:focus{outline:0}
 </style>
 
-<nav class="topnav" aria-label="Navegação" style="margin:0;position:sticky;top:0;z-index:10"><div style="max-width:none"><a href="index.html" class="nav-brand" aria-label="turnos"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>&#x2039;</button><div class="nav-links"><a href="index.html">1&ordm; turno</a><a href="2turno.html">2&ordm; turno</a><a href="mapa.html" class="on">Mapa</a><a href="analise.html">An&aacute;lise</a></div><button class="nav-arr nav-arr-r" aria-label="Pr&oacute;ximo" hidden>&#x203A;</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">&#x2600;</button></div></nav>
+<a class="pular" href="#lateral">Pular para os resultados em texto</a>
+<nav class="topnav" aria-label="Navegação" style="margin:0;position:sticky;top:0;z-index:10"><div style="max-width:none"><a href="index.html" class="nav-brand" aria-label="Turnos, página inicial"><svg class="marca" viewBox="0 0 16 16" aria-hidden="true"><path class="m-papel" d="M.5.5H8v15H.5z"/><path class="m-tinta" d="M3 4.5 5 3h1.5v10H4.5V5.4L3 6.4zM8 0h8v16H8z"/><path class="m-borda" d="M.5.5h15v15H.5z"/><path class="m-papel" d="M9.5 3h5v5.2L11.8 11h2.7v2h-5v-2l3-3.6V5h-1v1.5h-2z"/></svg><span>Turnos</span></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>&#x2039;</button><div class="nav-links"><a href="index.html">1&ordm; turno</a><a href="2turno.html">2&ordm; turno</a><a href="mapa.html" class="on" aria-current="page">Mapa</a><a href="analise.html">An&aacute;lise</a></div><button class="nav-arr nav-arr-r" aria-label="Pr&oacute;ximo" hidden>&#x203A;</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">&#x2600;</button></div></nav>
+<script src="js/shared.js"></script>
 
+<main class="mapa">
 <div class="banner" id="banner">
   <h1><b>Lula</b> &eacute; eleito presidente</h1>
   <span class="tm">2&ordm; turno &middot; 25/10/2026</span>
   <div class="banner-ctl">
     <div class="search-wrap">
       <svg class="s-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="search-input" placeholder="Buscar estado ou munic&iacute;pio..." autocomplete="off">
+      <input type="text" id="search-input" aria-label="Buscar estado ou município" placeholder="Buscar estado ou munic&iacute;pio..." autocomplete="off">
       <div class="search-results" id="search-results"></div>
     </div>
     <div class="segs">
@@ -223,15 +236,15 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
         <div class="dd-sep"></div>
         <div class="dd-item" data-val="pop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M12 21V9"/><path d="M22 21V10a1 1 0 0 0-1-1h-3"/><path d="M6 21V10a1 1 0 0 0-1-1H2"/><rect x="1" y="21" width="22" height="0"/></svg> Mais populoso</div>
         <div class="dd-sep"></div>
-        <div class="dd-label" style="color:var(--lula)">LULA</div>
+        <div class="dd-label" style="color:var(--cor-candidato-lula-texto)">LULA</div>
         <div class="dd-item" data-val="lq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--lula)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M7 20V4l10 8-10 8z"/></svg> Mais votos (qtd)</div>
         <div class="dd-item" data-val="lp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--lula)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 2v10l7 4"/></svg> Maior %</div>
         <div class="dd-sep"></div>
-        <div class="dd-label" style="color:var(--flavio)">FL&Aacute;VIO</div>
+        <div class="dd-label" style="color:var(--cor-candidato-flavio-texto)">FL&Aacute;VIO</div>
         <div class="dd-item" data-val="fq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--flavio)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M7 20V4l10 8-10 8z"/></svg> Mais votos (qtd)</div>
         <div class="dd-item" data-val="fp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--flavio)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 2v10l7 4"/></svg> Maior %</div>
         <div class="dd-sep"></div>
-        <div class="dd-label" style="color:var(--accent)">MARGEM</div>
+        <div class="dd-label">MARGEM</div>
         <div class="dd-item" data-val="mq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> Maior margem (qtd)</div>
         <div class="dd-item" data-val="mp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Maior margem (%)</div>
       </div>
@@ -244,7 +257,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
     <div class="zoom-hint" id="zoom-hint">Use scroll ou pinch para dar zoom &middot; Clique em um estado para ampliar</div>
     <div class="info-box" id="info-box"></div>
   </div>
-  <div class="side">
+  <div class="side" id="lateral" tabindex="-1">
     <div class="nat">
       <div class="bdg">100% apurado &middot; 2&ordm; turno</div>
       <div class="vs">
@@ -254,7 +267,6 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
           <div class="n">LULA (PT)</div>
           <div class="v">64.256.232</div>
         </div>
-        <div style="color:var(--muted);font-size:1.3em;align-self:center">&times;</div>
         <div class="cd f">
           <img class="photo" src="assets/fotos/280002551544.jpg" alt="Flávio Bolsonaro">
           <div class="p">48,21%</div>
@@ -263,7 +275,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
         </div>
       </div>
       <div class="result-bar"><span style="width:51.79%;background:var(--lula);display:block;height:100%"></span><span style="width:48.21%;background:var(--flavio);display:block;height:100%"></span></div>
-      <div class="nat-nota" style="font-size:.68em;color:var(--muted);margin-top:8px">Total nacional dos boletins de urna. A soma do mapa fica 798 votos abaixo: faltam nele 29 se&ccedil;&otilde;es do exterior apuradas por junta eleitoral.</div>
+      <div class="nat-nota" style="font-size:var(--tipo-margem-font-size);color:var(--muted);margin-top:8px">Total nacional dos boletins de urna. A soma do mapa fica 798 votos abaixo: faltam nele 29 se&ccedil;&otilde;es do exterior apuradas por junta eleitoral.</div>
     </div>
     <div class="pnl">
       <div class="pnl-t">Por regi&atilde;o</div>
@@ -285,6 +297,7 @@ body{padding:0!important;overflow:hidden;height:100vh;display:flex;flex-directio
     <div class="lg-row" data-filter="flavio30"><div class="lg-box" style="background:rgb(25,95,220)"></div> Fl&aacute;vio +30%</div>
   </div>
 </div>
+</main>
 
 <script>
 // ── Gov tooltip positioning ──
@@ -648,7 +661,7 @@ function showInfo(name, uf, lula, flavio, aptos, comp, brancos, nulos) {
       '</div>' +
     '</div>' +
     '<div class="ib-bar"><div style="width:'+pctCss(lula,total)+'%;background:var(--lula)"></div><div style="width:'+pctCss(flavio,total)+'%;background:var(--flavio)"></div></div>' +
-    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+(isL?'var(--lula)':'var(--flavio)')+';font-weight:700">'+(isL?'Lula':'Flávio')+' +'+fmtV(diff)+'</span></div>' +
+    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+(isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)')+';font-weight:700">'+(isL?'Lula':'Flávio')+' +'+fmtV(diff)+'</span></div>' +
     '<div class="ib-row"><span class="d">Comparecimento</span><span>'+pct(comp,aptos)+'%</span></div>' +
     '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(brancos)+'/'+fmtV(nulos)+'</span></div>';
   infoBox.style.display = 'block';
@@ -669,13 +682,13 @@ function showGovInfo(name, uf, g){
       '<div class="ib-vs">'+
         '<div class="ib-cd" style="flex:1">'+
           '<img src="'+wPhoto+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';margin-bottom:4px" onerror="this.style.display=\'none\'">'+
-          '<div class="ib-pct" style="color:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
+          '<div class="ib-pct p-cor" style="--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div class="ib-name">'+g.w+'</div>'+
           '<div class="ib-votes">'+fmtV(g.wv)+'</div>'+
         '</div>'+
         '<div class="ib-cd" style="flex:1">'+
           '<img src="'+rPhoto+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.rp)+';margin-bottom:4px" onerror="this.style.display=\'none\'">'+
-          '<div class="ib-pct" style="color:'+partyColor(g.rp)+'">'+dec(g.rpct)+'%</div>'+
+          '<div class="ib-pct p-cor" style="--p:'+partyColor(g.rp)+'">'+dec(g.rpct)+'%</div>'+
           '<div class="ib-name">'+g.r+'</div>'+
           '<div class="ib-votes">'+fmtV(g.rv)+'</div>'+
         '</div>'+
@@ -686,9 +699,9 @@ function showGovInfo(name, uf, g){
       '<div style="display:flex;align-items:center;gap:14px;margin:10px 0">'+
         (wPhoto ? '<img src="'+wPhoto+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid '+partyColor(g.wp)+';flex-shrink:0" onerror="this.style.display=\'none\'">' : '')+
         '<div>'+
-          '<div style="font-family:var(--serif);font-size:1.3em;font-weight:700;color:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
+          '<div class="p-cor" style="font-family:var(--serif);font-size:1.3em;font-weight:700;--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>'+
           '<div style="font-weight:600">'+g.w+'</div>'+
-          '<div style="font-size:.78em;color:'+partyColor(g.wp)+'">'+g.wp+'</div>'+
+          '<div class="p-cor" style="font-size:var(--tipo-margem-font-size);--p:'+partyColor(g.wp)+'">'+g.wp+'</div>'+
         '</div>'+
       '</div>';
   }
@@ -698,12 +711,12 @@ function showGovInfo(name, uf, g){
   if (g.turno === 2 && g.wv) {
     var diff2 = Math.abs(g.wv - g.rv);
     html +=
-      '<div class="ib-row"><span class="d">Margem</span><span style="color:'+partyColor(g.wp)+';font-weight:700">'+g.w+' +'+fmtV(diff2)+'</span></div>'+
+      '<div class="ib-row"><span class="d">Margem</span><span class="p-cor" style="--p:'+partyColor(g.wp)+';font-weight:700">'+g.w+' +'+fmtV(diff2)+'</span></div>'+
       '<div class="ib-row"><span class="d">Comparecimento</span><span>'+pct(g.c,g.a)+'%</span></div>'+
       '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(g.b)+'/'+fmtV(g.n)+'</span></div>';
   } else {
     html +=
-      '<div class="ib-row"><span class="d">2º lugar</span><span>'+g.r+' <span style="color:'+partyColor(g.rp)+'">'+g.rp+'</span> '+dec(g.rpct)+'%</span></div>'+
+      '<div class="ib-row"><span class="d">2º lugar</span><span>'+g.r+' <span class="p-cor" style="--p:'+partyColor(g.rp)+'">'+g.rp+'</span> '+dec(g.rpct)+'%</span></div>'+
       '<div class="ib-row"><span class="d">Turno</span><span>Eleito no 1º turno</span></div>';
   }
 
@@ -765,14 +778,14 @@ function makeTooltip(uf, name, lula, flavio, total) {
   if (cargoMode==='governador' && uf && D_GOV[uf]) {
     var g = D_GOV[uf];
     return flagHtml + '<b>' + (name || uf) + '</b>' + (uf && name ? ' (' + uf + ')' : '') + '<br>' +
-      '<span style="color:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') '+dec(g.pct)+'%</span>';
+      '<span class="p-cor" style="--p:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') '+dec(g.pct)+'%</span>';
   }
   var isL = lula > flavio;
   var wp = isL ? pct(lula, total) : pct(flavio, total);
   return flagHtml + '<b>' + (name || uf) + '</b>' + (uf && name ? ' (' + uf + ')' : '') + '<br>' +
     (isL
-      ? '<span style="color:var(--lula)">Lula '+wp+'%</span>'
-      : '<span style="color:var(--flavio)">Flávio '+wp+'%</span>');
+      ? '<span style="color:var(--cor-candidato-lula-texto)">Lula '+wp+'%</span>'
+      : '<span style="color:var(--cor-candidato-flavio-texto)">Flávio '+wp+'%</span>');
 }
 
 // ── Legend filter ──
@@ -1014,8 +1027,8 @@ function updateSidebarForCargo(){
       var p=sorted[i];
       var govs=partyGovs[p]||[];
       html+='<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">';
-      html+='<div style="font-family:var(--serif);font-size:1.1em;font-weight:700;color:'+partyColor(p)+';min-width:20px;text-align:right">'+partyCounts[p]+'</div>';
-      html+='<div style="font-size:.65em;color:var(--muted);min-width:50px;white-space:nowrap">'+p+'</div>';
+      html+='<div class="p-cor" style="font-family:var(--serif);font-size:1.1em;font-weight:700;--p:'+partyColor(p)+';min-width:20px;text-align:right">'+partyCounts[p]+'</div>';
+      html+='<div style="font-size:var(--tipo-margem-font-size);color:var(--muted);min-width:50px;white-space:nowrap">'+p+'</div>';
       html+='<div style="display:flex;flex-wrap:wrap;gap:3px;flex:1;justify-content:center">';
       for(var j=0;j<govs.length;j++){
         var gv=govs[j];
@@ -1029,13 +1042,13 @@ function updateSidebarForCargo(){
         html+='<img src="'+(gv.photo||'')+'" style="width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;object-fit:cover;display:block;border:2px solid '+partyColor(p)+'" onerror="imgFallback(this,\''+gv.uf+'\',\''+partyColor(p)+'\')">';
         html+='<div class="gov-tip-data" hidden>';
         html+='<div class="gt-name">'+fl+(NM[gv.uf]||gv.uf)+'</div>';
-        html+='<div class="gt-state" style="color:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') · '+turnoLabel+'</div>';
+        html+='<div class="gt-state p-cor" style="--p:'+partyColor(g.wp)+'">'+g.w+' ('+g.wp+') · '+turnoLabel+'</div>';
         if(g.turno===2 && g.wv){
           html+='<div class="gt-bar"><div style="width:'+barW+'%;background:'+partyColor(g.wp)+'"></div><div style="width:'+barR+'%;background:'+partyColor(g.rp)+'"></div></div>';
-          html+='<div class="gt-row"><span style="color:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">×</span><span style="color:'+partyColor(g.rp)+'">'+dec(rPct)+'%</span></div>';
+          html+='<div class="gt-row"><span class="p-cor" style="--p:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">×</span><span class="p-cor" style="--p:'+partyColor(g.rp)+'">'+dec(rPct)+'%</span></div>';
           html+='<div class="gt-row"><span class="d">'+g.r+' ('+g.rp+')</span></div>';
         } else {
-          html+='<div class="gt-row" style="margin-top:4px"><span style="font-weight:600;color:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">dos válidos</span></div>';
+          html+='<div class="gt-row" style="margin-top:4px"><span class="p-cor" style="font-weight:600;--p:'+partyColor(g.wp)+'">'+dec(wPct)+'%</span><span class="d">dos válidos</span></div>';
         }
         html+='</div></div>';
       }
@@ -1100,16 +1113,16 @@ function updateRegionListForCargo(){
       }
       var topParty=sorted[0];
       ri.innerHTML=
-        '<div class="ap" style="border-color:'+partyColor(topParty)+';color:'+partyColor(topParty)+'">'+ufs.length+'</div>'+
+        '<div class="ap p-cor" style="border-color:'+partyColor(topParty)+';--p:'+partyColor(topParty)+'">'+ufs.length+'</div>'+
         '<div style="flex:1"><div class="rn">'+name+'</div>'+
         '<div class="rb">'+barHtml+'</div></div>'+
-        '<div class="rp"><span style="color:'+partyColor(topParty)+';font-weight:700">'+topParty+'</span></div>'+
+        '<div class="rp"><span class="p-cor" style="--p:'+partyColor(topParty)+';font-weight:700">'+topParty+'</span></div>'+
         '<div class="chevron">&#9660;</div>';
       var detail=document.createElement('div');detail.className='ri-detail';
       var detailHtml='';
       for(var i=0;i<ufs.length;i++){
         var g=D_GOV[ufs[i]];
-        if(g) detailHtml+='<div style="padding:2px 0"><span style="font-weight:700;color:'+partyColor(g.wp)+'">'+ufs[i]+'</span> '+g.w+' ('+g.wp+') '+dec(g.pct)+'%</div>';
+        if(g) detailHtml+='<div style="padding:2px 0"><span class="p-cor" style="font-weight:700;--p:'+partyColor(g.wp)+'">'+ufs[i]+'</span> '+g.w+' ('+g.wp+') '+dec(g.pct)+'%</div>';
       }
       detail.innerHTML=detailHtml;
       (function(r,d){r.addEventListener('click',function(){r.classList.toggle('open');d.classList.toggle('show')})})(ri,detail);
@@ -1133,7 +1146,7 @@ function updateStateListForCargo(){
       row.innerHTML=
         '<div class="su">'+uf+'</div>'+
         '<div class="sb"><div style="width:'+g.pct+'%;background:'+partyColor(g.wp)+'"></div><div style="width:'+g.rpct+'%;background:'+partyColor(g.rp)+'"></div></div>'+
-        '<div class="sp" style="color:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>';
+        '<div class="sp p-cor" style="--p:'+partyColor(g.wp)+'">'+dec(g.pct)+'%</div>';
       (function(u){row.addEventListener('click',function(){
         if(stateLayer){
           stateLayer.eachLayer(function(layer){
@@ -1280,7 +1293,7 @@ function loadMunicipalities() {
               var r=govDoMun(p);
               showGovMunInfo(p);
               layer.setTooltipContent((FLAGS[p.u]?'<img class="flag" src="'+FLAGS[p.u]+'" alt=""> ':'')+'<b>'+(p.n||'')+'</b> ('+p.u+')<br>'+
-                (r ? '<span style="color:'+partyColor(r.a.partido)+'">'+r.a.nome+' ('+r.a.partido+') '+pct(r.a.votos,r.validos)+'%</span>' : 'Sem dado'));
+                (r ? '<span class="p-cor" style="--p:'+partyColor(r.a.partido)+'">'+r.a.nome+' ('+r.a.partido+') '+pct(r.a.votos,r.validos)+'%</span>' : 'Sem dado'));
             } else {
               showInfo(p.n||'', p.u||'', lula, flavio, aptos, comp, brancos, nulos);
               // Restore presidente tooltip (may have been changed by governor mode)
@@ -1402,7 +1415,7 @@ function loadZZ() {
         });
         marker.bindTooltip(
           '<b>'+c.n+'</b> (Exterior)<br>'+
-          (isL ? '<span style="color:var(--lula)">Lula '+wp+'%</span>' : '<span style="color:var(--flavio)">Flávio '+wp+'%</span>'),
+          (isL ? '<span style="color:var(--cor-candidato-lula-texto)">Lula '+wp+'%</span>' : '<span style="color:var(--cor-candidato-flavio-texto)">Flávio '+wp+'%</span>'),
           {sticky:true, className:'dark-tooltip'}
         );
         (function(c,lula,flavio,aptos,comp,brancos,nulos,marker){
@@ -1593,7 +1606,7 @@ function buildRegions(){
     var lP=pct(tl,tv),fP=pct(tf,tv),isL=tl>tf;
     var diff=Math.abs(tl-tf);
     var winner=isL?'Lula':'Flávio';
-    var wColor=isL?'var(--lula)':'var(--flavio)';
+    var wColor=isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)';
     var wrap=document.createElement('div');wrap.className='ri-wrap';
     var ri=document.createElement('div');ri.className='ri';
     ri.innerHTML=
@@ -1626,7 +1639,7 @@ function buildStateList(){
     row.innerHTML=
       '<div class="su">'+uf+'</div>'+
       '<div class="sb"><div style="width:'+pctCss(d.l,d.v)+'%;background:var(--lula)"></div><div style="width:'+pctCss(d.f,d.v)+'%;background:var(--flavio)"></div></div>'+
-      '<div class="sp" style="color:'+(isL?'var(--lula)':'var(--flavio)')+'">'+wp+'%</div>';
+      '<div class="sp" style="color:'+(isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)')+'">'+wp+'%</div>';
     (function(u){row.addEventListener('click',function(){
       if (stateLayer) {
         stateLayer.eachLayer(function(layer){
@@ -1686,17 +1699,17 @@ buildStateList();
       var g = D_GOV[m.uf];
       if (g) {
         label = g.w + ' (' + g.wp + ')';
-        col = partyColor(g.wp);
+        col= partyColor(g.wp);
       } else {
-        label = m.pct + '%'; col = m.isL ? 'var(--lula)' : 'var(--flavio)';
+        label = m.pct + '%'; col= m.isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)';
       }
     } else if (cargoMode === 'governador' && m.type === 'municipio') {
       var r = m.p && govDoMun(m.p);
       label = r ? r.a.nome + ' (' + r.a.partido + ') ' + pct(r.a.votos, r.validos) + '%' : 'Sem dado';
-      col = r ? partyColor(r.a.partido) : 'var(--muted)';
+      col= r ? partyColor(r.a.partido) : 'var(--muted)';
     } else {
       label = m.pct + '%';
-      col = m.isL ? 'var(--lula)' : 'var(--flavio)';
+      col= m.isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)';
     }
 
     return '<div class="sr-item" data-i="' + i + '">' +
@@ -1829,5 +1842,22 @@ buildStateList();
   };
 })();
 </script>
+<script>
+// Linhas que respondem ao clique também respondem ao teclado e dizem o próprio estado.
+!function(){
+  var linhas='.ri,.sr,.lg-row,.dd-item';
+  function marcar(){document.querySelectorAll(linhas).forEach(function(e){
+    if(!e.hasAttribute('tabindex')){e.tabIndex=0;e.setAttribute('role','button')}
+    var a=e.matches('.ri')?'aria-expanded':e.matches('.lg-row')?'aria-pressed':'',v=String(e.classList.contains(a==='aria-expanded'?'open':'active'));
+    if(a&&e.getAttribute(a)!==v)e.setAttribute(a,v);
+  })}
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches(linhas)){e.preventDefault();e.target.click()}
+  });
+  new MutationObserver(marcar).observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  marcar();
+}();
+</script>
+<script src="js/boletim.js"></script>
 </body>
 </html>

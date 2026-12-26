@@ -1,4 +1,4 @@
-/* Identidade "Boletim de urna" (docs/design/DESIGN.md). Páginas que já usam: index.html, 2turno.html, analise.html e politico.html.
+/* Identidade "Boletim de urna" (docs/design/DESIGN.md). Páginas que já usam: todas (index, 2turno, analise, politico e mapa).
    Entra depois de shared.css e tokens.css. Nenhuma cor escrita aqui: tudo vem de tokens.css. */
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
   --bg:var(--cor-fundo-base); --surface:var(--cor-fundo-superficie); --fg:var(--cor-texto-primario); --muted:var(--cor-texto-secundario);

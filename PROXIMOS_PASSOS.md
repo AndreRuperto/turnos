@@ -7,12 +7,14 @@
 - `ADMIN_PASSWORD` e `SECRET` trocadas na Railway (projeto `turnos`, serviço `1turno`).
 - **Lote 3, parte 1:**
   - Mapa (`public/mapa.html`): busca inteira, legenda em faixa entre o mapa e o resultado, rótulos sem sobreposição, vírgula nos percentuais, "Flávio" na legenda e nos detalhes. No celular a página agora rola.
-  - Tokens (`docs/design/`): `tokens.json`, `tokens.escuro.json`, `tokens.css` e `DESIGN.md`, rota "Boletim de urna". Só o `2turno.html` usa.
+  - Tokens (`docs/design/`): `tokens.json`, `tokens.escuro.json`, `tokens.css` e `DESIGN.md`, rota "Boletim de urna". As cinco páginas usam.
 - **Fotos no próprio site** (`feat/fotos-locais`): 879 fotos dos pacotes oficiais do TSE em `public/assets/fotos`, com `scripts/fotos.py` e teste. Antes cada página pedia as fotos ao DivulgaCand, que recusa excesso de acessos (403).
 - **Visual no 2º turno** (PR 5): `public/css/boletim.css` e `public/css/tokens.css` (gerado por `scripts/tokens_site.js`, com teste). Resultado em até 88 px antes do texto, letra sem serifa, cantos retos, botão em tinta.
 
 - **Governador por município** (`fix/governador-por-municipio`): `mun_gov_geo.json` refeito dos boletins, com o nome de cada candidato; cor, detalhe, dica, busca e toque do mapa corrigidos; trava no `conferir_numeros.py`.
 - **Análise com o exterior** (`fix/analise-exterior`): `turnos_data.json` ganhou a chave `exterior` e a página soma isso, com linha "Exterior" nas tabelas; os totais batem com os do 2º turno. A transferência virou estimativa, com os intervalos vindos do JSON. Lula no 1º turno corrigido para 53.879.536 no perfil. Travas: `tests/analise.test.js` e `conferir_numeros.py`.
+
+- **Visual nas cinco páginas** (`fix/boletim-base`): mesmo menu, marca, identificação de cada trecho e ajuda; gráfico das pesquisas lido por mouse, toque e teclado; linhas do mapa por teclado; botão de tema do mapa, que não funcionava, consertado. `scripts/testar_tela.py` confere as cinco em 320, 412 e 1366 px, claro e escuro, e roda no CI.
 
 ## Decisões
 - O exterior fica fora de `pres_1t` e `pres_2t`, porque o mapa e o conferidor contam 27 UFs ali. Só a análise soma os dois.
@@ -21,28 +23,27 @@
 
 ## Não conferido
 - Mapa em celular de verdade e no Safari (só Chromium, em 360, 412 e 1366 px).
-- Página do 2º turno com o visual novo em celular de verdade e no Safari (só Chromium, em 320, 412 e 1366 px, claro e escuro).
+- As cinco páginas com o visual novo em celular de verdade, leitor de tela, Firefox e Safari (só Chromium, em 320, 412 e 1366 px, claro e escuro).
 - Login no painel com a senha nova (quem digita é o André).
 - Se a Railway sobrescreve um `X-Real-IP` forjado.
 - `scripts/seed_analytics.js` com a flag `--sim-apagar-tudo`.
 
 ## A fazer
-- [ ] **Visual nas outras páginas: esperando a banca passar.** Regra do André (26/12/2026): nota verificada de 7 ou mais, nenhum bloqueio e segunda opinião a favor. 1ª rodada: 5,02, com um bloqueio (relatório em `_auditoria-profissional/banca/2026-12-26-turnos-boletim.md`). Segunda opinião: a favor, uma página por PR, mapa por último.
-  Correções feitas na branch `fix/boletim-base` (26/12/2026), só na página do 2º turno: teclado, mapas nos dois temas, ajuda, picote e identificação, marca, cores ligadas aos tokens, sem unpkg, `<main>` e atalho. O teste `python scripts/testar_tela.py` reprova a versão antiga e aprova a nova, e roda no CI com o `npm test`.
-  - [ ] Rodar a banca de novo e registrar a nota.
-  - [ ] Antes do 1º turno (`index.html`): cor própria para "Outros candidatos" (hoje `--accent`) e logo duplicado no `shared.css`. As outras páginas ainda usam a marca antiga.
-  - [ ] Conferir textos da linha do tempo: "Seis estados e o DF" (os dados têm 5 estados e o DF) e Caiado como União (a tabela diz PSD).
-  - Ordem depois de passar: político, 1º turno, análise, mapa.
+- [ ] **PR do visual nas outras páginas** (branch `fix/boletim-base`): esperando o merge do André. A banca passou na 2ª rodada: 7,04, cobertura de 95%, sem bloqueio (`_auditoria-profissional/banca/2026-12-26-turnos-boletim-r2.md`). Político, análise, 1º turno e mapa receberam o visual depois disso: **a banca só avaliou a página do 2º turno**.
+- [ ] Textos a conferir com o André (não mexidos):
+  - Linha do tempo do 2º turno: "Seis estados e o DF" (os dados têm 5 estados e o DF) e Caiado como União (a tabela diz PSD).
+  - Ficha do Lula em `politico.html`: só mostra o 1º turno.
+- [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
+- [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
 - [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
-- [ ] Lote 3, parte 2: aplicar os tokens nas outras páginas e o resto do lote no plano.
+- [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
   - "Destaques" empilha 27 etiquetas, com as siglas dos estados por cima; no celular fica ilegível.
   - Em 412 px o Acre fica fora da tela na abertura.
-  - Menu do topo corta "2º turno" em 412 px e o logo claro mostra um "2" solto (o logo já está certo no 2º turno; falta nas outras).
   - A ajuda da legenda diz que cor escura é vitória acima de 60%, mas na escala a cor fica mais viva com a margem.
 - [ ] Lote 4: README, sobras, licença e privacidade.
 - [ ] Pendências de dados: governador 1T de SE e RJ no `index.html`, 9 polígonos sem dado em `mun_geo.json`, países na seção do exterior.
-- [ ] CSP completa e `npm test` no CI.
+- [ ] CSP completa.
 
 ## Comandos
 - `npm ci --ignore-scripts` (a pasta `node_modules` não vai para o Git)

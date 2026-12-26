@@ -2,7 +2,7 @@
 # GERADO por tokens.mjs a partir de tokens.json. Não edite este bloco à mão.
 version: alpha
 name: "1e2turnos"
-description: "Tokens do 1e2turnos. Formato DTCG 2025.10. Fonte de verdade visual; o CSS sai do tokens.mjs da skill /prancha. Ainda não aplicados às páginas (parte 2 do lote 3)."
+description: "Tokens do 1e2turnos. Formato DTCG 2025.10. Fonte de verdade visual; o CSS sai do tokens.mjs da skill /prancha. Aplicados às cinco páginas do site."
 colors:
   primary: "#1d1b17"
   on-primary: "#fffdf8"
@@ -184,8 +184,8 @@ motion:
 Leia antes de criar ou mudar uma tela. A fonte de verdade é [`tokens.json`](tokens.json) (tema escuro em
 [`tokens.escuro.json`](tokens.escuro.json)); o [`tokens.css`](tokens.css) é gerado e não se edita.
 
-**Estado em 26/12/2026:** proposta em tokens, aplicada **só na página do 2º turno**, por `public/css/boletim.css` e
-`public/css/tokens.css`. As outras páginas continuam só com `public/css/shared.css`. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
+**Estado em 26/12/2026:** aplicada **nas cinco páginas**, por `public/css/boletim.css` e
+`public/css/tokens.css`. As cores dos partidos no hemiciclo, nas barras e no mapa ainda estão escritas nas páginas. Não há prancha nem pesquisa de referências: a direção saiu do assunto e do CSS atual, e as
 fontes não foram vistas renderizadas numa tela do site.
 
 - Gerar: `node ~/.claude/skills/prancha/scripts/tokens.mjs docs/design --design-md docs/design/DESIGN.md`
