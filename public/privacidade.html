@@ -1,0 +1,86 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Privacidade · Turnos</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon/boletim.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/boletim-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/boletim-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/boletim.css">
+
+<a class="pular" href="#coleta">Pular para o aviso</a>
+
+<nav class="topnav" aria-label="Seções"><div><a href="index.html" class="nav-brand" aria-label="Turnos, página inicial"><svg class="marca" viewBox="0 0 16 16" aria-hidden="true"><path class="m-papel" d="M.5.5H8v15H.5z"/><path class="m-tinta" d="M3 4.5 5 3h1.5v10H4.5V5.4L3 6.4zM8 0h8v16H8z"/><path class="m-borda" d="M.5.5h15v15H.5z"/><path class="m-papel" d="M9.5 3h5v5.2L11.8 11h2.7v2h-5v-2l3-3.6V5h-1v1.5h-2z"/></svg><span>Turnos</span></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#coleta">Coleta</a><a href="#guarda">Guarda</a><a href="#terceiros">Outros serviços</a><a href="#duvidas">Dúvidas</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><a id="backBtn" class="voltar" href="index.html">← Voltar</a><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
+<script src="js/shared.js"></script>
+<script src="js/tracker.js"></script>
+<div class="wrap">
+<main>
+<header>
+  <h1>Privacidade</h1>
+  <p class="sub">O que este site registra sobre quem visita. Atualizado em 26/12/2026.</p>
+</header>
+<section id="coleta">
+  <details open><summary><h2>O que o site registra</h2></summary>
+  <dl class="ident"><div><dt>Página</dt><dd>Privacidade</dd></div><div><dt>Origem</dt><dd>Código do site</dd></div></dl>
+  <p>O site conta as visitas para saber o que é lido. Não há cadastro, nem anúncio. O registro guarda:</p>
+  <ul>
+    <li>a página aberta e a data e hora;</li>
+    <li>o endereço de onde você veio, quando o navegador informa, e a marcação <code>utm_source</code> do link;</li>
+    <li>o tipo de aparelho: celular, tablet ou computador;</li>
+    <li>os cliques em botões e links (o nome do item ou o endereço), até onde a página foi rolada e quanto tempo ela e cada trecho ficaram abertos;</li>
+    <li>um número sorteado para juntar os passos de uma mesma visita. Ele fica no navegador e some quando você fecha a aba.</li>
+  </ul>
+  <p>Não guardamos nome, e-mail, CPF nem endereço IP. O IP é usado só na memória do servidor, para barrar excesso de pedidos. Não há cookie para visitantes. A escolha entre tema claro e escuro fica salva no seu navegador.</p>
+  </details>
+</section>
+<section id="guarda">
+  <details open><summary><h2>Onde fica e por quanto tempo</h2></summary>
+  <dl class="ident"><div><dt>Página</dt><dd>Privacidade</dd></div><div><dt>Origem</dt><dd>Código do site</dd></div></dl>
+  <p>Os registros ficam no banco de dados do próprio projeto, hospedado na Railway, e são vistos num painel protegido por senha.</p>
+  <p>Hoje não há prazo de retenção: o sistema não apaga os registros sozinho.</p>
+  </details>
+</section>
+<section id="terceiros">
+  <details open><summary><h2>Outros serviços</h2></summary>
+  <dl class="ident"><div><dt>Página</dt><dd>Privacidade</dd></div><div><dt>Origem</dt><dd>Código do site</dd></div></dl>
+  <p>Ao abrir o site, o seu navegador também busca arquivos em outros endereços, que recebem o seu IP:</p>
+  <ul>
+    <li>Google Fonts (as letras);</li>
+    <li>no mapa, unpkg (a biblioteca Leaflet) e ArcGIS, da Esri (o fundo do mapa).</li>
+  </ul>
+  <p>A Railway, que hospeda o site, pode manter registros de acesso próprios. Os links para outros sites seguem as regras deles.</p>
+  </details>
+</section>
+<section id="duvidas">
+  <details open><summary><h2>Dúvidas e bloqueio</h2></summary>
+  <dl class="ident"><div><dt>Página</dt><dd>Privacidade</dd></div><div><dt>Origem</dt><dd>Código do site</dd></div></dl>
+  <p>Quem não quiser ser contado pode bloquear o arquivo <code>js/tracker.js</code> no navegador: o site continua funcionando. Dúvidas podem ser abertas no <a href="https://github.com/AndreRuperto/turnos/issues" target="_blank" rel="noopener">GitHub do projeto</a>. Não escreva dados pessoais lá, porque é público.</p>
+  </details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand"><a href="index.html">Turnos</a></div>
+      <div class="footer-desc">Resultados das eleições gerais de 2026, com os votos dos boletins de urna do TSE e contexto da imprensa.</div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">1º turno</a>
+      <a href="2turno.html">2º turno</a>
+      <a href="privacidade.html">Privacidade</a>
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/AndreRuperto/1turno" target="_blank" rel="noopener" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.38c.6.12.82-.26.82-.58l-.01-2.05c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016.02 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.22.7.82.58A12 12 0 0012 .3"/></svg></a>
+      <a href="https://www.linkedin.com/in/andreruperto/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05a3.74 3.74 0 013.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77A1.75 1.75 0 000 1.73v20.54A1.75 1.75 0 001.77 24h20.45A1.76 1.76 0 0024 22.27V1.73A1.76 1.76 0 0022.22 0z"/></svg></a>
+      Projeto por <strong><a href="https://github.com/AndreRuperto" target="_blank" rel="noopener">André Ruperto</a></strong>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 André Ruperto. <a href="https://github.com/AndreRuperto/1turno">Código aberto no GitHub</a>.</div>
+</footer>
+</div>
+<script src="js/boletim.js"></script>
+</body></html>
