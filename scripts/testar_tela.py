@@ -1,0 +1,197 @@
+"""Abre a página do 2º turno no Chromium e confere o que a banca de 26/12/2026 reprovou.
+
+Roda em 320, 412 e 1366 px, nos temas claro e escuro, com TODO site de fora bloqueado: se a página
+depender de outro servidor para funcionar, falha aqui.
+
+Uso: python scripts/testar_tela.py [--raiz public] [--fotos PASTA] [--json]
+Sai com 0 se tudo passou e 1 se algo falhou. Precisa de: pip install playwright && playwright install chromium
+"""
+import argparse
+import functools
+import http.server
+import json
+import sys
+import threading
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+LARGURAS = {320: 700, 412: 915, 1366: 900}
+TEMAS = ("light", "dark")
+
+# Contraste do texto contra o fundo pintado mais próximo (ou o quadrado, no mapa).
+CONTRASTE = r"""() => {
+  const cor = s => { const m = s.match(/[\d.]+/g).map(Number); return m.length > 3 ? m : [...m, 1]; };
+  const lum = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+  const razao = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const ruins = new Map();
+  for (const el of document.querySelectorAll('body *')) {
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    if (['SCRIPT', 'STYLE', 'TITLE'].includes(el.tagName.toUpperCase())) continue;
+    const cs = getComputedStyle(el), svg = el.namespaceURI.endsWith('svg');
+    let fundo = [255, 255, 255, 1];
+    if (svg) fundo = cor(getComputedStyle(el.parentNode.querySelector('rect')).fill);
+    else for (let p = el; p; p = p.parentElement) { const c = cor(getComputedStyle(p).backgroundColor); if (c[3] === 1) { fundo = c; break; } }
+    const px = parseFloat(cs.fontSize), grande = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700);
+    const r = razao(cor(svg ? cs.fill : cs.color), fundo);
+    if (r < (grande ? 3 : 4.5)) ruins.set((el.className.baseVal ?? el.className) || el.tagName, r.toFixed(2) + ' em "' + el.textContent.trim().slice(0, 24) + '"');
+  }
+  return [...ruins].map(([k, v]) => k + ': ' + v);
+}"""
+
+MAPA = r"""() => {
+  const lum = s => { const f = s.match(/[\d.]+/g).slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+  const uf = {}; document.querySelectorAll('#mapPres2 .tile').forEach(t => uf[t.querySelector('.u').textContent] = getComputedStyle(t.querySelector('rect')).fill);
+  const legenda = [...document.querySelectorAll('#presidente .legend i')].map(i => getComputedStyle(i).backgroundColor);
+  return { uf, legenda, escuroNoForte: lum(uf.PR) < lum(uf.SP) && lum(uf.BA) < lum(uf.MG) };
+}"""
+
+
+def servir(raiz):
+    class Mudo(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_POST(self):  # /api/event do rastreador
+            self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            self.send_response(204)
+            self.end_headers()
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Mudo, directory=str(raiz)))
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, f"http://127.0.0.1:{s.server_port}"
+
+
+def testar(nav, base, largura, tema, fotos):
+    falhas = []
+
+    def ok(cond, nome, detalhe=""):
+        if not cond:
+            falhas.append(f"{nome}{': ' + str(detalhe) if detalhe != '' else ''}")
+
+    ctx = nav.new_context(viewport={"width": largura, "height": LARGURAS[largura]}, color_scheme=tema,
+                          has_touch=largura < 800, reduced_motion="reduce")
+    ctx.route("**/*", lambda rota: rota.continue_() if rota.request.url.startswith(base) else rota.abort())
+    pg = ctx.new_page()
+    pg.set_default_timeout(4000)
+    erros = []
+    pg.on("pageerror", lambda e: erros.append(str(e)))
+    pg.goto(base + "/2turno.html")
+    pg.wait_for_function("document.querySelectorAll('#crescRows tr').length===27 && document.querySelectorAll('#cidRows tr').length>5")
+    js = pg.evaluate
+
+    ok(not erros, "erro de JavaScript com os sites de fora bloqueados", erros[:2])
+    ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral")
+    ok(not js("[...document.querySelectorAll('dialog[open],.ob-overlay')].some(e=>!e.hidden)"), "ajuda aberta sozinha por cima do resultado")
+    if largura >= 412:
+        ok(js("[...document.querySelectorAll('.apuracao .num')][0].getBoundingClientRect().bottom<innerHeight"), "o resultado não aparece na primeira tela")
+    js("scrollTo(0,3000)")
+    ok(not js("[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).position==='fixed'&&!e.hidden&&e.checkVisibility()).length"), "algo fixo cobre o dado")
+    js("scrollTo(0,0)")
+    if fotos:
+        pg.wait_for_timeout(300)
+        pg.screenshot(path=fotos / f"{largura}-{tema}-topo.png")
+        pg.screenshot(path=fotos / f"{largura}-{tema}.png", full_page=True)
+
+    # estrutura
+    ok(js("document.querySelectorAll('main').length") == 1, "falta <main>")
+    pg.keyboard.press("Tab")
+    ok(js("document.activeElement.getAttribute('href')") == "#resumo", "o 1º Tab não é o atalho para o resultado")
+    ok(js("[...document.querySelectorAll('section')].every(s=>s.querySelector('.ident') && getComputedStyle(s,'::before').backgroundImage.includes('gradient'))"),
+       "trecho sem picote ou sem identificação")
+    ok(js("[...document.querySelectorAll('.nav-links a')].every(a=>a.getClientRects().length===1 && a.offsetHeight<60)"), "item do menu em duas linhas")
+    peq = js("""[...document.querySelectorAll('button,summary,.nav-links a,td a,.site-footer a')].filter(e=>e.checkVisibility())
+        .map(e=>[e.textContent.trim().slice(0,20),e.getBoundingClientRect()]).filter(([t,r])=>r.width<24||r.height<20).map(x=>x[0])""")
+    ok(not peq, "alvo pequeno demais", peq[:4])
+
+    # mapas
+    m = js(MAPA)
+    ok(m["escuroNoForte"], "no mapa, 60% ou mais não é o tom mais escuro")
+    ok(all(m["uf"][u] in m["legenda"] for u in ("PR", "SP", "BA", "MG")), "cor do mapa fora da legenda")
+    ok(js("document.querySelectorAll('#govTodosRows tr').length") == 27, "os 27 governadores não estão em texto")
+
+    # teclado: só foco e Enter, sem clique
+    evs = pg.locator(".evento>summary, .tl2-card")
+    abertos = 0
+    for i in range(evs.count()):
+        e = evs.nth(i)
+        e.evaluate("e=>{const f=e.closest('.fase');if(f)f.open=true;e.focus()}")
+        if js("document.activeElement.matches('summary')"):
+            pg.keyboard.press("Enter")
+            abertos += e.evaluate("e=>e.parentNode.open && e.parentNode.querySelector('p').checkVisibility()")
+    ok(evs.count() == 30 and abertos == 30, "eventos que abrem pelo teclado", f"{abertos} de {evs.count()}")
+    tabs = js("document.querySelectorAll('table:has(th.sort)').length")
+    ordenadas = 0
+    for i in range(tabs):
+        th = pg.locator("table:has(th.sort)").nth(i).locator("th.sort").first
+        th.evaluate("t=>(t.querySelector('button')||t).focus()")
+        pg.keyboard.press("Enter")
+        ordenadas += th.get_attribute("aria-sort") == "ascending"
+    ok(ordenadas == tabs, "tabelas que ordenam pelo teclado", f"{ordenadas} de {tabs}")
+
+    # contraste com tudo aberto
+    js("document.querySelectorAll('details').forEach(d=>d.open=true)")
+    ruins = js(CONTRASTE)
+    ok(not ruins, "contraste abaixo do mínimo", ruins[:6])
+    ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com tudo aberto")
+
+    # ajuda
+    pg.locator(".help-btn").focus()
+    pg.keyboard.press("Enter")
+    if js("!!document.querySelector('dialog[open]')"):
+        ok(js("document.querySelector('dialog').contains(document.activeElement)"), "o foco não entra na ajuda")
+        ok(js("(d=>d.scrollWidth<=d.clientWidth)(document.querySelector('dialog'))"), "a ajuda corta texto")
+        ruins = js(CONTRASTE)
+        ok(not ruins, "contraste na ajuda", ruins[:4])
+        if fotos:
+            pg.screenshot(path=fotos / f"{largura}-{tema}-ajuda.png")
+        pg.keyboard.press("Escape")
+        ok(js("!document.querySelector('dialog[open]') && document.activeElement.matches('.help-btn')"), "Esc não fecha a ajuda ou o foco se perde")
+    else:
+        ok(False, "a ajuda não é uma janela <dialog>")
+    ctx.close()
+    return falhas
+
+
+def uma_largura(largura, raiz, fotos):
+    from playwright.sync_api import sync_playwright
+    s, base = servir(raiz)
+    res = {}
+    with sync_playwright() as p:
+        nav = p.chromium.launch()
+        for tema in TEMAS:
+            try:
+                res[f"{largura} {tema}"] = testar(nav, base, largura, tema, fotos)
+            except Exception as e:
+                res[f"{largura} {tema}"] = [f"parou: {str(e).splitlines()[0]}"]
+        nav.close()
+    s.shutdown()
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--raiz", type=Path, default=Path(__file__).resolve().parent.parent / "public")
+    ap.add_argument("--fotos", type=Path)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    if a.fotos:
+        a.fotos.mkdir(parents=True, exist_ok=True)
+    res = {}
+    with ProcessPoolExecutor(len(LARGURAS)) as grupo:
+        for parte in grupo.map(uma_largura, LARGURAS, [a.raiz] * len(LARGURAS), [a.fotos] * len(LARGURAS)):
+            res.update(parte)
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+    else:
+        for k, f in res.items():
+            print(f"{'ok   ' if not f else 'FALHA'} {k}")
+            for x in f:
+                print("       -", x)
+    return 1 if any(res.values()) else 0
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())

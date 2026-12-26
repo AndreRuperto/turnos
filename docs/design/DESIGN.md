@@ -41,6 +41,10 @@ colors:
   mapa-fundo: "#14130f"
   mapa-rotulo: "#ffffff"
   mapa-divisa: "#14130f"
+  cartograma-lula-forte: "#a9261f"
+  cartograma-lula-fraco: "#cc4a43"
+  cartograma-flavio-forte: "#1d4690"
+  cartograma-flavio-fraco: "#4a74c6"
   partido-pt: "#cc0000"
   partido-pl: "#1d4690"
   partido-psd: "#0077b6"
@@ -222,6 +226,7 @@ Regras duras:
 | `cor.candidato.{lula, flavio}.{texto, area, fundo}` | número e nome / barra e gráfico / fundo suave |
 | `cor.margem.*` | sete degraus da margem de vitória no mapa |
 | `cor.mapa.{fundo, rotulo, divisa}` | mapa, escuro nos dois temas |
+| `cor.cartograma.{lula, flavio}.{forte, fraco}` | mapa de quadrados; iguais nos dois temas, e o forte (60% ou mais) é sempre o mais escuro |
 | `cor.partido.*` | governadores e bancadas, com a sigla ao lado |
 | `cor.estado.*` | ver "Estados do domínio" |
 
@@ -312,6 +317,10 @@ Voz de mesário: diz o que é, de onde veio e o que falta. Sem adjetivo e sem to
 - **Linha de boletim:** nome, partido, votos e percentual. No celular, votos e percentual empilham à direita.
 - **Legenda do mapa:** sete degraus com nome e número, clicáveis como filtro. No celular, faixa entre o mapa e o resultado.
 - **Rótulo do mapa:** sigla e valor; sem espaço, só a sigla. Nunca um sobre o outro.
+- **Identificação do trecho:** quatro campos embaixo do título (turno ou período, cargo, abrangência, origem). A origem diz quando o número não veio da urna.
+- **O que abre e fecha:** `<details>` nativo, sem script. Ajuda é um trecho que abre embaixo do título; só o "?" do topo abre janela (`<dialog>`), e nunca sozinha.
+- **Cabeçalho que ordena:** botão dentro do `th`.
+- **Marca:** a folha do 1º turno em papel e a do 2º em tinta, numa grade de 16 px. `scripts/gerar_marca.py` tira os ícones do SVG da página.
 - **Foto que falha:** círculo do mesmo tamanho com as iniciais.
 - **Foco:** anel de 3 px em `cor.acao.foco` com folga de 2 px. Sobre o mapa, anel em `cor.mapa.rotulo`.
 

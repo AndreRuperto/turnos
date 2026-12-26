@@ -28,15 +28,10 @@
 
 ## A fazer
 - [ ] **Visual nas outras páginas: esperando a banca passar.** Regra do André (26/12/2026): nota verificada de 7 ou mais, nenhum bloqueio e segunda opinião a favor. 1ª rodada: 5,02, com um bloqueio (relatório em `_auditoria-profissional/banca/2026-12-26-turnos-boletim.md`). Segunda opinião: a favor, uma página por PR, mapa por último.
-  Corrigir na página do 2º turno, nesta ordem, e rodar a banca de novo:
-  - [ ] Linha do tempo, ordenação e ajuda "?" por teclado (bloqueio B01).
-  - [ ] Mapas no tema escuro: escala no mesmo sentido da legenda e rótulos com 4,5:1; nomes dos 27 governadores em texto.
-  - [ ] Janela de ajuda: não abrir sozinha, fechar com Esc, caber em 320 px.
-  - [ ] Picote e linha de identificação em cada trecho, como no `DESIGN.md`.
-  - [ ] Marca na família nova e logo sem o "2" solto, no `shared.css` (vale para todas as páginas).
-  - [ ] Todas as cores antigas ligadas aos tokens; vermelho e azul só para os candidatos; cor própria para "Outros candidatos".
-  - [ ] Ícones no próprio site: sem o unpkg, os 30 eventos deixam de abrir.
-  - [ ] `<main>`, link de pular, `npm test` e teste de tela no CI.
+  Correções feitas na branch `fix/boletim-base` (26/12/2026), só na página do 2º turno: teclado, mapas nos dois temas, ajuda, picote e identificação, marca, cores ligadas aos tokens, sem unpkg, `<main>` e atalho. O teste `python scripts/testar_tela.py` reprova a versão antiga e aprova a nova, e roda no CI com o `npm test`.
+  - [ ] Rodar a banca de novo e registrar a nota.
+  - [ ] Antes do 1º turno (`index.html`): cor própria para "Outros candidatos" (hoje `--accent`) e logo duplicado no `shared.css`. As outras páginas ainda usam a marca antiga.
+  - [ ] Conferir textos da linha do tempo: "Seis estados e o DF" (os dados têm 5 estados e o DF) e Caiado como União (a tabela diz PSD).
   - Ordem depois de passar: político, 1º turno, análise, mapa.
 - [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
 - [ ] Lote 3, parte 2: aplicar os tokens nas outras páginas e o resto do lote no plano.
