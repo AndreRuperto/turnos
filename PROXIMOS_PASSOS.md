@@ -40,7 +40,11 @@
 - [x] Governador no 1º turno: PR 14 com merge e conferido no ar em 26/12/2026.
 - [x] Municípios: PR 13 com merge e conferido no ar em 26/12/2026. Os 5.571 municípios têm contorno e resultado: 9 polígonos ligados aos dados e 5 contornos novos do IBGE.
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
-- [ ] Lote 4: README, sobras, licença e privacidade.
+- [ ] Lote 4 (branch `docs/casa-em-ordem`, PR aberto, sem merge): README reescrito e aviso de privacidade feitos. Esperam o André:
+  - quais sobras apagar: `public/assets/1turno/`, `linkedin-carousel.html`, `docs/plans/`, `testar-mapa-publico.yml` com o `.cjs` (falha na `main`: confere o título antigo), ícones e símbolos antigos, amostra de design. `data/politicos.json` **é usado**: fica;
+  - qual licença (o `LICENSE` ainda não existe);
+  - prazo de retenção das visitas (hoje o código não apaga nada; o aviso diz isso).
+- [ ] Sobrou dos textos antigos: `index.html` com o título "1turno" e links de rodapé para `github.com/AndreRuperto/1turno` (redirecionam).
 - [ ] Pendências de dados: países na seção do exterior.
 - [ ] CSP completa.
 
