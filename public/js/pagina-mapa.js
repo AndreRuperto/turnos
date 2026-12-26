@@ -829,7 +829,7 @@ function updateStateListForCargo(){
       row.innerHTML=
         '<div class="su">'+uf+'</div>'+
         '<div class="sb"><div style="width:'+g.pct+'%;background:'+corDoPartido(g.wp)+'"></div><div style="width:'+g.rpct+'%;background:'+corDoPartido(g.rp)+'"></div></div>'+
-        '<div class="sp p-cor" style="--p:'+corDoPartido(g.wp)+'">'+dec(g.pct)+'%</div>';
+        '<div class="sp sp-gov p-cor" style="--p:'+corDoPartido(g.wp)+'">'+g.wp+' '+dec(g.pct)+'%</div>';
       (function(u){row.addEventListener('click',function(){
         if(stateLayer){
           stateLayer.eachLayer(function(layer){
@@ -1418,8 +1418,8 @@ function buildRegions(){
       '<div class="ap">100%</div>'+
       '<div style="flex:1"><div class="rn">'+name+'</div>'+
       '<div class="rb"><div style="width:'+pctCss(tl,tv)+'%;background:var(--lula)"></div><div style="width:'+pctCss(tf,tv)+'%;background:var(--flavio)"></div></div></div>'+
-      '<div class="rp"><span class="r" style="font-weight:'+(isL?800:400)+'">'+lP+'%</span>'+
-      '<span class="b" style="font-weight:'+(!isL?800:400)+'">'+fP+'%</span></div>'+
+      '<div class="rp"><span class="r" style="font-weight:'+(isL?800:400)+'">'+(isL?'Lula ':'')+lP+'%</span>'+
+      '<span class="b" style="font-weight:'+(!isL?800:400)+'">'+(isL?'':'Flávio ')+fP+'%</span></div>'+
       '<div class="chevron">&#9660;</div>';
     var detail=document.createElement('div');detail.className='ri-detail';
     detail.innerHTML='<div class="adv" style="color:'+wColor+'">'+winner+' venceu com vantagem de '+fmtV(diff)+' votos</div>'+
@@ -1444,7 +1444,7 @@ function buildStateList(){
     row.innerHTML=
       '<div class="su">'+uf+'</div>'+
       '<div class="sb"><div style="width:'+pctCss(d.l,d.v)+'%;background:var(--lula)"></div><div style="width:'+pctCss(d.f,d.v)+'%;background:var(--flavio)"></div></div>'+
-      '<div class="sp" style="color:'+(isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)')+'">'+wp+'%</div>';
+      '<div class="sp" style="color:'+(isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)')+'">'+(isL?'Lula ':'Flávio ')+wp+'%</div>';
     (function(u){row.addEventListener('click',function(){
       if (stateLayer) {
         stateLayer.eachLayer(function(layer){
@@ -1513,7 +1513,7 @@ buildStateList();
       label = r ? r.a.nome + ' (' + r.a.partido + ') ' + pct(r.a.votos, r.validos) + '%' : 'Sem dado';
       col= r ? corDoPartido(r.a.partido) : 'var(--muted)';
     } else {
-      label = m.pct + '%';
+      label = (m.isL ? 'Lula ' : 'Flávio ') + m.pct + '%';
       col= m.isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)';
     }
 
