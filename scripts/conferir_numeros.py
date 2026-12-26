@@ -198,6 +198,13 @@ class Conferidor:
         for uf, u in self.b.d["gov_2t"].items():
             certos.update({(uf.upper(), k): v for k, v in u["votos"].items()})
         grupos = {}
+        # RJ: a nota da ficha de Paes explica a anulação dos votos do 10 (Garotinho)
+        rj = self.b.d["gov_1t"]["rj"]["votos"]
+        antes, depois = sum(rj.values()), sum(rj.values()) - rj["10"]
+        nota = fichas["190002543380"]["resultado"].get("nota", "")
+        for nome, v in (("Ruas antes", rj["22"] / antes), ("Ruas depois", rj["22"] / depois), ("Paes depois", rj["55"] / depois)):
+            texto = f"{100 * v:.2f}%".replace(".", ",")
+            pares.append((f"{arq}, nota do RJ diz {texto} ({nome}; 1 = sim)", 1, int(texto in nota)))
         for p in fichas.values():
             if p["cargo"] not in ("presidente", "governador"):
                 continue

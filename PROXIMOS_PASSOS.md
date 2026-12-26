@@ -30,8 +30,8 @@
 
 ## A fazer
 - [x] Visual nas cinco páginas: PR 8 com merge e conferido no ar em 26/12/2026. Banca, 2ª rodada: 7,04, sem bloqueio (só avaliou a página do 2º turno).
-- [ ] **PR dos textos e das fichas** (`fix/textos-e-ficha`): esperando o merge do André. "Cinco estados e o DF" e Caiado no PSD na linha do tempo; as 14 fichas de quem disputou o 2º turno mostram os dois turnos, com trava no `conferir_numeros.py`.
-- [ ] Ficha do Eduardo Paes (RJ): o TSE ainda dá "2º turno" como situação dele no 1º, mas o RJ foi decidido no 1º turno depois da redistribuição de votos. Decidir se a ficha ganha uma nota.
+- [x] Textos da linha do tempo e 2º turno nas 14 fichas: PR 9 com merge e conferido no ar em 26/12/2026.
+- [ ] **PR da nota do RJ** (`fix/nota-paes`): esperando o merge do André. A ficha de Eduardo Paes explica por que o RJ não teve 2º turno.
 - [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
 - [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
 - [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.

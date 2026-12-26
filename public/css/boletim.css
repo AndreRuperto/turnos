@@ -233,3 +233,6 @@ thead th{vertical-align:middle}
 .tile.c-aberto .u,.tile.c-aberto .p{fill:var(--fg)}
 .stcols{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 a.tse{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px}
+
+/* nota logo abaixo do resultado, na ficha */
+#resultadoContent .note{margin-top:var(--espaco-3);max-width:none}
