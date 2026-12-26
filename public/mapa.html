@@ -1587,7 +1587,7 @@ function valorDestaque(mode,h){
   return '+'+(mode==='mq'?fmtV(h[2]):dec(h[2])+' p.p.');
 }
 function pintarDestaque(){
-  munLayer.eachLayer(function(ly){ly.setStyle({fillOpacity:.12,fillColor:'#333'})});
+  munLayer.eachLayer(function(ly){munLayer.resetStyle(ly);ly.setStyle({fillOpacity:.12,fillColor:'#333'})}); // tira o contorno do destaque anterior
   destaques.forEach(function(t){if(t.ly)t.ly.setStyle({fillColor:t.cor,fillOpacity:.95,weight:2.5,color:'#ffd740'})});
 }
 function rotularDestaque(){
