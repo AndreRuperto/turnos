@@ -19,6 +19,13 @@
 <link rel="stylesheet" href="css/shared.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/boletim.css">
+<style>
+/* nome da linha em th: mesma foto, mesma borda e mesma letra das células */
+tbody tr:last-child>th{border-bottom:0}
+tbody th.n{font-family:var(--fonte-dados);font-weight:var(--tipo-dado-font-weight);font-size:14px}
+tbody th:has(>.cand-photo){padding-left:44px;vertical-align:middle}
+tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
+</style>
 
 <a class="pular" href="#resumo">Pular para o resumo</a>
 
@@ -81,6 +88,7 @@
     </div>
   </div>
   <div class="scroll"><table id="presCandTable" style="min-width:0">
+    <caption class="visually-hidden">Votos de cada candidato a presidente no 1º turno</caption>
     <thead><tr><th class="sort">Candidato</th><th>Partido</th><th class="sort n" aria-sort="descending">%</th><th class="sort n">Votos</th><th class="sort">Situação</th></tr></thead>
     <tbody>
       <tr><td>Flávio Bolsonaro</td><td><span class="tag pl">PL</span></td><td class="n">47,03</td><td class="n">56.104.503</td><td>2º turno</td></tr>
@@ -88,7 +96,7 @@
       <tr><td>Escritor Augusto Cury</td><td><span class="tag">Avante</span></td><td class="n">2,89</td><td class="n">3.448.569</td><td>Eliminado</td></tr>
       <tr><td>Renan Santos</td><td><span class="tag">Missão</span></td><td class="n">2,24</td><td class="n">2.675.887</td><td>Eliminado</td></tr>
       <tr><td>Ronaldo Caiado</td><td><span class="tag">PSD</span></td><td class="n">2,18</td><td class="n">2.605.148</td><td>Eliminado</td></tr>
-      <tr id="presSummary"><td><button type="button" class="abre-linhas" aria-expanded="false">Demais candidatos (7)</button></td><td>-</td><td class="n">0,48</td><td class="n">587.143</td><td>Eliminados</td></tr>
+      <tr id="presSummary"><th scope="row"><button type="button" class="abre-linhas" aria-expanded="false">Demais candidatos (7)</button></th><td>-</td><td class="n">0,48</td><td class="n">587.143</td><td>Eliminados</td></tr>
       <tr hidden class="pres-extra"><td>Zema</td><td><span class="tag">Novo</span></td><td class="n">0,27</td><td class="n">326.488</td><td>Eliminado</td></tr>
       <tr hidden class="pres-extra"><td>Samara</td><td><span class="tag">UP</span></td><td class="n">0,10</td><td class="n">122.911</td><td>Eliminada</td></tr>
       <tr hidden class="pres-extra"><td>Hertz Dias</td><td><span class="tag">PSTU</span></td><td class="n">0,04</td><td class="n">43.103</td><td>Eliminado</td></tr>
@@ -118,6 +126,7 @@
       <p class="small" style="margin-top:8px">Contorno tracejado: AP, empate técnico (Lula 45,71% e Flávio 45,66%).</p>
     </div>
     <div class="fill"><div class="scroll"><table id="presMapTable" style="min-width:0">
+      <caption class="visually-hidden">Candidato a presidente mais votado em cada UF no 1º turno</caption>
       <thead><tr><th class="sort" aria-sort="ascending">UF</th><th class="sort">Vencedor</th><th class="sort n">%</th><th class="sort n">Votos</th></tr></thead>
       <tbody id="presRows"></tbody>
     </table></div></div>
@@ -147,11 +156,13 @@
   </div>
   <h3>Os 21 eleitos</h3>
   <div class="scroll"><table id="govTable">
+    <caption class="visually-hidden">Governadores eleitos no 1º turno</caption>
     <thead><tr><th class="sort" data-col="uf" aria-sort="ascending">UF</th><th class="sort" data-col="nome" style="width:50%">Governador eleito</th><th class="sort n" data-col="pct">%</th><th class="sort n">Votos</th></tr></thead>
     <tbody id="govRows"></tbody>
   </table></div>
   <h3>Os 6 segundos turnos (25/10)</h3>
   <div class="scroll"><table id="runTable">
+    <caption class="visually-hidden">Disputas de governador que foram ao 2º turno</caption>
     <thead><tr><th class="sort" aria-sort="ascending">UF</th><th class="sort">1º colocado</th><th class="sort">2º colocado</th></tr></thead>
     <tbody id="runRows"></tbody>
   </table></div>
@@ -165,6 +176,7 @@
   <p>Eleição majoritária, dois por UF. O PL elegeu 19, quase o dobro da bancada que tinha. Somando os 9 senadores do partido com mandato até 2031, o PL terá 28 das 81 cadeiras a partir de 2027, mais de um terço da Casa.</p>
   <div id="senParty"></div>
   <div class="scroll"><table id="senTable">
+    <caption class="visually-hidden">Senadores eleitos em cada UF</caption>
     <thead><tr><th class="sort" aria-sort="ascending">UF</th><th class="sort">Senador 1</th><th class="sort">Senador 2</th></tr></thead>
     <tbody id="senRows"></tbody>
   </table></div>
@@ -218,12 +230,13 @@
   <details open><summary><h2>Calendário</h2></summary>
   <dl class="ident"><div><dt>Período</dt><dd>10/2026 a 2/2027</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Imprensa</dd></div></dl>
   <div class="scroll"><table>
+    <caption class="visually-hidden">Datas depois do 1º turno</caption>
     <tbody>
-      <tr><td>25/10/2026</td><td>2º turno: presidente e 6 governos (AC, AM, DF, ES, RN, TO)</td></tr>
-      <tr><td>até 18/12/2026</td><td>Diplomação dos eleitos</td></tr>
-      <tr><td>05/01/2027</td><td>Posse do presidente</td></tr>
-      <tr><td>06/01/2027</td><td>Posse dos governadores</td></tr>
-      <tr><td>01/02/2027</td><td>Posse de senadores e deputados</td></tr>
+      <tr><th scope="row">25/10/2026</th><td>2º turno: presidente e 6 governos (AC, AM, DF, ES, RN, TO)</td></tr>
+      <tr><th scope="row">até 18/12/2026</th><td>Diplomação dos eleitos</td></tr>
+      <tr><th scope="row">05/01/2027</th><td>Posse do presidente</td></tr>
+      <tr><th scope="row">06/01/2027</th><td>Posse dos governadores</td></tr>
+      <tr><th scope="row">01/02/2027</th><td>Posse de senadores e deputados</td></tr>
     </tbody>
   </table></div>
 </details></section>

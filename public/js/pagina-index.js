@@ -664,7 +664,7 @@ var pr=Object.keys(PRES).sort(function(a,b){return PRES[b][1]-PRES[a][1]}).sort(
 var PRES_NAMES={'F':'Flávio Bolsonaro','L':'Lula'};
 document.getElementById('presRows').innerHTML=pr.map(function(k){
   var p=PRES[k],f=p[0]==='F',nome=PRES_NAMES[p[0]];
-  return '<tr><td>'+k+'</td><td data-sort="'+nome+'"><span class="tag '+(f?'pl':'pt')+'">'+nome+'</span>'+tseLink(nome)+'</td><td class="n" data-sort="'+p[1]+'">'+fmt(p[1])+'</td><td class="n" data-sort="'+p[2]+'">'+fmtN(p[2])+'</td></tr>';
+  return '<tr><th scope="row">'+k+'</th><td data-sort="'+nome+'"><span class="tag '+(f?'pl':'pt')+'">'+nome+'</span>'+tseLink(nome)+'</td><td class="n" data-sort="'+p[1]+'">'+fmt(p[1])+'</td><td class="n" data-sort="'+p[2]+'">'+fmtN(p[2])+'</td></tr>';
 }).join('');
 makeSortable(document.getElementById('presMapTable'));
 
@@ -679,12 +679,12 @@ bars('govParty',gpr,5,tagCls);
 
 document.getElementById('govRows').innerHTML=Object.keys(GOV).sort().map(function(k){
   var g=GOV[k];
-  return '<tr><td>'+k+'</td><td data-sort="'+g[0]+'">'+photoImg(g[0])+g[0]+tseLink(g[0])+' '+tag(g[1])+'</td><td class="n" data-sort="'+g[2]+'">'+fmt(g[2])+'%</td><td class="n" data-sort="'+g[3]+'">'+fmtN(g[3])+'</td></tr>';
+  return '<tr><th scope="row">'+k+'</th><td data-sort="'+g[0]+'">'+photoImg(g[0])+g[0]+tseLink(g[0])+' '+tag(g[1])+'</td><td class="n" data-sort="'+g[2]+'">'+fmt(g[2])+'%</td><td class="n" data-sort="'+g[3]+'">'+fmtN(g[3])+'</td></tr>';
 }).join('');
 makeSortable(document.getElementById('govTable'));
 
 document.getElementById('runRows').innerHTML=RUN.map(function(r){
-  return '<tr><td>'+r[0]+'</td>'+
+  return '<tr><th scope="row">'+r[0]+'</th>'+
     '<td data-sort="'+r[1]+'"><div class="split"><span>'+photoImg(r[1])+r[1]+tseLink(r[1])+' '+tag(r[2])+'</span><span class="pct-r">'+fmt(r[3])+'%</span></div><div class="small votos">'+fmtN(r[4])+' votos</div></td>'+
     '<td data-sort="'+r[5]+'"><div class="split"><span>'+photoImg(r[5])+r[5]+tseLink(r[5])+' '+tag(r[6])+'</span><span class="pct-r">'+fmt(r[7])+'%</span></div><div class="small votos">'+fmtN(r[8])+' votos</div></td>'+
   '</tr>';
@@ -697,7 +697,7 @@ bars('senParty',scr,19,tagCls);
 document.getElementById('senRows').innerHTML=SEN.map(function(r){
   var v1=r.length>7&&r[7]?'<div class="small votos">'+fmtN(r[7])+' votos</div>':'';
   var v2=r.length>8&&r[8]?'<div class="small votos">'+fmtN(r[8])+' votos</div>':'';
-  return '<tr><td>'+r[0]+'</td>'+
+  return '<tr><th scope="row">'+r[0]+'</th>'+
     '<td data-sort="'+r[1]+'"><div class="split"><span>'+photoImg(r[1])+r[1]+tseLink(r[1])+' '+tag(r[2])+'</span><span class="pct-r">'+fmt(r[3])+'%</span></div>'+v1+'</td>'+
     '<td data-sort="'+r[4]+'"><div class="split"><span>'+photoImg(r[4])+r[4]+tseLink(r[4])+' '+tag(r[5])+'</span><span class="pct-r">'+fmt(r[6])+'%</span></div>'+v2+'</td>'+
   '</tr>';
@@ -723,26 +723,29 @@ function stackHTML(rows){var t=rows.reduce(function(s,r){return s+r[1]},0);
   '<div class="legend stleg">'+rows.map(function(r){return '<span><i style="background:'+corDoPartido(r[0])+'"></i>'+r[0]+' <b>'+r[1]+'</b></span>'}).join('')+'</div></div>'}
 function barsHTML(rows){var mx=rows[0][1];return rows.map(function(r){var cl=tagCls(r[0]);return '<div class="hb '+cl+'"><span>'+r[0]+'</span><div class="t"><b style="width:'+(r[1]/mx*100)+'%"></b></div><span class="v">'+r[1]+'</span></div>'}).join('')}
 var _tblN=0;
-function tbl(l,from,to){var id='tbl'+(++_tblN);return '<div class="scroll"><table id="'+id+'" style="min-width:0"><thead><tr><th class="n">#</th><th class="sort">Eleito</th><th class="sort">Partido</th><th class="sort n">Votos</th></tr></thead><tbody>'+l.slice(from,to).map(function(r,i){return '<tr><td class="n">'+(from+i+1)+'</td><td data-sort="'+r[0].replace(/"/g,'&quot;')+'">'+photoImg(r[0])+r[0]+tseLink(r[0])+'</td><td data-sort="'+r[1]+'">'+tag(r[1])+'</td><td class="n" data-sort="'+r[2]+'">'+fmtN(r[2])+'</td></tr>'}).join('')+'</tbody></table></div>'}
-function listBlock(title,l,total,note){
+function tbl(l,from,to,titulo){var id='tbl'+(++_tblN);return '<div class="scroll"><table id="'+id+'" style="min-width:0"><caption class="visually-hidden">'+titulo+'</caption><thead><tr><th class="n">#</th><th class="sort">Eleito</th><th class="sort">Partido</th><th class="sort n">Votos</th></tr></thead><tbody>'+l.slice(from,to).map(function(r,i){return '<tr><th scope="row" class="n">'+(from+i+1)+'</th><th scope="row" data-sort="'+r[0].replace(/"/g,'&quot;')+'">'+photoImg(r[0])+r[0]+tseLink(r[0])+'</th><td data-sort="'+r[1]+'">'+tag(r[1])+'</td><td class="n" data-sort="'+r[2]+'">'+fmtN(r[2])+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function listBlock(uf,title,l,total,note){
+  var nome=uf+', '+title.charAt(0).toLowerCase()+title.slice(1);
   return '<div class="lb"><h4>'+title+' ('+total+')</h4>'+stackHTML(countParty(l))+'<div class="nt">'+(note||'')+'</div>'+
-   '<p class="small" style="margin-block:12px 6px">10 mais votados</p>'+tbl(l,0,10)+
-   (l.length>10?'<details><summary>Ver todos os '+l.length+' eleitos</summary>'+tbl(l,10,l.length)+'</details>':'<div></div>')+'</div>'}
+   '<p class="small" style="margin-block:12px 6px">10 mais votados</p>'+tbl(l,0,10,nome+': 10 mais votados')+
+   (l.length>10?'<details><summary>Ver todos os '+l.length+' eleitos</summary>'+tbl(l,10,l.length,nome+': do 11º em diante')+'</details>':'<div></div>')+'</div>'}
 var MGFl=parse(D.MGF),MGEl=parse(D.MGE),SPEl=parse(D.SPEL),SPFl=parse(D.SPF),RJFl=parse(D.RJF),RJEl=parse(D.RJE),DFFl=parse(D.DFF),DFDl=parse(D.DFD);
 var blocks='';
-blocks+='<div class="stbox"><h3>São Paulo</h3><div class="stcols">'+listBlock('Deputados federais',SPFl,70,'<p class="small">Lucas Pavanato (PL) fez 3.038.185 votos, a maior votação do estado.</p>')+
- listBlock('Deputados estaduais, Alesp',SPEl,94,'<p class="small">Eduarda Campopiano (PL) fez 1.956.238 votos, a maior votação para a Alesp.</p>')+'</div></div>';
-blocks+='<div class="stbox"><h3>Rio de Janeiro</h3><div class="stcols">'+listBlock('Deputados federais',RJFl,46)+listBlock('Deputados estaduais, Alerj',RJEl,70)+'</div></div>';
-blocks+='<div class="stbox"><h3>Distrito Federal</h3><div class="stcols">'+listBlock('Deputados federais',DFFl,8,'<p class="small">Fábio Felix teve a maior votação da história do DF para o cargo. Nenhuma mulher eleita.</p>')+listBlock('Deputados distritais, CLDF',DFDl,24)+'</div></div>';
-blocks+='<div class="stbox"><h3>Minas Gerais</h3><div class="stcols">'+listBlock('Deputados federais',MGFl,53,'<p class="small">Nikolas Ferreira (PL) fez 3.119.318 votos, a maior votação do país. O PL elegeu 21 e a federação PT/PCdoB/PV, 13.</p>')+listBlock('Deputados estaduais, ALMG',MGEl,77,'<p class="small">Bruno Engler (PL) foi o mais votado, com 675.932 votos. São 53 reeleitos, 24 novos e 20 mulheres (recorde).</p>')+'</div></div>';
+blocks+='<div class="stbox"><h3>São Paulo</h3><div class="stcols">'+listBlock('São Paulo','Deputados federais',SPFl,70,'<p class="small">Lucas Pavanato (PL) fez 3.038.185 votos, a maior votação do estado.</p>')+
+ listBlock('São Paulo','Deputados estaduais, Alesp',SPEl,94,'<p class="small">Eduarda Campopiano (PL) fez 1.956.238 votos, a maior votação para a Alesp.</p>')+'</div></div>';
+blocks+='<div class="stbox"><h3>Rio de Janeiro</h3><div class="stcols">'+listBlock('Rio de Janeiro','Deputados federais',RJFl,46)+listBlock('Rio de Janeiro','Deputados estaduais, Alerj',RJEl,70)+'</div></div>';
+blocks+='<div class="stbox"><h3>Distrito Federal</h3><div class="stcols">'+listBlock('Distrito Federal','Deputados federais',DFFl,8,'<p class="small">Fábio Felix teve a maior votação da história do DF para o cargo. Nenhuma mulher eleita.</p>')+listBlock('Distrito Federal','Deputados distritais, CLDF',DFDl,24)+'</div></div>';
+blocks+='<div class="stbox"><h3>Minas Gerais</h3><div class="stcols">'+listBlock('Minas Gerais','Deputados federais',MGFl,53,'<p class="small">Nikolas Ferreira (PL) fez 3.119.318 votos, a maior votação do país. O PL elegeu 21 e a federação PT/PCdoB/PV, 13.</p>')+listBlock('Minas Gerais','Deputados estaduais, ALMG',MGEl,77,'<p class="small">Bruno Engler (PL) foi o mais votado, com 675.932 votos. São 53 reeleitos, 24 novos e 20 mulheres (recorde).</p>')+'</div></div>';
 document.getElementById('stateBlocks').innerHTML=blocks;
 document.querySelectorAll('#stateBlocks table').forEach(makeSortable);
 makeSortable(document.getElementById('presCandTable'));
-// inject photos + links into static president table
+// tabela de presidente, escrita no HTML: a célula do nome vira cabeçalho da linha, com foto e link para a ficha
 document.querySelectorAll('#presCandTable tbody tr:not(#presSummary) td:first-child').forEach(function(td){
-  var nome=td.textContent.trim();
-  if(nome.charAt(0)==='▸'||nome.charAt(0)==='▾'||!nome)return;
-  td.innerHTML=photoImg(nome)+nome+tseLink(nome);
+  var nome=td.textContent.trim(),th=document.createElement('th');
+  if(!nome)return;
+  th.scope='row';
+  th.innerHTML=photoImg(nome)+nome+tseLink(nome);
+  td.replaceWith(th);
 });
 
 // espectro: classificação aproximada, como a imprensa costuma agrupar os partidos
