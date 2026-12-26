@@ -375,6 +375,11 @@ Voz de mesário: diz o que é, de onde veio e o que falta. Sem adjetivo e sem to
 - **Cabeçalho que ordena:** botão dentro do `th`.
 - **Marca:** a folha do 1º turno em papel e a do 2º em tinta, numa grade de 16 px. `scripts/gerar_marca.py` tira os ícones do SVG da página.
 - **Foto que falha (`.iniciais`):** círculo do mesmo tamanho com as iniciais, posto por `shared.js`. A página só escreve `data-nome` na foto; `data-cor` pinta a borda e `data-iniciais` troca as letras. Foto sem nome e logo que falham somem.
+- **Linhas de boletim (`.linhas-boletim`):** rótulo, pontilhado e número em fonte de dado à direita, no lugar de cartão de número. É um `<dl>` com um `<div>` por linha; `.l` ou `.f` no `<dd>` pinta só o número, e o rótulo diz o nome do candidato. Duas colunas quando cabem.
+- **Virou e manteve (`.estado-virou`, `.estado-manteve`):** ícone e palavra. Setas trocadas com contorno em tinta para o que mudou; sinal de igual, em cinza, para o que ficou.
+- **Não carregou (`.sem-dado`):** traço, frase na voz do site e a tecla "Tentar de novo". Quem escreve é `avisarFalha(alvo, 'Os municípios', carregar)`, de `boletim.js`; em tabela, o `alvo` é o `<tbody>`.
+- **Tabela que rola (`.scroll`):** sombra na borda direita enquanto há coluna escondida. Abaixo de 600 px a primeira coluna fica parada, com fundo opaco.
+- **Só para leitor de tela (`.visually-hidden`):** legenda de tabela e texto de apoio que não aparecem.
 - **Foco:** anel de 3 px em `cor.acao.foco` com folga de 2 px. Sobre o mapa, anel em `cor.mapa.rotulo`.
 
 ## Do's and Don'ts
@@ -394,6 +399,7 @@ Sempre cor, ícone e palavra.
 | `cor.estado.atencao` | Não conferido | triângulo | sem conferência, ou difere por decisão judicial |
 | `cor.estado.sem-dado` | Sem dado | traço | não há número; nunca vira zero |
 | `cor.estado.virou` | Virou | setas trocadas | o vencedor mudou entre os turnos |
+| sem token: texto secundário e borda padrão | Manteve | sinal de igual | o mesmo vencedor nos dois turnos |
 
 ## Acessibilidade
 
@@ -411,5 +417,6 @@ Sempre cor, ícone e palavra.
 
 ## Versões
 
+- v0.3 · 26/12/2026 · cores de todos os partidos e do espectro nos dois temas; linhas de boletim, virou e manteve, aviso de falha, tabela que rola e iniciais. Demonstração em [`componentes.html`](componentes.html).
 - v0.2 · 26/12/2026 · botão em tinta no lugar do verde e aplicação na página do 2º turno.
 - v0.1 · 26/12/2026 · tokens nos dois temas e este documento. Sem prancha, pesquisa, logo ou aplicação nas páginas.
