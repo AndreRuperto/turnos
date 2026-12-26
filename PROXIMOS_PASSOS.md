@@ -18,7 +18,7 @@
 
 ## Decisões
 - O exterior fica fora de `pres_1t` e `pres_2t`, porque o mapa e o conferidor contam 27 UFs ali. Só a análise soma os dois.
-- Em 412 px, RN, PB, PE, AL, SE e DF mostram só a sigla com o mapa afastado. O valor está na lista e no toque. Em tela larga, os cinco do Nordeste vão para o mar, com valor.
+- Em tela estreita, os estados sem espaço mostram só a sigla com o mapa afastado (em 412 px: CE, RN, PB, PE, AL, SE, PI, GO, DF, SP e SC). O valor está na lista e no toque. Em tela larga, os cinco do Nordeste vão para o mar, com valor.
 - Vermelho e azul só para os candidatos; a ação fica em tinta (preto; claro no tema escuro). O verde é só do "Conferido". Decisão do André em 26/12/2026: aplicar só na página do 2º turno.
 
 ## Não conferido
@@ -31,14 +31,13 @@
 ## A fazer
 - [x] Visual nas cinco páginas: PR 8 com merge e conferido no ar em 26/12/2026. Banca, 2ª rodada: 7,04, sem bloqueio (só avaliou a página do 2º turno).
 - [x] Textos da linha do tempo e 2º turno nas 14 fichas: PR 9 com merge e conferido no ar em 26/12/2026.
-- [ ] **PR da nota do RJ** (`fix/nota-paes`): esperando o merge do André. A ficha de Eduardo Paes explica por que o RJ não teve 2º turno.
+- [x] Nota do RJ na ficha de Eduardo Paes: PR 10 com merge e conferido no ar em 26/12/2026.
+- [ ] **PR do mapa** (`fix/mapa-destaques-acre`): esperando o merge do André. Destaques com nomes só onde cabem e lista completa na lateral; no celular o mapa abre com o Brasil inteiro.
 - [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
 - [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
 - [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
 - [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
-  - "Destaques" empilha 27 etiquetas, com as siglas dos estados por cima; no celular fica ilegível.
-  - Em 412 px o Acre fica fora da tela na abertura.
   - A ajuda da legenda diz que cor escura é vitória acima de 60%, mas na escala a cor fica mais viva com a margem.
 - [ ] Lote 4: README, sobras, licença e privacidade.
 - [ ] Pendências de dados: governador 1T de SE e RJ no `index.html`, 9 polígonos sem dado em `mun_geo.json`, países na seção do exterior.
