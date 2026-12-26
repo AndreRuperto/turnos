@@ -8,8 +8,9 @@
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/shared.css">
+<link rel="stylesheet" href="css/tokens.css">
 <style>
 .tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;font-family:var(--sans);font-size:12px;font-weight:600;padding:6px 12px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;animation:tipIn .4s .8s forwards,tipOut .4s 4.5s forwards}
 .tip::before{content:'';position:absolute;right:100%;top:50%;transform:translateY(-50%);border:5px solid transparent;border-right-color:var(--accent)}
@@ -26,8 +27,9 @@
 .tl-body{font-size:14px;line-height:1.6;color:var(--fg)}
 .tl-body strong{color:var(--fg)}
 </style>
+<link rel="stylesheet" href="css/boletim.css">
 
-<nav class="topnav" aria-label="Seções"><div><a href="#" class="nav-brand" aria-label="turnos"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#presidente">Mapa</a><a href="#exterior">Exterior</a><a href="#comparacao">Comparação</a><a href="#transferencia">Transferência</a><a href="#mobilizacao">Mobilização</a><a href="#perfil">Perfil</a><a href="#2022vs2026">2022 vs 2026</a><a href="#governadores">Governadores</a><a href="#govmapa">Mapa Gov.</a><a href="#timeline">Timeline</a><a href="#juridico">Jurídico</a><a href="#futuro">Futuro</a><a href="#calendario2">Calendário</a><a href="#ressalvas">Ressalvas</a><a href="#fontes">Fontes</a><a href="mapa.html" style="background:var(--accent);color:#fff;border-radius:99px">🗺 Mapa</a><a href="analise.html" style="background:var(--accent);color:#fff;border-radius:99px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M11 13H7"/><path d="M19 9h-4"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Análise</a><a href="index.html" style="background:var(--accent);color:#fff;border-radius:99px">← 1º turno</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="help-btn" aria-label="Como usar" title="Como usar">?</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
+<nav class="topnav" aria-label="Seções"><div><a href="#" class="nav-brand" aria-label="turnos"><img class="logo-light" src="assets/logo/turnos-horizontal-claro.svg" alt="turnos" height="22"><img class="logo-dark" src="assets/logo/turnos-horizontal-escuro.svg" alt="" height="22"></a><button class="nav-arr nav-arr-l" aria-label="Anterior" hidden>‹</button><div class="nav-links"><a href="#resumo">Resumo</a><a href="#presidente">Mapa</a><a href="#exterior">Exterior</a><a href="#comparacao">Comparação</a><a href="#transferencia">Transferência</a><a href="#mobilizacao">Mobilização</a><a href="#perfil">Perfil</a><a href="#2022vs2026">2022 vs 2026</a><a href="#governadores">Governadores</a><a href="#govmapa">Mapa Gov.</a><a href="#timeline">Timeline</a><a href="#juridico">Jurídico</a><a href="#futuro">Futuro</a><a href="#calendario2">Calendário</a><a href="#ressalvas">Ressalvas</a><a href="#fontes">Fontes</a><a href="mapa.html" class="tecla-nav">🗺 Mapa</a><a href="analise.html" class="tecla-nav"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M11 13H7"/><path d="M19 9h-4"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1"/><rect x="7" y="8" width="4" height="9" rx="1"/></svg>Análise</a><a href="index.html" class="tecla-nav">← 1º turno</a></div><button class="nav-arr nav-arr-r" aria-label="Próximo" hidden>›</button><button class="help-btn" aria-label="Como usar" title="Como usar">?</button><button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">☀</button></div></nav>
 <script src="js/shared.js"></script>
 <script src="js/tracker.js"></script>
 
@@ -51,15 +53,12 @@
   <div class="kicker">Eleições gerais · 2º turno em 25/10/2026</div>
   <h1>Lula vira e é reeleito: a primeira virada de turno da história democrática</h1>
   <p class="sub">Presidente e governadores nos 6 estados com 2º turno. Resultado final de 25 de outubro. Os votos vêm dos boletins de urna do TSE; o contexto, da imprensa, listada nas fontes.</p>
-  <a href="index.html" style="display:inline-block;margin-top:14px;padding:10px 20px;background:var(--accent);color:#fff;border-radius:8px;font-weight:600;text-decoration:none;font-size:14px">← Resultados do 1º turno (04/10/2026)</a>
+  <a href="index.html" class="tecla">← Resultados do 1º turno (04/10/2026)</a>
 </header>
 
 <section id="resumo">
   <h2>Resumo</h2>
-  <p>Pela primeira vez desde a redemocratização, um candidato que terminou o 1º turno em segundo lugar venceu a eleição presidencial. Luiz Inácio Lula da Silva (PT) foi reeleito com 51,79% dos votos válidos (64.256.232 votos), contra 48,21% de Flávio Bolsonaro (PL), que recebeu 59.826.041 votos. A margem de 4,43 milhões de votos reverteu uma desvantagem de 2,2 milhões que o petista tinha após o primeiro turno.</p>
-  <p>A virada se construiu em duas frentes. No Nordeste, reduto lulista, a vantagem regional saltou de 11,1 milhões para 13,65 milhões de votos entre os dois turnos. Em Minas Gerais, único estado a trocar de lado, Lula transformou uma desvantagem de 4,9 pontos em uma vitória apertada de 0,86 ponto, com 50,43% contra 49,57%.</p>
-  <p>A queda na abstenção foi decisiva. O comparecimento subiu de 125,3 milhões para 128,2 milhões de eleitores, e os votos brancos e nulos caíram 30%. Com o menor índice de ausências desde 2006 (19,22%), quase três milhões de brasileiros a mais foram às urnas no segundo turno.</p>
-  <div class="duel">
+  <div class="duel apuracao">
     <div class="card b"><div class="kicker l">PT</div><img class="cand-photo" src="https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/20322002026/280002542548/BR" alt="" onerror="this.style.display='none'"><h3>Lula</h3><div class="num l">51,79%</div><div class="lbl">64.256.232 votos · eleito</div></div>
     <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/img/20322002026/280002551544/BR" alt="" onerror="this.style.display='none'"><h3>Flávio Bolsonaro</h3><div class="num f">48,21%</div><div class="lbl">59.826.041 votos</div></div>
   </div>
@@ -73,6 +72,9 @@
       <span><i style="background:var(--flavio)"></i>Flávio 48,21%</span>
     </div>
   </div>
+  <p>Pela primeira vez desde a redemocratização, um candidato que terminou o 1º turno em segundo lugar venceu a eleição presidencial. Luiz Inácio Lula da Silva (PT) foi reeleito com 51,79% dos votos válidos (64.256.232 votos), contra 48,21% de Flávio Bolsonaro (PL), que recebeu 59.826.041 votos. A margem de 4,43 milhões de votos reverteu uma desvantagem de 2,2 milhões que o petista tinha após o primeiro turno.</p>
+  <p>A virada se construiu em duas frentes. No Nordeste, reduto lulista, a vantagem regional saltou de 11,1 milhões para 13,65 milhões de votos entre os dois turnos. Em Minas Gerais, único estado a trocar de lado, Lula transformou uma desvantagem de 4,9 pontos em uma vitória apertada de 0,86 ponto, com 50,43% contra 49,57%.</p>
+  <p>A queda na abstenção foi decisiva. O comparecimento subiu de 125,3 milhões para 128,2 milhões de eleitores, e os votos brancos e nulos caíram 30%. Com o menor índice de ausências desde 2006 (19,22%), quase três milhões de brasileiros a mais foram às urnas no segundo turno.</p>
   <div class="grid">
     <div class="card"><div class="num">4,43M</div><div class="lbl">Margem de vitória em votos</div></div>
     <div class="card"><div class="num">10,38M</div><div class="lbl">Votos que Lula ganhou entre os turnos</div></div>
@@ -471,7 +473,7 @@ function drawMap(id, fn){
   Object.keys(UF).forEach(function(k){
     var c=UF[k][0], r=UF[k][1], x=c*(W+G)+3, y=r*(H+G)+3, d=fn(k);
     out+='<g class="tile'+(d.neutralText?' n':'')+'"><title>'+UF[k][2]+': '+d.tip+'</title>'+
-      '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="6" fill="'+d.fill+'"'+(d.dash?' stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"':'')+'/>'+
+      '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" fill="'+d.fill+'"'+(d.dash?' stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"':'')+'/>'+
       '<text class="u" x="'+(x+W/2)+'" y="'+(y+22)+'" text-anchor="middle">'+k+'</text>'+
       '<text class="p" x="'+(x+W/2)+'" y="'+(y+39)+'" text-anchor="middle">'+d.sub+'</text></g>';
   });

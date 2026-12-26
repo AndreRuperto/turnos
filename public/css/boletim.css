@@ -1,0 +1,66 @@
+/* Identidade "Boletim de urna" (docs/design/DESIGN.md). Por enquanto só na página do 2º turno.
+   Entra depois de shared.css e tokens.css e troca as variáveis antigas pelos tokens. */
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){
+  --bg:var(--cor-fundo-base); --surface:var(--cor-fundo-superficie); --fg:var(--cor-texto-primario); --muted:var(--cor-texto-secundario);
+  --line:var(--cor-borda-padrao); --neutral-soft:var(--cor-fundo-sutil); --accent:var(--cor-acao-primaria);
+  --serif:var(--fonte-titulo); --sans:var(--fonte-texto);
+}
+body{font-size:16px;line-height:1.5}
+p{text-align:left;hyphens:manual;-webkit-hyphens:manual;max-width:68ch}
+:focus-visible{outline:3px solid var(--cor-acao-foco);outline-offset:2px}
+
+/* papel sobre a bobina */
+.wrap{background:var(--surface);border-inline:1px solid var(--line);padding:32px 32px 40px}
+@media(max-width:800px){.wrap{margin-inline:-16px;padding-inline:16px;border-inline:0}}
+
+/* letra sem serifa, estreita */
+h1,h2,h3,.num,.stbox h4,.ob-modal h3,.footer-brand,.tl-date,.tl2-date,.tl2-phase-btn,.help-btn,.help-tip{font-family:var(--fonte-titulo);font-stretch:75%;font-weight:800}
+h1{font-size:clamp(32px,6vw,40px);line-height:1.05;letter-spacing:-.5px}
+h2{font-size:24px;border-top-color:var(--cor-borda-forte)}
+h3{font-size:20px}
+.kicker{font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted)}
+th{font-size:13px;letter-spacing:0;text-transform:none}
+.pct,.stleg,.tl-tag,.tl2-count,.footer-copy,.tag{font-size:13px}
+td.n{font-family:var(--fonte-dados);font-weight:500;font-size:14px}
+.f,.kicker.f{color:var(--cor-candidato-flavio-texto)} .l,.kicker.l{color:var(--cor-candidato-lula-texto)}
+.tag.pl{color:var(--cor-candidato-flavio-texto)} .tag.pt{color:var(--cor-candidato-lula-texto)}
+
+/* o resultado, uma vez por página */
+.apuracao{gap:0;border:1px solid var(--cor-borda-forte)}
+.apuracao .card{border:0;padding:16px 20px 20px}
+.apuracao .card+.card{border-left:1px solid var(--line)}
+.apuracao .num{font-size:clamp(56px,22vw,88px);line-height:.95;letter-spacing:-2px;margin-top:4px;white-space:nowrap}
+.apuracao .lbl{font-size:15px;margin-top:8px}
+@media(max-width:560px){.apuracao .card+.card{border-left:0;border-top:1px solid var(--line)}}
+
+/* papel tem canto reto; só o que se aperta tem 6 px */
+.card,.scroll,.note,.bar,.stack,.tag,.legend i,.hb .t,.hb .t b,.tl2-icon,.tl2-count,.ob-card,.ob-demo,.ob-th,.ob-pill{border-radius:var(--raio-papel)}
+.nav-links a,.seg,.seg button,.tl2-card,.theme-toggle,.help-btn,.help-tip,.help-tip .help-text,.back-top,.ob-modal,.ob-close,.ob-btn-demo,.ob-foot button,.tip{border-radius:var(--raio-tecla)}
+.seg button{border-radius:4px}
+
+/* teclas */
+.tecla,.ob-foot button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:0;border-radius:var(--raio-tecla);background:var(--cor-acao-primaria);color:var(--cor-texto-na-acao);font:600 14px/1.3 var(--fonte-texto);text-decoration:none;cursor:pointer}
+.tecla{margin-top:16px}
+.tecla:hover,.ob-foot button:hover{background:var(--cor-acao-primaria-hover)}
+.tecla:active,.ob-foot button:active{background:var(--cor-acao-primaria-pressionada)}
+.nav-links a.tecla-nav{color:var(--fg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--cor-borda-controle)}
+.nav-links a.tecla-nav:hover{background:var(--cor-fundo-hover)}
+.ob-btn-demo,.tip{color:var(--cor-texto-na-acao)}
+.ob-check .ob-box::after{border-color:var(--cor-texto-na-acao)}
+.ob-check .ob-box{border-color:var(--cor-borda-controle)}
+.tl2-phase-btn .tl2-count{font-size:13px;border-radius:var(--raio-papel)}
+
+/* a dica do título ficava fora da tela em telas estreitas */
+.tip{font-size:13px}
+@media(max-width:1400px){.tip{left:auto;right:0;top:calc(100% + 4px);transform:none}.tip::before{display:none}}
+
+/* cabeçalho: sem isto, no tema claro do aparelho as duas logos aparecem juntas (.nav-brand img vence .logo-dark) */
+:root:not([data-theme="dark"]) .nav-brand .logo-dark{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav-brand .logo-dark{display:block}:root:not([data-theme="light"]) .nav-brand .logo-light{display:none}}
+:root[data-theme="dark"] .nav-brand .logo-light{display:none}
+.nav-links{align-items:center}
+@media(max-width:360px){.nav-brand{padding-right:6px}.nav-brand img{height:18px}}
+.kicker+h1{margin-top:8px}
+
+/* variação pequena vinha transparente e sumia: o número já diz o tamanho */
+td.n strong[style*="opacity"]{opacity:1!important}
