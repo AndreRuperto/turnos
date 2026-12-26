@@ -153,7 +153,7 @@ O que o `turnos_data.json` contém:
 O que o `mun_gov_geo.json` contém (refeito em 26/12/2026):
 - `cand`: por UF, número → nome e partido.
 - `mun`: por código do IBGE, `[nº do 1º, votos, nº do 2º, votos, válidos, aptos, comparecimento, brancos, nulos]`. O 1º é o mais votado **no município**, que pode não ser o eleito: em 703 dos 5.571 municípios não foi.
-- O percentual é sobre os votos nominais dos boletins. No 1º turno de SE e RJ ele difere do resultado oficial por causa de votos anulados depois.
+- O percentual é sobre os votos nominais dos boletins. No 1º turno de RJ, SE, SP e PB ele difere do resultado oficial, que não conta votos anulados pela Justiça Eleitoral. Nos percentuais por estado das páginas, os anulados já estão fora (lista `GOV_ANULADOS` em `conferir_numeros.py`).
 - Todo município tem polígono em `mun_geo.json`; o `conferir_numeros.py` reprova se faltar. Em 26/12/2026 entraram os contornos de Santa Cruz de Minas, Águas de São Pedro, Rio Grande da Serra e Taboão da Serra (API de malhas do IBGE) e de Boa Esperança do Norte, Sorriso e Nova Ubiratã (Malha Municipal 2025, `MT_Municipios_2025.zip`, que a API ainda não acompanha).
 - A versão anterior guardava só `[mais votado, segundo]`, sem dizer quem era quem, e o mapa dava todos os municípios ao eleito. O `conferir_numeros.py` agora confere as somas por candidato e por UF.
 

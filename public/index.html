@@ -120,7 +120,7 @@
 <section id="governadores">
   <details open><summary><h2>Governadores</h2></summary>
   <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>Estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
-  <p>21 foram eleitos no 1º turno (recorde). Seis disputas vão ao 2º turno em 25/10: AC, AM, DF, ES, RN e TO. O RJ, que iria ao 2º turno, teve Douglas Ruas (PL) declarado eleito após redistribuição de votos com a retirada de recurso de Garotinho — atingindo 50,88%.</p>
+  <p>21 foram eleitos no 1º turno (recorde). Seis disputas vão ao 2º turno em 25/10: AC, AM, DF, ES, RN e TO. O RJ, que iria ao 2º turno, teve Douglas Ruas (PL) declarado eleito com 50,88%, depois que o TSE anulou os votos de Garotinho e a conta foi refeita sem eles.</p>
   <div class="maps">
     <div>
       <svg id="mapGov" viewBox="0 0 396 464" role="img" aria-label="Cartograma dos governadores: eleitos no 1º turno e estados com 2º turno"></svg>
@@ -147,7 +147,7 @@
     <thead><tr><th class="sort" aria-sort="ascending">UF</th><th class="sort">1º colocado</th><th class="sort">2º colocado</th></tr></thead>
     <tbody id="runRows"></tbody>
   </table></div>
-  <p class="small">RN é o 2º turno mais apertado do país (menos de 1 ponto). DF, AC e ES começaram com o líder acima de 49,6%. O RJ foi retirado do 2º turno após redistribuição de votos com a desistência de recurso de Garotinho.</p>
+  <p class="small">RN é o 2º turno mais apertado do país (menos de 1 ponto). DF, AC e ES começaram com o líder acima de 49,6%. O RJ saiu do 2º turno depois que o TSE anulou os votos de Garotinho e a conta foi refeita sem eles.</p>
 </details></section>
 
 <section id="senado">
@@ -232,8 +232,8 @@
       <li>Partido de alguns eleitos varia por fonte: Cleitinho (MG) como Republicanos ou MDB, Moro (PR) como PL ou União, Tarcísio (SP) como Republicanos ou PL, Van Hattem (RS) como Novo. Usei a versão da maioria das fontes.</li>
       <li>Nomes na lista de senadores de AL ("Marina JHC") e RN ("Samanda de Lula") aparecem assim em uma única fonte e merecem conferência. Em AP, o governador aparece só como "Furlan (PSD)" e a senadora como Rayssa Furlan (Podemos); confira os nomes completos no TSE.</li>
       <li>A federação PT/PCdoB/PV aparece com 88 cadeiras no infográfico da Câmara e 82 em um texto da Agência Câmara. Usei 88.</li>
-      <li>Segundos turnos para governador: na noite da apuração, a Agência Brasil contava sete (seis estados e o DF). Com o RJ decidido no 1º turno, depois da redistribuição de votos, ficaram seis: AC, AM, DF, ES, RN e TO. Uma matéria citou oito, incluindo MG, de forma incorreta.</li>
-      <li>Percentuais por estado e de governador variam em décimos entre fontes (por exemplo BA 55,63% e 55,70%).</li>
+      <li>Segundos turnos para governador: na noite da apuração, a Agência Brasil contava sete (seis estados e o DF). Com o RJ decidido no 1º turno, depois da anulação dos votos de Garotinho, ficaram seis: AC, AM, DF, ES, RN e TO. Uma matéria citou oito, incluindo MG, de forma incorreta.</li>
+      <li>Os percentuais de governador são sobre os votos válidos do TSE, sem os votos anulados. Notícias da noite da apuração podem diferir em décimos.</li>
     </ul>
   </div>
 </details></section>
@@ -303,15 +303,15 @@ var PRES = {RR:['F',71.05,231322],RO:['F',67.45,652988],SC:['F',66.65,3000020],M
   PI:['L',70.99,1523710],BA:['L',66.17,5664771],MA:['L',63.99,2566301],PE:['L',63.45,3553971],CE:['L',63.28,3555263],SE:['L',62.75,856019],PB:['L',61.31,1541127],RN:['L',59.75,1237963],AL:['L',54.73,995459],PA:['L',49.91,2427237],AM:['L',48.23,1046996],AP:['L',45.71,212503]};
 // governadores eleitos: [nome, partido, %, votos]
 var GOV = {
-  AL:['JHC','PSDB',52.19,892484],AP:['Furlan','PSD',62.75,281595],BA:['Jerônimo Rodrigues','PT',55.70,4626509],CE:['Elmano de Freitas','PT',53.14,2875573],
-  GO:['Daniel Vilela','MDB',59.17,2148218],MA:['Eduardo Braide','PSD',54.08,2104122],MT:['Otaviano Pivetta','Republicanos',60.77,1128099],MS:['Eduardo Riedel','PP',67.07,914323],
-  MG:['Cleitinho Azevedo','Republicanos',55.40,6321590],PA:['Dr. Daniel','Podemos',51.40,2345721],PB:['Lucas Ribeiro','PP',64.30,1470252],PR:['Sergio Moro','PL',50.10,3127911],
+  AL:['JHC','PSDB',52.20,892484],AP:['Furlan','PSD',62.75,281595],BA:['Jerônimo Rodrigues','PT',55.80,4626509],CE:['Elmano de Freitas','PT',53.19,2875573],
+  GO:['Daniel Vilela','MDB',59.17,2148218],MA:['Eduardo Braide','PSD',54.02,2104122],MT:['Otaviano Pivetta','Republicanos',60.77,1128099],MS:['Eduardo Riedel','PP',67.07,914323],
+  MG:['Cleitinho Azevedo','Republicanos',55.40,6321590],PA:['Dr. Daniel','Podemos',51.36,2345721],PB:['Lucas Ribeiro','PP',64.30,1470252],PR:['Sergio Moro','PL',50.10,3127911],
   PE:['Raquel Lyra','PSD',53.27,2805438],PI:['Rafael Fonteles','PT',70.90,1436697],RJ:['Douglas Ruas','PL',50.88,4271199],RS:['Luciano Zucco','PL',58.05,3516048],RO:['Marcos Rogério','PL',56.86,537370],
   RR:['Arthur Henrique','PL',69.13,220809],SC:['Jorginho Mello','PL',68.98,2942386],SP:['Tarcísio de Freitas','Republicanos',62.65,14491874],SE:['Fábio Mitidieri','PSD',59.27,727291]
 };
 var RUN = [
   ['AC','Mailza Assis','PP',49.76,218760,'Alan Rick','Republicanos',32.27,141859],
-  ['AM','Omar Aziz','PSD',40.56,841846,'Professora Maria do Carmo','PL',24.57,507335],
+  ['AM','Omar Aziz','PSD',40.63,841846,'Professora Maria do Carmo','PL',24.49,507335],
   ['DF','Celina Leão','PP',49.93,825530,'Leandro Grass','PT',34.47,569930],
   ['ES','Lorenzo Pazolini','Republicanos',49.65,1048633,'Ricardo Ferraço','MDB',34.06,719397],
   ['RN','Allyson','União',36.94,733809,'Cadu de Lula','PT',36.16,718300],
