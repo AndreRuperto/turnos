@@ -27,15 +27,18 @@ function drawMap(id, fn){
     var c=UF[k][0], r=UF[k][1], x=c*(W+G)+3, y=r*(H+G)+3, d=fn(k);
     out+='<g class="tile '+d.cls+'"><title>'+UF[k][2]+': '+d.tip+'</title>'+
       '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'"/>'+
-      '<text class="u" x="'+(x+W/2)+'" y="'+(y+23)+'" text-anchor="middle">'+k+'</text>'+
-      '<text class="p" x="'+(x+W/2)+'" y="'+(y+43)+'" text-anchor="middle">'+d.sub+'</text></g>';
+      (d.letra?'<text class="u" x="'+(x+7)+'" y="'+(y+23)+'">':'<text class="u" x="'+(x+W/2)+'" y="'+(y+23)+'" text-anchor="middle">')+k+'</text>'+
+      '<text class="p" x="'+(x+W/2)+'" y="'+(y+43)+'" text-anchor="middle">'+d.sub+'</text>'+
+      // com letra, a sigla vai para a esquerda e o canto direito diz quem venceu, sem depender da cor
+      (d.letra?'<g class="canto canto-'+d.letra.toLowerCase()+'"><rect x="'+(x+W-17)+'" y="'+y+'" width="17" height="18"/>'+
+        '<text x="'+(x+W-8.5)+'" y="'+(y+14)+'" text-anchor="middle">'+d.letra+'</text></g>':'')+'</g>';
   });
   svg.innerHTML=out;
 }
 
 drawMap('mapPres2',function(k){
   var p=PRES2[k], f=p[0]==='F', s=p[1]>=60;
-  return {cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:p[1].toFixed(1).replace('.',',')+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%'};
+  return {letra:p[0],cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:p[1].toFixed(1).replace('.',',')+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%'};
 });
 
 var PRES_NAMES={'F':'Flávio Bolsonaro','L':'Lula'};
@@ -111,8 +114,33 @@ bars('govParty2',GOV_PARTIDOS,6,tagCls);
 function pctUF(p,num){var t=0;Object.keys(p.votos).forEach(function(n){t+=p.votos[n]});return (p.votos[num]||0)/t*100}
 function delta(v){return (v<0?'−':'+')+fmt(Math.abs(v))}
 function lerJson(r){if(!r.ok)throw new Error(r.status);return r.json()}
+
+// A virada em duas linhas: soma as 27 UFs e o exterior, como o total do resultado
+function pctBrasil(d,turno){
+  var votos={},t=0;
+  Object.keys(d[turno]).map(function(uf){return d[turno][uf]}).concat(d.exterior[turno]).forEach(function(u){
+    Object.keys(u.votos).forEach(function(n){votos[n]=(votos[n]||0)+u.votos[n];t+=u.votos[n]});
+  });
+  return {l:votos['13']/t*100,f:votos['22']/t*100};
+}
+function desenharVirada(d){
+  var a=pctBrasil(d,'pres_1t'),b=pctBrasil(d,'pres_2t'),todos=[a.l,a.f,b.l,b.f,50];
+  var teto=Math.max.apply(null,todos)+.8,piso=Math.min.apply(null,todos)-.8;
+  function y(v){return ((teto-v)/(teto-piso)*100).toFixed(2)}
+  function pontas(p){
+    return '<div class="pontas">'+[['l','Lula'],['f','Flávio']].map(function(c){
+      return '<div style="--y:'+y(p[c[0]])+'%"><span class="'+c[0]+'">'+c[1]+'<b>'+fmt(p[c[0]])+'%</b></span></div>';
+    }).join('')+'</div>';
+  }
+  function linha(cls,v1,v2){return '<line class="'+cls+'" x1="0" x2="100" y1="'+y(v1)+'" y2="'+y(v2)+'"/>'}
+  document.getElementById('virada').innerHTML='<div class="campo" role="img" aria-label="Lula foi de '+fmt(a.l)+'% no 1º turno para '+fmt(b.l)+
+    '% no 2º. Flávio foi de '+fmt(a.f)+'% para '+fmt(b.f)+'%.">'+pontas(a)+
+    '<div class="tracos"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'+linha('metade',50,50)+linha('t-flavio',a.f,b.f)+linha('t-lula',a.l,b.l)+'</svg>'+
+    '<p style="--y:'+y(50)+'%">50%</p></div>'+pontas(b)+'</div>';
+}
 function carregarEstados(){
 fetch('data/turnos_data.json').then(lerJson).then(function(d){
+  desenharVirada(d);
   var cresc=Object.keys(d.pres_1t).map(function(uf){
     var p1=d.pres_1t[uf],p2=d.pres_2t[uf];
     return [uf.toUpperCase(),pctUF(p1,'13'),pctUF(p2,'13'),pctUF(p1,'22'),pctUF(p2,'22')];
@@ -129,6 +157,7 @@ fetch('data/turnos_data.json').then(lerJson).then(function(d){
       '<td class="n" data-sort="'+fc+'"><strong class="f">'+delta(fc)+'</strong></td></tr>';
   }).join('');
 }).catch(function(){
+  avisarFalha(document.getElementById('virada'),'O gráfico da virada',carregarEstados);
   avisarFalha(document.getElementById('crescRows'),'Os estados',carregarEstados);
 });
 }
@@ -146,7 +175,7 @@ fetch('data/cidades.json').then(lerJson).then(function(d){
   cid.sort(function(a,b){return (b.l2-b.l1)-(a.l2-a.l1)});
   document.getElementById('cidRows').innerHTML=cid.map(function(c){
     var lc=c.l2-c.l1, fc=c.f2-c.f1;
-    var virou=c.res.indexOf('virou')>-1, cor=c.res.indexOf('Lula')===0?'l':'f';
+    var virou=c.res.indexOf('virou')>-1;
     return '<tr><th scope="row">'+c.nome+'</th><td>'+c.uf+'</td>'+
       '<td class="n" data-sort="'+c.l1+'">'+fmt(c.l1)+'%</td>'+
       '<td class="n" data-sort="'+c.l2+'">'+fmt(c.l2)+'%</td>'+
@@ -154,7 +183,7 @@ fetch('data/cidades.json').then(lerJson).then(function(d){
       '<td class="n" data-sort="'+c.f1+'">'+fmt(c.f1)+'%</td>'+
       '<td class="n" data-sort="'+c.f2+'">'+fmt(c.f2)+'%</td>'+
       '<td class="n" data-sort="'+fc+'"><strong class="f">'+delta(fc)+'</strong></td>'+
-      '<td data-sort="'+(virou?'0':'1')+c.res+'">'+(virou?'<strong class="'+cor+'">':'')+c.res+(virou?'</strong>':'')+'</td></tr>';
+      '<td data-sort="'+(virou?'0':'1')+c.res+'"><span class="estado-'+(virou?'virou':'manteve')+'">'+c.res+'</span></td></tr>';
   }).join('');
 }).catch(function(){
   avisarFalha(document.getElementById('cidRows'),'As cidades',carregarCidades);

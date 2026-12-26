@@ -14,6 +14,33 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 <style>
 .total th{border-top:2px solid var(--cor-borda-forte)}
+tbody tr:last-child>th{border-bottom:0}
+.lbl+.estado-virou{margin-top:var(--espaco-2)}
+/* a virada em duas linhas: a altura de cada nome é a do percentual dele */
+.virada{margin:0;display:flex;flex-direction:column;gap:var(--espaco-2)}
+.virada figcaption{font-weight:600}
+.virada .turnos{display:flex;justify-content:space-between;color:var(--muted);font-size:var(--tipo-margem-font-size)}
+#virada:empty{min-height:220px}
+.virada .campo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--espaco-2);height:220px}
+.virada .pontas{display:grid}
+.virada .pontas>div{grid-area:1/1;position:relative;height:0;top:var(--y);line-height:1.2}
+.virada .pontas span{display:block;transform:translateY(-50%);white-space:nowrap;font-size:var(--tipo-margem-font-size);font-weight:600}
+.virada .pontas b{display:block;font-family:var(--fonte-dados);font-size:20px;font-weight:var(--tipo-dado-font-weight)}
+.virada .pontas:last-child{text-align:right}
+.virada .tracos{position:relative}
+.virada svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.virada line{vector-effect:non-scaling-stroke;stroke-width:4}
+.virada .metade{stroke:var(--cor-borda-controle);stroke-width:1;stroke-dasharray:4 4}
+.virada .tracos p{position:absolute;left:0;top:var(--y);margin-top:2px;color:var(--muted);font-size:var(--tipo-margem-font-size);line-height:1.2}
+.t-lula{stroke:var(--lula)} .t-flavio{stroke:var(--flavio)}
+/* a letra do vencedor no canto do quadrado, igual no mapa e na legenda */
+.canto rect{fill:var(--cor-mapa-rotulo);stroke:none}
+.canto text{font-size:14px;font-weight:600}
+.canto-l{color:var(--cor-cartograma-lula-forte)} .canto-f{color:var(--cor-cartograma-flavio-forte)}
+.canto text{fill:currentColor}
+.legend i.com-letra{position:relative;width:32px;height:20px;vertical-align:-5px}
+.com-letra b{position:absolute;top:0;right:0;width:16px;background:var(--cor-mapa-rotulo);font-size:13px;font-style:normal;font-weight:600;line-height:16px;text-align:center}
+@media(forced-colors:active){.com-letra b,.canto text,.virada line{forced-color-adjust:none}}
 </style>
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +92,11 @@
       <span><i class="c-flavio"></i>Flávio 48,21%</span>
     </div>
   </div>
+  <figure class="virada">
+    <figcaption>A virada, em % dos votos válidos</figcaption>
+    <div class="turnos" aria-hidden="true"><span>1º turno, 4/10</span><span>2º turno, 25/10</span></div>
+    <div id="virada"></div>
+  </figure>
   <div><a href="index.html" class="tecla">← Resultados do 1º turno (04/10/2026)</a></div>
   <p>Pela primeira vez desde a redemocratização, um candidato que terminou o 1º turno em segundo lugar venceu a eleição presidencial. Luiz Inácio Lula da Silva (PT) foi reeleito com 51,79% dos votos válidos (64.256.232 votos), contra 48,21% de Flávio Bolsonaro (PL), que recebeu 59.826.041 votos. A margem de 4,43 milhões de votos reverteu uma desvantagem de 2,2 milhões que o petista tinha após o primeiro turno.</p>
   <p>A virada se construiu em duas frentes. No Nordeste, reduto lulista, a vantagem regional saltou de 11,1 milhões para 13,65 milhões de votos entre os dois turnos. Em Minas Gerais, único estado a trocar de lado, Lula transformou uma desvantagem de 4,9 pontos em uma vitória apertada de 0,86 ponto, com 50,43% contra 49,57%.</p>
@@ -88,10 +120,10 @@
     </div></div>
   </div>
   <div class="legend">
-    <span><i class="c-lula-fraco"></i>Lula, menos de 60%</span>
-    <span><i class="c-lula-forte"></i>Lula, 60% ou mais</span>
-    <span><i class="c-flavio-fraco"></i>Flávio, menos de 60%</span>
-    <span><i class="c-flavio-forte"></i>Flávio, 60% ou mais</span>
+    <span><i class="c-lula-fraco com-letra" aria-hidden="true"><b class="canto-l">L</b></i>Lula, menos de 60%</span>
+    <span><i class="c-lula-forte com-letra" aria-hidden="true"><b class="canto-l">L</b></i>Lula, 60% ou mais</span>
+    <span><i class="c-flavio-fraco com-letra" aria-hidden="true"><b class="canto-f">F</b></i>Flávio, menos de 60%</span>
+    <span><i class="c-flavio-forte com-letra" aria-hidden="true"><b class="canto-f">F</b></i>Flávio, 60% ou mais</span>
   </div>
   <div class="note">Minas Gerais foi o único estado que trocou de lado. No 1º turno, Flávio tinha 48,24% contra 43,32% de Lula, uma vantagem de quase 5 pontos. No 2º turno, Lula virou com 50,43% contra 49,57%, uma diferença de apenas 109.313 votos.</div>
 </details></section>
@@ -195,8 +227,8 @@
   <div class="grid">
     <div class="card"><div class="num l">2.875</div><div class="lbl">Municípios onde Lula venceu no 2T (8% a mais que no 1T)</div></div>
     <div class="card"><div class="num f">2.695</div><div class="lbl">Municípios onde Flávio venceu no 2T</div></div>
-    <div class="card"><div class="num l">211</div><div class="lbl">Municípios que Lula virou do 1T pro 2T</div></div>
-    <div class="card"><div class="num f">1</div><div class="lbl">Município que Flávio virou do 1T pro 2T</div></div>
+    <div class="card"><div class="num l">211</div><div class="lbl">Municípios que Lula virou do 1T pro 2T</div><span class="estado-virou">Virou</span></div>
+    <div class="card"><div class="num f">1</div><div class="lbl">Município que Flávio virou do 1T pro 2T</div><span class="estado-virou">Virou</span></div>
   </div>
 
   <h3>Principais cidades e capitais</h3>
