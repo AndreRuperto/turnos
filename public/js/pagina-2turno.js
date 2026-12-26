@@ -103,7 +103,9 @@ bars('govParty2',GOV_PARTIDOS,6,tagCls);
 // Cada linha: [UF, Lula1T, Lula2T, Flavio1T, Flavio2T]
 function pctUF(p,num){var t=0;Object.keys(p.votos).forEach(function(n){t+=p.votos[n]});return (p.votos[num]||0)/t*100}
 function delta(v){return (v<0?'−':'+')+fmt(Math.abs(v))}
-fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(d){
+function lerJson(r){if(!r.ok)throw new Error(r.status);return r.json()}
+function carregarEstados(){
+fetch('data/turnos_data.json').then(lerJson).then(function(d){
   var cresc=Object.keys(d.pres_1t).map(function(uf){
     var p1=d.pres_1t[uf],p2=d.pres_2t[uf];
     return [uf.toUpperCase(),pctUF(p1,'13'),pctUF(p2,'13'),pctUF(p1,'22'),pctUF(p2,'22')];
@@ -120,12 +122,15 @@ fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(
       '<td class="n" data-sort="'+fc+'"><strong class="f">'+delta(fc)+'</strong></td></tr>';
   }).join('');
 }).catch(function(){
-  document.getElementById('crescRows').innerHTML='<tr><td colspan="7">Não foi possível carregar os dados. Recarregue a página.</td></tr>';
+  avisarFalha(document.getElementById('crescRows'),'Os estados',carregarEstados);
 });
+}
+carregarEstados();
 makeSortable(document.getElementById('crescTable'));
 
 // Principais cidades e capitais, dos boletins de urna (data/cidades.json, de scripts/gerar_cidades.py)
-fetch('data/cidades.json').then(function(r){return r.json()}).then(function(d){
+function carregarCidades(){
+fetch('data/cidades.json').then(lerJson).then(function(d){
   var cid=d.cidades.map(function(c){
     return {nome:c.nome,uf:c.uf,res:c.resultado,
       l1:c.lula_1t/c.validos_1t*100,l2:c.lula_2t/c.validos_2t*100,
@@ -145,8 +150,10 @@ fetch('data/cidades.json').then(function(r){return r.json()}).then(function(d){
       '<td data-sort="'+(virou?'0':'1')+c.res+'">'+(virou?'<strong class="'+cor+'">':'')+c.res+(virou?'</strong>':'')+'</td></tr>';
   }).join('');
 }).catch(function(){
-  document.getElementById('cidRows').innerHTML='<tr><td colspan="9">Não foi possível carregar os dados. Recarregue a página.</td></tr>';
+  avisarFalha(document.getElementById('cidRows'),'As cidades',carregarCidades);
 });
+}
+carregarCidades();
 makeSortable(document.getElementById('cidTable'));
 
 // Mapa de todos os governadores
