@@ -55,5 +55,23 @@
   "datafolha": {
     "15/10": {"campo": "13 e 14/10/2026", "registro": "BR-00466/2026", "flavio_validos": 51, "lula_validos": 49,
       "fonte": "https://gazetamercantil.com/datafolha-flavio-bolsonaro-lula-segundo-turno-outubro-2026"}
+  },
+  "debates_2t": {
+    "na_pagina": [["11", "Debate da Record não acontece"], ["18", "Primeiro debate: Band"], ["23", "Último debate: TV Globo"]],
+    "nota": "SBT, RedeTV! e CNN Brasil marcaram um debate para 15/10, que não aconteceu: o da Band, em 18/10, foi o primeiro.",
+    "fontes": [
+      "https://www.correio24horas.com.br/eleicoes/primeiro--debate-entre-os-candidatos--lula-e--flavio-bolsonaro-e-marcado-por-ataques-e-acusacoes-1026",
+      "https://www.dgabc.com.br/Noticia/4353457/lula-e-flavio-trocam-acusacoes-no-primeiro-debate-do-2-turno",
+      "https://www.correio24horas.com.br/brasil/debate-presidencial-da-record-com-lula-e-flavio-bolsonaro-e-cancelado-1026"
+    ]
+  },
+  "parcial_19h24": {"secoes": 3.35, "lula_validos": 51.30, "fonte": "https://brasil.arvor.co/apuracao_2T_2026.html"},
+  "diplomacao_presidente": {"data": "10/12/2026",
+    "fonte": "https://agenciagov.ebc.com.br/noticias/202612/lula-e-alckmin-sao-diplomados-presidente-e-vice-no-tse-nesta-quinta-10"},
+  "divida_bruta": {"setembro_pib": 82.9, "outubro_pib": 83.7, "outubro_trilhoes": 11.268,
+    "fontes": [
+      "https://www.folhape.com.br/economia/divida-publica-fica-em-829-do-pib-e-deficit-soma-r-55-bilhoes/521414/",
+      "https://brasilagro.com.br/conteudo/divida-bruta-do-governo-sobe-a-837-do-pib-em-outubro.html"
+    ]
   }
 }

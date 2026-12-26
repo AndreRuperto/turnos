@@ -61,7 +61,7 @@ México,Nicarágua,Panamá,Paraguai,Peru,República Dominicana,Uruguai,Venezuela
 # O que está nas páginas e este script não tem como conferir com os dados do repositório.
 NAO_CONFERIDOS = [
     ("2turno.html", "DataTrends: faixas de 35 a 59 anos e renda, sem segunda fonte"),
-    ("2turno.html", "linha do tempo (debates, transporte, parciais da apuração), jurídico, economia e vagas no STF: só imprensa"),
+    ("2turno.html", "linha do tempo, jurídico, economia e vagas no STF: textos lidos nas fontes em 26/12/2026; a trava só cobre debates, parcial das 19h24, diplomação e dívida"),
     ("index.html", "Senado, Câmara e assembleias: não estão no turnos_data.json"),
 ]
 # Governador, 1º turno: números cujos votos a Justiça Eleitoral anulou. Estão nos boletins, mas não
@@ -647,9 +647,17 @@ class Conferidor:
             self.igual(a, f"DataTrends, {campo}: '{trecho}' na página", trecho in t, True)
         q14, q21, f15 = ref["quaest"]["14/10"], ref["quaest"]["21/10"], ref["datafolha"]["15/10"]
         self.regra(a, "Quaest de 14/10", r"Quaest/TV Globo mostra Flávio (\d+)% × Lula (\d+)%", (q14["flavio_validos"], "votos"), (q14["lula_validos"], "votos"))
-        self.regra(a, "Datafolha de 15/10", r"Datafolha divulga pesquisa \(Flávio (\d+)% × Lula (\d+)%", (f15["flavio_validos"], "votos"), (f15["lula_validos"], "votos"))
+        self.regra(a, "Datafolha de 15/10", r"Datafolha mostra Flávio (\d+)% × Lula (\d+)%", (f15["flavio_validos"], "votos"), (f15["lula_validos"], "votos"))
         self.regra(a, "Quaest de 21/10, governo", r"(\d+)% aprovam o governo e (\d+)% desaprovam", (q21["aprova"], "votos"), (q21["desaprova"], "votos"))
         self.regra(a, "PL na Câmara", r"PL lidera a Câmara com (\d+) deputados", (ref["camara_2026"]["PL"], "votos"))
+
+        # fatos com data e números que já saíram errados na página
+        self.igual(a, "linha do tempo, debates", re.findall(r"\['(\d+) out','[^']*','([^']+)','[^']*','debate'\]", t), [tuple(x) for x in ref["debates_2t"]["na_pagina"]])
+        p, dv = ref["parcial_19h24"], ref["divida_bruta"]
+        self.regra(a, "parcial das 19h24", r"Às 19h24, com ([\d,]+)% das seções apuradas, ele tem ([\d,]+)%", (p["secoes"], "pct"), (p["lula_validos"], "pct"))
+        self.igual(a, "data da diplomação do presidente", re.findall(r"<td>([\d/]+)</td><td>Diplomação de Lula", t), [ref["diplomacao_presidente"]["data"]])
+        self.regra(a, "dívida bruta", r"dívida bruta passou de ([\d,]+)% do PIB em setembro para ([\d,]+)% em outubro de 2026 \(R\$ ([\d,]+) trilhões\)",
+                   (dv["setembro_pib"], "pct"), (dv["outubro_pib"], "pct"), (dv["outubro_trilhoes"], 1))
 
         # dia da semana da linha do tempo
         semana = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
