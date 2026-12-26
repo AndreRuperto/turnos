@@ -1,4 +1,4 @@
-"""Abre a página do 2º turno no Chromium e confere o que a banca de 26/12/2026 reprovou.
+"""Abre no Chromium as páginas com a identidade "Boletim de urna" e confere o que a banca de 26/12/2026 reprovou.
 
 Roda em 320, 412 e 1366 px, nos temas claro e escuro, com TODO site de fora bloqueado: se a página
 depender de outro servidor para funcionar, falha aqui.
@@ -157,6 +157,67 @@ def testar(nav, base, largura, tema, fotos):
     return falhas
 
 
+def comum(nav, base, largura, tema, fotos, nome, url, espera):
+    """O que vale para qualquer página da identidade."""
+    falhas = []
+
+    def ok(cond, texto, detalhe=""):
+        if not cond:
+            falhas.append(f"{texto}{': ' + str(detalhe) if detalhe != '' else ''}")
+
+    ctx = nav.new_context(viewport={"width": largura, "height": LARGURAS[largura]}, color_scheme=tema,
+                          has_touch=largura < 800, reduced_motion="reduce")
+    ctx.route("**/*", lambda rota: rota.continue_() if rota.request.url.startswith(base) else rota.abort())
+    pg = ctx.new_page()
+    pg.set_default_timeout(4000)
+    erros = []
+    pg.on("pageerror", lambda e: erros.append(str(e)))
+    pg.goto(base + url)
+    pg.wait_for_function(espera)
+    js = pg.evaluate
+    ok(not erros, "erro de JavaScript com os sites de fora bloqueados", erros[:2])
+    if fotos:
+        pg.screenshot(path=fotos / f"{nome}-{largura}-{tema}.png", full_page=True)
+    ok(js("document.querySelectorAll('main').length") == 1, "falta <main>")
+    pg.keyboard.press("Tab")
+    ok(js("[...document.querySelectorAll('section')].every(s=>s.hidden) || document.activeElement.matches('.pular') && !!document.querySelector(document.activeElement.getAttribute('href'))"), "o 1º Tab não é o atalho para o conteúdo")
+    ok(js("[...document.querySelectorAll('section')].every(s=>s.querySelector('.ident') && getComputedStyle(s,'::before').backgroundImage.includes('gradient'))"),
+       "trecho sem picote ou sem identificação")
+    ok(js("[...document.querySelectorAll('img')].every(i=>!i.checkVisibility()||(i.complete&&i.naturalWidth>0)||i.loading==='lazy')"), "imagem quebrada")
+    js("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.abre').forEach(b=>b.click())")
+    peq = js("""[...document.querySelectorAll('button,summary,.nav-links a,td a,.redes a,.voltar,.pol-tse,.site-footer a')].filter(e=>e.checkVisibility())
+        .map(e=>[e.getAttribute('aria-label')||e.textContent.trim().slice(0,20),e.getBoundingClientRect()]).filter(([t,r])=>r.width<24||r.height<20).map(x=>x[0])""")
+    ok(not peq, "alvo pequeno demais", peq[:4])
+    ok(not js("[...document.querySelectorAll('thead th')].filter(t=>t.scope!=='col'||!t.textContent.trim()).length"), "cabeçalho de tabela sem escopo ou sem nome")
+    ok(js("(n=>new Set(n).size===n.length)([...document.querySelectorAll('.scroll')].map(s=>s.getAttribute('aria-label')))"), "duas tabelas com o mesmo nome")
+    ok(not js("[...document.querySelectorAll('main *')].some(e=>!e.children.length&&e.checkVisibility()&&/^Carregando/.test(e.textContent))"), "'Carregando' que nunca termina")
+    if js("(m=>!!m&&!m.hidden&&!!m.querySelector('a[href^=\"#\"]'))(document.querySelector('.nav-links'))"):
+        cortados = js("""[...document.querySelectorAll('.nav-links a')].filter(a=>{a.focus({preventScroll:true});const m=a.parentNode.getBoundingClientRect(),r=a.getBoundingClientRect();
+            return r.width<=m.width&&(r.left<m.left-1||r.right>m.right+1)}).map(a=>a.textContent.trim())""")
+        ok(not cortados, "item do menu em foco fica cortado", cortados[:4])
+        js("document.activeElement.blur();scrollTo(0,document.querySelectorAll('section')[1].getBoundingClientRect().top+scrollY-80)")
+        pg.wait_for_timeout(150)
+        ok(js("document.querySelectorAll('.nav-links a.on[aria-current]').length") == 1, "o menu não marca o trecho atual")
+    ruins = js(CONTRASTE)
+    ok(not ruins, "contraste abaixo do mínimo", ruins[:6])
+    ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com tudo aberto")
+    # espaço de texto aumentado pelo leitor (WCAG 1.4.12), nas larguras em que já estourou
+    pg.add_style_tag(content="*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}")
+    for w in ({320: (320, 412), 412: (600, 640, 683), 1366: (800, 1024, 1366)}[largura]):
+        pg.set_viewport_size({"width": w, "height": 900})
+        ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com o texto mais espaçado", f"{w} px")
+    ctx.close()
+    return falhas
+
+
+# nome, endereço e o que esperar antes de medir
+PAGINAS = [
+    ("2turno", "/2turno.html", "document.querySelectorAll('#crescRows tr').length===27"),
+    ("politico", "/politico.html?id=280002542548", "document.querySelector('#candidaturasContent table')"),
+    ("politico-sem-id", "/politico.html", "document.querySelector('main>.note')"),
+]
+
+
 def uma_largura(largura, raiz, fotos):
     from playwright.sync_api import sync_playwright
     s, base = servir(raiz)
@@ -164,10 +225,13 @@ def uma_largura(largura, raiz, fotos):
     with sync_playwright() as p:
         nav = p.chromium.launch()
         for tema in TEMAS:
-            try:
-                res[f"{largura} {tema}"] = testar(nav, base, largura, tema, fotos)
-            except Exception as e:
-                res[f"{largura} {tema}"] = [f"parou: {str(e).splitlines()[0]}"]
+            casos = [("2turno (detalhes)", testar, ())] + [(n, comum, (n, u, e)) for n, u, e in PAGINAS]
+            for nome, teste, extra in casos:
+                chave = f"{largura} {tema} {nome}"
+                try:
+                    res[chave] = teste(nav, base, largura, tema, fotos, *extra)
+                except Exception as e:
+                    res[chave] = [f"parou: {str(e).splitlines()[0]}"]
         nav.close()
     s.shutdown()
     return res
