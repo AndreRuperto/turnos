@@ -299,6 +299,7 @@ PAGINAS = [
     ("politico", "/politico.html?id=280002542548", "document.querySelector('#candidaturasContent table')"),
     ("politico-nota", "/politico.html?id=190002543380", "document.querySelector('#resultadoContent .note')"),
     ("politico-sem-id", "/politico.html", "document.querySelector('main>.note')"),
+    ("privacidade", "/privacidade.html", "document.querySelectorAll('main section').length===4"),
 ]
 
 

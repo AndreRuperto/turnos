@@ -32,8 +32,9 @@ const pool = process.env.DATABASE_URL
   : null;
 
 // Init DB
+let tabelaPronta = Promise.resolve();
 if (pool) {
-  pool.query(`
+  tabelaPronta = pool.query(`
     CREATE TABLE IF NOT EXISTS events (
       id SERIAL PRIMARY KEY,
       type TEXT NOT NULL,
@@ -56,6 +57,29 @@ if (pool) {
 } else {
   console.log('No DATABASE_URL — tracking disabled');
 }
+
+// --- Retenção: o registro de visita com mais de DIAS_DE_RETENCAO dias é apagado, sem volta ---
+const DIAS_DE_RETENCAO = 90;
+const UMA_HORA = 60 * 60 * 1000;
+
+async function limparAntigos(agora = Date.now()) {
+  if (!pool) return 0;
+  const corte = new Date(agora - DIAS_DE_RETENCAO * 24 * UMA_HORA);
+  const { rowCount } = await pool.query('DELETE FROM events WHERE created_at < $1', [corte]);
+  return rowCount || 0;
+}
+
+// Roda ao subir e de hora em hora. Só o servidor de verdade chama (ver o fim do arquivo).
+function iniciarLimpeza() {
+  const limpar = () => limparAntigos()
+    .then(n => { if (n) console.log(`Retenção: ${n} registros com mais de ${DIAS_DE_RETENCAO} dias apagados.`); })
+    .catch(err => console.error('Erro ao apagar registros antigos:', err));
+  setInterval(limpar, UMA_HORA).unref();
+  return tabelaPronta.then(limpar);
+}
+
+// Períodos do painel. O maior é o prazo de retenção: não existe nada mais antigo para mostrar.
+const PERIODOS = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', '90d': `${DIAS_DE_RETENCAO} days` };
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
@@ -211,8 +235,7 @@ app.post('/admin/login', (req, res) => {
 // --- Admin: Data API ---
 app.get('/admin/api/summary', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
 
   try {
     const [visitors, pageviews, avgTime, bounceRate] = await Promise.all([
@@ -235,8 +258,7 @@ app.get('/admin/api/summary', requireAdmin, async (req, res) => {
 
 app.get('/admin/api/referrers', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
   try {
     const r = await pool.query(`
       SELECT COALESCE(NULLIF(referrer,''), 'direto') as source, COUNT(*) as visits, COUNT(DISTINCT session_id) as sessions
@@ -249,8 +271,7 @@ app.get('/admin/api/referrers', requireAdmin, async (req, res) => {
 
 app.get('/admin/api/utm', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
   try {
     const r = await pool.query(`
       SELECT COALESCE(NULLIF(utm_source,''), 'none') as source, COUNT(DISTINCT session_id) as sessions
@@ -263,8 +284,7 @@ app.get('/admin/api/utm', requireAdmin, async (req, res) => {
 
 app.get('/admin/api/devices', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
   try {
     const r = await pool.query(`
       SELECT COALESCE(NULLIF(device,''), 'unknown') as device, COUNT(DISTINCT session_id) as sessions
@@ -277,8 +297,7 @@ app.get('/admin/api/devices', requireAdmin, async (req, res) => {
 
 app.get('/admin/api/pages', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
   try {
     const r = await pool.query(`
       SELECT page, COUNT(*) as views, COUNT(DISTINCT session_id) as sessions
@@ -291,8 +310,7 @@ app.get('/admin/api/pages', requireAdmin, async (req, res) => {
 
 app.get('/admin/api/scroll', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
   try {
     const r = await pool.query(`
       SELECT page, (value->>'depth')::int as depth, COUNT(*) as n
@@ -305,8 +323,7 @@ app.get('/admin/api/scroll', requireAdmin, async (req, res) => {
 
 app.get('/admin/api/clicks', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
   try {
     const r = await pool.query(`
       SELECT target, COUNT(*) as clicks
@@ -319,8 +336,7 @@ app.get('/admin/api/clicks', requireAdmin, async (req, res) => {
 
 app.get('/admin/api/sections', requireAdmin, async (req, res) => {
   const range = req.query.range || '24h';
-  const intervals = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', 'all': '100 years' };
-  const interval = intervals[range] || '24 hours';
+  const interval = PERIODOS[range] || '24 hours';
   try {
     const r = await pool.query(`
       SELECT target as section, ROUND(AVG((value->>'seconds')::float)) as avg_time, COUNT(DISTINCT session_id) as visitors
@@ -364,6 +380,7 @@ app.use((err, req, res, next) => {
 
 if (require.main === module) {
   app.listen(PORT, () => console.log(`turnos listening on :${PORT}`));
+  iniciarLimpeza();
 }
 
-module.exports = { app };
+module.exports = { app, limparAntigos, iniciarLimpeza };

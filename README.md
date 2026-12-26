@@ -3,173 +3,122 @@
 </p>
 
 <p align="center">
-  <strong>Relatórios interativos dos resultados das Eleições Gerais brasileiras de 2026.</strong><br>
-  Presidente, governadores, senadores, deputados e perfis individuais — nos 26 estados e no DF.
+  <strong>Resultados das Eleições Gerais de 2026, no 1º e no 2º turno.</strong><br>
+  <a href="https://1e2turnos.up.railway.app">1e2turnos.up.railway.app</a>
 </p>
 
-<p align="center">
-  <a href="https://1e2turnos.up.railway.app">
-    <img src="https://img.shields.io/badge/live-1e2turnos.up.railway.app-1d4690?style=flat-square" alt="Live">
-  </a>
-  <img src="https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20JS%20vanilla-f0a500?style=flat-square" alt="Stack">
-  <img src="https://img.shields.io/badge/candidatos-596-a9261f?style=flat-square" alt="Candidatos">
-  <img src="https://img.shields.io/badge/licença-livre-2e8b57?style=flat-square" alt="Licença">
-</p>
-
----
-
-## Sobre
-
-Três documentos estáticos de jornalismo de dados cobrindo os dois turnos das eleições de outubro de 2026. Sem framework, sem opinião, sem paywall. Só os números que importam.
-
-Os números de votação vêm do **Boletim de Urna publicado pelo TSE** no Portal de Dados Abertos, seção por seção. O contexto (análises, pesquisas, jurídico) vem de reportagens, listadas no rodapé de cada página. Onde divergem, a seção **Ressalvas** documenta.
-
-**Como chegar nos dados:** o passo a passo, do download dos boletins até os JSONs do site, está em [`docs/DADOS.md`](docs/DADOS.md).
-
----
+Os números de votação vêm dos boletins de urna publicados pelo TSE. O contexto (pesquisas, listas de eleitos, questões jurídicas) vem da imprensa, com as fontes nas páginas. O site é feito em HTML, CSS e JavaScript sem framework e sem etapa de build, servido por um servidor Express.
 
 ## Páginas
 
-### [`index.html`](https://1e2turnos.up.railway.app) — 1º turno (04/10/2026)
+| Página | O que mostra |
+|---|---|
+| [1º turno](https://1e2turnos.up.railway.app/) (`index.html`) | Presidente, mapa por estado, governadores, Senado, Câmara, Congresso de 2027, deputados de SP, RJ, DF e MG e calendário |
+| [2º turno](https://1e2turnos.up.railway.app/2turno.html) (`2turno.html`) | Resultado, mapa, exterior, comparação com o 1º turno, abstenção, perfil do voto, governadores, linha do tempo e contestação |
+| [Mapa](https://1e2turnos.up.railway.app/mapa.html) (`mapa.html`) | Presidente e governador por estado e município, com busca e destaques |
+| [Análise](https://1e2turnos.up.railway.app/analise.html) (`analise.html`) | Migração e transferência de votos (estimativa), pesquisas e resultado, crescimento, participação, brancos e nulos |
+| [Candidato](https://1e2turnos.up.railway.app/politico.html?id=280002542548) (`politico.html?id=...`) | Perfil, resultado, patrimônio declarado e candidaturas anteriores |
 
-| Seção | O que mostra |
-|-------|-------------|
-| **Presidência** | Resultado nacional, mapa por UF (cartograma SVG), tabela com votos |
-| **Governadores** | 21 eleitos no 1º turno + 6 disputas do 2º turno, com votos por candidato |
-| **Senado** | 54 eleitos, composição completa de 2027 (81 cadeiras) |
-| **Câmara** | 513 deputados por partido, hemiciclo interativo SVG |
-| **Congresso 2027** | Hemiciclos com 3 modos: partido, espectro detalhado, esquerda/centro/direita |
-| **Estados** | Deputados federais e estaduais de SP, RJ, DF e MG com votação individual |
+Há também o [aviso de privacidade](public/privacidade.html), ligado no rodapé das páginas.
 
-### [`2turno.html`](https://1e2turnos.up.railway.app/2turno.html) — 2º turno (25/10/2026)
+## Dados
 
-| Seção | O que mostra |
-|-------|-------------|
-| **Resultado** | Lula 51,79% × Flávio 48,21% — a primeira virada de turno da história |
-| **Comparação** | Evolução 1T → 2T por estado, por município, por região |
-| **Transferência** | Para onde foram os 9M de votos dos candidatos eliminados |
-| **Mobilização** | Abstenção, brancos, nulos — o menor nível desde 2006 |
-| **Perfil do voto** | Pesquisa por gênero, idade, escolaridade, renda |
-| **Governadores** | 6 eleitos no 2º turno, mapa final com todos os 27 |
-| **Timeline** | 21 dias entre os turnos + hora a hora do dia 25/10 |
-| **Jurídico** | A contestação, a prorrogação e a questão da isonomia |
+O caminho dos boletins até os arquivos do site está em [`docs/DADOS.md`](docs/DADOS.md), com a origem de cada arquivo de `public/data/`. Em resumo:
 
-### [`politico.html`](https://1e2turnos.up.railway.app/politico.html?id=280002551544) — Perfil do candidato
-
-Página dinâmica que carrega dados de 596 candidatos. Acesso pelo ícone ↗ ao lado de cada nome no site.
-
-| Seção | O que mostra |
-|-------|-------------|
-| **Header** | Foto (TSE), nome, partido, cargo, número, escolaridade, ocupação |
-| **Resultado** | Votos e % no 1º e 2º turno, situação (eleito/eliminado/2T) |
-| **Patrimônio** | Evolução dos bens declarados ao TSE com barras e variação % |
-| **Candidaturas** | Timeline de todas as candidaturas anteriores com partido/cargo/resultado |
-
----
-
-## Funcionalidades
-
-- **Tabelas ordenáveis** — clique em qualquer coluna para ordenar
-- **Cartogramas SVG** — mapas gerados em JavaScript puro
-- **Hemiciclos interativos** — composição do Congresso com 3 visualizações
-- **Dark/light mode** — botão no navbar + respeita preferência do sistema
-- **596 perfis de candidatos** — presidenciáveis, governadores, senadores e deputados
-- **Links ao TSE** — cada candidato linka ao perfil oficial de candidatura
-- **Responsivo** — funciona em desktop e mobile
-- **Zero dependências** — sem framework, sem build step, sem bundler
-
----
+- **Votos:** [Boletim de Urna 2026, no Portal de Dados Abertos do TSE](https://dadosabertos.tse.jus.br/dataset/resultados-2026-boletim-de-urna).
+- **Fotos:** pacotes de fotos divulgáveis do TSE.
+- **Mapas:** malhas do IBGE.
+- **Fichas dos candidatos:** API [Eleições.dev](https://eleicoes.dev).
 
 ## Como rodar
 
+Precisa de Git e Node.js (o CI usa o 22).
+
 ```bash
-git clone https://github.com/AndreRuperto/1turno.git
-cd 1turno
-npx http-server public -o -c-1
+git clone https://github.com/AndreRuperto/turnos.git
+cd turnos
+npm ci
+npm start
 ```
 
-Ou abra `public/index.html` direto no browser (todas as features funcionam via `file://`).
+O site abre em `http://localhost:3000`. Para usar outra porta, defina `PORT`. Abrir os arquivos direto do disco não funciona, porque as páginas carregam os dados pela rede.
 
----
+### Variáveis de ambiente
+
+Nenhuma é obrigatória para ver o site na sua máquina. O servidor lê um arquivo `.env`, que não vai para o Git.
+
+| Nome | Para quê |
+|---|---|
+| `PORT` | Porta do servidor (padrão: 3000) |
+| `DATABASE_URL` | Postgres onde as visitas são registradas. Sem ela, nada é gravado. Com ela, o servidor apaga os registros com mais de 90 dias |
+| `ADMIN_PASSWORD` | Senha do painel em `/admin` |
+| `SECRET` | Chave que assina a sessão do painel |
+| `NODE_ENV` | Com `production`, o servidor exige `ADMIN_PASSWORD` e `SECRET` e liga as proteções de produção |
+
+### Dependências
+
+`npm ci` instala tudo o que o servidor usa: `express`, `pg` e `dotenv`. No navegador, as páginas buscam as letras no Google Fonts, e o mapa busca o Leaflet no unpkg e o fundo no ArcGIS.
+
+Os scripts em Python usam só a biblioteca padrão, com estas exceções: o teste de tela precisa do Playwright, e o caminho dos boletins (`scripts/bu/`) precisa dos pacotes listados em [`docs/DADOS.md`](docs/DADOS.md).
+
+## Testes
+
+Servidor e arquivos:
+
+```bash
+npm test
+```
+
+Números das páginas contra os boletins:
+
+```bash
+python scripts/conferir_numeros.py
+```
+
+Uma parte da conferência usa `mun_turnos.csv`, gerado por `scripts/bu/`, numa pasta `apuracao-urnas` ao lado do repositório. Sem o arquivo, essa parte é pulada.
+
+Tela, em três larguras, claro e escuro:
+
+```bash
+pip install playwright==1.56.0
+playwright install chromium
+python scripts/testar_tela.py
+```
+
+## Publicação
+
+O site roda na Railway, que publica a cada merge na branch `main`.
 
 ## Estrutura
 
-```
-turnos/
-├── index.html              # 1º turno
-├── 2turno.html             # 2º turno
-├── politico.html           # Perfil dinâmico do candidato
-├── css/
-│   └── shared.css          # Design tokens, layout, componentes
-├── data/
-│   ├── turnos_data.json    # Resultados por UF, migração e viradas (BU do TSE)
-│   ├── transferencia.json  # Regressão ecológica da transferência de votos (BU do TSE)
-│   ├── mun_geo.json        # Mapa municipal do 2º turno (IBGE + TSE)
-│   ├── zz_data.json        # Exterior no 2º turno
-│   ├── politicos.json      # 596 candidatos (dados da API Eleições.dev)
-│   └── politicos.js        # Mesmo JSON como variável JS (compatível com file://)
-├── assets/
-│   ├── favicon/            # SVG, PNG 16/32/48/64/180/512, ICO
-│   ├── logo/               # Horizontal claro/escuro/preto (SVG + PNG)
-│   └── simbolo/            # Ícone isolado claro/escuro/preto (SVG + PNG)
-├── scripts/
-│   ├── generate_json.py    # Script para regenerar o JSON via API
-│   └── bu/                 # Pipeline dos Boletins de Urna do TSE (ver docs/DADOS.md)
-├── docs/
-│   ├── DADOS.md            # De onde vêm os dados e como regenerar
-│   └── plans/              # Design docs e planos de implementação
-└── package.json            # npm start → http-server
-```
-
----
-
-## Stack
-
-| Camada | Tecnologia |
-|--------|-----------|
-| Markup | HTML semântico, `<details>` para accordions |
-| Estilo | CSS custom properties, dark mode via `prefers-color-scheme` + `data-theme` |
-| Gráficos | SVG gerado por JS (cartogramas, hemiciclos, barras) |
-| Fontes | Source Serif 4 + IBM Plex Sans (Google Fonts) |
-| Dados | JSON estático pré-gerado: votação a partir do BU do TSE (Python + DuckDB), candidatos via [Eleições.dev](https://eleicoes.dev) |
-| Deploy | Railway (serve estático) |
-
----
+| Caminho | O que tem |
+|---|---|
+| `server.js` | Servidor: arquivos de `public/`, registro de visitas e painel |
+| `public/` | Páginas, estilos, scripts, dados e imagens |
+| `admin.html`, `admin-login.html` | Painel, fora de `public/` |
+| `scripts/` | Conferências, geração de dados e o caminho dos boletins (`scripts/bu/`) |
+| `tests/` | Testes do `npm test` |
+| `docs/` | [Dados](docs/DADOS.md), [sistema de design](docs/design/DESIGN.md) e planos |
 
 ## Decisões editoriais
 
-- Percentuais são de **votos válidos** (excluindo brancos e nulos), salvo indicação.
-- Dados do 1T compilados em 05/10/2026; do 2T em 26/10/2026. Variações em relação ao resultado final são documentadas nas Ressalvas.
-- A federação PT/PCdoB/PV é contada como 88 cadeiras na Câmara, seguindo o infográfico da Câmara dos Deputados.
-- Dados de perfil do voto (gênero, idade, renda) vêm de pesquisa DataTrends/Poder360 — não do resultado das urnas.
-
----
-
-## Fontes primárias
-
-**Votação:** [TSE — Portal de Dados Abertos, Boletim de Urna 2026](https://dadosabertos.tse.jus.br/dataset/resultados-2026-boletim-de-urna) (ver [`docs/DADOS.md`](docs/DADOS.md)).
-
-**Reportagens e contexto:** Agência Senado · Agência Brasil · Agência Câmara · Gazeta do Povo · CNN Brasil · Poder360 · Metrópoles · Jovem Pan · Forbes · O Tempo · InfoMoney · TRE-SP · Revista Oeste · O Povo · [Eleições.dev](https://eleicoes.dev) (API).
-
-Lista completa no rodapé de cada página.
-
----
-
-## Calendário
-
-| Data | Evento |
-|------|--------|
-| 04/10/2026 | 1º turno |
-| 25/10/2026 | 2º turno |
-| 18/12/2026 | Diplomação dos eleitos |
-| 05/01/2027 | Posse do presidente e vice |
-| 06/01/2027 | Posse dos governadores |
-| 01/02/2027 | Posse de senadores e deputados |
-
----
+- Percentuais são de votos válidos, sem brancos e nulos, salvo indicação.
+- O perfil do voto (gênero, idade, renda) vem de pesquisa, não das urnas.
+- A transferência de votos é uma estimativa estatística, não um rastreio de eleitor.
 
 ## Licença
 
-Dados eleitorais são públicos. Código livre para uso e adaptação.
+O código deste repositório está sob a [licença MIT](LICENSE).
+
+A licença **não** cobre o que veio de fora, que segue as regras de cada fonte:
+
+| O que | Fonte |
+|---|---|
+| Dados de votação e de candidaturas (`public/data/`) | [TSE, Portal de Dados Abertos](https://dadosabertos.tse.jus.br/) |
+| Fotos dos candidatos (`public/assets/fotos/`) | TSE, pacotes de fotos divulgáveis |
+| Malhas dos mapas (`public/data/*geo*.json`, `state_borders.json`, `brazil-simple.json`) | [IBGE](https://www.ibge.gov.br/) |
+| Desenhos das regiões (`public/assets/region-*.svg`) | [`@svg-maps/brazil`](https://www.npmjs.com/package/@svg-maps/brazil), CC BY 4.0 |
+| Fichas, bens e histórico dos candidatos | [Eleições.dev](https://eleicoes.dev) |
+| Logos dos partidos (`public/assets/partidos/`) | marcas dos próprios partidos |
 
 Feito por [André Ruperto](https://github.com/AndreRuperto).
