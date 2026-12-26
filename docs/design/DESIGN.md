@@ -374,7 +374,7 @@ Voz de mesário: diz o que é, de onde veio e o que falta. Sem adjetivo e sem to
 - **O que abre e fecha:** `<details>` nativo, sem script. Ajuda é um trecho que abre embaixo do título; só o "?" do topo abre janela (`<dialog>`), e nunca sozinha.
 - **Cabeçalho que ordena:** botão dentro do `th`.
 - **Marca:** a folha do 1º turno em papel e a do 2º em tinta, numa grade de 16 px. `scripts/gerar_marca.py` tira os ícones do SVG da página.
-- **Foto que falha:** círculo do mesmo tamanho com as iniciais.
+- **Foto que falha (`.iniciais`):** círculo do mesmo tamanho com as iniciais, posto por `shared.js`. A página só escreve `data-nome` na foto; `data-cor` pinta a borda e `data-iniciais` troca as letras. Foto sem nome e logo que falham somem.
 - **Foco:** anel de 3 px em `cor.acao.foco` com folga de 2 px. Sobre o mapa, anel em `cor.mapa.rotulo`.
 
 ## Do's and Don'ts

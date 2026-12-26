@@ -172,6 +172,11 @@ td>.cand-photo{float:left;margin:-2px 0 0 -34px}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(forced-colors:active){.bar,.bar span,.legend i,.hb .t,.hb .t b,.tile rect,.tile text{forced-color-adjust:none}}
 
+/* foto que falhou (js/shared.js). O tamanho e o lugar vêm da classe ou do estilo da foto trocada:
+   por isso o :where, que perde de qualquer regra da foto */
+:where(.iniciais){width:48px;height:48px;border:2px solid var(--cor-borda-controle);border-radius:var(--raio-foto);background:var(--neutral-soft)}
+.iniciais{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;color:var(--fg);font-family:var(--sans);font-weight:600;line-height:1;letter-spacing:0;vertical-align:middle}
+
 /* ficha do candidato (politico.html) */
 .voltar{flex:none;display:flex;align-items:center;min-height:var(--alvo-minimo);padding-inline:var(--espaco-3);color:var(--fg);font-size:var(--tipo-controle-font-size);font-weight:600;white-space:nowrap}
 .pol-photo{width:96px;height:96px}

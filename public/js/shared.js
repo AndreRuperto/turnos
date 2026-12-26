@@ -27,6 +27,44 @@ function corDoEspectro(chave,valor){
 }
 window.corDoPartido=corDoPartido;window.corDoEspectro=corDoEspectro;
 
+// --- Foto que falha ---
+// Vale também para imagem criada depois: o erro não sobe, mas passa pela captura do document.
+// Foto de pessoa vira um círculo com as iniciais; as outras imagens só somem.
+//   data-nome      nome da pessoa (sem ele, vale o alt; sem os dois, a imagem some)
+//   data-iniciais  texto no lugar das iniciais, como a UF no mapa
+//   data-cor       cor da borda, como a de corDoPartido()
+function iniciaisDe(nome){
+  var p=nome.trim().split(/\s+/),a=Array.from(p[0]);
+  return (p.length>1?a[0]+Array.from(p[p.length-1])[0]:a.slice(0,2).join('')).toUpperCase();
+}
+document.addEventListener('error',function(e){
+  var img=e.target;
+  if(!img||img.tagName!=='IMG'||img.classList.contains('leaflet-tile'))return;
+  var nome=(img.dataset.nome||img.alt||'').trim();
+  if(!nome||!img.matches('img.cand-photo,img.photo,img.pol-photo,img[data-nome]')){
+    // enquanto a página tiver o próprio onerror, quem decide é ela
+    if(!img.hasAttribute('onerror'))img.hidden=true;
+    return;
+  }
+  // leva classe e estilo da imagem: o tamanho e o lugar continuam vindo do mesmo CSS
+  var s=document.createElement('span'),css=getComputedStyle(img),lado=parseFloat(css.width)||img.width||48;
+  s.className=(img.className+' iniciais').trim();
+  s.style.cssText=img.style.cssText;
+  s.style.display=css.display==='none'?'none':/^(block|flex|grid)$/.test(css.display)?'flex':'inline-flex';
+  if(!img.className){
+    if(img.hasAttribute('width')&&!s.style.width)s.style.width=img.getAttribute('width')+'px';
+    if(img.hasAttribute('height')&&!s.style.height)s.style.height=img.getAttribute('height')+'px';
+  }
+  s.style.fontSize=Math.round(Math.max(11,Math.min(32,lado*.36)))+'px';
+  if(img.dataset.cor)s.style.borderColor=img.dataset.cor;
+  if(img.id)s.id=img.id;
+  s.title=img.title||nome;
+  s.setAttribute('role','img');
+  s.setAttribute('aria-label','Foto indisponível: '+nome);
+  s.textContent=img.dataset.iniciais||iniciaisDe(nome);
+  img.replaceWith(s);
+},true);
+
 // --- Sortable tables ---
 function makeSortable(table){
   var tbody=table.querySelector('tbody');
