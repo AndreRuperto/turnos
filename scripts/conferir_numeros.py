@@ -7,7 +7,8 @@ Lê data/turnos_data.json e compara com index.html, 2turno.html e mapa.html:
   - listas por UF dentro dos scripts (CRESC, PRES, PRES2, GOV, RUN, GOV2, D_UF);
   - percentuais por UF e por região citados no texto;
   - data/cidades.json (percentuais, rótulos e, se o CSV por município existir ao lado do
-    repositório, os votos) e as frases que citam cidades e municípios.
+    repositório, os votos) e as frases que citam cidades e municípios;
+  - data/mun_gov_geo.json: as somas dos municípios contra os totais de governador por UF.
 
 Tolerância: 0,01 ponto em percentual e zero em contagem de votos. Número
 arredondado no texto ("10,38 milhões") tem que ser o arredondamento certo.
@@ -422,6 +423,37 @@ class Conferidor:
             self.igual(arq, f"{bloco}: igual ao CSV", d[bloco], do_csv[bloco])
         self.csv = f"comparado com {caminho_csv}"
 
+    def governador_por_municipio(self):
+        """mun_gov_geo.json diz quem é cada candidato, e as somas fecham com os totais por UF?"""
+        a = "data/mun_gov_geo.json"
+        d = json.loads((self.pasta / a).read_text(encoding="utf-8"))
+        if "cand" not in d or "mun" not in d:
+            self.igual(a, "formato", "sem a identificação dos candidatos", "rode scripts/bu/build_gov_mun.py")
+            return
+        geo = json.loads((self.pasta / "data/mun_geo.json").read_text(encoding="utf-8"))["features"]
+        uf_de = {f["properties"]["c"]: f["properties"].get("u") for f in geo}
+        soma, votos = {}, {}
+        for cod, m in d["mun"].items():
+            uf = cod[4:6] if cod.startswith("tse:") else uf_de[cod]
+            for i, v in enumerate(m[4:]):
+                soma.setdefault(uf, [0] * 5)[i] += v
+            for i in (0, 2):
+                votos.setdefault(uf, {}).setdefault(str(m[i]), 0)
+                votos[uf][str(m[i])] += m[i + 1]
+            if m[1] < m[3] or m[1] + m[3] > m[4]:
+                self.igual(a, f"{cod}: ordem e soma dos votos", m[:5], "1º >= 2º e 1º + 2º <= válidos")
+        for uf in sorted(d["cand"]):
+            turno = "gov_2t" if self.b.d["gov_2t"][uf.lower()].get("votos") else "gov_1t"
+            u = self.b.d[turno][uf.lower()]
+            certo = [sum(u["votos"].values()), u["aptos"], u["comp"], u["brancos"], u["nulos"]]
+            for campo, x, y in zip(("válidos", "aptos", "comparecimento", "brancos", "nulos"), soma[uf], certo):
+                self.igual(a, f"{uf}, soma dos municípios, {campo}", x, y)
+            self.igual(a, f"{uf}, candidatos", sorted(d["cand"][uf]), sorted(u["votos"]))
+            for n, v in votos[uf].items():
+                # com dois candidatos, todo voto está no arquivo; com mais, é no máximo o total
+                self.igual(a, f"{uf}, votos do {n}", v if turno == "gov_2t" else min(v, u["votos"].get(n, 0)),
+                           u["votos"].get(n, 0) if turno == "gov_2t" else v)
+
     def rodar(self, caminho_csv):
         self.base_externa()
         self.votos_grandes()
@@ -429,6 +461,7 @@ class Conferidor:
         self.texto_por_uf()
         self.listas_por_uf()
         self.cidades(caminho_csv)
+        self.governador_por_municipio()
         cresc = [i for i in self.itens if i.get("lista") == "CRESC"]
         return {
             "divergencias": len(self.itens),

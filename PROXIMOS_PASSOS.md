@@ -1,6 +1,6 @@
 # Próximos passos
 
-26/12/2026, branch `feat/lote-3-tokens-e-mapa` (a partir de `wip/2026-12-26-retomada-lote-3`). Sem PR e fora do ar.
+26/12/2026. PR 3 aberto com `feat/lote-3-tokens-e-mapa`, sem merge. `fix/governador-por-municipio` sai dela, sem PR. Nada disso está no ar.
 
 ## Feito
 - Lotes 1 (dados) e 2 (segurança) do plano `docs/planos/2026-12-26-correcoes-e-visual.md` entraram na `main` pelo PR 2 e estão no ar. A seção "Estado" do plano é anterior ao merge: vale este arquivo.
@@ -8,6 +8,8 @@
 - **Lote 3, parte 1:**
   - Mapa (`public/mapa.html`): busca inteira, legenda em faixa entre o mapa e o resultado, rótulos sem sobreposição, vírgula nos percentuais, "Flávio" na legenda e nos detalhes. No celular a página agora rola.
   - Tokens (`docs/design/`): `tokens.json`, `tokens.escuro.json`, `tokens.css` e `DESIGN.md`, rota "Boletim de urna". Nenhuma página usa ainda.
+
+- **Governador por município** (`fix/governador-por-municipio`): `mun_gov_geo.json` refeito dos boletins, com o nome de cada candidato; cor, detalhe, dica, busca e toque do mapa corrigidos; trava no `conferir_numeros.py`.
 
 ## Decisões
 - Em 412 px, RN, PB, PE, AL, SE e DF mostram só a sigla com o mapa afastado. O valor está na lista e no toque. Em tela larga, os cinco do Nordeste vão para o mar, com valor.
@@ -21,7 +23,8 @@
 - `scripts/seed_analytics.js` com a flag `--sim-apagar-tudo`.
 
 ## A fazer
-- [ ] André: aprovar a rota do `docs/design/DESIGN.md` e decidir o PR da parte 1.
+- [ ] André: merge do PR 3; PR da correção de governador; aprovar ou mudar a rota do `docs/design/DESIGN.md` depois de ver `docs/design/amostra.html`.
+- [ ] Ligar os 9 polígonos sem dado aos municípios (mesmo problema em presidente e governador); outros 5 municípios não têm polígono.
 - [ ] Lote 3, parte 2: aplicar os tokens nas páginas e o resto do lote no plano. Unificar `data-tema` (tokens) com `data-theme` (site).
 - [ ] Mapa, achados fora do escopo da parte 1 (já existiam):
   - "Destaques" empilha 27 etiquetas, com as siglas dos estados por cima; no celular fica ilegível.

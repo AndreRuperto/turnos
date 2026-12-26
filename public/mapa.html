@@ -711,6 +711,54 @@ function showGovInfo(name, uf, g){
   infoBox.style.display='block';
 }
 
+// ── Governador por município ──
+// data/mun_gov_geo.json diz quem é cada candidato. O primeiro da linha é o mais votado no
+// município, que pode não ser o eleito no estado. Percentual sobre os votos válidos.
+function govDoMun(p) {
+  var m = munGovData && munGovData.mun[p.c], cands = munGovData && munGovData.cand[p.u];
+  if (!m || !cands) return null;
+  function cand(i) {
+    var c = cands[m[i]];
+    return c ? {num: String(m[i]), nome: c[0], partido: c[1], votos: m[i+1]} : null;
+  }
+  return {a: cand(0), b: cand(2), validos: m[4], aptos: m[5], comp: m[6], brancos: m[7], nulos: m[8]};
+}
+function govMunCor(r) { return !r ? '#333' : r.b && r.a.votos === r.b.votos ? '#7d776c' : partyColor(r.a.partido); }
+function govMunOpacidade(r) {
+  return r ? Math.min(0.8, 0.35 + (r.a.votos - (r.b ? r.b.votos : 0)) / r.validos * 0.5) : 0.3;
+}
+function showGovMunInfo(p) {
+  var r = govDoMun(p), g = D_GOV[p.u];
+  var html = '<div class="ib-title">'+(FLAGS[p.u] ? '<img class="flag" src="'+FLAGS[p.u]+'" alt=""> ' : '')+(p.n||'')+' ('+p.u+')</div>';
+  if (!r) {
+    infoBox.innerHTML = html + '<div class="ib-row"><span class="d">Governador</span><span>Sem dado</span></div>';
+    infoBox.style.display = 'block';
+    return;
+  }
+  var lados = r.b ? [r.a, r.b] : [r.a];
+  html += '<div class="ib-vs">' + lados.map(function(c) {
+    var foto = c.nome === g.w ? govPhoto(p.u) : c.nome === g.r ? govPhotoR(p.u) : '';
+    var cor = partyColor(c.partido);
+    return '<div class="ib-cd" style="flex:1">'+
+      (foto ? '<img src="'+foto+'" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid '+cor+';margin-bottom:4px" onerror="this.style.display=\'none\'">' : '')+
+      '<div class="ib-pct" style="color:'+cor+'">'+pct(c.votos, r.validos)+'%</div>'+
+      '<div class="ib-name">'+c.nome+' ('+c.partido+')</div>'+
+      '<div class="ib-votes">'+fmtV(c.votos)+'</div></div>';
+  }).join('') + '</div>';
+  html += '<div class="ib-bar">' + lados.map(function(c) {
+    return '<div style="width:'+pctCss(c.votos, r.validos)+'%;background:'+partyColor(c.partido)+'"></div>';
+  }).join('') + '</div>';
+  var dif = r.a.votos - (r.b ? r.b.votos : 0);
+  html +=
+    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+govMunCor(r)+';font-weight:700">'+(dif ? r.a.nome+' +'+fmtV(dif) : 'Empate')+'</span></div>'+
+    '<div class="ib-row"><span class="d">Comparecimento</span><span>'+pct(r.comp, r.aptos)+'%</span></div>'+
+    '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(r.brancos)+'/'+fmtV(r.nulos)+'</span></div>'+
+    '<div class="ib-row"><span class="d">Turno</span><span>'+g.turno+'º turno</span></div>'+
+    '<div class="ib-row"><span class="d">Eleito no estado</span><span>'+g.w+' ('+g.wp+')</span></div>';
+  infoBox.innerHTML = html;
+  infoBox.style.display = 'block';
+}
+
 // ── Tooltip with flag ──
 function makeTooltip(uf, name, lula, flavio, total) {
   var flagHtml = uf && FLAGS[uf] ? '<img class="flag" src="'+FLAGS[uf]+'" alt=""> ' : '';
@@ -858,19 +906,8 @@ function recolorMunGov(){
   munLayer.eachLayer(function(layer){
     var p=layer.feature.properties;
     if(!p.u||!p.c) return;
-    var g=D_GOV[p.u];
-    if(!g){layer.setStyle({fillColor:'#333',fillOpacity:0.3});return}
-    var mgd=munGovData[p.c];
-    if(mgd){
-      var wVotes=mgd[0],rVotes=mgd[1];
-      var isWinner=wVotes>rVotes;
-      var fillCol=isWinner?partyColor(g.wp):partyColor(g.rp);
-      var margin=Math.abs(wVotes-rVotes)/(wVotes+rVotes);
-      var opacity=0.35+margin*0.5;
-      layer.setStyle({fillColor:fillCol,fillOpacity:Math.min(0.8,opacity)});
-    } else {
-      layer.setStyle({fillColor:partyColor(g.wp),fillOpacity:0.55});
-    }
+    var r=govDoMun(p);
+    layer.setStyle({fillColor:govMunCor(r),fillOpacity:govMunOpacidade(r)});
   });
 }
 
@@ -1240,20 +1277,10 @@ function loadMunicipalities() {
               layer.bringToFront();
             }
             if (cargoMode==='governador') {
-              var g=D_GOV[p.u];
-              var mgd=munGovData[p.c];
-              if(g && mgd){
-                var totalG=mgd[0]+mgd[1];
-                var wPct=(mgd[0]/totalG*100).toFixed(1);
-                var rPct=(mgd[1]/totalG*100).toFixed(1);
-                var munGov={w:g.w,wp:g.wp,pct:parseFloat(wPct),r:g.r,rp:g.rp,rpct:parseFloat(rPct),turno:g.turno,wv:mgd[0],rv:mgd[1],a:p.d[0],c:p.d[1],b:p.d[4],n:p.d[5]};
-                showGovInfo(p.n||'', p.u, munGov);
-                // Update tooltip with municipal data
-                var flg=FLAGS[p.u]?'<img class="flag" src="'+FLAGS[p.u]+'" alt=""> ':'';
-                layer.setTooltipContent(flg+'<b>'+(p.n||'')+'</b> ('+p.u+')<br><span style="color:'+partyColor(g.wp)+'">'+g.w+' '+dec(wPct)+'%</span>');
-              } else if(g){
-                showGovInfo(p.n||'', p.u, g);
-              }
+              var r=govDoMun(p);
+              showGovMunInfo(p);
+              layer.setTooltipContent((FLAGS[p.u]?'<img class="flag" src="'+FLAGS[p.u]+'" alt=""> ':'')+'<b>'+(p.n||'')+'</b> ('+p.u+')<br>'+
+                (r ? '<span style="color:'+partyColor(r.a.partido)+'">'+r.a.nome+' ('+r.a.partido+') '+pct(r.a.votos,r.validos)+'%</span>' : 'Sem dado'));
             } else {
               showInfo(p.n||'', p.u||'', lula, flavio, aptos, comp, brancos, nulos);
               // Restore presidente tooltip (may have been changed by governor mode)
@@ -1264,14 +1291,8 @@ function loadMunicipalities() {
             if (!currentHighlight) {
               if (cargoMode==='governador') {
                 // Restore governor colors instead of resetStyle
-                var g=D_GOV[p.u];
-                var mgd=munGovData[p.c];
-                if(mgd && g){
-                  var isW=mgd[0]>mgd[1];
-                  layer.setStyle({fillColor:isW?partyColor(g.wp):partyColor(g.rp),fillOpacity:0.6,weight:0.4,color:'rgba(20,19,15,0.5)'});
-                } else if(g){
-                  layer.setStyle({fillColor:partyColor(g.wp),fillOpacity:0.55,weight:0.4,color:'rgba(20,19,15,0.5)'});
-                }
+                var r=govDoMun(p);
+                layer.setStyle({fillColor:govMunCor(r),fillOpacity:govMunOpacidade(r),weight:0.3,color:'rgba(20,19,15,0.6)'});
               } else {
                 if (munLayer) munLayer.resetStyle(layer);
                 if (activeFilter) applyFilter();
@@ -1280,6 +1301,7 @@ function loadMunicipalities() {
             hideInfo();
           });
           layer.on('click', function() {
+            if (cargoMode==='governador') { showGovMunInfo(p); return; }
             var isL = lula > flavio;
             var candidateId = isL ? ID_LULA : ID_FLAVIO;
             window.open('politico.html?id='+candidateId, '_blank');
@@ -1473,8 +1495,11 @@ loadStateBorders();
 loadZZ();
 
 // ── Highlights dropdown ──
-var munGovData={};
-fetch('data/mun_gov_geo.json').then(function(r){return r.json()}).then(function(d){munGovData=d});
+var munGovData=null;
+fetch('data/mun_gov_geo.json').then(function(r){return r.json()}).then(function(d){
+  munGovData=d;
+  if (cargoMode==='governador') recolorMunGov();
+});
 
 var highlightsData=null;
 var highlightMarkers=L.layerGroup();
@@ -1643,7 +1668,7 @@ buildStateList();
       if (total === 0) return;
       var isL = lula > flavio;
       var wp = isL ? pct(lula, total) : pct(flavio, total);
-      index.push({name: p.n, uf: p.u, type: 'municipio', pct: wp, isL: isL, layer: layer});
+      index.push({name: p.n, uf: p.u, type: 'municipio', pct: wp, isL: isL, layer: layer, p: p});
     });
   }
 
@@ -1666,22 +1691,9 @@ buildStateList();
         label = m.pct + '%'; col = m.isL ? 'var(--lula)' : 'var(--flavio)';
       }
     } else if (cargoMode === 'governador' && m.type === 'municipio') {
-      var g2 = D_GOV[m.uf];
-      if (g2) {
-        var mgd = munGovData[m.munCode];
-        if (mgd) {
-          var total = mgd[0] + mgd[1];
-          var wPct = (mgd[0] / total * 100).toFixed(1);
-          var isW = mgd[0] > mgd[1];
-          label = (isW ? g2.wp : g2.rp) + ' ' + dec(wPct) + '%';
-          col = partyColor(isW ? g2.wp : g2.rp);
-        } else {
-          label = g2.wp;
-          col = partyColor(g2.wp);
-        }
-      } else {
-        label = m.pct + '%'; col = m.isL ? 'var(--lula)' : 'var(--flavio)';
-      }
+      var r = m.p && govDoMun(m.p);
+      label = r ? r.a.nome + ' (' + r.a.partido + ') ' + pct(r.a.votos, r.validos) + '%' : 'Sem dado';
+      col = r ? partyColor(r.a.partido) : 'var(--muted)';
     } else {
       label = m.pct + '%';
       col = m.isL ? 'var(--lula)' : 'var(--flavio)';
@@ -1753,7 +1765,8 @@ buildStateList();
         if (layer.feature.properties.s === item.uf) {
           map.fitBounds(layer.getBounds(), {padding: [20, 20]});
           var d = D_UF[item.uf];
-          if (d) showInfo(NM[item.uf]||item.uf, item.uf, d.l, d.f, d.a, d.c, d.b, d.n);
+          if (cargoMode==='governador') showGovInfo(NM[item.uf]||item.uf, item.uf, D_GOV[item.uf]);
+          else if (d) showInfo(NM[item.uf]||item.uf, item.uf, d.l, d.f, d.a, d.c, d.b, d.n);
         }
       });
     } else if (item.type === 'municipio') {
@@ -1770,7 +1783,8 @@ buildStateList();
         }
       }
       var dd = item.munData || (item.layer && item.layer.feature.properties.d);
-      if (dd) showInfo(item.name, item.uf, dd[2], dd[3], dd[0], dd[1], dd[4], dd[5]);
+      if (cargoMode==='governador' && item.p) showGovMunInfo(item.p);
+      else if (dd) showInfo(item.name, item.uf, dd[2], dd[3], dd[0], dd[1], dd[4], dd[5]);
     }
   }
 
@@ -1798,7 +1812,7 @@ buildStateList();
       if (total === 0) continue;
       var isL = lula > flavio;
       var wp = isL ? pct(lula, total) : pct(flavio, total);
-      index.push({name: p.n, uf: p.u, type: 'municipio', pct: wp, isL: isL, munCode: p.c, munData: p.d});
+      index.push({name: p.n, uf: p.u, type: 'municipio', pct: wp, isL: isL, munCode: p.c, munData: p.d, p: p});
     }
   });
 
