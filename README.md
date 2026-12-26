@@ -50,7 +50,7 @@ Nenhuma é obrigatória para ver o site na sua máquina. O servidor lê um arqui
 | Nome | Para quê |
 |---|---|
 | `PORT` | Porta do servidor (padrão: 3000) |
-| `DATABASE_URL` | Postgres onde as visitas são registradas. Sem ela, nada é gravado |
+| `DATABASE_URL` | Postgres onde as visitas são registradas. Sem ela, nada é gravado. Com ela, o servidor apaga os registros com mais de 90 dias |
 | `ADMIN_PASSWORD` | Senha do painel em `/admin` |
 | `SECRET` | Chave que assina a sessão do painel |
 | `NODE_ENV` | Com `production`, o servidor exige `ADMIN_PASSWORD` e `SECRET` e liga as proteções de produção |
@@ -108,6 +108,17 @@ O site roda na Railway, que publica a cada merge na branch `main`.
 
 ## Licença
 
-Ainda não há licença definida.
+O código deste repositório está sob a [licença MIT](LICENSE).
+
+A licença **não** cobre o que veio de fora, que segue as regras de cada fonte:
+
+| O que | Fonte |
+|---|---|
+| Dados de votação e de candidaturas (`public/data/`) | [TSE, Portal de Dados Abertos](https://dadosabertos.tse.jus.br/) |
+| Fotos dos candidatos (`public/assets/fotos/`) | TSE, pacotes de fotos divulgáveis |
+| Malhas dos mapas (`public/data/*geo*.json`, `state_borders.json`, `brazil-simple.json`) | [IBGE](https://www.ibge.gov.br/) |
+| Desenhos das regiões (`public/assets/region-*.svg`) | [`@svg-maps/brazil`](https://www.npmjs.com/package/@svg-maps/brazil), CC BY 4.0 |
+| Fichas, bens e histórico dos candidatos | [Eleições.dev](https://eleicoes.dev) |
+| Logos dos partidos (`public/assets/partidos/`) | marcas dos próprios partidos |
 
 Feito por [André Ruperto](https://github.com/AndreRuperto).
