@@ -3,10 +3,8 @@
 Roda em 320, 412 e 1366 px, nos temas claro e escuro, com TODO site de fora bloqueado: se a página
 depender de outro servidor para funcionar, falha aqui.
 
-CSP: as páginas saem com a política de csp.js. "Página migrada" é a que não tem <script> sem src nem atributo
-on...= no HTML. Nela a política vale de verdade e qualquer violação é falha. Nas outras ela vai como
-Report-Only (nada é bloqueado) e as violações só são contadas. O mesmo vale para o caso "sem JSON", que
-bloqueia data/*.json e exige o aviso .sem-dado: reprova página migrada e só avisa nas outras.
+CSP: toda resposta sai com a política de csp.js, como no server.js, e qualquer violação é falha. O caso
+"sem JSON" bloqueia data/*.json e exige o aviso .sem-dado.
 
 Uso: python scripts/testar_tela.py [--raiz public] [--fotos PASTA] [--json]
 Sai com 0 se tudo passou e 1 se algo falhou. Precisa de: pip install playwright && playwright install chromium
@@ -20,9 +18,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ProcessPoolExecutor
-from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote
 
 LARGURAS = {320: 700, 412: 915, 1366: 900}
 TEMAS = ("light", "dark")
@@ -59,36 +55,15 @@ MAPA = r"""() => {
 }"""
 
 
-@functools.lru_cache(maxsize=None)
-def migrada(arquivo):
-    """True se o HTML em disco não tem <script> sem src nem atributo on...= (onclick, onerror etc.)."""
-    if not arquivo.is_file():
-        return False
-    embutido = []
-
-    class Leitor(HTMLParser):
-        def handle_starttag(self, tag, attrs):
-            nomes = [n for n, _ in attrs]
-            if (tag == "script" and "src" not in nomes) or any(n.startswith("on") for n in nomes):
-                embutido.append(tag)
-
-    Leitor().feed(arquivo.read_text(encoding="utf-8"))
-    return not embutido
-
-
-def arquivo_de(raiz, url):
-    return raiz / (unquote(url.split("?")[0]).lstrip("/") or "index.html")
-
-
 def politica_csp():
-    """O texto do cabeçalho, escrito em csp.js (o mesmo que o servidor vai usar)."""
+    """O texto do cabeçalho, escrito em csp.js (o mesmo que o servidor manda)."""
     r = subprocess.run(["node", str(Path(__file__).resolve().parent.parent / "csp.js")],
                        capture_output=True, encoding="utf-8", check=True)
     return r.stdout.strip()
 
 
 def vigiar(ctx, violacoes):
-    """Guarda em violacoes o que a CSP barrou (ou barraria) nas páginas deste contexto."""
+    """Guarda em violacoes o que a CSP barrou nas páginas deste contexto."""
     ctx.expose_function("__violacaoCSP", lambda v: violacoes["eventos"].append(v))
     ctx.add_init_script("""document.addEventListener('securitypolicyviolation', e => window.__violacaoCSP(
         e.effectiveDirective + ' bloqueou ' + (e.blockedURI || 'inline') + ' (linha ' + e.lineNumber + ')'), true)""")
@@ -113,11 +88,7 @@ def servir(raiz, csp):
             pass
 
         def end_headers(self):
-            alvo = arquivo_de(raiz, self.path)
-            if alvo.suffix == ".html":
-                # fora das migradas só relata: bloquear o script embutido apagaria a página inteira
-                nome = "Content-Security-Policy" if migrada(alvo) else "Content-Security-Policy-Report-Only"
-                self.send_header(nome, csp)
+            self.send_header("Content-Security-Policy", csp)
             super().end_headers()
 
         def do_POST(self):  # /api/event do rastreador
@@ -412,7 +383,7 @@ PAGINAS = [
 def uma_largura(largura, raiz, fotos, csp):
     from playwright.sync_api import sync_playwright
     s, base = servir(raiz, csp)
-    res = {"casos": {}, "csp": {}, "avisos": {}}
+    res = {"casos": {}, "csp": {}}
     with sync_playwright() as p:
         nav = p.chromium.launch()
         for tema in TEMAS:
@@ -421,19 +392,15 @@ def uma_largura(largura, raiz, fotos, csp):
             casos += [(f"{n} (sem JSON)", u, sem_json, (n, u)) for n, u, _ in PAGINAS if n in COM_JSON]
             for nome, url, teste, extra in casos:
                 chave = f"{largura} {tema} {nome}"
-                trava = migrada(arquivo_de(raiz, url))
                 violacoes = {"eventos": [], "console": []}
                 try:
                     falhas = teste(nav, base, largura, tema, fotos, violacoes, *extra)
                 except Exception as e:
                     falhas = [f"parou: {str(e).splitlines()[0]}"]
                 vistas = list(dict.fromkeys(violacoes["eventos"] or violacoes["console"]))
-                if teste is sem_json and not trava:
-                    res["avisos"][chave], falhas = falhas, []
-                if trava:
-                    falhas += [f"CSP: {v}" for v in vistas[:8]]
+                falhas += [f"CSP: {v}" for v in vistas[:8]]
                 res["casos"][chave] = falhas
-                res["csp"][chave] = {"migrada": trava, "violacoes": vistas}
+                res["csp"][chave] = vistas
         nav.close()
     s.shutdown()
     return res
@@ -443,7 +410,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raiz", type=Path, default=Path(__file__).resolve().parent.parent / "public")
     ap.add_argument("--fotos", type=Path)
-    ap.add_argument("--json", action="store_true", help='saída em JSON: {"casos", "csp", "avisos"}')
+    ap.add_argument("--json", action="store_true", help='saída em JSON: {"casos", "csp"}')
     a = ap.parse_args()
     if a.fotos:
         a.fotos.mkdir(parents=True, exist_ok=True)
@@ -452,7 +419,7 @@ def main():
     except (OSError, subprocess.CalledProcessError) as e:
         print(f"Não consegui ler a política com 'node csp.js' (o Node está instalado?): {e}", file=sys.stderr)
         return 2
-    res = {"casos": {}, "csp": {}, "avisos": {}}
+    res = {"casos": {}, "csp": {}}
     n = len(LARGURAS)
     with ProcessPoolExecutor(n) as grupo:
         for parte in grupo.map(uma_largura, LARGURAS, [a.raiz.resolve()] * n, [a.fotos] * n, [csp] * n):
@@ -465,16 +432,11 @@ def main():
             print(f"{'ok   ' if not f else 'FALHA'} {k}")
             for x in f:
                 print("       -", x)
-            for x in res["avisos"].get(k, []):
-                print("       aviso (não migrada):", x)
         por_pagina = {}  # maior número de violações numa carga da página
         for k, v in res["csp"].items():
             nome = k.split()[2]
-            tipo = "migradas" if v["migrada"] else "não migradas, só relatório"
-            grupo = por_pagina.setdefault(tipo, {})
-            grupo[nome] = max(grupo.get(nome, 0), len(v["violacoes"]))
-        for tipo, paginas in por_pagina.items():
-            print(f"CSP ({tipo}): " + ", ".join(f"{p} {q}" for p, q in paginas.items()))
+            por_pagina[nome] = max(por_pagina.get(nome, 0), len(v))
+        print("CSP, violações: " + ", ".join(f"{p} {q}" for p, q in por_pagina.items()))
     return 1 if any(res["casos"].values()) else 0
 
 
