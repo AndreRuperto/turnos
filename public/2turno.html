@@ -14,6 +14,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 <style>
 .total th{border-top:2px solid var(--cor-borda-forte)}
+details>.linhas-boletim{margin-top:var(--espaco-4)}
+.small>.estado-virou{margin-right:var(--espaco-1)}
+tr:has(>td>.cand-photo)>*{vertical-align:middle}
 /* a virada em duas linhas: a altura de cada nome é a do percentual dele */
 .virada{margin:0;display:flex;flex-direction:column;gap:var(--espaco-2)}
 .virada figcaption{font-weight:600}
@@ -192,8 +195,8 @@
   <dl class="linhas-boletim">
     <div><dt>Votos que Lula ganhou entre os turnos</dt><dd class="l">10,38M</dd></div>
     <div><dt>Votos que Flávio ganhou entre os turnos</dt><dd class="f">3,72M</dd></div>
-    <div><dt>Parte do ganho líquido de votos que ficou com Lula</dt><dd class="l">≈ 73,60%</dd></div>
-    <div><dt>Parte do ganho líquido de votos que ficou com Flávio</dt><dd class="f">≈ 26,40%</dd></div>
+    <div><dt>Parte do ganho líquido que ficou com Lula</dt><dd class="l">≈ 73,60%</dd></div>
+    <div><dt>Parte do ganho líquido que ficou com Flávio</dt><dd class="f">≈ 26,40%</dd></div>
   </dl>
 
   <div class="bar">
