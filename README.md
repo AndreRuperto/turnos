@@ -61,6 +61,10 @@ Nenhuma é obrigatória para ver o site na sua máquina. O servidor lê um arqui
 
 Os scripts em Python usam só a biblioteca padrão, com estas exceções: o teste de tela precisa do Playwright, e o caminho dos boletins (`scripts/bu/`) precisa dos pacotes listados em [`docs/DADOS.md`](docs/DADOS.md).
 
+## Segurança
+
+O site manda em toda resposta uma política de segurança de conteúdo (CSP), que impede o navegador de rodar script embutido ou vindo de endereço fora da lista. A política fica em [`csp.js`](csp.js), e o porquê de cada regra está no [ADR 001](docs/adr/001-csp.md).
+
 ## Testes
 
 Servidor e arquivos:
@@ -96,9 +100,10 @@ O site roda na Railway, que publica a cada merge na branch `main`.
 | `server.js` | Servidor: arquivos de `public/`, registro de visitas e painel |
 | `public/` | Páginas, estilos, scripts, dados e imagens |
 | `admin.html`, `admin-login.html` | Painel, fora de `public/` |
+| `csp.js` | Política de segurança de conteúdo (CSP) |
 | `scripts/` | Conferências, geração de dados e o caminho dos boletins (`scripts/bu/`) |
 | `tests/` | Testes do `npm test` |
-| `docs/` | [Dados](docs/DADOS.md), [sistema de design](docs/design/DESIGN.md) e planos |
+| `docs/` | [Dados](docs/DADOS.md), [sistema de design](docs/design/DESIGN.md), decisões (`adr/`) e planos |
 
 ## Decisões editoriais
 

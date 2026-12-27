@@ -22,6 +22,7 @@
 - Vermelho e azul só para os candidatos; a ação fica em tinta (preto; claro no tema escuro). O verde é só do "Conferido". Decisão do André em 26/12/2026: aplicar só na página do 2º turno.
 
 ## Não conferido
+- Lote 5 (ondas 1, 2 e 3): Safari, Firefox, celular de verdade, leitor de tela, painel com banco de verdade e a prévia do link em redes sociais.
 - Mapa em celular de verdade e no Safari (só Chromium, em 360, 412 e 1366 px).
 - As cinco páginas com o visual novo em celular de verdade, leitor de tela, Firefox e Safari (só Chromium, em 320, 412 e 1366 px, claro e escuro).
 - Login no painel com a senha nova (quem digita é o André).
@@ -34,12 +35,12 @@
 - [x] Nota do RJ na ficha de Eduardo Paes: PR 10 com merge e conferido no ar em 26/12/2026.
 - [x] Mapa: destaques com lista completa e Brasil inteiro no celular. PR 11 com merge e conferido no ar em 26/12/2026.
 - [x] Contorno que sobrava ao trocar de destaque: PR 12 com merge e conferido no ar em 26/12/2026.
-- [ ] Recomendações da banca que ficaram: números em linhas de boletim em vez de cartões; estado "Virou" com ícone e palavra no 2º turno; vencedor no mapa sem depender de cor; `th` de linha e `caption`; iniciais quando a foto falha; teste com JSON indisponível.
-- [ ] Cores dos partidos: levar as escritas em `index.html` e `mapa.html` para `tokens.json`.
+- [x] Recomendações da banca que ficaram (linhas de boletim, "Virou" com ícone e palavra, vencedor sem depender de cor, `th` de linha e `caption`, iniciais quando a foto falha, teste sem JSON): lote 5, ondas 1 (PR 21) e 2 (PR 22).
+- [x] Cores dos partidos em `tokens.json`: os tokens entraram na onda 1 (PR 21) e as páginas passaram a usar na onda 2 (PR 22).
 - [x] Legenda do mapa (ajuda e cor de "Marginal"): PR 15 com merge e conferido no ar em 26/12/2026.
 - [x] Governador no 1º turno: PR 14 com merge e conferido no ar em 26/12/2026.
 - [x] Municípios: PR 13 com merge e conferido no ar em 26/12/2026. Os 5.571 municípios têm contorno e resultado: 9 polígonos ligados aos dados e 5 contornos novos do IBGE.
-- [ ] Lote 3, parte 2: tokens aplicados nas cinco páginas; falta o resto do lote no plano.
+- [x] Resto do lote 3 (componentes, busca e imagem de compartilhamento, acessibilidade): lote 5, ondas 1 (PR 21) e 2 (PR 22).
 - [x] Lote 4 (README, sobras, licença MIT, privacidade e retenção de 90 dias): PR 16 com merge e conferido no ar em 26/12/2026. O servidor apaga visitas com mais de 90 dias ao subir e de hora em hora.
 - [x] Título do 1º turno e rodapés com o nome atual: PR 17 com merge e conferido no ar em 26/12/2026.
 - [x] Exterior por país (Portugal e América Latina corrigidos, países conferidos com os boletins): PR 18 com merge e conferido no ar em 26/12/2026.
@@ -48,7 +49,7 @@
 - [ ] Linha do tempo, jurídico, economia e vagas no STF do 2º turno conferidos nas fontes em 26/12/2026 (`fix/linha-do-tempo-2t`). Falta o merge, que é do André. A tabela com situação e link de cada afirmação está no corpo do PR.
 - [ ] Ação de Flávio no TSE contra a chapa eleita: aberta em 22/12/2026, com cinco dias para a defesa. Atualizar a seção jurídica e a data do trecho quando houver novidade. A indicação ao STF, a dívida bruta e as tarifas dos EUA também mudam com o tempo.
 - [ ] Sem fonte aberta: se houve pedido formal de anulação da eleição, a hora do discurso de Lula e o cancelamento formal do debate de 15/10 (a página não afirma nenhum dos três).
-- [ ] CSP completa.
+- [x] CSP completa: o `server.js` manda a política de `csp.js` e as travas não têm exceção (lote 5, onda 3, PR da onda 3). Decisão em `docs/adr/001-csp.md`.
 
 ## Comandos
 - `npm ci --ignore-scripts` (a pasta `node_modules` não vai para o Git)
