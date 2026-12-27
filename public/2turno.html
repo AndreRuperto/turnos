@@ -14,7 +14,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/boletim-180.png">
 <style>
 .total th{border-top:2px solid var(--cor-borda-forte)}
-.lbl+.estado-virou{margin-top:var(--espaco-2)}
 /* a virada em duas linhas: a altura de cada nome é a do percentual dele */
 .virada{margin:0;display:flex;flex-direction:column;gap:var(--espaco-2)}
 .virada figcaption{font-weight:600}
@@ -100,12 +99,12 @@
   <p>Pela primeira vez desde a redemocratização, um candidato que terminou o 1º turno em segundo lugar venceu a eleição presidencial. Luiz Inácio Lula da Silva (PT) foi reeleito com 51,79% dos votos válidos (64.256.232 votos), contra 48,21% de Flávio Bolsonaro (PL), que recebeu 59.826.041 votos. A margem de 4,43 milhões de votos reverteu uma desvantagem de 2,2 milhões que o petista tinha após o primeiro turno.</p>
   <p>A virada se construiu em duas frentes. No Nordeste, reduto lulista, a vantagem regional saltou de 11,1 milhões para 13,65 milhões de votos entre os dois turnos. Em Minas Gerais, único estado a trocar de lado, Lula transformou uma desvantagem de 4,9 pontos em uma vitória apertada de 0,86 ponto, com 50,43% contra 49,57%.</p>
   <p>A queda na abstenção foi decisiva. O comparecimento subiu de 125,3 milhões para 128,2 milhões de eleitores, e os votos brancos e nulos caíram 30%. Com a menor abstenção em um 2º turno desde 2006 (19,22%), quase três milhões de brasileiros a mais foram às urnas no segundo turno.</p>
-  <div class="grid">
-    <div class="card"><div class="num">4,43M</div><div class="lbl">Margem de vitória em votos</div></div>
-    <div class="card"><div class="num">10,38M</div><div class="lbl">Votos que Lula ganhou entre os turnos</div></div>
-    <div class="card"><div class="num">19,22%</div><div class="lbl">Abstenção, a menor em um 2º turno desde 2006</div></div>
-    <div class="card"><div class="num">−30%</div><div class="lbl">Queda nos votos brancos e nulos</div></div>
-  </div>
+  <dl class="linhas-boletim">
+    <div><dt>Margem de vitória em votos</dt><dd>4,43M</dd></div>
+    <div><dt>Votos que Lula ganhou entre os turnos</dt><dd>10,38M</dd></div>
+    <div><dt>Abstenção, a menor em um 2º turno desde 2006</dt><dd>19,22%</dd></div>
+    <div><dt>Queda nos votos brancos e nulos</dt><dd>−30%</dd></div>
+  </dl>
 </section>
 
 <section id="presidente">
@@ -190,20 +189,12 @@
   <h3>O cálculo da redistribuição</h3>
   <p>Lula ganhou 10.376.696 votos entre os turnos e Flávio, 3.721.538. A soma, 14.098.234, é igual à das duas fontes: 9.321.993 votos de candidatos eliminados e 4.776.241 votos válidos a mais. Do ganho líquido, 73,60% ficou com Lula.</p>
 
-  <div class="grid">
-    <div class="card topo-lula">
-      <div class="num l">10,38M</div>
-      <div class="lbl">Votos que Lula ganhou entre os turnos</div>
-      <div class="num media l">≈ 73,60%</div>
-      <div class="lbl">do ganho líquido de votos ficou com Lula</div>
-    </div>
-    <div class="card topo-flavio">
-      <div class="num f">3,72M</div>
-      <div class="lbl">Votos que Flávio ganhou entre os turnos</div>
-      <div class="num media f">≈ 26,40%</div>
-      <div class="lbl">do ganho líquido de votos ficou com Flávio</div>
-    </div>
-  </div>
+  <dl class="linhas-boletim">
+    <div><dt>Votos que Lula ganhou entre os turnos</dt><dd class="l">10,38M</dd></div>
+    <div><dt>Votos que Flávio ganhou entre os turnos</dt><dd class="f">3,72M</dd></div>
+    <div><dt>Parte do ganho líquido de votos que ficou com Lula</dt><dd class="l">≈ 73,60%</dd></div>
+    <div><dt>Parte do ganho líquido de votos que ficou com Flávio</dt><dd class="f">≈ 26,40%</dd></div>
+  </dl>
 
   <div class="bar">
     <span style="width:73.60%;background:var(--lula)"></span>
@@ -223,12 +214,13 @@
   </div>
 
   <h3>O avanço nos municípios</h3>
-  <div class="grid">
-    <div class="card"><div class="num l">2.875</div><div class="lbl">Municípios onde Lula venceu no 2T (8% a mais que no 1T)</div></div>
-    <div class="card"><div class="num f">2.695</div><div class="lbl">Municípios onde Flávio venceu no 2T</div></div>
-    <div class="card"><div class="num l">211</div><div class="lbl">Municípios que Lula virou do 1T pro 2T</div><span class="estado-virou">Virou</span></div>
-    <div class="card"><div class="num f">1</div><div class="lbl">Município que Flávio virou do 1T pro 2T</div><span class="estado-virou">Virou</span></div>
-  </div>
+  <dl class="linhas-boletim">
+    <div><dt>Municípios onde Lula venceu no 2T (8% a mais que no 1T)</dt><dd class="l">2.875</dd></div>
+    <div><dt>Municípios onde Flávio venceu no 2T</dt><dd class="f">2.695</dd></div>
+    <div><dt>Municípios que Lula virou do 1T pro 2T</dt><dd class="l">211</dd></div>
+    <div><dt>Município que Flávio virou do 1T pro 2T</dt><dd class="f">1</dd></div>
+  </dl>
+  <p class="small"><span class="estado-virou">Virou</span> O candidato estava atrás do outro no 1º turno e ficou à frente no 2º.</p>
 
   <h3>Principais cidades e capitais</h3>
   <p>Lula virou em duas capitais: Rio de Janeiro e Macapá. Cresceu em todas as capitais do país, incluindo redutos adversários. Em BH, ficou a 0,80 ponto de virar.</p>
@@ -243,12 +235,12 @@
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna. Desde 2006: imprensa</dd></div></dl>
   <p>A abstenção foi a menor em um 2º turno desde 2006: 19,22% dos eleitores aptos não compareceram, contra 21,08% no primeiro turno. Quase três milhões de brasileiros a mais foram às urnas, elevando o comparecimento de 125,3 milhões para 128,2 milhões.</p>
   <p>Os votos brancos e nulos também caíram. Juntos, somaram 4.153.801, uma queda de 30% em relação ao primeiro turno. Com mais gente votando e menos brancos e nulos, o universo de votos válidos cresceu 4,78 milhões. A forma como esses votos se distribuíram, massivamente para Lula no Nordeste e entre os novos eleitores, foi o fator decisivo.</p>
-  <div class="grid">
-    <div class="card"><div class="num media">21,08% → 19,22%</div><div class="lbl">Abstenção (1º → 2º turno)</div></div>
-    <div class="card"><div class="num media">1,84% → 1,12%</div><div class="lbl">Votos brancos</div></div>
-    <div class="card"><div class="num media">2,93% → 2,12%</div><div class="lbl">Votos nulos</div></div>
-    <div class="card"><div class="num media">+3 milhões</div><div class="lbl">Eleitores a mais no 2º turno</div></div>
-  </div>
+  <dl class="linhas-boletim">
+    <div><dt>Abstenção (1º → 2º turno)</dt><dd>21,08% → 19,22%</dd></div>
+    <div><dt>Votos brancos</dt><dd>1,84% → 1,12%</dd></div>
+    <div><dt>Votos nulos</dt><dd>2,93% → 2,12%</dd></div>
+    <div><dt>Eleitores a mais no 2º turno</dt><dd>+3 milhões</dd></div>
+  </dl>
 </details></section>
 
 <section id="perfil">
