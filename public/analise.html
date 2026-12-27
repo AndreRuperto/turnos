@@ -23,6 +23,11 @@
 /* a foto ao lado do nome, como em td>.cand-photo, agora que a primeira célula é th */
 tbody th:has(>.cand-photo){padding-left:44px;vertical-align:middle}
 tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
+/* número comprido (1.234 → 1.000) desce para a linha de baixo em vez de espremer o rótulo */
+section>details>.linhas-boletim{margin-top:var(--espaco-4)}
+.linhas-boletim>div{flex-wrap:wrap}
+.linhas-boletim dt{flex:1 1 180px}
+.linhas-boletim dd{flex:0 1 auto;min-width:0;margin-left:auto;white-space:normal}
 </style>
 
 <a class="pular" href="#resumo">Pular para o resumo</a>
@@ -47,10 +52,12 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <div id="aviso-dados" hidden></div>
   <div class="grid" id="stats-grid">
     <div class="card"><div class="num" id="st-comp">—</div><div class="lbl">Eleitores que votaram no 2º turno</div><div class="small" id="st-comp-d"></div></div>
-    <div class="card"><div class="num l" id="st-dl">—</div><div class="lbl">Votos que Lula ganhou entre turnos</div></div>
-    <div class="card"><div class="num f" id="st-db">—</div><div class="lbl">Votos que Flávio ganhou entre turnos</div></div>
-    <div class="card"><div class="num" id="st-elim">—</div><div class="lbl">Votos de outros candidatos no 1º turno</div></div>
   </div>
+  <dl class="linhas-boletim">
+    <div><dt>Votos que Lula ganhou entre turnos</dt><dd class="l" id="st-dl">—</dd></div>
+    <div><dt>Votos que Flávio ganhou entre turnos</dt><dd class="f" id="st-db">—</dd></div>
+    <div><dt>Votos de outros candidatos no 1º turno</dt><dd id="st-elim">—</dd></div>
+  </dl>
 </section>
 
 <section id="migracao">
@@ -60,7 +67,7 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <p>Entre o 1º e o 2º turno, milhões de votos foram redistribuídos. Eles vieram de quatro fontes: eleitores que votaram em outros candidatos no 1º turno e precisaram escolher entre Lula e Flávio; pessoas que tinham votado em branco ou nulo e desta vez escolheram um candidato; e novos eleitores que não tinham ido votar no 1º turno mas compareceram no 2º. O balanço fecha exatamente: o total de votos que entraram é igual ao total que Lula e Flávio ganharam.</p>
 
   <h3>De onde vieram os votos</h3>
-  <div class="grid" id="mig-fontes"></div>
+  <dl class="linhas-boletim" id="mig-fontes"></dl>
   <div id="mig-fontes-bars"></div>
 
   <h3>Para onde foram</h3>
@@ -82,7 +89,7 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Institutos de pesquisa</dd></div></dl>
   <details class="ajuda"><summary><span>Por que pesquisa e resultado diferem?</span></summary><p>Pesquisas captam intenção de voto declarada dias antes da eleição. A diferença para o resultado pode vir de: voto oculto, mudança de última hora, abstenção diferencial, ou erro amostral.</p></details>
   <p>Todos os institutos de pesquisa erraram o vencedor do 2&ordm; turno. As últimas pesquisas publicadas na véspera da eleição apontavam Flávio Bolsonaro à frente — Lula venceu com 51,79%.</p>
-  <div class="grid" id="poll-summary"></div>
+  <dl class="linhas-boletim" id="poll-summary"></dl>
   <h3>2&ordm; turno &mdash; Todas as pesquisas vs resultado</h3>
   <div id="poll-dotplot" style="margin:16px 0"></div>
   <h3>2&ordm; turno &mdash; Última pesquisa de cada instituto</h3>
@@ -168,7 +175,7 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <details class="ajuda"><summary><span>O que é abstenção?</span></summary><p>Abstenção é quando o eleitor podia votar mas não compareceu. No Brasil o voto é obrigatório, mas quem falta paga uma multa pequena (R$ 3,51). Normalmente a abstenção sobe no 2º turno, mas em 2026 aconteceu o contrário.</p></details>
   <p>Quantas pessoas deixaram de votar em cada turno? A abstenção é o percentual de eleitores que podiam votar mas não compareceram.</p>
-  <div class="grid" id="abs-grid"></div>
+  <dl class="linhas-boletim" id="abs-grid"></dl>
   <h3>Por UF</h3>
   <div class="scroll"><table id="absTable"><caption class="visually-hidden">Abstenção entre os turnos, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n">Eleitores aptos</th><th class="sort n">Votaram no 1º turno</th><th class="sort n">% 1º turno</th><th class="sort n">Votaram no 2º turno</th><th class="sort n">% 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Variação (pontos)</th><th class="sort">Quem liderava no 1º turno</th></tr></thead><tbody id="absRows"></tbody></table></div>
 </details></section>
@@ -177,7 +184,7 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <details open><summary><h2>Governadores: viradas entre turnos</h2></summary>
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>5 estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Dos 6 estados que foram ao 2º turno de governador, quantos tiveram virada?</p>
-  <div class="grid" id="gov-vir-grid"></div>
+  <dl class="linhas-boletim" id="gov-vir-grid"></dl>
   <div class="scroll"><table id="govVirTable"><caption class="visually-hidden">Governadores: líder no 1º turno e vencedor no 2º turno</caption><thead><tr><th class="sort">UF</th><th class="sort">Líder no 1º turno</th><th class="sort n">%</th><th class="sort">Vencedor no 2º turno</th><th class="sort n">%</th><th>Resultado</th></tr></thead><tbody id="govVirRows"></tbody></table></div>
 </details></section>
 
@@ -192,7 +199,7 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <details open><summary><h2>Participação: quem foi votar?</h2></summary>
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Quantos eleitores compareceram em cada turno, estado por estado. O 2º turno costuma ter menos eleitores, mas em 2026 aconteceu o contrário.</p>
-  <div class="grid" id="part-grid"></div>
+  <dl class="linhas-boletim" id="part-grid"></dl>
   <div class="scroll"><table id="partTable"><caption class="visually-hidden">Eleitores que votaram em cada turno, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n">Eleitores aptos</th><th class="sort n">Votaram no 1º turno</th><th class="sort n">Votaram no 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Variação %</th></tr></thead><tbody id="partRows"></tbody></table></div>
 </details></section>
 
@@ -201,7 +208,7 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <details class="ajuda"><summary><span>Qual a diferença entre branco e nulo?</span></summary><p>Voto em branco é quando o eleitor aperta 'Branco' na urna, sem escolher candidato. Voto nulo é quando digita um número que não corresponde a nenhum candidato. Nenhum dos dois conta para decidir o vencedor.</p></details>
   <p>Votar em branco ou anular o voto são formas de protesto ou indecisão. Este gráfico mostra quantos eleitores fizeram isso em cada turno. No 2º turno, com apenas dois candidatos, esses números costumam cair.</p>
-  <div class="grid" id="bn-grid"></div>
+  <dl class="linhas-boletim" id="bn-grid"></dl>
   <div class="scroll"><table id="bnTable"><caption class="visually-hidden">Brancos e nulos nos dois turnos, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n">Brancos 1º turno</th><th class="sort n">Brancos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Nulos 1º turno</th><th class="sort n">Nulos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Total</th></tr></thead><tbody id="bnRows"></tbody></table></div>
 </details></section>
 

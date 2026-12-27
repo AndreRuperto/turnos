@@ -123,10 +123,10 @@ function renderMigracao(){
   var pNulos=(dNulos/totalFontes*100).toFixed(1);
   var pComp=(dComp/totalFontes*100).toFixed(1);
   document.getElementById('mig-fontes').innerHTML=
-    '<div class="card"><div class="num">'+fmtN(elim)+'</div><div class="lbl">Outros candidatos ('+pElim+'%)</div></div>'+
-    '<div class="card"><div class="num">'+fmtN(dComp)+'</div><div class="lbl">Novos eleitores — redução da abstenção ('+pComp+'%)</div></div>'+
-    '<div class="card"><div class="num">'+fmtN(dNulos)+'</div><div class="lbl">Redução de nulos ('+pNulos+'%)</div></div>'+
-    '<div class="card"><div class="num">'+fmtN(dBrancos)+'</div><div class="lbl">Redução de brancos ('+pBrancos+'%)</div></div>';
+    '<div><dt>Outros candidatos ('+pElim+'%)</dt><dd>'+fmtN(elim)+'</dd></div>'+
+    '<div><dt>Novos eleitores — redução da abstenção ('+pComp+'%)</dt><dd>'+fmtN(dComp)+'</dd></div>'+
+    '<div><dt>Redução de nulos ('+pNulos+'%)</dt><dd>'+fmtN(dNulos)+'</dd></div>'+
+    '<div><dt>Redução de brancos ('+pBrancos+'%)</dt><dd>'+fmtN(dBrancos)+'</dd></div>';
 
   // Fontes stacked bar
   document.getElementById('mig-fontes-bars').innerHTML=
@@ -284,10 +284,10 @@ function renderAbstencao(){
   });
   var tAbs1=(1-tC1/tA)*100,tAbs2=(1-tC2/tA)*100;
   document.getElementById('abs-grid').innerHTML=
-    '<div class="card"><div class="num media">'+fmt(tAbs1)+'% → '+fmt(tAbs2)+'%</div><div class="lbl">Abstenção (1º → 2º turno)</div></div>'+
-    '<div class="card"><div class="num">'+fmtN(tC1)+'</div><div class="lbl">Votaram no 1º turno</div></div>'+
-    '<div class="card"><div class="num">'+fmtN(tC2)+'</div><div class="lbl">Votaram no 2º turno</div></div>'+
-    '<div class="card"><div class="num">'+sign(tC2-tC1)+'</div><div class="lbl">Eleitores a mais no 2º turno</div></div>';
+    '<div><dt>Abstenção (1º → 2º turno)</dt><dd>'+fmt(tAbs1)+'% → '+fmt(tAbs2)+'%</dd></div>'+
+    '<div><dt>Votaram no 1º turno</dt><dd>'+fmtN(tC1)+'</dd></div>'+
+    '<div><dt>Votaram no 2º turno</dt><dd>'+fmtN(tC2)+'</dd></div>'+
+    '<div><dt>Eleitores a mais no 2º turno</dt><dd>'+sign(tC2-tC1)+'</dd></div>';
 
   document.getElementById('absRows').innerHTML=rows.map(function(r){
     var lCls=r.leader==='Lula'?'pt':'pl';
@@ -305,7 +305,7 @@ function renderAbstencao(){
 
 function renderGovViradas(){
   var states2t=Object.keys(D.gov_2t||{}).filter(function(uf){return D.gov_2t[uf]&&D.gov_2t[uf].comp>0}).sort();
-  if(!states2t.length){document.getElementById('gov-vir-grid').innerHTML='<div class="card"><div class="lbl">Dados de governador do 2T não disponíveis.</div></div>';return}
+  if(!states2t.length){document.getElementById('gov-vir-grid').innerHTML='<div><dt>Dados de governador do 2T não disponíveis.</dt></div>';return}
   var results=[],viradas=0;
   states2t.forEach(function(uf){
     var g1=D.gov_1t[uf],g2=D.gov_2t[uf];if(!g1||!g2)return;
@@ -321,8 +321,8 @@ function renderGovViradas(){
       p1:fmt(g1.votos[l1n]/t1*100),p2:fmt(g2.votos[l2n]/t2*100),virou:virou});
   });
   document.getElementById('gov-vir-grid').innerHTML=
-    '<div class="card"><div class="num">'+states2t.length+'</div><div class="lbl">Estados com 2º turno de governador</div></div>'+
-    '<div class="card"><div class="num">'+viradas+'</div><div class="lbl">Virada(s) — líder do 1T perdeu no 2T</div></div>';
+    '<div><dt>Estados com 2º turno de governador</dt><dd>'+states2t.length+'</dd></div>'+
+    '<div><dt>Virada(s) — líder do 1T perdeu no 2T</dt><dd>'+viradas+'</dd></div>';
   document.getElementById('govVirRows').innerHTML=results.map(function(r){
     var ph1=candPhoto(r.uf.toLowerCase(),r.l1n);
     var ph2=candPhoto(r.uf.toLowerCase(),r.l2n);
@@ -371,9 +371,9 @@ function renderParticipacao(){
     tC1+=p1.comp;tC2+=p2.comp;tA+=p2.aptos;
   });
   document.getElementById('part-grid').innerHTML=
-    '<div class="card"><div class="num">'+fmtN(tC1)+'</div><div class="lbl">Votaram no 1º turno</div></div>'+
-    '<div class="card"><div class="num">'+fmtN(tC2)+'</div><div class="lbl">Votaram no 2º turno</div></div>'+
-    '<div class="card"><div class="num">'+sign(tC2-tC1)+'</div><div class="lbl">Diferença ('+(tC1?((tC2-tC1)/tC1*100).toFixed(2):'0')+'%)</div></div>';
+    '<div><dt>Votaram no 1º turno</dt><dd>'+fmtN(tC1)+'</dd></div>'+
+    '<div><dt>Votaram no 2º turno</dt><dd>'+fmtN(tC2)+'</dd></div>'+
+    '<div><dt>Diferença ('+(tC1?((tC2-tC1)/tC1*100).toFixed(2):'0')+'%)</dt><dd>'+sign(tC2-tC1)+'</dd></div>';
   document.getElementById('partRows').innerHTML=rows.map(function(r){
     return '<tr><th scope="row">'+nomeUF(r.uf)+'</th>'+
       '<td class="n" data-sort="'+r.a+'">'+fmtN(r.a)+'</td>'+
@@ -395,9 +395,9 @@ function renderBrancosNulos(){
   });
   var tDT=(tB2+tN2)-(tB1+tN1);
   document.getElementById('bn-grid').innerHTML=
-    '<div class="card"><div class="num media">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div><div class="lbl">Brancos ('+sign(tB2-tB1)+')</div></div>'+
-    '<div class="card"><div class="num media">'+fmtN(tN1)+' → '+fmtN(tN2)+'</div><div class="lbl">Nulos ('+sign(tN2-tN1)+')</div></div>'+
-    '<div class="card"><div class="num">'+sign(tDT)+'</div><div class="lbl">Diferença total (brancos + nulos)</div></div>';
+    '<div><dt>Brancos ('+sign(tB2-tB1)+')</dt><dd>'+fmtN(tB1)+' → '+fmtN(tB2)+'</dd></div>'+
+    '<div><dt>Nulos ('+sign(tN2-tN1)+')</dt><dd>'+fmtN(tN1)+' → '+fmtN(tN2)+'</dd></div>'+
+    '<div><dt>Diferença total (brancos + nulos)</dt><dd>'+sign(tDT)+'</dd></div>';
   document.getElementById('bnRows').innerHTML=rows.map(function(r){
     return '<tr><th scope="row">'+nomeUF(r.uf)+'</th>'+
       '<td class="n" data-sort="'+r.b1+'">'+fmtN(r.b1)+'</td>'+
@@ -513,9 +513,9 @@ function renderPesquisas(){
   var erroMedio1t=(erros1t.reduce(function(a,b){return a+b},0)/erros1t.length).toFixed(1);
 
   document.getElementById('poll-summary').innerHTML=
-    '<div class="card"><div class="num">0 de '+t2.institutos.length+'</div><div class="lbl">Institutos acertaram o vencedor do 2T</div></div>'+
-    '<div class="card"><div class="num">'+erroMedio2t+' pp</div><div class="lbl">Erro médio no 2º turno</div></div>'+
-    '<div class="card"><div class="num">'+erroMedio1t+' pp</div><div class="lbl">Erro médio no 1º turno (Flávio)</div></div>';
+    '<div><dt>Institutos acertaram o vencedor do 2T</dt><dd>0 de '+t2.institutos.length+'</dd></div>'+
+    '<div><dt>Erro médio no 2º turno</dt><dd>'+erroMedio2t+' pp</dd></div>'+
+    '<div><dt>Erro médio no 1º turno (Flávio)</dt><dd>'+erroMedio1t+' pp</dd></div>';
 
   function renderPollChart(targetId, timeline, resultadoLula, resultadoFlavio, cfg) {
     var minY=cfg.minY, maxY=cfg.maxY, dayMin=cfg.dayMin, dayMax=cfg.dayMax, elDay=cfg.elDay, monthLabel=cfg.monthLabel||'/10';
