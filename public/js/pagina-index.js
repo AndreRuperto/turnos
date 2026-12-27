@@ -740,13 +740,10 @@ blocks+='<div class="stbox"><h3>Minas Gerais</h3><div class="stcols">'+listBlock
 document.getElementById('stateBlocks').innerHTML=blocks;
 document.querySelectorAll('#stateBlocks table').forEach(makeSortable);
 makeSortable(document.getElementById('presCandTable'));
-// tabela de presidente, escrita no HTML: a célula do nome vira cabeçalho da linha, com foto e link para a ficha
-document.querySelectorAll('#presCandTable tbody tr:not(#presSummary) td:first-child').forEach(function(td){
-  var nome=td.textContent.trim(),th=document.createElement('th');
-  if(!nome)return;
-  th.scope='row';
+// tabela de presidente, escrita no HTML: o nome ganha foto e link para a ficha
+document.querySelectorAll('#presCandTable tbody tr:not(#presSummary) th').forEach(function(th){
+  var nome=th.textContent.trim();
   th.innerHTML=photoImg(nome)+nome+tseLink(nome);
-  td.replaceWith(th);
 });
 
 // espectro: classificação aproximada, como a imprensa costuma agrupar os partidos
