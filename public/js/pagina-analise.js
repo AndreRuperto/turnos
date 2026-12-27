@@ -82,7 +82,7 @@ function renderAll(){
   renderCorrelacao();
   renderPesquisas();
   if(TRANSF)renderTransferencia();
-  // make all tables sortable
+  // uma vez só por tabela: chamar de novo duplica o ouvinte e o clique se desfaz
   document.querySelectorAll('table').forEach(makeSortable);
 }
 
@@ -621,8 +621,6 @@ function renderPesquisas(){
       '<td>'+tagH+'</td></tr>';
   }).join('');
 
-  makeSortable(document.getElementById('pollTable2t'));
-  makeSortable(document.getElementById('pollTable1t'));
 }
 
 function renderTransferencia(){
@@ -779,9 +777,6 @@ function renderTransferencia(){
       '<td class="n">'+ciText+'</td>'+
       '<td>'+miniBar+'</td></tr>';
   }).join('');
-
-  // Re-sort tables to pick up the new one
-  makeSortable(document.getElementById('transfTable'));
 
   // Regional tooltip on hover
   var regionTip=document.createElement('div');
