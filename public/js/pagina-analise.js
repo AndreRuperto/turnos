@@ -5,7 +5,7 @@ var PARTY_LOGOS={'10':'republicanos','11':'pp','12':'pdt','13':'pt','15':'mdb',
   '22':'pl','23':'cidadania','30':'novo','40':'psb','43':'pv',
   '44':'uniao','45':'psdb','50':'psol','55':'psd','65':'pcdob','70':'avante','77':'solidariedade','80':'up',
   '18':'rede','20':'podemos'};
-function partyLogo(num){var f=PARTY_LOGOS[num];return f?'<img src="assets/partidos/'+f+'.png" style="width:60px;height:60px;object-fit:contain;vertical-align:middle" onerror="this.style.display=\'none\'" loading="lazy">':'';}
+function partyLogo(num){var f=PARTY_LOGOS[num];return f?'<img src="assets/partidos/'+f+'.png" alt="'+(PARTY_NUMS[num]||num)+'" style="width:60px;height:60px;object-fit:contain;vertical-align:middle" loading="lazy">':'';}
 var CAND_NAMES={'55':'Ronaldo Caiado','70':'Augusto Cury','14':'Renan Santos','30':'Zema','80':'Samara','27':'Clariana Barão','16':'Hertz Dias','21':'Edmilson Costa','35':'Wilson Grassi','29':'Rui Costa Pimenta','28':'Pablo Marçal'};
 var GOV_NAMES={
   ac:{'11':'Mailza Assis','10':'Alan Rick'},
@@ -130,8 +130,8 @@ function renderMigracao(){
   var pL=(dL/totalFontes*100).toFixed(1), pF=(dF/totalFontes*100).toFixed(1);
   var photoStyle='width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin-bottom:6px';
   document.getElementById('mig-duel').innerHTML=
-    '<div class="card b"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(dL)+'</div><div class="lbl">'+pL+'% dos votos disponíveis</div></div>'+
-    '<div class="card a"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(dF)+'</div><div class="lbl">'+pF+'% dos votos disponíveis</div></div>';
+    '<div class="card b"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" data-nome="Lula" style="'+photoStyle+'"><h3>Lula</h3><div class="num l">'+fmtN(dL)+'</div><div class="lbl">'+pL+'% dos votos disponíveis</div></div>'+
+    '<div class="card a"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" data-nome="Flávio Bolsonaro" style="'+photoStyle+'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(dF)+'</div><div class="lbl">'+pF+'% dos votos disponíveis</div></div>';
 
   // Destino bar
   document.getElementById('mig-dest-bar').innerHTML=
@@ -157,7 +157,7 @@ function renderMigracao(){
     var blocked={'28':true}; // candidatos impedidos
     var isBlocked=blocked[n];
     var opStyle='';
-    var imgH=cPhoto?'<img src="'+cPhoto+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;'+opStyle+(isBlocked?'filter:grayscale(1)':'')+'" onerror="this.style.display=\'none\'" loading="lazy">':'';
+    var imgH=cPhoto?'<img src="'+cPhoto+'" alt="" data-nome="'+escH(cName)+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;'+opStyle+(isBlocked?'filter:grayscale(1)':'')+'" loading="lazy">':'';
     var nameExtra='';
     // Bicolor bar if transfer data is available
     var barHtml;
@@ -209,8 +209,8 @@ function renderCrescimento(){
     rows.push({uf:uf,l1:l1,l2:l2,dL:l2-l1,b1:b1,b2:b2,dB:b2-b1});
   });
   document.getElementById('cresc-duel').innerHTML=
-    '<div class="card b"><div class="kicker l">Lula</div><img src="'+PRES_PHOTOS['13']+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--lula)" onerror="this.style.display=\'none\'"><div class="num l">+'+fmtN(tL2-tL1)+'</div><div class="lbl">'+fmtN(tL1)+' → '+fmtN(tL2)+'</div></div>'+
-    '<div class="card a"><div class="kicker f">Flávio Bolsonaro</div><img src="'+PRES_PHOTOS['22']+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--flavio)" onerror="this.style.display=\'none\'"><div class="num f">+'+fmtN(tB2-tB1)+'</div><div class="lbl">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div></div>';
+    '<div class="card b"><div class="kicker l">Lula</div><img src="'+PRES_PHOTOS['13']+'" alt="" data-nome="Lula" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--lula)"><div class="num l">+'+fmtN(tL2-tL1)+'</div><div class="lbl">'+fmtN(tL1)+' → '+fmtN(tL2)+'</div></div>'+
+    '<div class="card a"><div class="kicker f">Flávio Bolsonaro</div><img src="'+PRES_PHOTOS['22']+'" alt="" data-nome="Flávio Bolsonaro" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin:8px 0;border:2px solid var(--flavio)"><div class="num f">+'+fmtN(tB2-tB1)+'</div><div class="lbl">'+fmtN(tB1)+' → '+fmtN(tB2)+'</div></div>';
 
   document.getElementById('crescRows2').innerHTML=rows.map(function(r){
     var winner=r.dL>r.dB?'Lula':'Flávio';
@@ -241,7 +241,12 @@ function renderCrescimento(){
     if(D.swings.length>10){
       var btn=document.createElement('div');
       btn.style.cssText='text-align:center;margin-top:8px';
-      btn.innerHTML='<button onclick="document.querySelectorAll(\'.swing-extra\').forEach(function(r){r.hidden=!r.hidden});this.textContent=this.textContent===\'Ver todos ('+D.swings.length+')\' ? \'Ver menos\' : \'Ver todos ('+D.swings.length+')\'" class="tecla-papel">Ver todos ('+D.swings.length+')</button>';
+      var todos='Ver todos ('+D.swings.length+')';
+      btn.innerHTML='<button type="button" class="tecla-papel">'+todos+'</button>';
+      btn.firstChild.addEventListener('click',function(){
+        document.querySelectorAll('.swing-extra').forEach(function(r){r.hidden=!r.hidden});
+        this.textContent=this.textContent===todos?'Ver menos':todos;
+      });
       document.getElementById('swingTable').parentNode.after(btn);
     }
   }
@@ -303,8 +308,8 @@ function renderGovViradas(){
   document.getElementById('govVirRows').innerHTML=results.map(function(r){
     var ph1=candPhoto(r.uf.toLowerCase(),r.l1n);
     var ph2=candPhoto(r.uf.toLowerCase(),r.l2n);
-    var img1=ph1?'<img src="'+ph1+'" class="cand-photo" alt="" onerror="this.style.display=\'none\'">':'';
-    var img2=ph2?'<img src="'+ph2+'" class="cand-photo" alt="" onerror="this.style.display=\'none\'">':'';
+    var img1=ph1?'<img src="'+ph1+'" class="cand-photo" alt="" data-nome="'+escH(r.l1)+'">':'';
+    var img2=ph2?'<img src="'+ph2+'" class="cand-photo" alt="" data-nome="'+escH(r.l2)+'">':'';
     var party1=PARTY_NUMS[r.l1n]||r.l1n;
     var party2=PARTY_NUMS[r.l2n]||r.l2n;
     return '<tr><td>'+r.uf.toUpperCase()+'</td><td>'+img1+r.l1+' <span class="small">('+party1+')</span></td><td class="n">'+r.p1+'%</td>'+
@@ -329,7 +334,7 @@ function renderGovCrescimento(){
   document.getElementById('govCrescRows').innerHTML=rows.map(function(r){
     var party=PARTY_NUMS[r.num]||r.num;
     var photo=candPhoto(r.uf.toLowerCase(),r.num);
-    var photoHtml=photo?'<img src="'+photo+'" class="cand-photo" alt="" onerror="this.style.display=\'none\'">':'';
+    var photoHtml=photo?'<img src="'+photo+'" class="cand-photo" alt="" data-nome="'+escH(r.name)+'">':'';
     return '<tr><td>'+r.uf.toUpperCase()+'</td><td>'+photoHtml+r.name+' ('+party+')</td>'+
       '<td class="n" data-sort="'+r.v1+'">'+fmtN(r.v1)+'</td>'+
       '<td class="n" data-sort="'+r.v2+'">'+fmtN(r.v2)+'</td>'+
@@ -621,8 +626,8 @@ function renderTransferencia(){
   };
   var photoStyle='width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin-bottom:6px';
   document.getElementById('transf-summary').innerHTML=
-    '<div class="card b"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Lula</h3><div class="num l">'+fmtN(totalToLula)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('13'))+'</div></div>'+
-    '<div class="card a"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" style="'+photoStyle+'" onerror="this.style.display=\'none\'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(totalToBolso)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('22'))+'</div></div>';
+    '<div class="card b"><div class="kicker l">PT</div><img src="'+PRES_PHOTOS['13']+'" alt="" data-nome="Lula" style="'+photoStyle+'"><h3>Lula</h3><div class="num l">'+fmtN(totalToLula)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('13'))+'</div></div>'+
+    '<div class="card a"><div class="kicker f">PL</div><img src="'+PRES_PHOTOS['22']+'" alt="" data-nome="Flávio Bolsonaro" style="'+photoStyle+'"><h3>Flávio Bolsonaro</h3><div class="num f">'+fmtN(totalToBolso)+'</div><div class="lbl">votos na estimativa. Ganho real: '+fmtN(ganho('22'))+'</div></div>';
 
   // Candidate bars
   var maxV=0;
@@ -641,7 +646,7 @@ function renderTransferencia(){
     var cPhoto=PRES_PHOTOS[n]||'';
     var isBlocked=blocked[n];
     var opStyle='';
-    var imgH=cPhoto?'<img src="'+cPhoto+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;'+opStyle+(isBlocked?'filter:grayscale(1)':'')+'" onerror="this.style.display=\'none\'" loading="lazy">':'';
+    var imgH=cPhoto?'<img src="'+cPhoto+'" alt="" data-nome="'+escH(cName)+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;'+opStyle+(isBlocked?'filter:grayscale(1)':'')+'" loading="lazy">':'';
     var nameExtra='';
     var ciText='';
     if(eid){
@@ -734,7 +739,7 @@ function renderTransferencia(){
     var cParty=isSpecial?'—':(d.party||PARTY_NUMS[k]||'');
     var cPhoto=(!isSpecial&&PRES_PHOTOS[k])?PRES_PHOTOS[k]:'';
     var isBlocked=blocked[k];
-    var imgTag=cPhoto?'<img src="'+cPhoto+'" class="cand-photo" alt="" style="'+(isBlocked?'opacity:0.4;filter:grayscale(1)':'')+'" onerror="this.style.display=\'none\'">':(isSpecial&&extraIcons[k]?'<span style="vertical-align:middle;margin-right:6px;display:inline-block;width:24px;height:24px">'+extraIcons[k]+'</span>':'');
+    var imgTag=cPhoto?'<img src="'+cPhoto+'" class="cand-photo" alt="" data-nome="'+escH(cName)+'" style="'+(isBlocked?'opacity:0.4;filter:grayscale(1)':'')+'">':(isSpecial&&extraIcons[k]?'<span style="vertical-align:middle;margin-right:6px;display:inline-block;width:24px;height:24px">'+extraIcons[k]+'</span>':'');
     var lulaP=(d.to_lula*100).toFixed(1);
     var bolsoP=(d.to_bolso*100).toFixed(1);
     var votesToLula=d.votes_to_lula||Math.round(d.votes_total*d.to_lula);
