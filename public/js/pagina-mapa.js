@@ -188,11 +188,25 @@ const dec=n=>Number(n).toFixed(1).replace('.',',');
 const pct=(a,b)=>dec(a/b*100);
 const pctCss=(a,b)=>(a/b*100).toFixed(1);
 const fmtV=n=>n.toLocaleString('pt-BR'); // alias for vote formatting
+// Placar entre os dois: quem venceu e as duas porcentagens. Uma casa, ou quantas forem precisas
+// para a diferença aparecer (região Norte: 50,01% a 49,99%). Votos iguais são empate, sem vencedor.
+function placar(lula, flavio, total) {
+  var l = lula / total * 100, f = flavio / total * 100, casas = 1;
+  while (lula !== flavio && casas < 6 && l.toFixed(casas) === f.toFixed(casas)) casas++;
+  var br = function(n) { return n.toFixed(casas).replace('.', ','); };
+  var empate = lula === flavio, isL = lula > flavio;
+  return {
+    empate: empate, isL: isL, l: br(l), f: br(f), maior: br(Math.max(l, f)),
+    nome: empate ? 'Empate' : isL ? 'Lula' : 'Flávio',
+    cor: empate ? 'var(--fg)' : isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)'
+  };
+}
 
 // ── Color function ──
 function elColor(lula, flavio) {
   const total = lula + flavio;
   if (total === 0) return '#333';
+  if (lula === flavio) return corDoPartido('', true); // empate: cor neutra
   const margin = (lula - flavio) / total;
   if (margin > 0) {
     const t = Math.min(1, margin * 2.5 + 0.1);
@@ -308,8 +322,7 @@ const infoBox = document.getElementById('info-box');
 function showInfo(name, uf, lula, flavio, aptos, comp, brancos, nulos) {
   const total = lula + flavio;
   if (total === 0) return;
-  const lP = pct(lula, total), fP = pct(flavio, total);
-  const isL = lula > flavio;
+  const p = placar(lula, flavio, total);
   const diff = Math.abs(lula - flavio);
   const flagHtml = uf && FLAGS[uf] ? '<img class="flag" src="'+FLAGS[uf]+'" alt=""> ' : '';
   infoBox.innerHTML =
@@ -317,19 +330,19 @@ function showInfo(name, uf, lula, flavio, aptos, comp, brancos, nulos) {
     '<div class="ib-vs">' +
       '<div class="ib-cd l">' +
         '<img src="'+PHOTO_LULA+'" alt="Lula" data-nome="Lula" data-cor="var(--lula)">' +
-        '<div class="ib-pct">'+lP+'%</div>' +
+        '<div class="ib-pct">'+p.l+'%</div>' +
         '<div class="ib-name">Lula</div>' +
         '<div class="ib-votes">'+fmtV(lula)+'</div>' +
       '</div>' +
       '<div class="ib-cd f">' +
         '<img src="'+PHOTO_FLAVIO+'" alt="Flávio Bolsonaro" data-nome="Flávio Bolsonaro" data-cor="var(--flavio)">' +
-        '<div class="ib-pct">'+fP+'%</div>' +
+        '<div class="ib-pct">'+p.f+'%</div>' +
         '<div class="ib-name">Flávio</div>' +
         '<div class="ib-votes">'+fmtV(flavio)+'</div>' +
       '</div>' +
     '</div>' +
     '<div class="ib-bar"><div style="width:'+pctCss(lula,total)+'%;background:var(--lula)"></div><div style="width:'+pctCss(flavio,total)+'%;background:var(--flavio)"></div></div>' +
-    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+(isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)')+';font-weight:700">'+(isL?'Lula':'Flávio')+' +'+fmtV(diff)+'</span></div>' +
+    '<div class="ib-row"><span class="d">Margem</span><span style="color:'+p.cor+';font-weight:700">'+p.nome+(p.empate?'':' +'+fmtV(diff))+'</span></div>' +
     '<div class="ib-row"><span class="d">Comparecimento</span><span>'+pct(comp,aptos)+'%</span></div>' +
     '<div class="ib-row"><span class="d">Brancos/Nulos</span><span>'+fmtV(brancos)+'/'+fmtV(nulos)+'</span></div>';
   infoBox.style.display = 'block';
@@ -448,12 +461,9 @@ function makeTooltip(uf, name, lula, flavio, total) {
     return flagHtml + '<b>' + (name || uf) + '</b>' + (uf && name ? ' (' + uf + ')' : '') + '<br>' +
       '<span class="p-cor" style="--p:'+corDoPartido(g.wp)+'">'+g.w+' ('+g.wp+') '+dec(g.pct)+'%</span>';
   }
-  var isL = lula > flavio;
-  var wp = isL ? pct(lula, total) : pct(flavio, total);
+  var p = placar(lula, flavio, total);
   return flagHtml + '<b>' + (name || uf) + '</b>' + (uf && name ? ' (' + uf + ')' : '') + '<br>' +
-    (isL
-      ? '<span style="color:var(--cor-candidato-lula-texto)">Lula '+wp+'%</span>'
-      : '<span style="color:var(--cor-candidato-flavio-texto)">Flávio '+wp+'%</span>');
+    '<span style="color:'+p.cor+'">'+p.nome+' '+p.maior+'%</span>';
 }
 
 // ── Legend filter ──
@@ -1026,6 +1036,7 @@ function loadMunicipalities() {
           });
           layer.on('click', function() {
             if (cargoMode==='governador') { showGovMunInfo(p); return; }
+            if (lula === flavio) return; // empate: não há vencedor para abrir
             var isL = lula > flavio;
             var candidateId = isL ? ID_LULA : ID_FLAVIO;
             window.open('politico.html?id='+candidateId, '_blank');
@@ -1117,8 +1128,7 @@ function loadZZ() {
         var aptos=c.d[0],comp=c.d[1],lula=c.d[2],flavio=c.d[3],brancos=c.d[4],nulos=c.d[5];
         var total = lula+flavio;
         if (total===0) continue;
-        var isL = lula>flavio;
-        var wp = isL ? pct(lula,total) : pct(flavio,total);
+        var p = placar(lula, flavio, total);
         var r = Math.max(4, Math.min(18, Math.sqrt(total/50)));
         var marker = L.circleMarker([c.lat, c.lon], {
           radius: r,
@@ -1130,7 +1140,7 @@ function loadZZ() {
         });
         marker.bindTooltip(
           '<b>'+c.n+'</b> (Exterior)<br>'+
-          (isL ? '<span style="color:var(--cor-candidato-lula-texto)">Lula '+wp+'%</span>' : '<span style="color:var(--cor-candidato-flavio-texto)">Flávio '+wp+'%</span>'),
+          '<span style="color:'+p.cor+'">'+p.nome+' '+p.maior+'%</span>',
           {sticky:true, className:'dark-tooltip'}
         );
         (function(c,lula,flavio,aptos,comp,brancos,nulos,marker){
@@ -1408,21 +1418,19 @@ function buildRegions(){
     var tl=0,tf=0,tv=0;
     for(var i=0;i<ufs.length;i++){var d=D_UF[ufs[i]];if(d){tl+=d.l;tf+=d.f;tv+=d.v}}
     if(tv===0)continue;
-    var lP=pct(tl,tv),fP=pct(tf,tv),isL=tl>tf;
+    var p=placar(tl,tf,tv),isL=p.isL;
     var diff=Math.abs(tl-tf);
-    var winner=isL?'Lula':'Flávio';
-    var wColor=isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)';
     var wrap=document.createElement('div');wrap.className='ri-wrap';
     var ri=document.createElement('div');ri.className='ri';
     ri.innerHTML=
       '<div class="ap">100%</div>'+
       '<div style="flex:1"><div class="rn">'+name+'</div>'+
       '<div class="rb"><div style="width:'+pctCss(tl,tv)+'%;background:var(--lula)"></div><div style="width:'+pctCss(tf,tv)+'%;background:var(--flavio)"></div></div></div>'+
-      '<div class="rp"><span class="r" style="font-weight:'+(isL?800:400)+'">'+(isL?'Lula ':'')+lP+'%</span>'+
-      '<span class="b" style="font-weight:'+(!isL?800:400)+'">'+(isL?'':'Flávio ')+fP+'%</span></div>'+
+      '<div class="rp"><span class="r" style="font-weight:'+(isL?800:400)+'">'+(isL?'Lula ':'')+p.l+'%</span>'+
+      '<span class="b" style="font-weight:'+(!isL?800:400)+'">'+(isL||p.empate?'':'Flávio ')+p.f+'%</span></div>'+
       '<div class="chevron">&#9660;</div>';
     var detail=document.createElement('div');detail.className='ri-detail';
-    detail.innerHTML='<div class="adv" style="color:'+wColor+'">'+winner+' venceu com vantagem de '+fmtV(diff)+' votos</div>'+
+    detail.innerHTML='<div class="adv" style="color:'+p.cor+'">'+(p.empate?'Empate':p.nome+' venceu com vantagem de '+fmtV(diff)+' votos')+'</div>'+
       '<div class="adv-votes">'+fmtV(tl)+' &times; '+fmtV(tf)+' ('+fmtV(tv)+' válidos)</div>';
     (function(r,d){r.addEventListener('click',function(){r.classList.toggle('open');d.classList.toggle('show')})})(ri,detail);
     wrap.appendChild(ri);wrap.appendChild(detail);
@@ -1438,13 +1446,12 @@ function buildStateList(){
   });
   for(var i=0;i<sorted.length;i++){
     var uf=sorted[i];
-    var d=D_UF[uf],isL=d.l>d.f;
-    var lP=pct(d.l,d.v),fP=pct(d.f,d.v),wp=isL?lP:fP;
+    var d=D_UF[uf],p=placar(d.l,d.f,d.v);
     var row=document.createElement('div');row.className='sr';
     row.innerHTML=
       '<div class="su">'+uf+'</div>'+
       '<div class="sb"><div style="width:'+pctCss(d.l,d.v)+'%;background:var(--lula)"></div><div style="width:'+pctCss(d.f,d.v)+'%;background:var(--flavio)"></div></div>'+
-      '<div class="sp" style="color:'+(isL?'var(--cor-candidato-lula-texto)':'var(--cor-candidato-flavio-texto)')+'">'+(isL?'Lula ':'Flávio ')+wp+'%</div>';
+      '<div class="sp" style="color:'+p.cor+'">'+p.nome+' '+p.maior+'%</div>';
     (function(u){row.addEventListener('click',function(){
       if (stateLayer) {
         stateLayer.eachLayer(function(layer){
@@ -1472,9 +1479,8 @@ buildStateList();
   // Add states
   for (var uf in D_UF) {
     if (uf === 'ZZ') continue;
-    var d = D_UF[uf], isL = d.l > d.f;
-    var wp = isL ? pct(d.l, d.v) : pct(d.f, d.v);
-    index.push({name: NM[uf]||uf, uf: uf, type: 'estado', pct: wp, isL: isL});
+    var d = D_UF[uf];
+    index.push({name: NM[uf]||uf, uf: uf, type: 'estado', placar: placar(d.l, d.f, d.v)});
   }
 
   function buildMunIndex() {
@@ -1484,9 +1490,7 @@ buildStateList();
       if (!p.d || !p.n) return;
       var lula = p.d[2], flavio = p.d[3], total = lula + flavio;
       if (total === 0) return;
-      var isL = lula > flavio;
-      var wp = isL ? pct(lula, total) : pct(flavio, total);
-      index.push({name: p.n, uf: p.u, type: 'municipio', pct: wp, isL: isL, layer: layer, p: p});
+      index.push({name: p.n, uf: p.u, type: 'municipio', placar: placar(lula, flavio, total), layer: layer, p: p});
     });
   }
 
@@ -1506,15 +1510,15 @@ buildStateList();
         label = g.w + ' (' + g.wp + ')';
         col= corDoPartido(g.wp);
       } else {
-        label = m.pct + '%'; col= m.isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)';
+        label = m.placar.maior + '%'; col= m.placar.cor;
       }
     } else if (cargoMode === 'governador' && m.type === 'municipio') {
       var r = m.p && govDoMun(m.p);
       label = r ? r.a.nome + ' (' + r.a.partido + ') ' + pct(r.a.votos, r.validos) + '%' : 'Sem dado';
       col= r ? corDoPartido(r.a.partido) : 'var(--muted)';
     } else {
-      label = (m.isL ? 'Lula ' : 'Flávio ') + m.pct + '%';
-      col= m.isL ? 'var(--cor-candidato-lula-texto)' : 'var(--cor-candidato-flavio-texto)';
+      label = m.placar.nome + ' ' + m.placar.maior + '%';
+      col= m.placar.cor;
     }
 
     return '<div class="sr-item" data-i="' + i + '">' +
@@ -1630,9 +1634,7 @@ buildStateList();
       if (!p.d || !p.n) continue;
       var lula = p.d[2], flavio = p.d[3], total = lula + flavio;
       if (total === 0) continue;
-      var isL = lula > flavio;
-      var wp = isL ? pct(lula, total) : pct(flavio, total);
-      index.push({name: p.n, uf: p.u, type: 'municipio', pct: wp, isL: isL, munCode: p.c, munData: p.d, p: p});
+      index.push({name: p.n, uf: p.u, type: 'municipio', placar: placar(lula, flavio, total), munCode: p.c, munData: p.d, p: p});
     }
     // numa nova tentativa a camada pode já estar pronta
     if (munLayer) window._onMunReady();

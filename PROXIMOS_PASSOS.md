@@ -46,7 +46,8 @@
 - [x] Exterior por país (Portugal e América Latina corrigidos, países conferidos com os boletins): PR 18 com merge e conferido no ar em 26/12/2026.
 - [x] Governadores, 2022, abstenção desde 2006 e pesquisas da página do 2º turno conferidos com fontes (`fix/numeros-2t-fontes`): PR 19 com merge e conferido no ar em 26/12/2026. Referências em `scripts/referencias_2t.json`.
 - [ ] Pesquisa DataTrends: confirmar as faixas de 35 a 44 e de 45 a 59 anos e os números por renda no relatório do instituto (PDF no Poder360).
-- [ ] Linha do tempo, jurídico, economia e vagas no STF do 2º turno conferidos nas fontes em 26/12/2026 (`fix/linha-do-tempo-2t`). Falta o merge, que é do André. A tabela com situação e link de cada afirmação está no corpo do PR.
+- [ ] Mapa: quase empate mostra as casas que faltam (região Norte, 50,01% a 49,99%) e empate aparece como "Empate" (Marquinho, PR). Na branch `fix/mapa-quase-empate`; falta o merge, que é do André.
+- [x] Linha do tempo, jurídico, economia e vagas no STF do 2º turno conferidos nas fontes: PR 20 com merge em 26/12/2026. A tabela com situação e link de cada afirmação está no corpo do PR.
 - [ ] Ação de Flávio no TSE contra a chapa eleita: aberta em 22/12/2026, com cinco dias para a defesa. Atualizar a seção jurídica e a data do trecho quando houver novidade. A indicação ao STF, a dívida bruta e as tarifas dos EUA também mudam com o tempo.
 - [ ] Sem fonte aberta: se houve pedido formal de anulação da eleição, a hora do discurso de Lula e o cancelamento formal do debate de 15/10 (a página não afirma nenhum dos três).
 - [x] CSP completa: o `server.js` manda a política de `csp.js` e as travas não têm exceção (lote 5, onda 3, PR da onda 3). Decisão em `docs/adr/001-csp.md`.
