@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const { politica, texto } = require('../csp');
-const { PUBLIC, ler, scriptDaPagina } = require('./pagina');
+const { PUBLIC, ler } = require('./pagina');
 
 test('a CSP não aceita script embutido, eval nem objeto', () => {
   assert.ok(!politica['script-src'].includes("'unsafe-inline'"), "tire 'unsafe-inline' de script-src: mova o script para um .js");
@@ -12,11 +12,9 @@ test('a CSP não aceita script embutido, eval nem objeto', () => {
   assert.match(texto, /(^|; )script-src 'self' https:\/\/unpkg\.com(;|$)/);
 });
 
-// ---------------------------------------------------------------- travas das páginas migradas
+// ---------------------------------------------------------------- travas das páginas
 
 const SITE = 'https://1e2turnos.up.railway.app/';
-// Migradas antes da onda 2 e ainda sem as tags de busca no <head>. A onda 2 tira daqui.
-const PENDENTES_DE_HEAD = [];
 
 // As marcas escritas no HTML, sem os comentários e sem o conteúdo dos scripts.
 function marcas(html) {
@@ -29,18 +27,24 @@ function marcas(html) {
   }));
 }
 
-// Mesma regra do migrada() de scripts/testar_tela.py.
-const migrada = (lista) => !lista.some((m) =>
-  (m.tag === 'script' && !('src' in m.a)) || Object.keys(m.a).some((n) => n.startsWith('on')));
+const PAGINAS = fs.readdirSync(PUBLIC).filter((f) => f.endsWith('.html'))
+  .map((pagina) => ({ pagina, html: ler(pagina), lista: marcas(ler(pagina)) }));
 
-const MIGRADAS = fs.readdirSync(PUBLIC).filter((f) => f.endsWith('.html'))
-  .map((pagina) => ({ pagina, html: ler(pagina), lista: marcas(ler(pagina)) }))
-  .filter((p) => migrada(p.lista));
+test('nenhuma página, nem o painel, tem script embutido ou atributo on...=', () => {
+  const painel = ['admin.html', 'admin-login.html']
+    .map((pagina) => ({ pagina, lista: marcas(fs.readFileSync(path.join(PUBLIC, '..', pagina), 'utf8')) }));
+  assert.ok(PAGINAS.length >= 6, 'não achei as páginas de public/');
+  for (const { pagina, lista } of [...PAGINAS, ...painel]) {
+    for (const { tag, a } of lista) {
+      assert.ok(tag !== 'script' || 'src' in a, `${pagina}: <script> embutido, que a CSP bloqueia: mova o código para um .js`);
+      const evento = Object.keys(a).find((n) => n.startsWith('on'));
+      assert.ok(!evento, `${pagina}: <${tag} ${evento}=…>, que a CSP bloqueia: use addEventListener no .js da página`);
+    }
+  }
+});
 
-test('página migrada tem descrição, imagem de compartilhamento e endereço canônico', () => {
-  for (const { pagina, lista } of MIGRADAS) {
-    // página com js/pagina-<nome>.js passou pela onda 2 e não pode ficar na lista de pendentes
-    if (!scriptDaPagina(pagina) && PENDENTES_DE_HEAD.includes(pagina)) continue;
+test('toda página pública tem descrição, imagem de compartilhamento e endereço canônico', () => {
+  for (const { pagina, lista } of PAGINAS) {
     const meta = (chave, valor) => (lista.find((m) => m.tag === 'meta' && m.a[chave] === valor)?.a.content || '').trim();
     assert.ok(meta('name', 'description'), `${pagina}: falta <meta name="description" content="…">`);
     for (const p of ['og:title', 'og:description', 'og:image']) assert.ok(meta('property', p), `${pagina}: falta <meta property="${p}">`);
@@ -52,8 +56,8 @@ test('página migrada tem descrição, imagem de compartilhamento e endereço ca
   }
 });
 
-test('em página migrada, toda tabela tem legenda e toda imagem tem alt', () => {
-  for (const { pagina, html, lista } of MIGRADAS) {
+test('em toda página pública, toda tabela tem legenda e toda imagem tem alt', () => {
+  for (const { pagina, html, lista } of PAGINAS) {
     for (const [tabela] of html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<table\b[\s\S]*?<\/table>/gi)) {
       assert.match(tabela, /<caption\b/i, `${pagina}: <table> sem <caption> (pode ser class="so-leitor")`);
     }

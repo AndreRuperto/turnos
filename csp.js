@@ -1,5 +1,5 @@
 // Política de segurança de conteúdo (CSP) do site, num lugar só.
-// Quem usa: scripts/testar_tela.py (roda `node csp.js`) e, na onda 3 do lote 5, o server.js.
+// Quem usa: o server.js (manda em toda resposta) e o scripts/testar_tela.py (roda `node csp.js`). Decisão em docs/adr/001-csp.md.
 // style-src fica com 'unsafe-inline' porque há estilos montados em texto pelas páginas (ver o plano do lote 5).
 const politica = {
   'default-src': ["'self'"],

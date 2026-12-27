@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { subirApp } = require('./apoio');
+const csp = require('../csp');
 
 const RAIZ = path.join(__dirname, '..');
 const ROTAS_DO_PAINEL = ['summary', 'referrers', 'utm', 'devices', 'pages', 'scroll', 'clicks', 'sections', 'live'];
@@ -80,8 +81,7 @@ test('o script do login sai sem cookie e o do painel só com ele', async () => {
   assert.equal(painel.status, 200);
   assert.match(painel.headers.get('content-type'), /javascript/);
   assert.equal(painel.headers.get('cache-control'), 'no-store');
-  assert.doesNotMatch((await painel.text()).replace(/^\s*\/\/.*$/gm, ''), /innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment/,
-    'dado do banco entra no painel só pela função el(), como texto');
+  assert.match(await painel.text(), /function makeBars/);
   for (const rota of ['/painel.js', '/login.js', '/admin.html', '/admin-login.html']) {
     assert.equal((await s.pedir(rota)).status, 404, rota);
   }
@@ -140,8 +140,20 @@ test('cabeçalhos básicos presentes e sem x-powered-by', async () => {
   assert.equal(headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
 });
 
+test('toda resposta manda a CSP de csp.js, sem script embutido nem eval', async () => {
+  // página, arquivo, painel, login, API, evento, redirecionamento, pasta e 404
+  for (const rota of ['/', '/mapa.html', '/css/shared.css', '/admin', '/admin/login', '/admin/api/summary', '/css', '/nao-existe', '/admin/nao-existe']) {
+    assert.equal((await s.pedir(rota)).headers.get('content-security-policy'), csp.texto, rota);
+  }
+  assert.equal((await s.enviar('/api/event', '{json quebrado')).headers.get('content-security-policy'), csp.texto, 'erro no evento');
+  const script = csp.texto.split('; ').find(d => d.startsWith('script-src '));
+  assert.ok(script, 'falta script-src na política');
+  assert.doesNotMatch(script, /'unsafe-inline'|'unsafe-eval'/);
+});
+
 test('o painel não monta HTML a partir de texto', () => {
-  const codigo = fs.readFileSync(path.join(RAIZ, 'admin.html'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+  const codigo = fs.readFileSync(path.join(RAIZ, 'admin', 'painel.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+  assert.match(codigo, /function el\(/, 'o script do painel mudou de lugar: aponte este teste para ele');
   assert.doesNotMatch(codigo, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment/,
     'dado do banco entra no painel só pela função el(), como texto');
 });
