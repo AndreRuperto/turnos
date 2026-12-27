@@ -1,0 +1,39 @@
+{
+  "_sobre": "Senadores eleitos que faltam no public/data/politicos.json (votos e percentual divulgados na apuração) e votos sem julgamento final. O conferir_numeros.py usa isto para conferir a lista SEN do index. Consultados em 27/12/2026.",
+  "eleitos": {
+    "AC": {
+      "nome": "Mara Rocha",
+      "votos": 157104,
+      "pct": 17.95,
+      "fonte": "https://sbtnews.sbt.com.br/eleicoes/2026/senador/ac"
+    },
+    "AP": {
+      "nome": "Lucas Barreto",
+      "votos": 213948,
+      "pct": 24.22,
+      "fonte": "https://sbtnews.sbt.com.br/eleicoes/2026/senador/ap"
+    },
+    "ES": {
+      "nome": "Evair de Melo",
+      "votos": 982978,
+      "pct": 24.39,
+      "fonte": "https://sbtnews.sbt.com.br/eleicoes/2026/senador/es"
+    },
+    "RS": {
+      "nome": "Sanderson",
+      "votos": 3453316,
+      "pct": 30.11,
+      "fonte": "https://www.jornaldocomercio.com/politica/2026/10/1265682-sanderson-e-van-hattem-sao-eleitos-ao-senado-com-diferenca-de-42-mil-votos.html"
+    }
+  },
+  "registro_negado": {
+    "AC": {
+      "nome": "Gladson Camelí",
+      "votos": 145244,
+      "fontes": [
+        "https://sbtnews.sbt.com.br/eleicoes/2026/senador/ac",
+        "https://oriobranco.net/tse-encerra-recurso-de-gladson-cameli-sobre-candidatura-ao-senado-sem-analisar-defesa"
+      ]
+    }
+  }
+}

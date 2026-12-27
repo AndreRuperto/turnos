@@ -1657,16 +1657,6 @@
    "comp_2t": 6487
   },
   {
-   "cd": "02054",
-   "nome": "ATALAIA DO NORTE",
-   "uf": "am",
-   "margin_1t": -45.81,
-   "margin_2t": -55.63,
-   "swing": -9.82,
-   "comp_1t": 6965,
-   "comp_2t": 7043
-  },
-  {
    "cd": "58190",
    "nome": "CAMPOS DOS GOYTACAZES",
    "uf": "rj",
@@ -1675,6 +1665,16 @@
    "swing": -9.82,
    "comp_1t": 290458,
    "comp_2t": 286560
+  },
+  {
+   "cd": "02054",
+   "nome": "ATALAIA DO NORTE",
+   "uf": "am",
+   "margin_1t": -45.81,
+   "margin_2t": -55.63,
+   "swing": -9.82,
+   "comp_1t": 6965,
+   "comp_2t": 7043
   },
   {
    "cd": "27090",
@@ -1717,16 +1717,6 @@
    "comp_2t": 2209
   },
   {
-   "cd": "41840",
-   "nome": "CATAS ALTAS",
-   "uf": "mg",
-   "margin_1t": -6.64,
-   "margin_2t": -16.32,
-   "swing": -9.69,
-   "comp_1t": 4007,
-   "comp_2t": 4192
-  },
-  {
    "cd": "11479",
    "nome": "PALMEIRA DO PIAUÍ",
    "uf": "pi",
@@ -1735,6 +1725,16 @@
    "swing": -9.69,
    "comp_1t": 4131,
    "comp_2t": 4023
+  },
+  {
+   "cd": "41840",
+   "nome": "CATAS ALTAS",
+   "uf": "mg",
+   "margin_1t": -6.64,
+   "margin_2t": -16.32,
+   "swing": -9.69,
+   "comp_1t": 4007,
+   "comp_2t": 4192
   },
   {
    "cd": "66575",
@@ -1767,54 +1767,34 @@
    "comp_2t": 14785
   },
   {
-   "cd": "74560",
-   "nome": "MERCEDES",
-   "uf": "pr",
-   "margin_1t": 67.02,
-   "margin_2t": 68.69,
-   "swing": 1.67,
-   "comp_1t": 4258,
-   "comp_2t": 4343
+   "cd": "87904",
+   "nome": "SÉRIO",
+   "uf": "rs",
+   "margin_1t": 30.82,
+   "margin_2t": 33.18,
+   "swing": 2.36,
+   "comp_1t": 1715,
+   "comp_2t": 1747
   },
   {
-   "cd": "93505",
-   "nome": "VILA PROPÍCIO",
-   "uf": "go",
-   "margin_1t": 8.96,
-   "margin_2t": 10.98,
-   "swing": 2.02,
-   "comp_1t": 4696,
-   "comp_2t": 4630
+   "cd": "85863",
+   "nome": "VISTA ALEGRE DO PRATA",
+   "uf": "rs",
+   "margin_1t": 58.82,
+   "margin_2t": 61.17,
+   "swing": 2.36,
+   "comp_1t": 1396,
+   "comp_2t": 1434
   },
   {
-   "cd": "94919",
-   "nome": "NOVA AMÉRICA",
-   "uf": "go",
-   "margin_1t": 18.42,
-   "margin_2t": 20.55,
-   "swing": 2.13,
-   "comp_1t": 2298,
-   "comp_2t": 2231
-  },
-  {
-   "cd": "08400",
-   "nome": "SÃO PEDRO DOS CRENTES",
-   "uf": "ma",
-   "margin_1t": 33.72,
-   "margin_2t": 35.86,
-   "swing": 2.14,
-   "comp_1t": 3900,
-   "comp_2t": 3866
-  },
-  {
-   "cd": "11258",
-   "nome": "MIGUEL LEÃO",
-   "uf": "pi",
-   "margin_1t": -31.18,
-   "margin_2t": -28.82,
-   "swing": 2.35,
-   "comp_1t": 1630,
-   "comp_2t": 1455
+   "cd": "87084",
+   "nome": "MONTE BELO DO SUL",
+   "uf": "rs",
+   "margin_1t": 71.3,
+   "margin_2t": 73.66,
+   "swing": 2.37,
+   "comp_1t": 2573,
+   "comp_2t": 2626
   },
   {
    "cd": "83410",
@@ -1825,6 +1805,26 @@
    "swing": 2.39,
    "comp_1t": 6674,
    "comp_2t": 6795
+  },
+  {
+   "cd": "86380",
+   "nome": "BARRA DO RIO AZUL",
+   "uf": "rs",
+   "margin_1t": 25.17,
+   "margin_2t": 27.57,
+   "swing": 2.4,
+   "comp_1t": 1569,
+   "comp_2t": 1560
+  },
+  {
+   "cd": "87645",
+   "nome": "SANTO ANTÔNIO DO PALMA",
+   "uf": "rs",
+   "margin_1t": 32.66,
+   "margin_2t": 35.09,
+   "swing": 2.43,
+   "comp_1t": 1761,
+   "comp_2t": 1788
   },
   {
    "cd": "85383",
@@ -1977,16 +1977,6 @@
    "comp_2t": 4433
   },
   {
-   "cd": "96911",
-   "nome": "ADELÂNDIA",
-   "uf": "go",
-   "margin_1t": 39.24,
-   "margin_2t": 43.64,
-   "swing": 4.4,
-   "comp_1t": 2362,
-   "comp_2t": 2363
-  },
-  {
    "cd": "86126",
    "nome": "POÇO DAS ANTAS",
    "uf": "rs",
@@ -1995,6 +1985,16 @@
    "swing": 4.4,
    "comp_1t": 1727,
    "comp_2t": 1762
+  },
+  {
+   "cd": "96911",
+   "nome": "ADELÂNDIA",
+   "uf": "go",
+   "margin_1t": 39.24,
+   "margin_2t": 43.64,
+   "swing": 4.4,
+   "comp_1t": 2362,
+   "comp_2t": 2363
   },
   {
    "cd": "85820",
