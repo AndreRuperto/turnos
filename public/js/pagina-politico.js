@@ -270,7 +270,7 @@ function renderPatrimonio(p){
   anos.sort(function(a,b){return a.ano-b.ano});
   window._patrimonioItens={};
 
-  var html='<div class="scroll"><table class="curta"><thead><tr>';
+  var html='<div class="scroll"><table class="curta"><caption class="so-leitor">Patrimônio declarado por ano</caption><thead><tr>';
   html+='<th><span class="so-leitor">Bens</span></th><th>Ano</th><th class="n">Valor declarado</th><th class="n">Variação</th>';
   html+='</tr></thead><tbody>';
 
@@ -289,7 +289,7 @@ function renderPatrimonio(p){
     if(hasItens)window._patrimonioItens[i]=a.itens;
     html+='<tr>';
     html+='<td>'+(hasItens?'<button class="abre" data-bens="'+i+'" aria-expanded="false" aria-label="Bens declarados em '+escH(String(a.ano))+': '+a.itens.length+'">▸</button>':'')+'</td>';
-    html+='<td><strong>'+escH(String(a.ano))+'</strong></td>';
+    html+='<th scope="row"><strong>'+escH(String(a.ano))+'</strong></th>';
     html+='<td class="n">'+fmtR(a.total)+'</td>';
     html+='<td class="n">'+varHtml+'</td>';
     html+='</tr>';
@@ -313,9 +313,9 @@ function renderCandidaturas(p){
 
   var sorted=p.candidaturas.slice().sort(function(a,b){return (a.ano||0)-(b.ano||0)});
 
-  var html='<div class="scroll"><table class="curta"><thead><tr><th>Ano</th><th>Cargo</th><th>Partido</th><th>Resultado</th></tr></thead><tbody>';
+  var html='<div class="scroll"><table class="curta"><caption class="so-leitor">Candidaturas por ano</caption><thead><tr><th>Ano</th><th>Cargo</th><th>Partido</th><th>Resultado</th></tr></thead><tbody>';
   sorted.forEach(function(c){
-    html+='<tr><td><strong>'+escH(String(c.ano||''))+'</strong></td><td>'+escH(c.cargo||'')+(c.estado?' ('+escH(c.estado)+')':'')+'</td><td>'+escH(c.partido||'')+'</td><td>'+escH(c.resultado||'sem dado')+'</td></tr>';
+    html+='<tr><th scope="row"><strong>'+escH(String(c.ano||''))+'</strong></th><td>'+escH(c.cargo||'')+(c.estado?' ('+escH(c.estado)+')':'')+'</td><td>'+escH(c.partido||'')+'</td><td>'+escH(c.resultado||'sem dado')+'</td></tr>';
   });
   html+='</tbody></table></div>';
   el.innerHTML=html;
