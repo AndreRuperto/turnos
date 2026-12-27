@@ -47,10 +47,28 @@ function icTexto(e){
 }
 var D=null;
 var TRANSF=null;
-fetch('data/turnos_data.json').then(function(r){return r.json()}).then(function(d){D=comExterior(d);renderAll()}).catch(function(){
-  document.getElementById('stats-grid').innerHTML='<div class="card" style="grid-column:1/-1"><div class="num">Dados não encontrados</div><div class="lbl">Execute: python build_turnos.py e copie turnos_data.json para data/</div></div>';
-});
-fetch('data/transferencia.json').then(function(r){return r.json()}).then(function(d){TRANSF=d;if(D){renderMigracao();renderTransferencia()}}).catch(function(){});
+// Sem os boletins, o aviso entra no começo do resumo; sem a estimativa, no lugar das barras dela.
+function lerJson(url){return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function carregarDados(){
+  lerJson('data/turnos_data.json').then(function(d){
+    document.getElementById('aviso-dados').hidden=true;
+    D=comExterior(d);renderAll();
+  }).catch(function(){
+    var alvo=document.getElementById('aviso-dados');
+    alvo.hidden=false;
+    avisarFalha(alvo,'Os resultados dos boletins',carregarDados);
+  });
+}
+function carregarTransferencia(){
+  lerJson('data/transferencia.json').then(function(d){
+    TRANSF=d;
+    if(D){renderMigracao();renderTransferencia()}
+  }).catch(function(){
+    avisarFalha(document.getElementById('transf-bars'),'A estimativa de transferência',carregarTransferencia);
+  });
+}
+carregarDados();
+carregarTransferencia();
 
 function renderAll(){
   renderStats();
