@@ -369,6 +369,16 @@ app.get('/admin/login', (req, res) => {
   res.sendFile(path.join(__dirname, 'admin-login.html'), { cacheControl: false });
 });
 
+// Os scripts das duas páginas, fora de public/ e do HTML (a CSP proíbe script embutido).
+app.get('/admin/painel.js', requireAdmin, (req, res) => {
+  res.sendFile(path.join(__dirname, 'admin', 'painel.js'), { cacheControl: false });
+});
+
+// Aberta: a tela de login precisa dela antes de entrar.
+app.get('/admin/login.js', (req, res) => {
+  res.sendFile(path.join(__dirname, 'admin', 'login.js'), { cacheControl: false });
+});
+
 // --- Static files (must be last) ---
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: PRODUCAO ? '1h' : 0 }));
 
