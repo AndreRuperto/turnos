@@ -21,7 +21,6 @@
 <link rel="stylesheet" href="css/boletim.css">
 <style>
 /* nome da linha em th: mesma foto, mesma borda e mesma letra das células */
-tbody tr:last-child>th{border-bottom:0}
 tbody th.n{font-family:var(--fonte-dados);font-weight:var(--tipo-dado-font-weight);font-size:14px}
 tbody th:has(>.cand-photo){padding-left:44px;vertical-align:middle}
 tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
@@ -32,9 +31,12 @@ header .apuracao h2{border:0;padding:0;font-size:20px}
 header .apuracao+.sub{margin-top:var(--espaco-4)}
 @media(max-width:700px){header .apuracao h2{grid-column:2}}
 
-/* os quatro números do resumo: linhas do boletim, sem caixa, em duas colunas até 800 px */
+/* os quatro números do resumo: o número em cima do rótulo, em duas colunas até 800 px */
 .destaques{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--espaco-6)}
-.destaques .card{padding:var(--espaco-3) 0;border:0;border-top:1px solid var(--cor-borda-forte)}
+.destaques>div{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:var(--espaco-1);padding-block:var(--espaco-3);border-top:1px solid var(--cor-borda-forte)}
+.destaques dt{flex:none;max-width:100%;font-size:var(--tipo-margem-font-size)}
+.destaques dt::after{display:none}
+.destaques dd{max-width:100%;font-family:var(--fonte-titulo);font-stretch:75%;font-size:30px;font-weight:var(--tipo-titulo-font-weight);line-height:1.1;text-align:left;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:800px){.destaques{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--espaco-4)}}
 
 /* cartograma: a letra do vencedor, para não depender da cor. Igual nos dois temas, como o mapa */
@@ -79,12 +81,12 @@ b.venc{display:inline-block;min-width:16px;margin-right:var(--espaco-1);color:va
   <h2>Resumo</h2>
   <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Boletins de urna e imprensa</dd></div></dl>
   <p>Flávio Bolsonaro (PL) e Lula (PT) disputam o 2º turno para presidente em 25 de outubro.</p>
-  <div class="grid destaques">
-    <div class="card"><div class="num">21</div><div class="lbl">Governadores eleitos no 1º turno. As outras 6 UFs (5 estados e o DF) vão ao 2º turno</div></div>
-    <div class="card"><div class="num">19</div><div class="lbl">Senadores do PL eleitos, das 54 vagas em disputa</div></div>
-    <div class="card"><div class="num">121</div><div class="lbl">Deputados federais do PL, a maior bancada da Câmara</div></div>
-    <div class="card"><div class="num">21,08%</div><div class="lbl">Abstenção (comparecimento de 78,92%)</div></div>
-  </div>
+  <dl class="linhas-boletim destaques">
+    <div><dt>Governadores eleitos no 1º turno. As outras 6 UFs (5 estados e o DF) vão ao 2º turno</dt><dd>21</dd></div>
+    <div><dt>Senadores do PL eleitos, das 54 vagas em disputa</dt><dd>19</dd></div>
+    <div><dt>Deputados federais do PL, a maior bancada da Câmara</dt><dd>121</dd></div>
+    <div><dt>Abstenção (comparecimento de 78,92%)</dt><dd>21,08%</dd></div>
+  </dl>
 </section>
 
 <section id="presidente">
