@@ -125,6 +125,12 @@ class Conferidor:
         self.txt, self.scripts = {}, {}
         for a in ("index.html", "2turno.html", "mapa.html", "analise.html"):
             self.txt[a] = (pasta / a).read_text(encoding="utf-8")
+            # As linhas de boletim (<div><dt>rótulo</dt><dd>número</dd></div>) e o <th scope="row"> são lidos
+            # no formato antigo (cartão de número e <td>), para as regras abaixo valerem nos dois.
+            self.txt[a] = re.sub(r'<div><dt>([^<]*)</dt><dd(?: class="([lf])")?>([^<]*)</dd></div>',
+                                 lambda m: f'<div class="num{" " + m[2] if m[2] else ""}">{m[3]}</div><div class="lbl">{m[1]}</div>',
+                                 self.txt[a])
+            self.txt[a] = re.sub(r'<th scope="row">([^<]*)</th>', r'<td>\1</td>', self.txt[a])
             js = f"js/pagina-{Path(a).stem}.js"
             if (pasta / js).is_file():
                 # posição onde o script começa no texto juntado, para apontar o arquivo e a linha certos

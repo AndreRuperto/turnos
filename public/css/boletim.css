@@ -203,6 +203,7 @@ td>.sem-dado{position:sticky;left:var(--espaco-3);width:min(100%,calc(100vw - 2*
   var(--surface)}
 /* nome da linha em th scope="row": parece célula, não cabeçalho */
 tbody th{position:static;background:none;color:inherit;font-size:inherit;font-weight:inherit}
+tbody tr:last-child>th{border-bottom:0}
 @media(max-width:600px){
   .scroll :is(thead,tbody,tfoot)>tr>:first-child:not([colspan]){position:sticky;left:0;z-index:1;background-color:var(--surface);box-shadow:inset -1px 0 var(--line)}
   .scroll thead>tr>:first-child:not([colspan]){z-index:2;background-color:var(--bg)}
