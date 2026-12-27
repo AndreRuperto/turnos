@@ -785,13 +785,13 @@ function renderTransferencia(){
 
   // Regional tooltip on hover
   var regionTip=document.createElement('div');
-  regionTip.style.cssText='display:none;position:fixed;background:var(--surface);border:1px solid var(--line);padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:2000;font-size:13px;min-width:380px;pointer-events:none;white-space:nowrap';
+  regionTip.style.cssText='display:none;position:fixed;background:var(--surface);border:1px solid var(--line);padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:2000;font-size:13px;min-width:min(380px,calc(100vw - 20px));pointer-events:none;white-space:nowrap';
   document.body.appendChild(regionTip);
 
   var regionNames=['Norte','Nordeste','Centro-Oeste','Sudeste','Sul'];
 
   document.getElementById('transf-bars').addEventListener('mouseover',function(e){
-    var row=e.target.closest('.transf-row');
+    var row=e.target.closest('.fluxo');
     if(!row)return;
     var cand=row.dataset.cand;
     if(!cand||!byRegion)return;
@@ -802,7 +802,7 @@ function renderTransferencia(){
 
     var html='<div style="font-weight:700;margin-bottom:8px">'+
       (natD.name||cand)+' — por região</div>'+
-      '<table style="width:100%;border-collapse:collapse;font-size:12px"><caption class="visually-hidden">Estimativa por região</caption>'+
+      '<table style="width:100%;min-width:0;border-collapse:collapse;font-size:12px"><caption class="visually-hidden">Estimativa por região</caption>'+
       '<tr style="color:var(--muted)"><td style="padding:3px 6px">Região</td><td style="padding:3px 6px;text-align:right">→ Lula</td><td style="padding:3px 6px;text-align:right">→ Flávio</td><td style="padding:3px 6px;text-align:right">Municípios</td></tr>';
 
     regionNames.forEach(function(reg){
@@ -846,7 +846,7 @@ function renderTransferencia(){
   });
 
   document.getElementById('transf-bars').addEventListener('mouseout',function(e){
-    var row=e.target.closest('.transf-row');
+    var row=e.target.closest('.fluxo');
     if(!row||row.contains(e.relatedTarget))return;
     regionTip.style.display='none';
   });
