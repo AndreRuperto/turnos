@@ -148,7 +148,7 @@ O que o `turnos_data.json` contém:
 - `pres_1t`, `pres_2t`, `gov_1t`, `gov_2t`: por UF, com aptos, comparecimento, votos por número, brancos e nulos, sem o exterior.
 - `exterior`: os mesmos campos para presidente no exterior, por turno, e o número de cidades. A página de análise soma isso às UFs.
 - `depfed_partidos`: votos para deputado federal (nominais e de legenda) por partido, usando os 2 primeiros dígitos do número.
-- `migration` e `swings`: comparação entre turnos por município.
+- `migration` e `swings`: comparação entre turnos por município. `swings` tem os 30 municípios que mais foram para cada lado no país inteiro, sem limite por UF.
 
 O que o `mun_gov_geo.json` contém (refeito em 26/12/2026):
 - `cand`: por UF, número → nome e partido.
@@ -166,6 +166,10 @@ O que o `transferencia.json` contém: uma regressão ecológica por município, 
 
 `scripts/referencias_2t.json` guarda, com a fonte, o que a página do 2º turno cita de fora dos boletins de 2026: resultado de 2022,
 abstenção desde 2006, pesquisas (DataTrends, Quaest, Datafolha) e a bancada do PL na Câmara. O `conferir_numeros.py` compara a página com ele.
+A chave `pesquisas_2t` guarda as pesquisas do 2º turno da página de análise, sempre em votos válidos: a última de cada instituto e as 25 do gráfico, pela data de divulgação.
+
+`scripts/referencias_senado.json` guarda os 4 senadores eleitos que faltam no `politicos.json`. O percentual de senador é sobre os votos em todos os candidatos ao cargo na UF.
+Como cada eleitor deu dois votos, ele não diz quantos eleitores votaram na pessoa. No Acre, a base inclui os 145.244 votos de Gladson Camelí, que teve o registro negado, como nas páginas de apuração.
 
 ### Fotos dos candidatos
 

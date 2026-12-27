@@ -45,6 +45,9 @@
 - [x] Título do 1º turno e rodapés com o nome atual: PR 17 com merge e conferido no ar em 26/12/2026.
 - [x] Exterior por país (Portugal e América Latina corrigidos, países conferidos com os boletins): PR 18 com merge e conferido no ar em 26/12/2026.
 - [x] Governadores, 2022, abstenção desde 2006 e pesquisas da página do 2º turno conferidos com fontes (`fix/numeros-2t-fontes`): PR 19 com merge e conferido no ar em 26/12/2026. Referências em `scripts/referencias_2t.json`.
+- [ ] Senado, pesquisas e cidades que mais mudaram (`fix/senado-e-pesquisas`): percentuais dos 54 senadores refeitos, votos do Acre atualizados, gráfico de pesquisas só com votos válidos e os 30 municípios de cada lado sem o corte de 10 por UF. Falta a revisão e o merge do André, e conferir no ar.
+- [ ] Senado: conferir votos e percentuais no arquivo de resultados do TSE. Até aqui a conferência foi com a Agência Senado, a imprensa e o `politicos.json`.
+- [ ] Pesquisas do 1º turno da página de análise: guardar a fonte de cada uma. Só Datafolha, Quaest, AtlasIntel e CNT/MDA foram conferidas.
 - [ ] Pesquisa DataTrends: confirmar as faixas de 35 a 44 e de 45 a 59 anos e os números por renda no relatório do instituto (PDF no Poder360).
 - [x] Mapa: quase empate mostra as casas que faltam (região Norte, 50,01% a 49,99%) e empate aparece como "Empate" (Marquinho, PR). PR 24 com merge e conferido no ar em 26/12/2026.
 - [x] Linha do tempo, jurídico, economia e vagas no STF do 2º turno conferidos nas fontes: PR 20 com merge em 26/12/2026. A tabela com situação e link de cada afirmação está no corpo do PR.

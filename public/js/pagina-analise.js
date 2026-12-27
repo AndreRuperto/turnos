@@ -463,26 +463,41 @@ var POLLS={
       {nome:'CNT/MDA',data:'23-24/10',lula:49.3,flavio:50.7,margem:2.2,amostra:2032},
       {nome:'Futura Inteligência',data:'24/10',lula:49.9,flavio:50.1,margem:2.2,amostra:2000},
       {nome:'Nexus/BTG',data:'24/10',lula:49.5,flavio:50.5,margem:2.2,amostra:2000},
-      {nome:'Real Time Big Data',data:'15-19/10',lula:48.0,flavio:52.0,margem:2.0,amostra:2000},
-      {nome:'Gerp',data:'24/10',lula:48.0,flavio:52.0,margem:2.0,amostra:2400}
+      {nome:'Real Time Big Data',data:'19-22/10',lula:48.0,flavio:52.0,margem:2.0,amostra:2000},
+      {nome:'Gerp',data:'24/10',lula:48.0,flavio:52.0,margem:2.0,amostra:2400},
+      {nome:'Vox Brasil',data:'20-22/10',lula:50.6,flavio:49.4,margem:2.15,amostra:2100},
+      {nome:'Colectta',data:'23/10',lula:50.3,flavio:49.7,margem:2.0,amostra:3000},
+      {nome:'Ipespe',data:'20-22/10',lula:49.5,flavio:50.5,margem:2.6,amostra:1500},
+      {nome:'Veritá',data:'19-23/10',lula:48.44,flavio:51.56,margem:1.0,amostra:15554},
+      {nome:'PoderData',data:'19-21/10',lula:49.0,flavio:51.0,margem:1.6,amostra:4000}
     ],
-    // Todas as pesquisas em ordem cronológica (para gráfico)
+    // Votos válidos, pela data de divulgação (para gráfico). Fontes em scripts/referencias_2t.json.
     timeline:[
-      {data:'07/10',nome:'Quaest',lula:46.0},
-      {data:'09/10',nome:'AtlasIntel',lula:48.9},
+      {data:'08/10',nome:'PoderData',lula:47.0},
+      {data:'08/10',nome:'Datafolha',lula:48.0},
+      {data:'09/10',nome:'AtlasIntel',lula:47.2},
       {data:'14/10',nome:'Quaest',lula:49.0},
-      {data:'15/10',nome:'Datafolha',lula:47.0},
+      {data:'15/10',nome:'Datafolha',lula:49.0},
+      {data:'16/10',nome:'PoderData',lula:50.0},
+      {data:'18/10',nome:'Vox Brasil',lula:51.0},
       {data:'19/10',nome:'AtlasIntel',lula:48.9},
-      {data:'19/10',nome:'Real Time Big Data',lula:48.0},
+      {data:'19/10',nome:'PoderData',lula:48.0},
+      {data:'20/10',nome:'Real Time Big Data',lula:48.0},
       {data:'21/10',nome:'Quaest',lula:49.0},
-      {data:'22/10',nome:'Datafolha',lula:49.0},
-      {data:'23/10',nome:'AtlasIntel',lula:49.2},
+      {data:'22/10',nome:'PoderData',lula:49.0},
+      {data:'22/10',nome:'Datafolha',lula:50.0},
+      {data:'23/10',nome:'Real Time Big Data',lula:48.0},
+      {data:'23/10',nome:'Vox Brasil',lula:50.6},
+      {data:'23/10',nome:'Ipespe',lula:49.5},
+      {data:'24/10',nome:'AtlasIntel',lula:49.2},
       {data:'24/10',nome:'Datafolha',lula:49.0},
       {data:'24/10',nome:'Quaest',lula:49.0},
       {data:'24/10',nome:'CNT/MDA',lula:49.3},
       {data:'24/10',nome:'Futura',lula:49.9},
       {data:'24/10',nome:'Nexus/BTG',lula:49.5},
-      {data:'24/10',nome:'Gerp',lula:48.0}
+      {data:'24/10',nome:'Gerp',lula:48.0},
+      {data:'24/10',nome:'Veritá',lula:48.44},
+      {data:'24/10',nome:'Colectta',lula:50.3}
     ]
   },
   turno1:{
@@ -527,7 +542,7 @@ function renderPesquisas(){
   var erroMedio1t=(erros1t.reduce(function(a,b){return a+b},0)/erros1t.length).toFixed(1);
 
   document.getElementById('poll-summary').innerHTML=
-    '<div><dt>Institutos acertaram o vencedor do 2T</dt><dd>0 de '+t2.institutos.length+'</dd></div>'+
+    '<div><dt>Institutos acertaram o vencedor do 2T</dt><dd>'+acertaram2t+' de '+t2.institutos.length+'</dd></div>'+
     '<div><dt>Erro médio no 2º turno</dt><dd>'+erroMedio2t+' pp</dd></div>'+
     '<div><dt>Erro médio no 1º turno (Flávio)</dt><dd>'+erroMedio1t+' pp</dd></div>';
 

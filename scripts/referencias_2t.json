@@ -1,5 +1,5 @@
 {
-  "_sobre": "Dados de fora dos boletins de urna de 2026 que a página do 2º turno cita. O conferir_numeros.py compara a página com estes valores. Consultados em 26/12/2026.",
+  "_sobre": "Dados de fora dos boletins de urna de 2026 que as páginas do 2º turno e de análise citam. O conferir_numeros.py compara a página com estes valores. Consultados em 26/12/2026.",
   "presidente_2t_2022": {
     "lula": 60345999,
     "bolsonaro": 58206354,
@@ -55,6 +55,51 @@
   "datafolha": {
     "15/10": {"campo": "13 e 14/10/2026", "registro": "BR-00466/2026", "flavio_validos": 51, "lula_validos": 49,
       "fonte": "https://gazetamercantil.com/datafolha-flavio-bolsonaro-lula-segundo-turno-outubro-2026"}
+  },
+  "pesquisas_2t": {
+    "_sobre": "Votos válidos de Lula; os de Flávio são o que falta para 100. Página de análise. Consultadas em 27/12/2026.",
+    "ultimas": [
+      {"instituto": "Datafolha", "campo": "23-24/10", "lula": 49.0, "margem": 2.0, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"instituto": "Quaest", "campo": "23-24/10", "lula": 49.0, "margem": 2.0, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"instituto": "AtlasIntel", "campo": "18-23/10", "lula": 49.2, "margem": 1.0, "fonte": "https://www.revistaoeste.com/politica/atlasintel-flavio-tem-508-e-lula-492/"},
+      {"instituto": "CNT/MDA", "campo": "23-24/10", "lula": 49.3, "margem": 2.2, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"instituto": "Futura Inteligência", "campo": "24/10", "lula": 49.9, "margem": 2.2, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"instituto": "Nexus/BTG", "campo": "24/10", "lula": 49.5, "margem": 2.2, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"instituto": "Real Time Big Data", "campo": "19-22/10", "lula": 48.0, "margem": 2.0, "fonte": "https://www.oliberal.com/politica/real-time-big-data-flavio-tem-52-dos-votos-validos-contra-48-de-lula-em-empate-tecnico-1.1185719"},
+      {"instituto": "Gerp", "campo": "24/10", "lula": 48.0, "margem": 2.0, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"instituto": "Vox Brasil", "campo": "20-22/10", "lula": 50.6, "margem": 2.15, "fonte": "https://www.congressoemfoco.com.br/noticia/123540/vox-brasil-lula-tem-50-6-e-flavio-49-4-dos-votos-validos"},
+      {"instituto": "Colectta", "campo": "23/10", "lula": 50.3, "margem": 2.0, "fonte": "https://brazileconomy.com.br/mais-lidas/2026/10/lula-tem-503-dos-votos-validos-e-flavio-497-aponta-pesquisa-brazil-economycolectta/"},
+      {"instituto": "Ipespe", "campo": "20-22/10", "lula": 49.5, "margem": 2.6, "fonte": "https://eshoje.com.br/politica/2026/10/flavio-lula-2o-turno/"},
+      {"instituto": "Veritá", "campo": "19-23/10", "lula": 48.44, "margem": 1.0, "fonte": "https://midiamax.com.br/politica/2026/pesquisa-verita-traz-flavio-5156-votos-validos-2o-turno-lula-4844/"},
+      {"instituto": "PoderData", "campo": "19-21/10", "lula": 49.0, "margem": 1.6, "fonte": "https://www.correiodamanha.com.br/politica/2026/10/329095-poderdata-flavio-tem-51-lula-49-e-diferenca-cai-na-reta-final-do-segundo-turno.html"}
+    ],
+    "divulgadas": [
+      {"data": "08/10", "instituto": "PoderData", "lula": 47.0, "fonte": "https://sbtnews.sbt.com.br/noticia/politica/poder-data-aya-flavio-53-x-47-lula-em-votos-validos"},
+      {"data": "08/10", "instituto": "Datafolha", "lula": 48.0, "fonte": "https://www.cnnbrasil.com.br/eleicoes/datafolha-flavio-tem-52-dos-votos-validos-lula-48/"},
+      {"data": "09/10", "instituto": "AtlasIntel", "lula": 47.2, "fonte": "https://www.cnnbrasil.com.br/eleicoes/atlas-flavio-tem-528-dos-votos-validos-no-2o-turno-lula-472/"},
+      {"data": "14/10", "instituto": "Quaest", "lula": 49.0, "fonte": "https://mais.opovo.com.br/jornal/politica/2026/10/15/pesquisa-quaest-mostra-flavio-bolsonaro-com-51-e-lula-com-49-no-2-turno-em-votos-validos.html"},
+      {"data": "15/10", "instituto": "Datafolha", "lula": 49.0, "fonte": "https://gazetamercantil.com/datafolha-flavio-bolsonaro-lula-segundo-turno-outubro-2026"},
+      {"data": "16/10", "instituto": "PoderData", "lula": 50.0, "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/lula-e-flavio-bolsonaro-empatam-com-50-dos-votos-validos-aponta-poderdata-879447/"},
+      {"data": "18/10", "instituto": "Vox Brasil", "lula": 51.0, "fonte": "https://tribunadejundiai.com.br/politica/eleicoes-2026/pesquisa-vox-brasil-lula-flavio-bolsonaro-18-outubro-2026/"},
+      {"data": "19/10", "instituto": "AtlasIntel", "lula": 48.9, "fonte": "https://www.mixvale.com.br/2026/10/19/atlasintel-runoff-poll-puts-flavio-bolsonaro-at-51-1-of-valid-votes/"},
+      {"data": "19/10", "instituto": "PoderData", "lula": 48.0, "fonte": "https://sbtnews.sbt.com.br/noticia/eleicoes/poder-data-aya-flavio-tem-52-e-lula-48-no-segundo-turno"},
+      {"data": "20/10", "instituto": "Real Time Big Data", "lula": 48.0, "fonte": "https://www.oliberal.com/politica/real-time-big-data-flavio-tem-52-dos-votos-validos-e-lula-48-em-empate-tecnico-1.1184575"},
+      {"data": "21/10", "instituto": "Quaest", "lula": 49.0, "fonte": "https://www.correiodamanha.com.br/politica/2026/10/329651-quaest-flavio-tem-51-e-lula-49-dos-votos-validos.html"},
+      {"data": "22/10", "instituto": "PoderData", "lula": 49.0, "fonte": "https://www.correiodamanha.com.br/politica/2026/10/329095-poderdata-flavio-tem-51-lula-49-e-diferenca-cai-na-reta-final-do-segundo-turno.html"},
+      {"data": "22/10", "instituto": "Datafolha", "lula": 50.0, "fonte": "https://www.jornalopcao.com.br/ultimas-noticias/datafolha-lula-e-flavio-bolsonaro-empatam-com-50-dos-votos-validos-a-tres-dias-do-segundo-turno-881558/"},
+      {"data": "23/10", "instituto": "Real Time Big Data", "lula": 48.0, "fonte": "https://www.oliberal.com/politica/real-time-big-data-flavio-tem-52-dos-votos-validos-contra-48-de-lula-em-empate-tecnico-1.1185719"},
+      {"data": "23/10", "instituto": "Vox Brasil", "lula": 50.6, "fonte": "https://www.congressoemfoco.com.br/noticia/123540/vox-brasil-lula-tem-50-6-e-flavio-49-4-dos-votos-validos"},
+      {"data": "23/10", "instituto": "Ipespe", "lula": 49.5, "fonte": "https://eshoje.com.br/politica/2026/10/flavio-lula-2o-turno/"},
+      {"data": "24/10", "instituto": "AtlasIntel", "lula": 49.2, "fonte": "https://www.revistaoeste.com/politica/atlasintel-flavio-tem-508-e-lula-492/"},
+      {"data": "24/10", "instituto": "Datafolha", "lula": 49.0, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"data": "24/10", "instituto": "Quaest", "lula": 49.0, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"data": "24/10", "instituto": "CNT/MDA", "lula": 49.3, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"data": "24/10", "instituto": "Futura", "lula": 49.9, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"data": "24/10", "instituto": "Nexus/BTG", "lula": 49.5, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"data": "24/10", "instituto": "Gerp", "lula": 48.0, "fonte": "https://www.maisgoias.com.br/politica/dez-das-12-pesquisas-divulgadas-na-vespera-do-2o-turno-disseram-que-flavio-seria-eleito/"},
+      {"data": "24/10", "instituto": "Veritá", "lula": 48.44, "fonte": "https://midiamax.com.br/politica/2026/pesquisa-verita-traz-flavio-5156-votos-validos-2o-turno-lula-4844/"},
+      {"data": "24/10", "instituto": "Colectta", "lula": 50.3, "fonte": "https://brazileconomy.com.br/mais-lidas/2026/10/lula-tem-503-dos-votos-validos-e-flavio-497-aponta-pesquisa-brazil-economycolectta/"}
+    ]
   },
   "debates_2t": {
     "na_pagina": [["11", "Debate da Record não acontece"], ["18", "Primeiro debate: Band"], ["23", "Último debate: TV Globo"]],

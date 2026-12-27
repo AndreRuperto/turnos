@@ -10,7 +10,10 @@ Lê data/turnos_data.json e compara com index.html, 2turno.html e mapa.html:
     repositório, os votos) e as frases que citam cidades e municípios;
   - no 2turno.html, governadores e partidos contra os boletins; 2022, abstenção desde 2006,
     pesquisas e Câmara contra scripts/referencias_2t.json, que guarda a fonte de cada valor;
-  - data/mun_gov_geo.json: as somas dos municípios contra os totais de governador por UF.
+  - data/mun_gov_geo.json: as somas dos municípios contra os totais de governador por UF;
+  - senadores eleitos (SEN) contra data/politicos.json e scripts/referencias_senado.json;
+  - pesquisas do 2º turno da analise.html contra scripts/referencias_2t.json;
+  - a lista de municípios que mais mudaram contra o CSV por município, quando ele existe.
 
 Tolerância: 0,01 ponto em percentual e zero em contagem de votos. Número
 arredondado no texto ("10,38 milhões") tem que ser o arredondamento certo.
@@ -64,7 +67,8 @@ México,Nicarágua,Panamá,Paraguai,Peru,República Dominicana,Uruguai,Venezuela
 NAO_CONFERIDOS = [
     ("2turno.html", "DataTrends: faixas de 35 a 59 anos e renda, sem segunda fonte"),
     ("2turno.html", "linha do tempo, jurídico, economia e vagas no STF: textos lidos nas fontes em 26/12/2026; a trava só cobre debates, parcial das 19h24, diplomação e dívida"),
-    ("index.html", "Senado, Câmara e assembleias: não estão no turnos_data.json"),
+    ("index.html", "Câmara e assembleias: não estão no turnos_data.json"),
+    ("analise.html", "pesquisas do 1º turno: sem referência guardada"),
 ]
 # Governador, 1º turno: números cujos votos a Justiça Eleitoral anulou. Estão nos boletins, mas não
 # entram nos votos válidos do TSE. RJ: 10 é Garotinho, anulado em 08/10/2026 (conta refeita em 10/10).
@@ -736,9 +740,87 @@ class Conferidor:
         self.regra(a, "Tocantins nas ressalvas", r"Vicentinho Júnior teve ([\d.]+) votos e Profa Dorinha, ([\d.]+)",
                    *((v, "votos") for v in sorted(self.b.d["gov_2t"]["to"]["votos"].values(), reverse=True)))
 
+    def senado(self):
+        """index.html: votos e percentual dos 54 eleitos. Cada eleitor teve dois votos, e o percentual
+        é sobre os votos de todos os candidatos a senador na UF."""
+        a = "index.html"
+        fichas = json.loads((self.pasta / "data" / "politicos.json").read_text(encoding="utf-8"))
+        ref = json.loads((RAIZ / "scripts" / "referencias_senado.json").read_text(encoding="utf-8"))
+        eleitos = {}
+        for p in fichas.values():
+            if p["cargo"] == "senator" and p["resultado"]["situacao"].startswith("Eleito"):
+                eleitos.setdefault(p["estado"], []).append((p["resultado"]["votos"], p["resultado"]["pct"]))
+        for uf, p in ref["eleitos"].items():
+            eleitos.setdefault(uf, []).append((p["votos"], p["pct"]))
+        ini, corpo = self.bloco(a, "var SEN =", "];")
+        linhas = list(re.finditer(r"\['(\w\w)','[^']+','[^']+',([\d.]+),'[^']+','[^']+',([\d.]+),(\d+),(\d+)\]", corpo))
+        self.igual(a, "SEN, estados", sorted(m[1] for m in linhas), sorted(eleitos))
+        for m in linhas:
+            uf = m[1]
+            certos = sorted(eleitos.get(uf, []), reverse=True)
+            self.igual(a, f"SEN {uf}, número de eleitos", len(certos), 2)
+            for (votos, pct), gp, gv in zip(certos, (2, 3), (4, 5)):
+                self.compara(a, ini + m.start(gv), f"SEN {uf}, votos", m[gv], votos, "votos")
+                self.compara(a, ini + m.start(gp), f"SEN {uf}, percentual", m[gp], pct, "ponto")
+            # votos e percentual dos dois eleitos têm que dar o mesmo total de votos da UF
+            total = [int(m[gv]) / float(m[gp]) for gp, gv in ((2, 4), (3, 5))]
+            self.igual(a, f"SEN {uf}, os dois percentuais têm a mesma base", abs(total[0] / total[1] - 1) < 0.001, True)
+        ac, fora = sorted(eleitos["AC"], reverse=True), ref["registro_negado"]["AC"]["votos"]
+        base = max(v / (p / 100) for v, p in ac) - fora
+        self.regra(a, "Senado no Acre sem os votos do registro negado", r"Marcio Bittar teria ([\d,]+)% e Mara Rocha, ([\d,]+)%",
+                   *((100 * v / base, "pct") for v, _ in ac))
+
+    def pesquisas_2t(self):
+        """analise.html: tabela, gráfico e frase das pesquisas do 2º turno contra a referência."""
+        a, t = "analise.html", self.txt["analise.html"]
+        ref = json.loads((RAIZ / "scripts" / "referencias_2t.json").read_text(encoding="utf-8"))["pesquisas_2t"]
+        _, corpo = self.bloco(a, "turno2:{", "turno1:{")
+        tab = re.findall(r"\{nome:'([^']+)',data:'([^']+)',lula:([\d.]+),flavio:([\d.]+),margem:([\d.]+)", corpo)
+        self.igual(a, "pesquisas do 2º turno, última de cada instituto",
+                   [[n, d, float(lu), float(f), float(m)] for n, d, lu, f, m in tab],
+                   [[p["instituto"], p["campo"], p["lula"], round(100 - p["lula"], 2), p["margem"]] for p in ref["ultimas"]])
+        self.igual(a, "pesquisas do 2º turno, gráfico",
+                   [[d, n, float(v)] for d, n, v in re.findall(r"\{data:'([^']+)',nome:'([^']+)',lula:([\d.]+)\}", corpo)],
+                   [[p["data"], p["instituto"], p["lula"]] for p in ref["divulgadas"]])
+        dif = [2 * p["lula"] - 100 for p in ref["ultimas"]]
+        n, com_lula = len(dif), sum(d > 0 for d in dif)
+        empate = sum(abs(d) <= 2 * p["margem"] + 1e-9 for d, p in zip(dif, ref["ultimas"]))
+        self.regra(a, "frase das pesquisas", r"Dos (\d+) institutos reunidos aqui, (\d+) mostravam Flávio Bolsonaro à frente na última pesquisa e (\d+) mostravam Lula",
+                   (n, "votos"), (sum(d < 0 for d in dif), "votos"), (com_lula, "votos"))
+        self.regra(a, "frase do empate técnico", r"Em (\d+) dos (\d+), a diferença entre os dois cabia na margem", (empate, "votos"), (n, "votos"))
+        self.regra(a, "frase do gráfico das pesquisas", r"São (\d+) pesquisas nacionais de (\d+) institutos", (len(ref["divulgadas"]), "votos"), (n, "votos"))
+
+    def municipios_que_mudaram(self, caminho_csv):
+        """turnos_data.json: os 30 municípios de cada lado são os 30 do país, e não 10 por UF."""
+        lista = self.b.d["swings"]
+        self.igual("data/turnos_data.json", "swings, 30 de cada lado",
+                   [len(lista), lista == sorted(lista, key=lambda x: x["swing"])], [60, True])
+        if not caminho_csv or not caminho_csv.exists():
+            return
+        todos = []
+        with open(caminho_csv, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["uf"] == "ZZ":
+                    continue
+                margem = []
+                for turno in ("1t", "2t"):
+                    v = {k: int(r[k] or 0) for k in r if re.fullmatch(rf"v\d+_{turno}", k)}
+                    margem.append(100 * (v[f"v22_{turno}"] - v[f"v13_{turno}"]) / (sum(v.values()) or 1))
+                todos.append((round(margem[1] - margem[0], 2), r["uf"].lower(), r["cd_mun"]))
+        todos.sort()
+        # o empate no corte é desfeito pelo valor: só se compara a mudança, não o código
+        certo = [x[0] for x in todos[:30] + todos[-30:]]
+        self.igual("data/turnos_data.json", "swings, os maiores do país", [x["swing"] for x in lista], certo)
+        por_mun = {x[1:]: x[0] for x in todos}
+        self.igual("data/turnos_data.json", "swings, valor de cada município",
+                   [x["nome"] for x in lista if por_mun.get((x["uf"], x["cd"])) != x["swing"]], [])
+
     def rodar(self, caminho_csv):
         self.base_externa()
         self.analise()
+        self.senado()
+        self.pesquisas_2t()
+        self.municipios_que_mudaram(caminho_csv)
         self.votos_grandes()
         self.nacionais()
         self.exterior_por_pais(caminho_csv)

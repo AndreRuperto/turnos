@@ -60,8 +60,9 @@ def soma_uf(muns):
     return tot
 
 
-def compute_swings(mun_1t, mun_2t, uf, n=10):
-    """Igual ao build_turnos.py: municípios com maior mudança de margem 22-13."""
+def compute_swings(mun_1t, mun_2t, uf):
+    """Mudança da margem 22-13 em cada município da UF. O corte é feito em main(), no país inteiro:
+    cortar por UF antes tirava municípios do RS, que tem 15 entre os 30 maiores."""
     swings = []
     for cd in mun_1t:
         if cd not in mun_2t:
@@ -75,8 +76,7 @@ def compute_swings(mun_1t, mun_2t, uf, n=10):
         swings.append({"cd": cd, "nome": m1["nome"], "uf": uf,
                        "margin_1t": round(margin_1t, 2), "margin_2t": round(margin_2t, 2),
                        "swing": round(margin_2t - margin_1t, 2), "comp_1t": m1["comp"], "comp_2t": m2["comp"]})
-    swings.sort(key=lambda x: x["swing"])
-    return swings[:n] + swings[-n:]
+    return swings
 
 
 def reordena(novo, velho):
