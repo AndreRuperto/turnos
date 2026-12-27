@@ -278,7 +278,7 @@ function renderPatrimonio(p){
     var hasItens=a.itens&&a.itens.length>0;
     if(hasItens)window._patrimonioItens[i]=a.itens;
     html+='<tr>';
-    html+='<td>'+(hasItens?'<button class="abre" onclick="toggleBens(this,'+i+')" aria-expanded="false" aria-label="Bens declarados em '+escH(String(a.ano))+': '+a.itens.length+'">▸</button>':'')+'</td>';
+    html+='<td>'+(hasItens?'<button class="abre" data-bens="'+i+'" aria-expanded="false" aria-label="Bens declarados em '+escH(String(a.ano))+': '+a.itens.length+'">▸</button>':'')+'</td>';
     html+='<td><strong>'+escH(String(a.ano))+'</strong></td>';
     html+='<td class="n">'+fmtR(a.total)+'</td>';
     html+='<td class="n">'+varHtml+'</td>';
@@ -288,6 +288,11 @@ function renderPatrimonio(p){
   html+='</tbody></table></div>';
   el.innerHTML=html;
 }
+
+document.getElementById('patrimonioContent').addEventListener('click',function(e){
+  var btn=e.target.closest('button[data-bens]');
+  if(btn)toggleBens(btn,btn.dataset.bens);
+});
 
 function renderCandidaturas(p){
   var el=document.getElementById('candidaturasContent');
