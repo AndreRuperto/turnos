@@ -190,7 +190,9 @@ def testar(nav, base, largura, tema, fotos, violacoes):
         if js("document.activeElement.matches('summary')"):
             pg.keyboard.press("Enter")
             abertos += e.evaluate("e=>e.parentNode.open && e.parentNode.querySelector('p').checkVisibility()")
-    total = js(r"(document.documentElement.innerHTML.match(/var PHASES=[\s\S]*?\n\];/)||[''])[0].split(/\n\['/).length - 1")
+    # a lista dos eventos pode estar na página ou no js/pagina-2turno.js dela
+    total = js(r"""(async()=>{const s=await fetch('js/pagina-2turno.js').then(r=>r.ok?r.text():'').catch(()=>'');
+        return ((document.documentElement.innerHTML+s).match(/var PHASES=[\s\S]*?\n\];/)||[''])[0].split(/\n\['/).length-1})()""")
     ok(total > 0 and evs.count() == total and abertos == total, "eventos que abrem pelo teclado", f"{abertos} de {evs.count()}")
     tabs = js("document.querySelectorAll('table:has(th.sort)').length")
     ordenadas = 0
