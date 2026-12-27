@@ -643,14 +643,15 @@ function drawMap(id, fn){
     var c=UF[k][0], r=UF[k][1], x=c*(W+G)+3, y=r*(H+G)+3, d=fn(k);
     out+='<g class="tile '+d.cls+'"><title>'+UF[k][2]+': '+d.tip+'</title>'+
       '<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'"'+(d.dash?' stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"':'')+'/>'+
-      '<text class="u" x="'+(x+W/2)+'" y="'+(y+22)+'" text-anchor="middle">'+k+'</text>'+
+      (d.letra?'<g class="venc"><rect x="'+(x+W-20)+'" y="'+(y+1)+'" width="19" height="20"/><text x="'+(x+W-10.5)+'" y="'+(y+17)+'" text-anchor="middle">'+d.letra+'</text></g>':'')+
+      '<text class="u" x="'+(x+(d.letra?21:W/2))+'" y="'+(y+22)+'" text-anchor="middle">'+k+'</text>'+
       '<text class="p" x="'+(x+W/2)+'" y="'+(y+39)+'" text-anchor="middle">'+d.sub+'</text></g>';
   });
   svg.innerHTML=out;
 }
 drawMap('mapPres',function(k){
   var p=PRES[k], f=p[0]==='F', s=p[1]>=60;
-  return {cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:(Math.round(p[1]*10)/10).toFixed(1).replace('.',',')+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%',dash:k==='AP'};
+  return {letra:f?'F':'L',cls:'c-'+(f?'flavio':'lula')+(s?'-forte':'-fraco'),sub:(Math.round(p[1]*10)/10).toFixed(1).replace('.',',')+'%',tip:(f?'Flávio':'Lula')+' '+fmt(p[1])+'%',dash:k==='AP'};
 });
 var RUNUF={}; RUN.forEach(function(r){RUNUF[r[0]]=r});
 drawMap('mapGov',function(k){
@@ -675,7 +676,7 @@ function bars(el,rows,max,clsFn){
 }
 var gp={}; Object.keys(GOV).forEach(function(k){gp[GOV[k][1]]=(gp[GOV[k][1]]||0)+1});
 var gpr=Object.keys(gp).map(function(p){return [p,gp[p]]}).sort(function(a,b){return b[1]-a[1]});
-bars('govParty',gpr,5,tagCls);
+bars('govParty',gpr,gpr[0][1],tagCls);
 
 document.getElementById('govRows').innerHTML=Object.keys(GOV).sort().map(function(k){
   var g=GOV[k];

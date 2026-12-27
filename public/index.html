@@ -25,6 +25,22 @@ tbody tr:last-child>th{border-bottom:0}
 tbody th.n{font-family:var(--fonte-dados);font-weight:var(--tipo-dado-font-weight);font-size:14px}
 tbody th:has(>.cand-photo){padding-left:44px;vertical-align:middle}
 tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
+
+/* capa: o resultado logo abaixo da manchete */
+header .apuracao{margin-top:var(--espaco-4)}
+header .apuracao h2{border:0;padding:0;font-size:20px}
+header .apuracao+.sub{margin-top:var(--espaco-4)}
+@media(max-width:700px){header .apuracao h2{grid-column:2}}
+
+/* os quatro números do resumo: linhas do boletim, sem caixa, em duas colunas até 800 px */
+.destaques{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--espaco-6)}
+.destaques .card{padding:var(--espaco-3) 0;border:0;border-top:1px solid var(--cor-borda-forte)}
+@media(max-width:800px){.destaques{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--espaco-4)}}
+
+/* cartograma: a letra do vencedor, para não depender da cor. Igual nos dois temas, como o mapa */
+.tile .venc rect{fill:var(--cor-mapa-rotulo);stroke:none}
+.tile .venc text{font-size:16px;font-weight:600;fill:var(--cor-mapa-fundo)}
+b.venc{display:inline-block;min-width:16px;margin-right:var(--espaco-1);color:var(--fg);text-align:center}
 </style>
 
 <a class="pular" href="#resumo">Pular para o resumo</a>
@@ -51,6 +67,10 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
 <header>
   <div class="kicker">Eleições gerais · 1º turno em 04/10/2026</div>
   <h1>Flávio e Lula vão ao 2º turno, e o PL sai das urnas como a maior força do Congresso</h1>
+  <div class="duel apuracao">
+    <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="assets/fotos/280002551544.jpg" alt="" data-nome="Flávio Bolsonaro"><h2>Flávio Bolsonaro</h2><div class="num f">47,03%</div><div class="lbl">56.104.503 votos válidos. Venceu em 14 estados e no DF</div></div>
+    <div class="card b"><div class="kicker l">PT</div><img class="cand-photo" src="assets/fotos/280002542548.jpg" alt="" data-nome="Lula"><h2>Lula</h2><div class="num l">45,16%</div><div class="lbl">53.879.536 votos válidos. Venceu em 12 estados</div></div>
+  </div>
   <p class="sub">Presidente, governadores, senadores e deputados federais nos 26 estados e no Distrito Federal. Os votos para presidente e governador vêm dos boletins de urna do TSE; o contexto e a composição do Congresso, da imprensa, listada nas fontes.</p>
   <a href="2turno.html" class="tecla">Ver resultados do 2º turno (25/10/2026)</a>
 </header>
@@ -59,7 +79,7 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <h2>Resumo</h2>
   <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Todos</dd></div><div><dt>Abrangência</dt><dd>Brasil</dd></div><div><dt>Origem</dt><dd>Boletins de urna e imprensa</dd></div></dl>
   <p>Flávio Bolsonaro (PL) e Lula (PT) disputam o 2º turno para presidente em 25 de outubro.</p>
-  <div class="grid">
+  <div class="grid destaques">
     <div class="card"><div class="num">21</div><div class="lbl">Governadores eleitos no 1º turno. As outras 6 UFs (5 estados e o DF) vão ao 2º turno</div></div>
     <div class="card"><div class="num">19</div><div class="lbl">Senadores do PL eleitos, das 54 vagas em disputa</div></div>
     <div class="card"><div class="num">121</div><div class="lbl">Deputados federais do PL, a maior bancada da Câmara</div></div>
@@ -71,10 +91,6 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <details open><summary><h2>Presidente da República</h2></summary>
   <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Brasil e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <details class="ajuda"><summary><span>O que são votos válidos?</span></summary><p>Votos válidos são os votos que contam para decidir o vencedor: exclui votos em branco e nulos. Os percentuais nesta página são calculados sobre os votos válidos.</p></details>
-  <div class="duel">
-    <div class="card a"><div class="kicker f">PL</div><img class="cand-photo" src="assets/fotos/280002551544.jpg" alt="" data-nome="Flávio Bolsonaro"><h3>Flávio Bolsonaro</h3><div class="num f">47,03%</div><div class="lbl">56.104.503 votos válidos. Venceu em 14 estados e no DF</div></div>
-    <div class="card b"><div class="kicker l">PT</div><img class="cand-photo" src="assets/fotos/280002542548.jpg" alt="" data-nome="Lula"><h3>Lula</h3><div class="num l">45,16%</div><div class="lbl">53.879.536 votos válidos. Venceu em 12 estados</div></div>
-  </div>
   <div>
     <div class="bar" role="img" aria-label="Votos válidos: Flávio 47,03%, Lula 45,16%, demais 7,81%">
       <span style="width:47.03%;background:var(--flavio)"></span>
@@ -113,15 +129,15 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <details open><summary><h2>Mapa: quem liderou em cada estado</h2></summary>
   <dl class="ident"><div><dt>Turno</dt><dd>1º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <details class="ajuda"><summary><span>Por que os estados têm o mesmo tamanho?</span></summary><p>Este é um cartograma: cada estado tem o mesmo tamanho, independente da área real. Isso facilita comparar estados pequenos como Sergipe com estados grandes como Amazonas. Os tons mais escuros indicam vitória com mais de 60% dos votos.</p></details>
-  <p>Cada quadrado é uma UF (cartograma, não respeita a área real). O número é o percentual de votos válidos do vencedor no estado. Tom escuro indica 60% ou mais.</p>
+  <p>Cada quadrado é uma UF (cartograma, não respeita a área real). O número é o percentual de votos válidos do vencedor no estado. Tom escuro indica 60% ou mais. A letra no canto diz quem venceu: F de Flávio, L de Lula.</p>
   <div class="maps">
     <div>
       <svg id="mapPres" viewBox="0 0 396 464" role="img" aria-label="Cartograma do Brasil com o candidato à Presidência mais votado em cada UF"></svg>
       <div class="legend" style="margin-top:10px">
-        <span><i class="c-flavio-forte"></i>Flávio 60%+</span>
-        <span><i class="c-flavio-fraco"></i>Flávio menos de 60%</span>
-        <span><i class="c-lula-fraco"></i>Lula menos de 60%</span>
-        <span><i class="c-lula-forte"></i>Lula 60%+</span>
+        <span><i class="c-flavio-forte"></i><b class="venc">F</b>Flávio 60%+</span>
+        <span><i class="c-flavio-fraco"></i><b class="venc">F</b>Flávio menos de 60%</span>
+        <span><i class="c-lula-fraco"></i><b class="venc">L</b>Lula menos de 60%</span>
+        <span><i class="c-lula-forte"></i><b class="venc">L</b>Lula 60%+</span>
       </div>
       <p class="small" style="margin-top:8px">Contorno tracejado: AP, empate técnico (Lula 45,71% e Flávio 45,66%).</p>
     </div>
@@ -188,11 +204,11 @@ tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
   <details class="ajuda"><summary><span>Como ler o desenho das cadeiras?</span></summary><p>O hemiciclo é uma representação visual das cadeiras do parlamento. Cada bolinha é um deputado eleito. As cores indicam o partido. Passe o mouse sobre as bolinhas para ver detalhes.</p></details>
   <p>Eleição proporcional. O PL elegeu 121, a maior bancada de um único partido desde 1990. A federação PT/PCdoB/PV vem em segundo com 88 (70 do PT).</p>
   <div id="camBars"></div>
-  <div class="grid">
-    <div class="card"><div class="num">35,67%</div><div class="lbl">Renovação: 183 deputados de primeiro mandato (algumas manchetes citam 38,7%)</div></div>
-    <div class="card"><div class="num">58,6%</div><div class="lbl">Taxa de reeleição. 29 ex-deputados voltam à Casa</div></div>
-    <div class="card"><div class="num">109</div><div class="lbl">Mulheres eleitas, 21,2% da Câmara — recorde histórico</div></div>
-  </div>
+  <dl class="linhas-boletim">
+    <div><dt>Renovação: 183 deputados de primeiro mandato (algumas manchetes citam 38,7%)</dt><dd>35,67%</dd></div>
+    <div><dt>Taxa de reeleição. 29 ex-deputados voltam à Casa</dt><dd>58,6%</dd></div>
+    <div><dt>Mulheres eleitas, 21,2% da Câmara, recorde histórico</dt><dd>109</dd></div>
+  </dl>
   <p class="small">A lista com os nomes dos 513 deputados e o detalhamento por estado não entraram neste relatório. Consulte o painel do TSE ou a página de eleitos da Câmara.</p>
 </details></section>
 
