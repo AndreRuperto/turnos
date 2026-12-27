@@ -4,6 +4,91 @@ function fmtN(n){return n.toLocaleString('pt-BR')}
 function fmtR(n){return 'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
+// --- Cores dos partidos e do espectro (docs/design/tokens.json) ---
+// Devolvem var(--cor-…), e não o hex, para a cor acompanhar a troca de tema em style e em fill.
+// Em <canvas> (o mapa do Leaflet) var() não funciona: passe true para receber o valor do tema atual
+// e pinte de novo quando o tema mudar. Sigla ou faixa desconhecida recebe o neutro dos tokens.
+var APELIDO_PARTIDO={podemos:'pode',uniaobrasil:'uniao'};
+var ESPECTRO={E:'esquerda',CE:'centro-esquerda',C:'centro',CD:'centro-direita',D:'direita',SP:'sem-partido'};
+function corDoToken(nome,reserva,valor){
+  var css=getComputedStyle(document.documentElement);
+  if(!css.getPropertyValue(nome).trim())nome=reserva;
+  return valor?css.getPropertyValue(nome).trim():'var('+nome+')';
+}
+// Aceita 'UNIÃO', 'PC do B', 'Podemos'. Em federação, vale o primeiro partido: 'PT/PCdoB/PV', 'União/PP (federação)'.
+function corDoPartido(sigla,valor){
+  var s=String(sigla||'').split(/[\/(]/)[0].normalize('NFD').toLowerCase().replace(/[^a-z]/g,'');
+  return corDoToken('--cor-partido-'+(APELIDO_PARTIDO[s]||s||'outros'),'--cor-partido-outros',valor);
+}
+// E, CE, C, CD, D, SP; as chaves da versão em três faixas (E3, C3, D3) também valem.
+function corDoEspectro(chave,valor){
+  var k=ESPECTRO[String(chave||'').toUpperCase().replace('3','')]||'sem-partido';
+  return corDoToken('--cor-espectro-'+k,'--cor-partido-outros',valor);
+}
+window.corDoPartido=corDoPartido;window.corDoEspectro=corDoEspectro;
+
+// --- Foto que falha ---
+// Vale também para imagem criada depois: o erro não sobe, mas passa pela captura do document.
+// Foto de pessoa vira um círculo com as iniciais; as outras imagens só somem.
+//   data-nome      nome da pessoa (sem ele, vale o alt; sem os dois, a imagem some)
+//   data-iniciais  texto no lugar das iniciais, como a UF no mapa
+//   data-cor       cor da borda, como a de corDoPartido()
+function iniciaisDe(nome){
+  var p=nome.trim().split(/\s+/),a=Array.from(p[0]);
+  return (p.length>1?a[0]+Array.from(p[p.length-1])[0]:a.slice(0,2).join('')).toUpperCase();
+}
+document.addEventListener('error',function(e){
+  var img=e.target;
+  if(!img||img.tagName!=='IMG'||img.classList.contains('leaflet-tile'))return;
+  var nome=(img.dataset.nome||img.alt||'').trim();
+  if(!nome||!img.matches('img.cand-photo,img.photo,img.pol-photo,img[data-nome]')){
+    // enquanto a página tiver o próprio onerror, quem decide é ela
+    if(!img.hasAttribute('onerror'))img.hidden=true;
+    return;
+  }
+  // leva classe e estilo da imagem: o tamanho e o lugar continuam vindo do mesmo CSS
+  var s=document.createElement('span'),css=getComputedStyle(img),lado=parseFloat(css.width)||img.width||48;
+  s.className=(img.className+' iniciais').trim();
+  s.style.cssText=img.style.cssText;
+  s.style.display=css.display==='none'?'none':/^(block|flex|grid)$/.test(css.display)?'flex':'inline-flex';
+  if(!img.className){
+    if(img.hasAttribute('width')&&!s.style.width)s.style.width=img.getAttribute('width')+'px';
+    if(img.hasAttribute('height')&&!s.style.height)s.style.height=img.getAttribute('height')+'px';
+  }
+  s.style.fontSize=Math.round(Math.max(11,Math.min(32,lado*.36)))+'px';
+  if(img.dataset.cor)s.style.borderColor=img.dataset.cor;
+  if(img.id)s.id=img.id;
+  s.title=img.title||nome;
+  s.setAttribute('role','img');
+  s.setAttribute('aria-label','Foto indisponível: '+nome);
+  s.textContent=img.dataset.iniciais||iniciaisDe(nome);
+  img.replaceWith(s);
+},true);
+
+// --- Dado que não carregou ---
+// Fica aqui, e não em boletim.js, porque um fetch pode falhar antes de o fim da página carregar.
+// Diz o que faltou e deixa tentar de novo.
+//   avisarFalha(document.getElementById('cidRows'),'Os municípios',carregar)
+// oQue vem com artigo: "Os" e "As" pedem "carregaram"; o resto, "carregou". Sem tentarDeNovo, recarrega a página.
+window.avisarFalha=function(alvo,oQue,tentarDeNovo){
+  var aviso=document.createElement('div'),p=document.createElement('p'),b=document.createElement('button'),fora=aviso;
+  aviso.className='sem-dado';aviso.setAttribute('role','alert');
+  p.textContent=oQue+(/^[oa]s\s/i.test(oQue)?' não carregaram.':' não carregou.')+' Tente de novo.';
+  b.type='button';b.className='tecla';b.textContent='Tentar de novo';
+  b.addEventListener('click',function(){
+    if(!tentarDeNovo)return location.reload();
+    // o botão some junto com o aviso: o foco fica no lugar onde o dado vai entrar
+    fora.remove();alvo.tabIndex=-1;alvo.focus({preventScroll:true});
+    tentarDeNovo();
+  });
+  aviso.append(p,b);
+  if(alvo.tagName==='TBODY'){
+    var tr=document.createElement('tr'),td=document.createElement('td'),cab=alvo.parentNode.querySelector('thead tr');
+    td.colSpan=cab?cab.cells.length:1;td.append(aviso);tr.append(td);fora=tr;
+  }
+  alvo.replaceChildren(fora);
+};
+
 // --- Sortable tables ---
 function makeSortable(table){
   var tbody=table.querySelector('tbody');

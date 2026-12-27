@@ -28,10 +28,19 @@ CANDIDATO = re.compile(r"(?<!\d)(\d{1,2})00025\d{5}(?!\d)")
 UFS = ("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO BR").split()
 
 
+def ler_pagina(pagina):
+    """O HTML e, quando existir, o js/pagina-<nome>.js dela."""
+    texto = (PUBLIC / pagina).read_text(encoding="utf-8")
+    js = PUBLIC / "js" / f"pagina-{pathlib.Path(pagina).stem}.js"
+    if pagina.endswith(".html") and js.is_file():
+        texto += "\n" + js.read_text(encoding="utf-8")
+    return texto
+
+
 def usados():
     ids = {}
     for pagina in PAGINAS:
-        for m in CANDIDATO.finditer((PUBLIC / pagina).read_text(encoding="utf-8")):
+        for m in CANDIDATO.finditer(ler_pagina(pagina)):
             ids[m[0]] = UFS[int(m[1]) - 1]
     return ids
 

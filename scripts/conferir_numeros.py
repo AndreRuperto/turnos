@@ -15,6 +15,8 @@ Lê data/turnos_data.json e compara com index.html, 2turno.html e mapa.html:
 Tolerância: 0,01 ponto em percentual e zero em contagem de votos. Número
 arredondado no texto ("10,38 milhões") tem que ser o arredondamento certo.
 
+Cada página é lida junto com o js/pagina-<nome>.js dela, quando esse arquivo existe.
+
 Uma regra que não acha mais o seu trecho também conta como divergência: se a frase
 mudou, a regra muda junto, senão o número deixa de ser conferido sem ninguém notar.
 """
@@ -120,13 +122,31 @@ class Conferidor:
         self.pasta, self.b = pasta, base
         self.itens, self.conferidos = [], 0
         self.csv = None
-        self.txt = {a: (pasta / a).read_text(encoding="utf-8")
-                    for a in ("index.html", "2turno.html", "mapa.html", "analise.html")}
+        self.txt, self.scripts = {}, {}
+        for a in ("index.html", "2turno.html", "mapa.html", "analise.html"):
+            self.txt[a] = (pasta / a).read_text(encoding="utf-8")
+            # As linhas de boletim (<div><dt>rótulo</dt><dd>número</dd></div>) e o <th scope="row"> são lidos
+            # no formato antigo (cartão de número e <td>), para as regras abaixo valerem nos dois.
+            self.txt[a] = re.sub(r'<div><dt>([^<]*)</dt><dd(?: class="([lf])")?>([^<]*)</dd></div>',
+                                 lambda m: f'<div class="num{" " + m[2] if m[2] else ""}">{m[3]}</div><div class="lbl">{m[1]}</div>',
+                                 self.txt[a])
+            self.txt[a] = re.sub(r'<th scope="row">([^<]*)</th>', r'<td>\1</td>', self.txt[a])
+            js = f"js/pagina-{Path(a).stem}.js"
+            if (pasta / js).is_file():
+                # posição onde o script começa no texto juntado, para apontar o arquivo e a linha certos
+                self.scripts[a] = (len(self.txt[a]) + 1, js)
+                self.txt[a] += "\n" + (pasta / js).read_text(encoding="utf-8")
 
     def linha(self, arq, pos):
-        return self.txt[arq].count("\n", 0, pos) + 1
+        """(arquivo, linha) de uma posição do texto da página."""
+        corte, js = self.scripts.get(arq, (None, None))
+        if corte is not None and pos >= corte:
+            return js, self.txt[arq].count("\n", corte, pos) + 1
+        return arq, self.txt[arq].count("\n", 0, pos) + 1
 
     def item(self, arq, linha, campo, pagina, dados, **extra):
+        if isinstance(linha, tuple):
+            arq, linha = linha
         self.itens.append({"arquivo": arq, "linha": linha, "campo": campo,
                            "valor_pagina": pagina, "valor_dados": dados, **extra})
 

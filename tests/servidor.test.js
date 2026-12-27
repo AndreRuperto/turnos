@@ -34,7 +34,7 @@ test('as páginas públicas respondem 200', async () => {
 
 test('o que está fora de public/ dá 404', async () => {
   for (const rota of ['/server.js', '/package.json', '/package-lock.json', '/README.md', '/scripts/seed_analytics.js', '/docs/DADOS.md',
-    '/admin.html', '/admin-login.html', '/tests/apoio.js', '/.gitignore', '/%2e%2e/server.js', '/..%2fserver.js']) {
+    '/admin.html', '/admin-login.html', '/csp.js', '/tests/apoio.js', '/.gitignore', '/%2e%2e/server.js', '/..%2fserver.js']) {
     const { status } = await s.pedir(rota);
     // O express responde 403 a tentativa de subir de pasta; nos dois casos o arquivo não sai.
     assert.ok(status === 404 || (rota.includes('%2') && status === 403), `${rota} deu ${status}`);
@@ -136,4 +136,15 @@ test('o tracker só manda tipos que o servidor aceita', async () => {
   for (const type of tipos) {
     assert.equal((await s.enviar('/api/event', { type, value: value[type] ?? null })).status, 204, type);
   }
+});
+
+test('robots.txt e sitemap.xml respondem, e o sitemap só cita páginas que existem', async () => {
+  const robots = await s.pedir('/robots.txt');
+  assert.equal(robots.status, 200);
+  assert.match(await robots.text(), /^Sitemap: https:\/\/1e2turnos\.up\.railway\.app\/sitemap\.xml$/m);
+  const mapa = await s.pedir('/sitemap.xml');
+  assert.equal(mapa.status, 200);
+  const enderecos = [...(await mapa.text()).matchAll(/<loc>https:\/\/1e2turnos\.up\.railway\.app(\/[^<]*)<\/loc>/g)].map(m => m[1]);
+  assert.deepEqual(enderecos, ['/', '/2turno.html', '/mapa.html', '/analise.html', '/privacidade.html']);
+  for (const rota of enderecos) assert.equal((await s.pedir(rota)).status, 200, rota);
 });

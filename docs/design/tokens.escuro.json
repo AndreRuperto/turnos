@@ -91,6 +91,100 @@
         }
       }
     },
+    "partido": {
+      "pt": {
+        "$value": "{escala.lula.noite}"
+      },
+      "pl": {
+        "$value": "{escala.flavio.noite}"
+      },
+      "psd": {
+        "$value": "{escala.partido.psd-noite}"
+      },
+      "mdb": {
+        "$value": "{escala.partido.mdb-noite}"
+      },
+      "pp": {
+        "$value": "{escala.partido.pp-noite}"
+      },
+      "republicanos": {
+        "$value": "{escala.partido.republicanos-noite}"
+      },
+      "psdb": {
+        "$value": "{escala.partido.psdb-noite}"
+      },
+      "pdt": {
+        "$value": "{escala.partido.pdt-noite}"
+      },
+      "psb": {
+        "$value": "{escala.partido.psb-noite}"
+      },
+      "uniao": {
+        "$value": "{escala.partido.uniao-noite}"
+      },
+      "pode": {
+        "$value": "{escala.partido.pode-noite}"
+      },
+      "novo": {
+        "$value": "{escala.partido.novo-noite}"
+      },
+      "avante": {
+        "$value": "{escala.partido.avante-noite}"
+      },
+      "psol": {
+        "$value": "{escala.partido.psol-noite}"
+      },
+      "rede": {
+        "$value": "{escala.partido.rede-noite}"
+      },
+      "pcdob": {
+        "$value": "{escala.partido.pcdob-noite}"
+      },
+      "pv": {
+        "$value": "{escala.partido.pv-noite}"
+      },
+      "cidadania": {
+        "$value": "{escala.partido.cidadania-noite}"
+      },
+      "solidariedade": {
+        "$value": "{escala.partido.solidariedade-noite}"
+      },
+      "missao": {
+        "$value": "{escala.partido.missao-noite}"
+      },
+      "prd": {
+        "$value": "{escala.partido.prd-noite}"
+      },
+      "agir": {
+        "$value": "{escala.partido.agir-noite}"
+      },
+      "dc": {
+        "$value": "{escala.partido.dc-noite}"
+      },
+      "outros": {
+        "$value": "{escala.partido.outros-noite}"
+      }
+    },
+    "espectro": {
+      "esquerda": {
+        "$value": "{escala.espectro.esquerda-noite}"
+      },
+      "centro-esquerda": {
+        "$value": "{escala.espectro.centro-esquerda-noite}"
+      },
+      "centro": {
+        "$value": "{escala.espectro.centro-noite}"
+      },
+      "centro-direita": {
+        "$value": "{escala.espectro.centro-direita-noite}"
+      },
+      "direita": {
+        "$value": "{escala.espectro.direita-noite}"
+      },
+      "sem-partido": {
+        "$value": "{escala.espectro.sem-partido-noite}"
+      }
+    },
     "estado": {
       "conferido": {
         "texto": {

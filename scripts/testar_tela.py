@@ -3,6 +3,11 @@
 Roda em 320, 412 e 1366 px, nos temas claro e escuro, com TODO site de fora bloqueado: se a página
 depender de outro servidor para funcionar, falha aqui.
 
+CSP: as páginas saem com a política de csp.js. "Página migrada" é a que não tem <script> sem src nem atributo
+on...= no HTML. Nela a política vale de verdade e qualquer violação é falha. Nas outras ela vai como
+Report-Only (nada é bloqueado) e as violações só são contadas. O mesmo vale para o caso "sem JSON", que
+bloqueia data/*.json e exige o aviso .sem-dado: reprova página migrada e só avisa nas outras.
+
 Uso: python scripts/testar_tela.py [--raiz public] [--fotos PASTA] [--json]
 Sai com 0 se tudo passou e 1 se algo falhou. Precisa de: pip install playwright && playwright install chromium
 """
@@ -10,10 +15,14 @@ import argparse
 import functools
 import http.server
 import json
+import subprocess
 import sys
 import threading
+import time
 from concurrent.futures import ProcessPoolExecutor
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 LARGURAS = {320: 700, 412: 915, 1366: 900}
 TEMAS = ("light", "dark")
@@ -50,12 +59,66 @@ MAPA = r"""() => {
 }"""
 
 
-def servir(raiz):
+@functools.lru_cache(maxsize=None)
+def migrada(arquivo):
+    """True se o HTML em disco não tem <script> sem src nem atributo on...= (onclick, onerror etc.)."""
+    if not arquivo.is_file():
+        return False
+    embutido = []
+
+    class Leitor(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            nomes = [n for n, _ in attrs]
+            if (tag == "script" and "src" not in nomes) or any(n.startswith("on") for n in nomes):
+                embutido.append(tag)
+
+    Leitor().feed(arquivo.read_text(encoding="utf-8"))
+    return not embutido
+
+
+def arquivo_de(raiz, url):
+    return raiz / (unquote(url.split("?")[0]).lstrip("/") or "index.html")
+
+
+def politica_csp():
+    """O texto do cabeçalho, escrito em csp.js (o mesmo que o servidor vai usar)."""
+    r = subprocess.run(["node", str(Path(__file__).resolve().parent.parent / "csp.js")],
+                       capture_output=True, encoding="utf-8", check=True)
+    return r.stdout.strip()
+
+
+def vigiar(ctx, violacoes):
+    """Guarda em violacoes o que a CSP barrou (ou barraria) nas páginas deste contexto."""
+    ctx.expose_function("__violacaoCSP", lambda v: violacoes["eventos"].append(v))
+    ctx.add_init_script("""document.addEventListener('securitypolicyviolation', e => window.__violacaoCSP(
+        e.effectiveDirective + ' bloqueou ' + (e.blockedURI || 'inline') + ' (linha ' + e.lineNumber + ')'), true)""")
+    ctx.on("console", lambda m: violacoes["console"].append(m.text)
+           if "Content Security Policy" in m.text and ("violates" in m.text or "Refused" in m.text) else None)
+
+
+def esperar(pg, expressao, limite=None):
+    """Como o wait_for_function, mas sem eval dentro da página, que a CSP proíbe."""
+    fim = time.monotonic() + (limite or 4)
+    while not pg.evaluate(f"!!({expressao})"):
+        if time.monotonic() > fim:
+            raise TimeoutError(f"tempo esgotado esperando {expressao}")
+        pg.wait_for_timeout(50)
+
+
+def servir(raiz, csp):
     class Mudo(http.server.SimpleHTTPRequestHandler):
         protocol_version = "HTTP/1.1"  # reaproveita a conexão: uma por arquivo esgotava as do Windows
 
         def log_message(self, *a):
             pass
+
+        def end_headers(self):
+            alvo = arquivo_de(raiz, self.path)
+            if alvo.suffix == ".html":
+                # fora das migradas só relata: bloquear o script embutido apagaria a página inteira
+                nome = "Content-Security-Policy" if migrada(alvo) else "Content-Security-Policy-Report-Only"
+                self.send_header(nome, csp)
+            super().end_headers()
 
         def do_POST(self):  # /api/event do rastreador
             self.rfile.read(int(self.headers.get("Content-Length", 0)))
@@ -69,7 +132,7 @@ def servir(raiz):
     return s, f"http://127.0.0.1:{s.server_port}"
 
 
-def testar(nav, base, largura, tema, fotos):
+def testar(nav, base, largura, tema, fotos, violacoes):
     falhas = []
 
     def ok(cond, nome, detalhe=""):
@@ -79,12 +142,13 @@ def testar(nav, base, largura, tema, fotos):
     ctx = nav.new_context(viewport={"width": largura, "height": LARGURAS[largura]}, color_scheme=tema,
                           has_touch=largura < 800, reduced_motion="reduce")
     ctx.route("**/*", lambda rota: rota.continue_() if rota.request.url.startswith(base) else rota.abort())
+    vigiar(ctx, violacoes)
     pg = ctx.new_page()
     pg.set_default_timeout(4000)
     erros = []
     pg.on("pageerror", lambda e: erros.append(str(e)))
     pg.goto(base + "/2turno.html")
-    pg.wait_for_function("document.querySelectorAll('#crescRows tr').length===27 && document.querySelectorAll('#cidRows tr').length>5")
+    esperar(pg, "document.querySelectorAll('#crescRows tr').length===27 && document.querySelectorAll('#cidRows tr').length>5")
     js = pg.evaluate
 
     ok(not erros, "erro de JavaScript com os sites de fora bloqueados", erros[:2])
@@ -126,7 +190,9 @@ def testar(nav, base, largura, tema, fotos):
         if js("document.activeElement.matches('summary')"):
             pg.keyboard.press("Enter")
             abertos += e.evaluate("e=>e.parentNode.open && e.parentNode.querySelector('p').checkVisibility()")
-    total = js(r"(document.documentElement.innerHTML.match(/var PHASES=[\s\S]*?\n\];/)||[''])[0].split(/\n\['/).length - 1")
+    # a lista dos eventos pode estar na página ou no js/pagina-2turno.js dela
+    total = js(r"""(async()=>{const s=await fetch('js/pagina-2turno.js').then(r=>r.ok?r.text():'').catch(()=>'');
+        return ((document.documentElement.innerHTML+s).match(/var PHASES=[\s\S]*?\n\];/)||[''])[0].split(/\n\['/).length-1})()""")
     ok(total > 0 and evs.count() == total and abertos == total, "eventos que abrem pelo teclado", f"{abertos} de {evs.count()}")
     tabs = js("document.querySelectorAll('table:has(th.sort)').length")
     ordenadas = 0
@@ -160,11 +226,12 @@ def testar(nav, base, largura, tema, fotos):
     # fonte que não carregou: a letra reserva pode ser bem mais larga
     pg.add_style_tag(content=':root:root:root{--fonte-titulo:Verdana,"DejaVu Sans"!important;--fonte-texto:Verdana,"DejaVu Sans"!important}')
     ok(js("document.documentElement.scrollWidth<=innerWidth"), "rolagem lateral com a letra reserva")
+    pg.wait_for_timeout(100)  # entrega das últimas violações de CSP
     ctx.close()
     return falhas
 
 
-def comum(nav, base, largura, tema, fotos, nome, url, espera):
+def comum(nav, base, largura, tema, fotos, violacoes, nome, url, espera):
     """O que vale para qualquer página da identidade."""
     falhas = []
 
@@ -177,6 +244,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     # o mapa usa o Leaflet do unpkg (com integrity); o resto dos sites de fora fica bloqueado
     livres = (base, "https://unpkg.com/leaflet@") if nome == "mapa" else (base,)
     ctx.route("**/*", lambda rota: rota.continue_() if rota.request.url.startswith(livres) else rota.abort())
+    vigiar(ctx, violacoes)
     pg = ctx.new_page()
     pg.set_default_timeout(15000 if nome == "mapa" else 4000)
     erros = []
@@ -184,7 +252,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     perdidos = []
     pg.on("requestfailed", lambda r: perdidos.append(f"{r.url} ({r.failure})") if r.url.startswith(base) else None)
     pg.goto(base + url)
-    pg.wait_for_function(espera)
+    esperar(pg, espera, 15 if nome == "mapa" else 4)
     js = pg.evaluate
     ok(not erros, "erro de JavaScript com os sites de fora bloqueados", erros[:2])
     ok(not perdidos, "arquivo do próprio site não carregou", perdidos[:3])
@@ -195,7 +263,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     ok(js("[...document.querySelectorAll('section')].every(s=>s.hidden) || document.activeElement.matches('.pular') && !!document.querySelector(document.activeElement.getAttribute('href'))"), "o 1º Tab não é o atalho para o conteúdo")
     ok(js("[...document.querySelectorAll('section')].every(s=>s.querySelector('.ident') && getComputedStyle(s,'::before').backgroundImage.includes('gradient'))"),
        "trecho sem picote ou sem identificação")
-    pg.wait_for_function("[...document.querySelectorAll('img:not(.leaflet-tile)')].every(i=>i.complete||i.loading==='lazy'||!i.checkVisibility())")
+    esperar(pg, "[...document.querySelectorAll('img:not(.leaflet-tile)')].every(i=>i.complete||i.loading==='lazy'||!i.checkVisibility())")
     quebradas = js("[...document.querySelectorAll('img:not(.leaflet-tile)')].filter(i=>i.checkVisibility()&&i.loading!=='lazy'&&!(i.complete&&i.naturalWidth>0)).map(i=>[i.getAttribute('src'),i.complete,i.naturalWidth])")
     ok(not quebradas, "imagem quebrada", quebradas[:4])
     js("document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('.abre').forEach(b=>b.click())")
@@ -231,7 +299,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
         ok(not js("[...document.querySelectorAll('.ri,.sr,.lg-row,.dd-item')].filter(e=>e.tabIndex!==0||e.getAttribute('role')!=='button').length"), "linha do mapa sem teclado")
         js("document.querySelector('.ri').focus()")
         pg.keyboard.press("Enter")
-        pg.wait_for_function("document.querySelector('.ri').getAttribute('aria-expanded')==='true'")
+        esperar(pg, "document.querySelector('.ri').getAttribute('aria-expanded')==='true'", 15)
         ok(js("document.querySelector('.ri-detail').checkVisibility()"), "Enter não abre a região")
         pg.click("#dd-btn")
         ok(js("[...document.querySelectorAll('.dd-item')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"), "menu Destaques fora da tela")
@@ -247,9 +315,9 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
             if modo == "mq":  # letra reserva larga: o nome tem de ser medido com a letra que está na tela
                 js("""document.head.insertAdjacentHTML('beforeend','<style id="reserva">:root:root:root{--fonte-texto:Verdana,"DejaVu Sans"!important}</style>')""")
             pg.click(f".dd-item[data-val={modo}]")
-            pg.wait_for_function("document.querySelectorAll('.dt-ponto').length===27")
+            esperar(pg, "document.querySelectorAll('.dt-ponto').length===27", 15)
             ok(js("document.querySelectorAll('#dlist li').length") == 27, f"lista de destaques incompleta: {modo}")
-            pg.wait_for_function("destaques.every(t=>t.ly&&t.ly.options.color==='#ffd740')")
+            esperar(pg, "destaques.every(t=>t.ly&&t.ly.options.color==='#ffd740')", 15)
             contornos = js("(()=>{let n=0;munLayer.eachLayer(l=>{n+=l.options.color==='#ffd740'});return n})()")
             ok(contornos == 27, f"contorno de outro destaque ficou no mapa: {modo}", contornos)
             ok(js("!document.querySelector('.uf-label')"), f"siglas por cima dos destaques: {modo}")
@@ -264,7 +332,7 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
             pg.screenshot(path=fotos / f"{nome}-destaques-{largura}-{tema}.png", full_page=True)
         pg.click("#btnGovernador")
         ok(js("document.getElementById('destaques').hidden && !document.querySelector('.dt-ponto')"), "o destaque continua ligado em Governador")
-        pg.wait_for_function("document.querySelectorAll('#slist .p-cor').length>=27")
+        esperar(pg, "document.querySelectorAll('#slist .p-cor').length>=27", 15)
         if fotos:
             pg.screenshot(path=fotos / f"{nome}-gov-{largura}-{tema}.png", full_page=True)
     if nome == "index":
@@ -287,9 +355,46 @@ def comum(nav, base, largura, tema, fotos, nome, url, espera):
     antes = js("getComputedStyle(document.body).backgroundColor")
     pg.click(".theme-toggle")
     ok(js("getComputedStyle(document.body).backgroundColor") != antes, "o botão de tema não troca o tema")
+    pg.wait_for_timeout(100)  # entrega das últimas violações de CSP
     ctx.close()
     return falhas
 
+
+def sem_json(nav, base, largura, tema, fotos, violacoes, nome, url):
+    """Com data/*.json fora do ar, a página tem de avisar (.sem-dado) e não ficar em "Carregando"."""
+    ctx = nav.new_context(viewport={"width": largura, "height": LARGURAS[largura]}, color_scheme=tema,
+                          has_touch=largura < 800, reduced_motion="reduce")
+    livres = (base, "https://unpkg.com/leaflet@") if nome == "mapa" else (base,)
+
+    def rota(r):
+        u = r.request.url
+        json_do_site = u.startswith(base + "/data/") and u.split("?")[0].endswith(".json")
+        r.continue_() if u.startswith(livres) and not json_do_site else r.abort()
+
+    ctx.route("**/*", rota)
+    vigiar(ctx, violacoes)
+    pg = ctx.new_page()
+    pg.goto(base + url)
+    try:
+        pg.locator(".sem-dado:visible").first.wait_for(timeout=2000)
+    except Exception:  # não apareceu: a conferência abaixo diz
+        pass
+    pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+    falhas = []
+    if not pg.evaluate("[...document.querySelectorAll('.sem-dado')].some(e=>e.checkVisibility())"):
+        falhas.append("sem JSON, nenhum aviso .sem-dado visível")
+    presos = pg.evaluate("""[...document.querySelectorAll('main *')].filter(e=>e.checkVisibility()&&/^Carregando/.test(e.textContent.trim()))
+        .map(e=>e.id||e.parentNode.id||e.tagName)""")
+    if presos:
+        falhas.append(f"sem JSON, 'Carregando' que nunca termina: {presos[:4]}")
+    if fotos:
+        pg.screenshot(path=fotos / f"{nome}-sem-json-{largura}-{tema}.png", full_page=True)
+    ctx.close()
+    return falhas
+
+
+# páginas que buscam data/*.json com fetch
+COM_JSON = ("2turno", "analise", "mapa")
 
 # nome, endereço e o que esperar antes de medir
 PAGINAS = [
@@ -304,20 +409,31 @@ PAGINAS = [
 ]
 
 
-def uma_largura(largura, raiz, fotos):
+def uma_largura(largura, raiz, fotos, csp):
     from playwright.sync_api import sync_playwright
-    s, base = servir(raiz)
-    res = {}
+    s, base = servir(raiz, csp)
+    res = {"casos": {}, "csp": {}, "avisos": {}}
     with sync_playwright() as p:
         nav = p.chromium.launch()
         for tema in TEMAS:
-            casos = [("2turno (detalhes)", testar, ())] + [(n, comum, (n, u, e)) for n, u, e in PAGINAS]
-            for nome, teste, extra in casos:
+            casos = [("2turno (detalhes)", "/2turno.html", testar, ())]
+            casos += [(n, u, comum, (n, u, e)) for n, u, e in PAGINAS]
+            casos += [(f"{n} (sem JSON)", u, sem_json, (n, u)) for n, u, _ in PAGINAS if n in COM_JSON]
+            for nome, url, teste, extra in casos:
                 chave = f"{largura} {tema} {nome}"
+                trava = migrada(arquivo_de(raiz, url))
+                violacoes = {"eventos": [], "console": []}
                 try:
-                    res[chave] = teste(nav, base, largura, tema, fotos, *extra)
+                    falhas = teste(nav, base, largura, tema, fotos, violacoes, *extra)
                 except Exception as e:
-                    res[chave] = [f"parou: {str(e).splitlines()[0]}"]
+                    falhas = [f"parou: {str(e).splitlines()[0]}"]
+                vistas = list(dict.fromkeys(violacoes["eventos"] or violacoes["console"]))
+                if teste is sem_json and not trava:
+                    res["avisos"][chave], falhas = falhas, []
+                if trava:
+                    falhas += [f"CSP: {v}" for v in vistas[:8]]
+                res["casos"][chave] = falhas
+                res["csp"][chave] = {"migrada": trava, "violacoes": vistas}
         nav.close()
     s.shutdown()
     return res
@@ -327,22 +443,39 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raiz", type=Path, default=Path(__file__).resolve().parent.parent / "public")
     ap.add_argument("--fotos", type=Path)
-    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--json", action="store_true", help='saída em JSON: {"casos", "csp", "avisos"}')
     a = ap.parse_args()
     if a.fotos:
         a.fotos.mkdir(parents=True, exist_ok=True)
-    res = {}
-    with ProcessPoolExecutor(len(LARGURAS)) as grupo:
-        for parte in grupo.map(uma_largura, LARGURAS, [a.raiz] * len(LARGURAS), [a.fotos] * len(LARGURAS)):
-            res.update(parte)
+    try:
+        csp = politica_csp()
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f"Não consegui ler a política com 'node csp.js' (o Node está instalado?): {e}", file=sys.stderr)
+        return 2
+    res = {"casos": {}, "csp": {}, "avisos": {}}
+    n = len(LARGURAS)
+    with ProcessPoolExecutor(n) as grupo:
+        for parte in grupo.map(uma_largura, LARGURAS, [a.raiz.resolve()] * n, [a.fotos] * n, [csp] * n):
+            for chave in res:
+                res[chave].update(parte[chave])
     if a.json:
         print(json.dumps(res, ensure_ascii=False, indent=1))
     else:
-        for k, f in res.items():
+        for k, f in res["casos"].items():
             print(f"{'ok   ' if not f else 'FALHA'} {k}")
             for x in f:
                 print("       -", x)
-    return 1 if any(res.values()) else 0
+            for x in res["avisos"].get(k, []):
+                print("       aviso (não migrada):", x)
+        por_pagina = {}  # maior número de violações numa carga da página
+        for k, v in res["csp"].items():
+            nome = k.split()[2]
+            tipo = "migradas" if v["migrada"] else "não migradas, só relatório"
+            grupo = por_pagina.setdefault(tipo, {})
+            grupo[nome] = max(grupo.get(nome, 0), len(v["violacoes"]))
+        for tipo, paginas in por_pagina.items():
+            print(f"CSP ({tipo}): " + ", ".join(f"{p} {q}" for p, q in paginas.items()))
+    return 1 if any(res["casos"].values()) else 0
 
 
 if __name__ == "__main__":
