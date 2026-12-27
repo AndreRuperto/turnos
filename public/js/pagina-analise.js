@@ -207,7 +207,7 @@ function renderMigracao(){
     var ufDC=p2.comp-p1.comp;
     var ufDL=(p2.votos['13']||0)-(p1.votos['13']||0);
     var ufDF=(p2.votos['22']||0)-(p1.votos['22']||0);
-    return '<tr><td>'+nomeUF(uf)+'</td>'+
+    return '<tr><th scope="row">'+nomeUF(uf)+'</th>'+
       '<td class="n" data-sort="'+ufElim+'">'+fmtN(ufElim)+'</td>'+
       '<td class="n" data-sort="'+ufDB+'">'+sign(ufDB)+'</td>'+
       '<td class="n" data-sort="'+ufDN+'">'+sign(ufDN)+'</td>'+
@@ -233,7 +233,7 @@ function renderCrescimento(){
   document.getElementById('crescRows2').innerHTML=rows.map(function(r){
     var winner=r.dL>r.dB?'Lula':'Flávio';
     var wCls=r.dL>r.dB?'pt':'pl';
-    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
+    return '<tr><th scope="row">'+nomeUF(r.uf)+'</th>'+
       '<td class="n" data-sort="'+r.l1+'">'+fmtN(r.l1)+'</td>'+
       '<td class="n" data-sort="'+r.l2+'">'+fmtN(r.l2)+'</td>'+
       '<td class="n" data-sort="'+r.dL+'" style="color:var(--cor-candidato-lula-texto);font-weight:600">'+sign(r.dL)+'</td>'+
@@ -248,7 +248,7 @@ function renderCrescimento(){
     var swingHtml=D.swings.map(function(s,i){
       var swCls=s.swing>0?'f':'l';
       return '<tr'+(i>=10?' class="swing-extra" hidden':'')+'>'+
-        '<td>'+s.nome+'</td><td>'+s.uf.toUpperCase()+'</td>'+
+        '<th scope="row">'+s.nome+'</th><td>'+s.uf.toUpperCase()+'</td>'+
         '<td class="n" data-sort="'+s.margin_1t+'">'+(s.margin_1t>0?'+':'')+fmt(s.margin_1t)+'%</td>'+
         '<td class="n" data-sort="'+s.margin_2t+'">'+(s.margin_2t>0?'+':'')+fmt(s.margin_2t)+'%</td>'+
         '<td class="n '+swCls+'" data-sort="'+s.swing+'" style="font-weight:700">'+(s.swing>0?'+':'')+fmt(s.swing)+' pontos</td>'+
@@ -291,7 +291,7 @@ function renderAbstencao(){
 
   document.getElementById('absRows').innerHTML=rows.map(function(r){
     var lCls=r.leader==='Lula'?'pt':'pl';
-    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
+    return '<tr><th scope="row">'+nomeUF(r.uf)+'</th>'+
       '<td class="n" data-sort="'+r.a+'">'+fmtN(r.a)+'</td>'+
       '<td class="n" data-sort="'+r.c1+'">'+fmtN(r.c1)+'</td>'+
       '<td class="n" data-sort="'+(r.c1/r.a*100).toFixed(2)+'">'+fmt(r.c1/r.a*100)+'%</td>'+
@@ -330,7 +330,7 @@ function renderGovViradas(){
     var img2=ph2?'<img src="'+ph2+'" class="cand-photo" alt="" data-nome="'+escH(r.l2)+'">':'';
     var party1=PARTY_NUMS[r.l1n]||r.l1n;
     var party2=PARTY_NUMS[r.l2n]||r.l2n;
-    return '<tr><td>'+r.uf.toUpperCase()+'</td><td>'+img1+r.l1+' <span class="small">('+party1+')</span></td><td class="n">'+r.p1+'%</td>'+
+    return '<tr><th scope="row">'+r.uf.toUpperCase()+'</th><td>'+img1+r.l1+' <span class="small">('+party1+')</span></td><td class="n">'+r.p1+'%</td>'+
       '<td>'+img2+r.l2+' <span class="small">('+party2+')</span></td><td class="n">'+r.p2+'%</td>'+
       '<td>'+(r.virou?'<strong>⇄ Virou</strong>':'Confirmou')+'</td></tr>';
   }).join('');
@@ -353,7 +353,7 @@ function renderGovCrescimento(){
     var party=PARTY_NUMS[r.num]||r.num;
     var photo=candPhoto(r.uf.toLowerCase(),r.num);
     var photoHtml=photo?'<img src="'+photo+'" class="cand-photo" alt="" data-nome="'+escH(r.name)+'">':'';
-    return '<tr><td>'+r.uf.toUpperCase()+'</td><td>'+photoHtml+r.name+' ('+party+')</td>'+
+    return '<tr><th scope="row">'+r.uf.toUpperCase()+'</th><td>'+photoHtml+r.name+' ('+party+')</td>'+
       '<td class="n" data-sort="'+r.v1+'">'+fmtN(r.v1)+'</td>'+
       '<td class="n" data-sort="'+r.v2+'">'+fmtN(r.v2)+'</td>'+
       '<td class="n" data-sort="'+r.d+'" style="font-weight:600">'+sign(r.d)+'</td>'+
@@ -375,7 +375,7 @@ function renderParticipacao(){
     '<div class="card"><div class="num">'+fmtN(tC2)+'</div><div class="lbl">Votaram no 2º turno</div></div>'+
     '<div class="card"><div class="num">'+sign(tC2-tC1)+'</div><div class="lbl">Diferença ('+(tC1?((tC2-tC1)/tC1*100).toFixed(2):'0')+'%)</div></div>';
   document.getElementById('partRows').innerHTML=rows.map(function(r){
-    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
+    return '<tr><th scope="row">'+nomeUF(r.uf)+'</th>'+
       '<td class="n" data-sort="'+r.a+'">'+fmtN(r.a)+'</td>'+
       '<td class="n" data-sort="'+r.c1+'">'+fmtN(r.c1)+'</td>'+
       '<td class="n" data-sort="'+r.c2+'">'+fmtN(r.c2)+'</td>'+
@@ -399,7 +399,7 @@ function renderBrancosNulos(){
     '<div class="card"><div class="num media">'+fmtN(tN1)+' → '+fmtN(tN2)+'</div><div class="lbl">Nulos ('+sign(tN2-tN1)+')</div></div>'+
     '<div class="card"><div class="num">'+sign(tDT)+'</div><div class="lbl">Diferença total (brancos + nulos)</div></div>';
   document.getElementById('bnRows').innerHTML=rows.map(function(r){
-    return '<tr><td>'+nomeUF(r.uf)+'</td>'+
+    return '<tr><th scope="row">'+nomeUF(r.uf)+'</th>'+
       '<td class="n" data-sort="'+r.b1+'">'+fmtN(r.b1)+'</td>'+
       '<td class="n" data-sort="'+r.b2+'">'+fmtN(r.b2)+'</td>'+
       '<td class="n" data-sort="'+r.dB+'">'+sign(r.dB)+'</td>'+
@@ -428,7 +428,7 @@ function renderCorrelacao(){
     var lV=0,bV=0;
     ufVotes.forEach(function(uf){var p2=D.pres_2t[uf];if(p2){lV+=(p2.votos['13']||0);bV+=(p2.votos['22']||0)}});
     var tV=lV+bV||1;
-    return '<tr><td data-sort="'+name+'" title="'+name+'" style="padding:4px;width:68px;vertical-align:middle">'+partyLogo(num)+'</td>'+
+    return '<tr><th scope="row" data-sort="'+name+'" title="'+name+'" style="padding:4px;width:68px;vertical-align:middle">'+partyLogo(num)+'</th>'+
       '<td class="n">'+num+'</td>'+
       '<td class="n" data-sort="'+totals[num]+'">'+fmtN(totals[num])+'</td>'+
       '<td>'+topUFs.join(', ')+'</td>'+
@@ -594,7 +594,7 @@ function renderPesquisas(){
     var erroL=Math.abs(p.lula-rL).toFixed(1);
     var acertou=(p.lula>p.flavio)===(rL>rF);
     var tagH=acertou?'✓ Acertou':'✕ Errou';
-    return '<tr><td style="font-weight:600">'+p.nome+'</td>'+
+    return '<tr><th scope="row" style="font-weight:600">'+p.nome+'</th>'+
       '<td style="color:var(--muted);white-space:nowrap">'+(p.data||'—')+'</td>'+
       '<td class="n">'+fmt(p.lula)+'%</td>'+
       '<td class="n">'+fmt(p.flavio)+'%</td>'+
@@ -610,7 +610,7 @@ function renderPesquisas(){
     var erroF=Math.abs(p.flavio-rF1).toFixed(1);
     var acertou=(p.flavio>p.lula)===(rF1>rL1);
     var tagH=acertou?'✓ Acertou':'✕ Errou';
-    return '<tr><td style="font-weight:600">'+p.nome+'</td>'+
+    return '<tr><th scope="row" style="font-weight:600">'+p.nome+'</th>'+
       '<td style="color:var(--muted);white-space:nowrap">'+(p.data||'—')+'</td>'+
       '<td class="n">'+fmt(p.lula)+'%</td>'+
       '<td class="n">'+fmt(p.flavio)+'%</td>'+
@@ -772,7 +772,7 @@ function renderTransferencia(){
       '<div style="width:'+bolsoP+'%;height:100%;background:var(--flavio)"></div>'+
     '</div>';
     return '<tr'+(isSpecial?' style="font-style:italic"':'')+'>'+
-      '<td data-sort="'+cName+'">'+imgTag+cName+(cParty&&cParty!=='—'?' <span class="small">('+cParty+')</span>':'')+'</td>'+
+      '<th scope="row" data-sort="'+cName+'">'+imgTag+cName+(cParty&&cParty!=='—'?' <span class="small">('+cParty+')</span>':'')+'</th>'+
       '<td class="n" data-sort="'+d.votes_total+'">'+fmtN(d.votes_total)+'</td>'+
       '<td class="n" data-sort="'+votesToLula+'" style="color:var(--cor-candidato-lula-texto)">'+fmtN(votesToLula)+' ('+lulaP+'%)</td>'+
       '<td class="n" data-sort="'+votesToBolso+'" style="color:var(--cor-candidato-flavio-texto)">'+fmtN(votesToBolso)+' ('+bolsoP+'%)</td>'+
@@ -802,7 +802,7 @@ function renderTransferencia(){
 
     var html='<div style="font-weight:700;margin-bottom:8px">'+
       (natD.name||cand)+' — por região</div>'+
-      '<table style="width:100%;border-collapse:collapse;font-size:12px">'+
+      '<table style="width:100%;border-collapse:collapse;font-size:12px"><caption class="visually-hidden">Estimativa por região</caption>'+
       '<tr style="color:var(--muted)"><td style="padding:3px 6px">Região</td><td style="padding:3px 6px;text-align:right">→ Lula</td><td style="padding:3px 6px;text-align:right">→ Flávio</td><td style="padding:3px 6px;text-align:right">Municípios</td></tr>';
 
     regionNames.forEach(function(reg){
@@ -814,14 +814,14 @@ function renderTransferencia(){
       var lCol=coef>0.5?'var(--lula)':'var(--flavio)';
       var barW=Math.max(2,coef*100);
       html+='<tr style="border-top:1px solid var(--line)">'+
-        '<td style="padding:4px 6px;font-weight:500">'+reg+'</td>'+
+        '<th scope="row" style="padding:4px 6px;font-weight:500">'+reg+'</th>'+
         '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-lula-texto);font-weight:600">'+lP+'%</td>'+
         '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-flavio-texto);font-weight:600">'+bP+'%</td>'+
         '<td style="padding:4px 6px;text-align:right;color:var(--muted)">'+rd.n_municipalities+'</td></tr>';
     });
 
     html+='<tr style="border-top:2px solid var(--line);font-weight:700">'+
-      '<td style="padding:4px 6px">Nacional</td>'+
+      '<th scope="row" style="padding:4px 6px">Nacional</th>'+
       '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-lula-texto)">'+natP+'%</td>'+
       '<td style="padding:4px 6px;text-align:right;color:var(--cor-candidato-flavio-texto)">'+(100-parseFloat(natP)).toFixed(1)+'%</td>'+
       '<td style="padding:4px 6px;text-align:right;color:var(--muted)">'+meta.n_municipalities+'</td></tr>';

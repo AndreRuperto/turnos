@@ -52,7 +52,7 @@ test('as tabelas por UF têm as 27 UFs e o exterior', () => {
   const ids = abrir();
   for (const t of ['migRows', 'crescRows2', 'absRows', 'partRows', 'bnRows']) {
     assert.strictEqual(ids[t].innerHTML.match(/<tr>/g).length, 28, t);
-    assert.ok(ids[t].innerHTML.includes('<td>Exterior</td>'), t);
+    assert.ok(ids[t].innerHTML.includes('<th scope="row">Exterior</th>'), t);
   }
 });
 

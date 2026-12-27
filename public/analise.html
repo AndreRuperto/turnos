@@ -19,6 +19,11 @@
 <link rel="stylesheet" href="css/shared.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/boletim.css">
+<style>
+/* a foto ao lado do nome, como em td>.cand-photo, agora que a primeira célula é th */
+tbody th:has(>.cand-photo){padding-left:44px;vertical-align:middle}
+tbody th>.cand-photo{float:left;margin:-2px 0 0 -34px}
+</style>
 
 <a class="pular" href="#resumo">Pular para o resumo</a>
 
@@ -69,7 +74,7 @@
   <div class="note"><p><strong>Como funciona esta conta?</strong> O voto é secreto, então não sabemos quem votou em quem. Mas sabemos o total de votos em cada município. Comparando os números do 1º turno com os do 2º turno, município a município, conseguimos ver quanto cada candidato cresceu e de onde esses votos podem ter vindo. A conta fecha: a soma de todas as fontes (outros candidatos + brancos + nulos + novos eleitores) é exatamente igual ao total de votos que Lula e Flávio ganharam.</p></div>
 
   <h3>Redistribuição por UF</h3>
-  <div class="scroll"><table id="migTable"><thead><tr><th class="sort">UF</th><th class="sort n">Outros cand. 1º turno</th><th class="sort n">Dif. brancos</th><th class="sort n">Dif. nulos</th><th class="sort n">Novos eleitores</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Ganho Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Ganho Flávio</th></tr></thead><tbody id="migRows"></tbody></table></div>
+  <div class="scroll"><table id="migTable"><caption class="visually-hidden">Redistribuição de votos entre os turnos, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n">Outros cand. 1º turno</th><th class="sort n">Dif. brancos</th><th class="sort n">Dif. nulos</th><th class="sort n">Novos eleitores</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Ganho Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Ganho Flávio</th></tr></thead><tbody id="migRows"></tbody></table></div>
 </details></section>
 
 <section id="pesquisas">
@@ -82,7 +87,7 @@
   <div id="poll-dotplot" style="margin:16px 0"></div>
   <h3>2&ordm; turno &mdash; Última pesquisa de cada instituto</h3>
   <div class="scroll" style="margin-top:12px">
-    <table id="pollTable2t">
+    <table id="pollTable2t"><caption class="visually-hidden">2º turno: última pesquisa de cada instituto e o resultado</caption>
       <thead><tr><th class="sort">Instituto</th><th class="sort">Data</th><th class="sort n">Previsão Lula</th><th class="sort n">Previsão Flávio</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Resultado Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Resultado Flávio</th><th class="sort n">Erro (pp)</th><th class="sort n">Margem</th><th>Acertou?</th></tr></thead>
       <tbody id="pollRows2t"></tbody>
     </table>
@@ -92,7 +97,7 @@
     <div id="poll-dotplot-1t" style="margin:16px 0"></div>
     <h3>1&ordm; turno &mdash; Última pesquisa de cada instituto</h3>
     <div class="scroll" style="margin-top:8px">
-      <table id="pollTable1t">
+      <table id="pollTable1t"><caption class="visually-hidden">1º turno: última pesquisa de cada instituto e o resultado</caption>
         <thead><tr><th class="sort">Instituto</th><th class="sort">Data</th><th class="sort n">Previsão Lula</th><th class="sort n">Previsão Flávio</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Resultado Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Resultado Flávio</th><th class="sort n">Erro (pp)</th><th class="sort n">Margem</th><th>Acertou?</th></tr></thead>
         <tbody id="pollRows1t"></tbody>
       </table>
@@ -110,7 +115,7 @@
   <div class="duel" id="transf-summary"></div>
   <div id="transf-bars" style="margin-top:16px"></div>
   <div class="scroll" style="margin-top:20px">
-    <table id="transfTable">
+    <table id="transfTable"><caption class="visually-hidden">Estimativa de transferência de votos por candidato</caption>
       <thead><tr>
         <th class="sort">Candidato</th>
         <th class="sort n">Votos 1T</th>
@@ -152,10 +157,10 @@
   <p>Quantos votos cada candidato ganhou (ou perdeu) entre o 1º e o 2º turno, estado por estado. Quem cresceu mais em cada UF?</p>
   <div class="duel" id="cresc-duel"></div>
   <h3>Por UF</h3>
-  <div class="scroll"><table id="crescTable2"><thead><tr><th class="sort">UF</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula 1º turno</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula 2º turno</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Ganho Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio 1º turno</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio 2º turno</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Ganho Flávio</th><th class="sort">Mais cresceu</th></tr></thead><tbody id="crescRows2"></tbody></table></div>
+  <div class="scroll"><table id="crescTable2"><caption class="visually-hidden">Crescimento de Lula e de Flávio entre os turnos, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula 1º turno</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula 2º turno</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Ganho Lula</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio 1º turno</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio 2º turno</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Ganho Flávio</th><th class="sort">Mais cresceu</th></tr></thead><tbody id="crescRows2"></tbody></table></div>
   <h3>Municípios onde a disputa mais mudou</h3>
   <p class="small">Municípios onde a diferença entre os candidatos mais mudou entre turnos. Valor positivo = Flávio melhorou, negativo = Lula melhorou.</p>
-  <div class="scroll"><table id="swingTable"><thead><tr><th class="sort">Município</th><th class="sort">UF</th><th class="sort n">Margem 1º turno</th><th class="sort n">Margem 2º turno</th><th class="sort n">Mudança</th><th class="sort n">Eleitores 1º turno</th><th class="sort n">Eleitores 2º turno</th></tr></thead><tbody id="swingRows"></tbody></table></div>
+  <div class="scroll"><table id="swingTable"><caption class="visually-hidden">Municípios onde a disputa mais mudou</caption><thead><tr><th class="sort">Município</th><th class="sort">UF</th><th class="sort n">Margem 1º turno</th><th class="sort n">Margem 2º turno</th><th class="sort n">Mudança</th><th class="sort n">Eleitores 1º turno</th><th class="sort n">Eleitores 2º turno</th></tr></thead><tbody id="swingRows"></tbody></table></div>
 </details></section>
 
 <section id="abstencao">
@@ -165,7 +170,7 @@
   <p>Quantas pessoas deixaram de votar em cada turno? A abstenção é o percentual de eleitores que podiam votar mas não compareceram.</p>
   <div class="grid" id="abs-grid"></div>
   <h3>Por UF</h3>
-  <div class="scroll"><table id="absTable"><thead><tr><th class="sort">UF</th><th class="sort n">Eleitores aptos</th><th class="sort n">Votaram no 1º turno</th><th class="sort n">% 1º turno</th><th class="sort n">Votaram no 2º turno</th><th class="sort n">% 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Variação (pontos)</th><th class="sort">Quem liderava no 1º turno</th></tr></thead><tbody id="absRows"></tbody></table></div>
+  <div class="scroll"><table id="absTable"><caption class="visually-hidden">Abstenção entre os turnos, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n">Eleitores aptos</th><th class="sort n">Votaram no 1º turno</th><th class="sort n">% 1º turno</th><th class="sort n">Votaram no 2º turno</th><th class="sort n">% 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Variação (pontos)</th><th class="sort">Quem liderava no 1º turno</th></tr></thead><tbody id="absRows"></tbody></table></div>
 </details></section>
 
 <section id="gov-viradas">
@@ -173,14 +178,14 @@
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>5 estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Dos 6 estados que foram ao 2º turno de governador, quantos tiveram virada?</p>
   <div class="grid" id="gov-vir-grid"></div>
-  <div class="scroll"><table id="govVirTable"><thead><tr><th class="sort">UF</th><th class="sort">Líder no 1º turno</th><th class="sort n">%</th><th class="sort">Vencedor no 2º turno</th><th class="sort n">%</th><th>Resultado</th></tr></thead><tbody id="govVirRows"></tbody></table></div>
+  <div class="scroll"><table id="govVirTable"><caption class="visually-hidden">Governadores: líder no 1º turno e vencedor no 2º turno</caption><thead><tr><th class="sort">UF</th><th class="sort">Líder no 1º turno</th><th class="sort n">%</th><th class="sort">Vencedor no 2º turno</th><th class="sort n">%</th><th>Resultado</th></tr></thead><tbody id="govVirRows"></tbody></table></div>
 </details></section>
 
 <section id="gov-crescimento">
   <details open><summary><h2>Governadores: crescimento entre turnos</h2></summary>
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Governador</dd></div><div><dt>Abrangência</dt><dd>5 estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Quantos votos cada finalista de governador ganhou entre o 1º e o 2º turno nos 6 estados com segundo turno.</p>
-  <div class="scroll"><table id="govCrescTable"><thead><tr><th class="sort">UF</th><th class="sort">Candidato</th><th class="sort n">Votos 1º turno</th><th class="sort n">Votos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Crescimento %</th></tr></thead><tbody id="govCrescRows"></tbody></table></div>
+  <div class="scroll"><table id="govCrescTable"><caption class="visually-hidden">Governadores: votos dos finalistas nos dois turnos</caption><thead><tr><th class="sort">UF</th><th class="sort">Candidato</th><th class="sort n">Votos 1º turno</th><th class="sort n">Votos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Crescimento %</th></tr></thead><tbody id="govCrescRows"></tbody></table></div>
 </details></section>
 
 <section id="participacao">
@@ -188,7 +193,7 @@
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Presidente</dd></div><div><dt>Abrangência</dt><dd>Estados, DF e exterior</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <p>Quantos eleitores compareceram em cada turno, estado por estado. O 2º turno costuma ter menos eleitores, mas em 2026 aconteceu o contrário.</p>
   <div class="grid" id="part-grid"></div>
-  <div class="scroll"><table id="partTable"><thead><tr><th class="sort">UF</th><th class="sort n">Eleitores aptos</th><th class="sort n">Votaram no 1º turno</th><th class="sort n">Votaram no 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Variação %</th></tr></thead><tbody id="partRows"></tbody></table></div>
+  <div class="scroll"><table id="partTable"><caption class="visually-hidden">Eleitores que votaram em cada turno, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n">Eleitores aptos</th><th class="sort n">Votaram no 1º turno</th><th class="sort n">Votaram no 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Variação %</th></tr></thead><tbody id="partRows"></tbody></table></div>
 </details></section>
 
 <section id="brancos-nulos">
@@ -197,7 +202,7 @@
   <details class="ajuda"><summary><span>Qual a diferença entre branco e nulo?</span></summary><p>Voto em branco é quando o eleitor aperta 'Branco' na urna, sem escolher candidato. Voto nulo é quando digita um número que não corresponde a nenhum candidato. Nenhum dos dois conta para decidir o vencedor.</p></details>
   <p>Votar em branco ou anular o voto são formas de protesto ou indecisão. Este gráfico mostra quantos eleitores fizeram isso em cada turno. No 2º turno, com apenas dois candidatos, esses números costumam cair.</p>
   <div class="grid" id="bn-grid"></div>
-  <div class="scroll"><table id="bnTable"><thead><tr><th class="sort">UF</th><th class="sort n">Brancos 1º turno</th><th class="sort n">Brancos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Nulos 1º turno</th><th class="sort n">Nulos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Total</th></tr></thead><tbody id="bnRows"></tbody></table></div>
+  <div class="scroll"><table id="bnTable"><caption class="visually-hidden">Brancos e nulos nos dois turnos, por UF</caption><thead><tr><th class="sort">UF</th><th class="sort n">Brancos 1º turno</th><th class="sort n">Brancos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Nulos 1º turno</th><th class="sort n">Nulos 2º turno</th><th class="sort n">Diferença</th><th class="sort n">Total</th></tr></thead><tbody id="bnRows"></tbody></table></div>
 </details></section>
 
 <section id="correlacao">
@@ -205,7 +210,7 @@
   <dl class="ident"><div><dt>Turno</dt><dd>1º e 2º</dd></div><div><dt>Cargo</dt><dd>Deputado federal e presidente</dd></div><div><dt>Abrangência</dt><dd>Estados e DF</dd></div><div><dt>Origem</dt><dd>Boletins de urna do TSE</dd></div></dl>
   <details class="ajuda"><summary><span>O que esta tabela não prova?</span></summary><p>Esta tabela mostra coincidências geográficas, não comportamento individual. Um eleitor pode votar no PL para deputado e em Lula para presidente. Os dados mostram que, nas regiões onde certo partido é forte, um candidato presidencial tende a ir melhor — mas isso não prova que os mesmos eleitores votaram nos dois.</p></details>
   <p>Para cada partido, mostra os 5 estados onde ele mais recebeu votos para deputado federal no 1º turno. Depois, mostra como esses mesmos estados votaram para presidente no 2º turno. Isso revela padrões regionais, mas <strong>não significa que os eleitores do partido votaram necessariamente no mesmo candidato para presidente</strong> — o voto é secreto.</p>
-  <div class="scroll"><table id="corrTable"><thead><tr><th class="sort">Partido</th><th class="sort n">Nº</th><th class="sort n">Votos para deputado (1º turno)</th><th>Estados mais fortes</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula nesses estados (2º turno)</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio nesses estados (2º turno)</th></tr></thead><tbody id="corrRows"></tbody></table></div>
+  <div class="scroll"><table id="corrTable"><caption class="visually-hidden">Partidos: estados mais fortes para deputado e voto para presidente neles</caption><thead><tr><th class="sort">Partido</th><th class="sort n">Nº</th><th class="sort n">Votos para deputado (1º turno)</th><th>Estados mais fortes</th><th class="sort n" style="color:var(--cor-candidato-lula-texto)">Lula nesses estados (2º turno)</th><th class="sort n" style="color:var(--cor-candidato-flavio-texto)">Flávio nesses estados (2º turno)</th></tr></thead><tbody id="corrRows"></tbody></table></div>
   <div class="note"><p><strong>Atenção:</strong> Esta tabela mostra coincidências geográficas, não causa e efeito. Um eleitor pode votar no PL para deputado e em Lula para presidente, ou vice-versa. Os dados dizem apenas que, nos estados onde o PL elegeu mais deputados, Flávio também foi mais votado — o que faz sentido, já que são regiões com perfil eleitoral semelhante.</p></div>
 </details></section>
 
