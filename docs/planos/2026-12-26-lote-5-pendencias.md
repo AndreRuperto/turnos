@@ -187,6 +187,6 @@ Safari, Firefox, celular de verdade e leitor de tela; a prévia do link dentro d
 - [x] 2A. `index.html`: branch `feat/lote5-2a-index`, até `361c7a8`. Conferido em 26/12.
 - [x] 2B. `2turno.html`: branch `feat/lote5-2b-2turno`, até `fc3b30c`. Conferido em 26/12.
 - [x] 2C. `mapa.html`: branch `feat/lote5-2c-mapa`, até `a5c4ee6`. Conferido em 26/12.
-- [ ] 2D. `analise.html`
+- [x] 2D. `analise.html`: branch `feat/lote5-2d-analise`. Conferido em 26/12.
 - [x] 2E. `politico.html`, privacidade e painel: branch `feat/lote5-2e-politico`, até `f2ef165`. Conferido em 26/12.
 - [ ] 3. Ligar a CSP
