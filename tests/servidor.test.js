@@ -69,6 +69,24 @@ test('com a senha certa, o painel e a API abrem', async () => {
   assert.equal((await s.pedir('/admin/api/summary', { headers: { cookie } })).status, 200);
 });
 
+test('o script do login sai sem cookie e o do painel só com ele', async () => {
+  const login = await s.pedir('/admin/login.js');
+  assert.equal(login.status, 200);
+  assert.match(login.headers.get('content-type'), /javascript/);
+  const semCookie = await s.pedir('/admin/painel.js');
+  assert.equal(semCookie.status, 401);
+  assert.doesNotMatch(await semCookie.text(), /makeBars/);
+  const painel = await s.pedir('/admin/painel.js', { headers: { cookie: await entrar() } });
+  assert.equal(painel.status, 200);
+  assert.match(painel.headers.get('content-type'), /javascript/);
+  assert.equal(painel.headers.get('cache-control'), 'no-store');
+  assert.doesNotMatch((await painel.text()).replace(/^\s*\/\/.*$/gm, ''), /innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment/,
+    'dado do banco entra no painel só pela função el(), como texto');
+  for (const rota of ['/painel.js', '/login.js', '/admin.html', '/admin-login.html']) {
+    assert.equal((await s.pedir(rota)).status, 404, rota);
+  }
+});
+
 test('evento válido é gravado com os campos na ordem da tabela', async () => {
   const antes = s.gravacoes().length;
   const r = await s.enviar('/api/event', [
