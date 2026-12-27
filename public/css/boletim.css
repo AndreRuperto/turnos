@@ -174,6 +174,7 @@ td>.cand-photo{float:left;margin:-2px 0 0 -34px}
 
 /* rótulo e valor em linhas, no lugar dos cartões de número. <dl class="linhas-boletim"><div><dt/><dd/></div></dl> */
 .linhas-boletim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 var(--espaco-8);margin:0}
+details>.linhas-boletim{margin-top:var(--espaco-4)}
 .linhas-boletim>div{display:flex;align-items:baseline;align-items:last baseline;gap:var(--espaco-2);min-width:0;padding-block:var(--espaco-2)}
 .linhas-boletim dt{flex:1;display:flex;align-items:baseline;align-items:last baseline;gap:var(--espaco-2);min-width:0;color:var(--muted);font-size:var(--tipo-dado-font-size);overflow-wrap:anywhere}
 .linhas-boletim dt::after{content:'';flex:1 0 var(--espaco-4);border-bottom:2px dotted var(--cor-borda-picote)}

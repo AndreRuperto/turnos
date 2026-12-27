@@ -16,7 +16,7 @@ test('a CSP não aceita script embutido, eval nem objeto', () => {
 
 const SITE = 'https://1e2turnos.up.railway.app/';
 // Migradas antes da onda 2 e ainda sem as tags de busca no <head>. A onda 2 tira daqui.
-const PENDENTES_DE_HEAD = ['privacidade.html'];
+const PENDENTES_DE_HEAD = [];
 
 // As marcas escritas no HTML, sem os comentários e sem o conteúdo dos scripts.
 function marcas(html) {
