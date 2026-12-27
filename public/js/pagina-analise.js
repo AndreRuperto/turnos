@@ -48,22 +48,36 @@ function icTexto(e){
 var D=null;
 var TRANSF=null;
 // Sem os boletins, o aviso entra no começo do resumo; sem a estimativa, no lugar das barras dela.
+// O que ficaria vazio some junto, para um cabeçalho de tabela sem linhas não passar por dado.
+function mostrarTrechos(sim){
+  document.querySelectorAll('section[id]').forEach(function(s){
+    if(s.id==='resumo'||s.id==='ressalvas')return;
+    s.hidden=!sim;
+    var item=document.querySelector('.nav-links a[href="#'+s.id+'"]');
+    if(item)item.hidden=!sim;
+  });
+}
+function mostrarTabelaTransf(sim){document.getElementById('transfTable').parentNode.hidden=!sim}
 function lerJson(url){return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function carregarDados(){
   lerJson('data/turnos_data.json').then(function(d){
     document.getElementById('aviso-dados').hidden=true;
+    mostrarTrechos(true);
     D=comExterior(d);renderAll();
   }).catch(function(){
     var alvo=document.getElementById('aviso-dados');
     alvo.hidden=false;
+    mostrarTrechos(false);
     avisarFalha(alvo,'Os resultados dos boletins',carregarDados);
   });
 }
 function carregarTransferencia(){
   lerJson('data/transferencia.json').then(function(d){
     TRANSF=d;
+    mostrarTabelaTransf(true);
     if(D){renderMigracao();renderTransferencia()}
   }).catch(function(){
+    mostrarTabelaTransf(false);
     avisarFalha(document.getElementById('transf-bars'),'A estimativa de transferência',carregarTransferencia);
   });
 }
