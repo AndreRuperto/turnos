@@ -1,5 +1,5 @@
 var PARTY_NUMS={'10':'Republicanos','11':'PP','12':'PDT','13':'PT','14':'Missão','15':'MDB',
-  '20':'Podemos','22':'PL','23':'Cidadania','25':'PRD','27':'DC','30':'Novo','40':'PSB','43':'PV',
+  '16':'PSTU','20':'Podemos','21':'PCB','22':'PL','23':'Cidadania','25':'PRD','27':'DC','28':'PRTB','29':'PCO','30':'Novo','35':'PMB','40':'PSB','43':'PV',
   '44':'União','45':'PSDB','50':'PSOL','55':'PSD','65':'PCdoB','70':'Avante','77':'Solidariedade','80':'UP'};
 var PARTY_LOGOS={'10':'republicanos','11':'pp','12':'pdt','13':'pt','15':'mdb',
   '22':'pl','23':'cidadania','30':'novo','40':'psb','43':'pv',
