@@ -1,10 +1,3 @@
-// A primeira coluna diz de quem é a linha. As tabelas escritas no HTML ficam com <td>, que é o formato
-// que scripts/conferir_numeros.py lê, e viram <th scope="row"> aqui.
-document.querySelectorAll('main tbody td:first-child').forEach(function(td){
-  var th=document.createElement('th');
-  th.scope='row';th.append.apply(th,td.childNodes);td.replaceWith(th);
-});
-
 var UF = {
   RR:[1,0,'Roraima'],AP:[2,0,'Amapá'],
   AM:[1,1,'Amazonas'],PA:[2,1,'Pará'],MA:[3,1,'Maranhão'],CE:[4,1,'Ceará'],RN:[5,1,'Rio Grande do Norte'],
