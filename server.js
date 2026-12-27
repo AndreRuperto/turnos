@@ -3,6 +3,7 @@ const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
 const { Pool } = require('pg');
+const csp = require('./csp');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -83,6 +84,7 @@ const PERIODOS = { '24h': '24 hours', '7d': '7 days', '30d': '30 days', '90d': `
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
+  res.setHeader('Content-Security-Policy', csp.texto);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -380,7 +382,9 @@ app.get('/admin/login.js', (req, res) => {
 });
 
 // --- Static files (must be last) ---
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: PRODUCAO ? '1h' : 0 }));
+// redirect: false e o 404 próprio: as respostas prontas do Express trocam a CSP do site por outra.
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: PRODUCAO ? '1h' : 0, redirect: false }));
+app.use((req, res) => res.status(404).type('text').send('Página não encontrada'));
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
