@@ -21,6 +21,16 @@ function showError(msg){
   }
 }
 
+// politicos.js não chegou: não é candidato inexistente, é dado que não carregou.
+function semDados(){
+  document.getElementById('polNome').textContent='Candidato';
+  ['polPhoto','polTse'].forEach(function(i){document.getElementById(i).style.display='none'});
+  document.querySelectorAll('section,.nav-links,.pular').forEach(function(e){e.hidden=true});
+  var alvo=document.createElement('div');
+  document.querySelector('main').append(alvo);
+  avisarFalha(alvo,'Os dados do candidato');
+}
+
 function renderHeader(p,id){
   document.title=p.nome+' · Eleições 2026 · Turnos';
   var photo=document.getElementById('polPhoto');
@@ -315,7 +325,7 @@ function renderCandidaturas(p){
   var params=new URLSearchParams(location.search);
   var id=params.get('id');
   if(!id){showError('Nenhum candidato especificado. Use <code>?id=tseCandidateId</code> na URL.');return;}
-  if(typeof POLITICOS==='undefined'){showError('Não foi possível carregar os dados.');return;}
+  if(typeof POLITICOS==='undefined'){semDados();return;}
   var p=POLITICOS[id];
   if(!p){showError('Candidato com id "'+escH(id)+'" não encontrado.');return;}
   renderHeader(p,id);
