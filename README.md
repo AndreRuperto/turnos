@@ -7,6 +7,10 @@
   <a href="https://1e2turnos.up.railway.app">1e2turnos.up.railway.app</a>
 </p>
 
+![Página do 1º turno, com o resultado para presidente e o menu de seções](docs/imagens/inicio.webp)
+
+**Tecnologias:** HTML, CSS e JavaScript sem framework, Express e PostgreSQL no servidor, Python para tratar os boletins de urna.
+
 Os números de votação vêm dos boletins de urna publicados pelo TSE. O contexto (pesquisas, listas de eleitos, questões jurídicas) vem da imprensa, com as fontes nas páginas. O site é feito em HTML, CSS e JavaScript sem framework e sem etapa de build, servido por um servidor Express.
 
 ## Páginas
