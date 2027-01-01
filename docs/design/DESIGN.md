@@ -323,7 +323,7 @@ trecho abre com filete forte, título e a identificação (turno, cargo, abrang�
 
 - **Extremos:** o percentual a 88 px ou mais contra as notas de 13 px.
 - **Onde a regra se quebra:** o mapa ignora a coluna de papel e vai de borda a borda.
-- Espaço na base 4. Lateral de 16 px no celular e 32 px a partir de `quebra.mapa`. Texto com até 68 caracteres por linha.
+- Espaço na base 4. Lateral de 16 px no celular e 32 px a partir de `quebra.mapa`. Parágrafo ocupa a largura toda da coluna, sem limite de caracteres por linha.
 - Quebras: `celular` 560, `mapa` 800, `larga` 1100. Tudo funciona a 320 px sem rolagem lateral, menos tabela larga, que rola na própria caixa.
 
 ## Elevation & Depth
