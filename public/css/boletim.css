@@ -11,7 +11,7 @@
 }
 @media(max-width:800px){:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--lateral:var(--espaco-4)}}
 body{font-size:var(--tipo-corpo-font-size);line-height:var(--tipo-corpo-line-height)}
-p{text-align:left;hyphens:manual;-webkit-hyphens:manual;max-width:68ch}
+p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 :focus-visible{outline:var(--foco-largura) solid var(--cor-acao-foco);outline-offset:var(--foco-folga)}
 .scroll:focus-visible{outline-offset:0}
 .pular{position:absolute;left:var(--espaco-4);top:-100px;z-index:20}

@@ -1,10 +1,12 @@
 """Gera docs/design/amostra.html: a identidade "Boletim de urna" para ver antes de decidir.
 
 Uma página só, com os tokens de tokens.css e números de public/data. Não faz parte do site.
-Uso: python docs/design/gerar_amostra.py
+Uso: python docs/design/gerar_amostra.py             grava a amostra
+     python docs/design/gerar_amostra.py --conferir  não grava: falha se a amostra gravada estiver desatualizada
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -13,9 +15,14 @@ ler = lambda n: json.loads((SITE / "data" / n).read_text(encoding="utf-8"))
 br = lambda n: f"{n:,}".replace(",", ".")
 pc = lambda a, t, c=1: f"{100 * a / t:.{c}f}".replace(".", ",")
 
-mapa = (SITE / "mapa.html").read_text(encoding="utf-8")
+TOKENS = (AQUI / "tokens.css").read_text(encoding="utf-8")
+mapa = (SITE / "js" / "pagina-mapa.js").read_text(encoding="utf-8")
 GOV = {m[0]: m[1:] for m in re.findall(r"^  ([A-Z]{2}):\{w:'([^']+)',wp:'([^']+)'", mapa, re.M)}
-COR = dict(re.findall(r"'?([A-ZÃ]+)'?:'(#[0-9a-f]{6})'", mapa[mapa.index("PARTY_COLORS={"):][:420]))
+# Cor de partido vem dos tokens, no tema claro: --cor-partido-x aponta para uma --escala-y, que tem o hex.
+claro = TOKENS[:TOKENS.index('[data-tema="escuro"]')]
+escala = dict(re.findall(r"--(escala-[a-z0-9-]+):\s*(#[0-9a-fA-F]{6})", claro))
+COR = {p.upper(): escala[e] for p, e in re.findall(r"--cor-partido-([a-z]+):\s*var\(--(escala-[a-z0-9-]+)\)", claro)}
+assert len(GOV) == 27 and not {p for _, p in GOV.values()} - set(COR), "governador ou cor de partido faltando"
 uf = {m[0]: tuple(map(int, m[1:])) for m in re.findall(r"(\w\w):\{a:\d+,c:\d+,v:(\d+),b:\d+,n:\d+,l:(\d+),f:(\d+)\}", mapa)}
 # 445 e 353: as 29 seções do exterior apuradas por junta, que faltam na linha ZZ do mapa (conferir_numeros.py)
 lula, flavio = (sum(v[i] for v in uf.values()) + junta for i, junta in ((1, 445), (2, 353)))
@@ -57,11 +64,17 @@ botoes = "".join(
     f'<i style="background:{h}"></i>{t}</label>' for n, (i, h, t) in enumerate(OPCOES))
 
 html = (AQUI / "amostra.modelo.html").read_text(encoding="utf-8")
-for k, v in {"TOKENS": (AQUI / "tokens.css").read_text(encoding="utf-8"), "ESTADOS": estados, "LINHAS": linhas, "BOTOES": botoes,
+for k, v in {"TOKENS": TOKENS, "ESTADOS": estados, "LINHAS": linhas, "BOTOES": botoes,
              "LP": pc(lula, total, 2), "FP": pc(flavio, total, 2), "LV": br(lula), "FV": br(flavio),
              "LW": f"{100 * lula / total:.3f}", "MDB": COR["MDB"], "RAZAO": contraste("#13864e", COR["MDB"]),
              "MARGEM": br(lula - flavio)}.items():
     html = html.replace("{{" + k + "}}", v)
 assert "{{" not in html
-(AQUI / "amostra.html").write_text(html, encoding="utf-8", newline="\n")
-print("docs/design/amostra.html", len(html) // 1024, "KB")
+destino = AQUI / "amostra.html"
+if "--conferir" in sys.argv:
+    if not destino.exists() or destino.read_text(encoding="utf-8") != html:
+        sys.exit("docs/design/amostra.html está desatualizada: rode python docs/design/gerar_amostra.py")
+    print("docs/design/amostra.html em dia")
+else:
+    destino.write_text(html, encoding="utf-8", newline="\n")
+    print("docs/design/amostra.html", len(html) // 1024, "KB")
