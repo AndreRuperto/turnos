@@ -1,10 +1,12 @@
 """Gera docs/design/amostra.html: a identidade "Boletim de urna" para ver antes de decidir.
 
 Uma página só, com os tokens de tokens.css e números de public/data. Não faz parte do site.
-Uso: python docs/design/gerar_amostra.py
+Uso: python docs/design/gerar_amostra.py             grava a amostra
+     python docs/design/gerar_amostra.py --conferir  não grava: falha se a amostra gravada estiver desatualizada
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -68,5 +70,11 @@ for k, v in {"TOKENS": TOKENS, "ESTADOS": estados, "LINHAS": linhas, "BOTOES": b
              "MARGEM": br(lula - flavio)}.items():
     html = html.replace("{{" + k + "}}", v)
 assert "{{" not in html
-(AQUI / "amostra.html").write_text(html, encoding="utf-8", newline="\n")
-print("docs/design/amostra.html", len(html) // 1024, "KB")
+destino = AQUI / "amostra.html"
+if "--conferir" in sys.argv:
+    if not destino.exists() or destino.read_text(encoding="utf-8") != html:
+        sys.exit("docs/design/amostra.html está desatualizada: rode python docs/design/gerar_amostra.py")
+    print("docs/design/amostra.html em dia")
+else:
+    destino.write_text(html, encoding="utf-8", newline="\n")
+    print("docs/design/amostra.html", len(html) // 1024, "KB")
