@@ -20,6 +20,7 @@
 - O exterior fica fora de `pres_1t` e `pres_2t`, porque o mapa e o conferidor contam 27 UFs ali. Só a análise soma os dois.
 - Em tela estreita, os estados sem espaço mostram só a sigla com o mapa afastado (em 412 px: CE, RN, PB, PE, AL, SE, PI, GO, DF, SP e SC). O valor está na lista e no toque. Em tela larga, os cinco do Nordeste vão para o mar, com valor.
 - Vermelho e azul só para os candidatos; a ação fica em tinta (preto; claro no tema escuro). O verde é só do "Conferido". Decisão do André em 26/12/2026: aplicar só na página do 2º turno.
+- Parágrafo sem limite de caracteres por linha: vai até a borda da coluna (914 px em tela larga, cerca de 100 a 120 caracteres). Decisão do André em 01/01/2027. Mudou token, mapa ou modelo da amostra: rodar `python docs/design/gerar_amostra.py`, senão o `npm test` falha.
 
 ## Não conferido
 - Lote 5 (ondas 1, 2 e 3): Safari, Firefox, celular de verdade, leitor de tela, painel com banco de verdade e a prévia do link em redes sociais.
@@ -54,6 +55,7 @@
 - [ ] Ação de Flávio no TSE contra a chapa eleita: aberta em 22/12/2026, com cinco dias para a defesa. Atualizar a seção jurídica e a data do trecho quando houver novidade. A indicação ao STF, a dívida bruta e as tarifas dos EUA também mudam com o tempo.
 - [ ] Sem fonte aberta: se houve pedido formal de anulação da eleição, a hora do discurso de Lula e o cancelamento formal do debate de 15/10 (a página não afirma nenhum dos três).
 - [x] CSP completa: o `server.js` manda a política de `csp.js` e as travas não têm exceção (lote 5, onda 3): PR 23 com merge e conferido no ar em 26/12/2026. Decisão em `docs/adr/001-csp.md`.
+- [x] Parágrafos ocupam a largura toda da coluna em todas as páginas: saiu o limite de 68 caracteres por linha do `boletim.css` e do `DESIGN.md`. A amostra (`docs/design/amostra.html`) acompanha, o `gerar_amostra.py` voltou a funcionar (lê `js/pagina-mapa.js` e as cores do `tokens.css`) e ganhou `--conferir`, com teste em `tests/amostra.test.js`. PR 27 com merge e CSS conferido no ar em 01/01/2027.
 
 ## Comandos
 - `npm ci --ignore-scripts` (a pasta `node_modules` não vai para o Git)
